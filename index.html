@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Think Tech Daily — Self-Hosting, DevOps, n8n &amp; Modern Tech Guides</title>
+  <meta name="description" content="Think Tech Daily publishes practical technical guides, troubleshooting playbooks, and engineering analysis covering n8n automation, Docker security, Coolify, and self-hosted software.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://thinktechdaily.com/">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Think Tech Daily">
+  <meta property="og:title" content="Think Tech Daily — Self-Hosting, DevOps, n8n &amp; Modern Tech Guides">
+  <meta property="og:description" content="Practical technical guides and troubleshooting playbooks for n8n webhooks, Docker UFW firewalls, Coolify deployments, and Paperless-ngx.">
+  <meta property="og:url" content="https://thinktechdaily.com/">
+  <meta property="og:image" content="https://thinktechdaily.com/assets/images/n8n-webhooks.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Think Tech Daily — Self-Hosting, DevOps, n8n &amp; Modern Tech Guides">
+  <meta name="twitter:description" content="Practical technical guides and troubleshooting playbooks for n8n, Docker, Coolify, and self-hosted software.">
+  <meta name="twitter:image" content="https://thinktechdaily.com/assets/images/n8n-webhooks.jpg">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Think Tech Daily",
+    "url": "https://thinktechdaily.com/",
+    "description": "Independent technology publication covering automation, DevOps, cybersecurity, web engineering, and self-hosted infrastructure.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Think Tech Daily",
+      "url": "https://thinktechdaily.com/"
+    }
+  }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- Lucide Icons -->
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Sticky Editorial Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="index.html" aria-label="Think Tech Daily Home">
+        <span class="brand-wordmark">
+          Think<span class="brand-wordmark__accent">Tech</span>
+          <span class="brand-wordmark__tag">Daily</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a class="nav-link is-active" href="index.html">Home</a>
+        <a class="nav-link" href="category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="nav-link" href="category.html?cat=software">Software</a>
+        <a class="nav-link" href="category.html?cat=gadgets">Gadgets</a>
+        <a class="nav-link" href="category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="nav-link" href="category.html?cat=tech-news">Tech News</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-search-open aria-label="Search articles">
+          <i data-lucide="search" aria-hidden="true"></i>
+          <span class="search-trigger__label">Search</span>
+          <span class="search-trigger__kbd" aria-hidden="true">/</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+      <div class="mobile-nav__list">
+        <a class="mobile-nav__link is-active" href="index.html">Home</a>
+        <a class="mobile-nav__link" href="category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="mobile-nav__link" href="category.html?cat=software">Software</a>
+        <a class="mobile-nav__link" href="category.html?cat=gadgets">Gadgets</a>
+        <a class="mobile-nav__link" href="category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="mobile-nav__link" href="category.html?cat=tech-news">Tech News</a>
+      </div>
+      <div class="mobile-nav__footer">
+        <a class="btn btn--secondary" style="flex: 1;" href="about.html">About Us</a>
+        <a class="btn btn--primary" style="flex: 1;" href="contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- B. Hero Editorial Section -->
+    <section class="hero-section" aria-labelledby="hero-edition-label">
+      <div class="container">
+        <div class="edition-bar">
+          <div class="edition-bar__left">
+            <span class="edition-dot" aria-hidden="true"></span>
+            <span class="edition-bar__label" id="hero-edition-label">Editorial Edition</span>
+            <span aria-hidden="true">•</span>
+            <span id="edition-date"></span>
+          </div>
+          <span>Independent reporting on AI, engineering &amp; hardware</span>
+        </div>
+
+        <div class="hero-grid" id="hero-grid">
+          <!-- Populated by js/main.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- C. Trending Articles -->
+    <section class="section section--surface" aria-labelledby="trending-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">
+              <i data-lucide="flame" aria-hidden="true" style="width:14px;height:14px;"></i>
+              Reader Momentum
+            </span>
+            <h2 class="section-title" id="trending-heading">Trending Articles</h2>
+          </div>
+          <a class="section-link" href="category.html">
+            Browse archive <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="trending-grid" id="trending-grid">
+          <!-- Populated by js/main.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- D. Latest Articles -->
+    <section class="section" aria-labelledby="latest-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Fresh Dispatches</span>
+            <h2 class="section-title" id="latest-heading">Latest Articles</h2>
+            <p class="section-subtitle">Deep technical reporting, hands-on reviews, and clear-eyed analysis from our editorial desk.</p>
+          </div>
+          <a class="section-link" href="category.html">
+            View all stories <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="filter-bar" id="latest-filter-bar" role="group" aria-label="Filter latest articles by category">
+          <button type="button" class="filter-pill is-active" data-filter-cat="all">All Topics</button>
+          <button type="button" class="filter-pill" data-filter-cat="artificial-intelligence">Artificial Intelligence</button>
+          <button type="button" class="filter-pill" data-filter-cat="software">Software</button>
+          <button type="button" class="filter-pill" data-filter-cat="gadgets">Gadgets</button>
+          <button type="button" class="filter-pill" data-filter-cat="cybersecurity">Cybersecurity</button>
+          <button type="button" class="filter-pill" data-filter-cat="web-development">Web Development</button>
+          <button type="button" class="filter-pill" data-filter-cat="future-technology">Future Tech</button>
+          <button type="button" class="filter-pill" data-filter-cat="tech-news">Tech News</button>
+        </div>
+
+        <div class="articles-grid" id="latest-articles-grid">
+          <!-- Populated by js/main.js -->
+        </div>
+
+        <div class="load-more-wrap">
+          <button type="button" class="btn btn--secondary" id="load-more-btn">
+            Load More Articles <i data-lucide="chevron-down" aria-hidden="true"></i>
+          </button>
+          <span class="load-more-status" id="load-more-status" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- E. Explore Categories -->
+    <section class="section section--surface" aria-labelledby="categories-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Editorial Desks</span>
+            <h2 class="section-title" id="categories-heading">Explore Categories</h2>
+            <p class="section-subtitle">Follow the beats shaping modern computing, from foundational silicon to next-decade interfaces.</p>
+          </div>
+          <a class="section-link" href="category.html">
+            All desks <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="categories-grid" id="explore-categories-grid">
+          <!-- Populated by js/main.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- G. Popular Articles -->
+    <section class="section" aria-labelledby="popular-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Editor's Selection</span>
+            <h2 class="section-title" id="popular-heading">Popular Articles</h2>
+          </div>
+          <a class="section-link" href="category.html">
+            Most read archive <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="popular-layout" id="popular-layout">
+          <!-- Populated by js/main.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- F. Newsletter Subscription -->
+    <section class="section section--tight" id="newsletter" aria-labelledby="newsletter-heading">
+      <div class="container">
+        <div class="newsletter-box">
+          <div>
+            <span class="newsletter-box__eyebrow">
+              <i data-lucide="mail" aria-hidden="true" style="width:14px;height:14px;"></i>
+              Daily Morning Briefing
+            </span>
+            <h2 class="newsletter-box__title" id="newsletter-heading">Stay Ahead of Technology.</h2>
+            <p class="newsletter-box__desc">Get the latest technology insights, AI updates, and expert guides delivered straight to your inbox.</p>
+          </div>
+
+          <form class="newsletter-form" data-newsletter-form novalidate>
+            <label class="sr-only" for="home-newsletter-email">Email address</label>
+            <div class="newsletter-form__row">
+              <input
+                class="newsletter-form__input"
+                id="home-newsletter-email"
+                type="email"
+                name="email"
+                placeholder="Enter your email address"
+                autocomplete="email"
+                required
+              >
+              <button class="btn btn--accent" type="submit">
+                Subscribe <i data-lucide="send" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="newsletter-form__hint">Curated every weekday morning. Zero spam, unsubscribe in one click.</p>
+            <div class="newsletter-form__feedback" data-newsletter-feedback role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- H. Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-logo" href="index.html">
+            <span class="brand-wordmark">
+              Think<span class="brand-wordmark__accent">Tech</span>
+              <span class="brand-wordmark__tag">Daily</span>
+            </span>
+          </a>
+          <p class="footer-brand__desc">
+            Independent technology journalism crafted for engineers, product builders, and curious minds navigating the future of software and silicon.
+          </p>
+          <div class="footer-socials" aria-label="Social Media">
+            <a class="social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on X">
+              <i data-lucide="twitter" aria-hidden="true"></i>
+            </a>
+            <a class="social-btn" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on LinkedIn">
+              <i data-lucide="linkedin" aria-hidden="true"></i>
+            </a>
+            <a class="social-btn" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on GitHub">
+              <i data-lucide="github" aria-hidden="true"></i>
+            </a>
+            <a class="social-btn" href="category.html" aria-label="Browse Feed">
+              <i data-lucide="rss" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="category.html">All Articles</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="#newsletter">Newsletter</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Categories</h3>
+          <ul class="footer-links">
+            <li><a href="category.html?cat=artificial-intelligence">Artificial Intelligence</a></li>
+            <li><a href="category.html?cat=software">Software &amp; Applications</a></li>
+            <li><a href="category.html?cat=gadgets">Gadgets &amp; Technology</a></li>
+            <li><a href="category.html?cat=cybersecurity">Cybersecurity</a></li>
+            <li><a href="category.html?cat=web-development">Web Development</a></li>
+            <li><a href="category.html?cat=future-technology">Future Technology</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Publication</h3>
+          <ul class="footer-links">
+            <li><a href="about.html#editorial-standards">Editorial Standards</a></li>
+            <li><a href="about.html#team">Editorial Team</a></li>
+            <li><a href="about.html#privacy-policy">Privacy Policy</a></li>
+            <li><a href="about.html#terms-conditions">Terms &amp; Conditions</a></li>
+            <li><a href="contact.html">Press &amp; Tips</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Think Tech Daily. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="about.html#privacy-policy">Privacy Policy</a>
+          <a href="about.html#terms-conditions">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Search Overlay Modal -->
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" aria-hidden="true">
+    <div class="search-modal__dialog">
+      <div class="search-modal__bar">
+        <i data-lucide="search" aria-hidden="true"></i>
+        <h2 class="sr-only" id="search-modal-title">Search Think Tech Daily</h2>
+        <input
+          class="search-modal__input"
+          id="search-modal-input"
+          type="search"
+          placeholder="Search AI, software, security, authors, or topics..."
+          autocomplete="off"
+        >
+        <button class="search-modal__close" type="button" data-search-close>ESC</button>
+      </div>
+      <div class="search-modal__body">
+        <div class="search-modal__status" id="search-results-status"></div>
+        <div class="search-results-list" id="search-results-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+    <i data-lucide="arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <!-- Scripts -->
+  <script src="js/articles.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

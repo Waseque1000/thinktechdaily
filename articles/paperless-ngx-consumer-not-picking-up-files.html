@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paperless-ngx consumer not picking up files: trace and fix | Think Tech Daily</title>
+  <meta name="description" content="Paperless-ngx consumer not picking up files? Trace one file from the consume directory to Docker, logs, and import, then fix ingestion safely.">
+  <meta name="keywords" content="paperless ngx consumer not picking up files, Paperless-ngx, Docker">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://thinktechdaily.com/articles/paperless-ngx-consumer-not-picking-up-files.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Think Tech Daily">
+  <meta property="og:title" content="Paperless-ngx consumer not picking up files: trace and fix">
+  <meta property="og:description" content="Paperless-ngx consumer not picking up files? Trace one file from the consume directory to Docker, logs, and import, then fix ingestion safely.">
+  <meta property="og:url" content="https://thinktechdaily.com/articles/paperless-ngx-consumer-not-picking-up-files.html">
+  <meta property="og:image" content="https://thinktechdaily.com/assets/images/paperless-ngx-consumer-cover.jpg">
+  <meta property="article:published_time" content="2026-11-20">
+  <meta property="article:section" content="Software &amp; Applications">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Paperless-ngx consumer not picking up files: trace and fix">
+  <meta name="twitter:description" content="Paperless-ngx consumer not picking up files? Trace one file from the consume directory to Docker, logs, and import, then fix ingestion safely.">
+  <meta name="twitter:image" content="https://thinktechdaily.com/assets/images/paperless-ngx-consumer-cover.jpg">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Paperless-ngx consumer not picking up files: trace and fix",
+  "description": "Paperless-ngx consumer not picking up files? Trace one file from the consume directory to Docker, logs, and import, then fix ingestion safely.",
+  "keywords": "paperless ngx consumer not picking up files, Paperless-ngx, Docker",
+  "image": [
+    "https://thinktechdaily.com/assets/images/paperless-ngx-consumer-cover.jpg"
+  ],
+  "datePublished": "2026-11-20",
+  "dateModified": "2026-11-20",
+  "wordCount": 1651,
+  "articleSection": "Software & Applications",
+  "author": {
+    "@type": "Organization",
+    "name": "Think Tech Editorial"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Think Tech Daily",
+    "url": "https://thinktechdaily.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://thinktechdaily.com/articles/paperless-ngx-consumer-not-picking-up-files.html"
+  }
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://thinktechdaily.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Software & Applications",
+      "item": "https://thinktechdaily.com/category.html?cat=software"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Paperless-ngx consumer not picking up files: trace and fix",
+      "item": "https://thinktechdaily.com/articles/paperless-ngx-consumer-not-picking-up-files.html"
+    }
+  ]
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why does Paperless-ngx consume files at startup but ignore new ones?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "That pattern separates startup discovery from later filesystem events. If files process after a restart but new files do not, inspect the watched filesystem and consider PAPERLESS_CONSUMER_POLLING, especially for NFS or another network share. Confirm the active environment and release-specific behavior before changing it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What permissions does the Paperless-ngx consumer need?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The consumer needs to traverse the consume directory and read the document. It may also need directory write access to remove or move a handled file. Check the numeric container identity and host ownership first. If they differ, review USERMAP_UID and USERMAP_GID instead of applying broad recursive changes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does it mean if the file disappears but no document appears?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The file may have moved beyond discovery, so ingestion is not necessarily complete. Check consumer and worker logs, the Paperless document list, and OCR, parsing, Redis, and PostgreSQL errors before retrying. Re-adding it too early can create a duplicate if the original task is still finishing."
+      }
+    }
+  ]
+}
+</script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/article.css">
+
+  <!-- Lucide Icons -->
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-static-article="true">
+  <a class="skip-link" href="#article-page-root">Skip to article</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../index.html" aria-label="Think Tech Daily Home">
+        <span class="brand-wordmark">
+          Think<span class="brand-wordmark__accent">Tech</span>
+          <span class="brand-wordmark__tag">Daily</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="nav-link is-active" href="../category.html?cat=software">Software</a>
+        <a class="nav-link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="nav-link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="nav-link" href="../category.html?cat=tech-news">Tech News</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-search-open aria-label="Search articles">
+          <i data-lucide="search" aria-hidden="true"></i>
+          <span class="search-trigger__label">Search</span>
+          <span class="search-trigger__kbd" aria-hidden="true">/</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+      <div class="mobile-nav__list">
+        <a class="mobile-nav__link" href="../index.html">Home</a>
+        <a class="mobile-nav__link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="mobile-nav__link" href="../category.html?cat=software">Software</a>
+        <a class="mobile-nav__link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="mobile-nav__link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="mobile-nav__link" href="../category.html?cat=tech-news">Tech News</a>
+      </div>
+      <div class="mobile-nav__footer">
+        <a class="btn btn--secondary" style="flex: 1;" href="../about.html">About Us</a>
+        <a class="btn btn--primary" style="flex: 1;" href="../contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" id="reading-progress-bar"></div>
+  </div>
+
+  <main id="article-page-root">
+    <article id="article-reading-area">
+      <header class="article-header">
+        <div class="container">
+          <div class="article-header__inner">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              <a href="../index.html">Home</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <a href="../category.html?cat=software">Software &amp; Applications</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <span aria-current="page">Paperless-ngx consumer not picking up files: trace and fix</span>
+            </nav>
+
+            <a class="badge" href="../category.html?cat=software">Software &amp; Applications</a>
+            <h1 class="article-header__headline">Paperless-ngx consumer not picking up files: trace and fix</h1>
+            <p class="article-header__subtitle">Paperless-ngx consumer not picking up files? Trace one file from the consume directory to Docker, logs, and import, then fix ingestion safely.</p>
+
+            <div class="article-byline">
+              <div class="article-byline__author">
+                <div class="article-byline__avatar" aria-hidden="true">TT</div>
+                <div>
+                  <div class="article-byline__name">Think Tech Editorial</div>
+                  <div class="article-byline__role">Automation &amp; Infrastructure Desk</div>
+                </div>
+              </div>
+
+              <div class="article-byline__meta">
+                <time datetime="2026-11-20">Nov 20, 2026</time>
+                <span aria-hidden="true">•</span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>8 min read</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <figure class="article-hero-figure" id="article-hero-figure">
+        <div class="article-hero-figure__frame">
+          <img src="../assets/images/paperless-ngx-consumer-cover.jpg" alt="Sheet-fed archival document scanner and paper folders beside workstation for Paperless-ngx" width="1200" height="675" fetchpriority="high">
+          <figcaption>Sheet-fed archival document scanner and paper folders beside workstation for Paperless-ngx</figcaption>
+        </div>
+      </figure>
+
+      <div class="container">
+        <div class="article-layout">
+          <aside class="article-sidebar" aria-label="Article outline and sharing">
+            <div class="article-toc-card">
+              <h2 class="article-toc__title">Table of Contents</h2>
+              <ul class="toc-list" id="article-toc-list">
+                <li class="toc-item toc-item--h2"><a href="#is-the-consumer-missing-the-file-or-failing-after-it-finds-it" data-toc-link="is-the-consumer-missing-the-file-or-failing-after-it-finds-it">Is the consumer missing the file, or failing after it finds it?</a></li>
+<li class="toc-item toc-item--h2"><a href="#before-you-start-prove-the-active-consume-path-and-mount" data-toc-link="before-you-start-prove-the-active-consume-path-and-mount">Before you start: prove the active consume path and mount</a></li>
+<li class="toc-item toc-item--h2"><a href="#check-the-container-user-permissions-polling-and-logs" data-toc-link="check-the-container-user-permissions-polling-and-logs">Check the container user, permissions, polling, and logs</a></li>
+<li class="toc-item toc-item--h2"><a href="#check-the-file-when-it-is-visible-but-no-document-appears" data-toc-link="check-the-file-when-it-is-visible-but-no-document-appears">Check the file when it is visible but no document appears</a></li>
+<li class="toc-item toc-item--h2"><a href="#apply-the-smallest-fix-and-verify-it-without-duplicates" data-toc-link="apply-the-smallest-fix-and-verify-it-without-duplicates">Apply the smallest fix and verify it without duplicates</a></li>
+<li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
+<li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
+<li class="toc-item toc-item--h3"><a href="#why-does-paperless-ngx-consume-files-at-startup-but-ignore-new-ones" data-toc-link="why-does-paperless-ngx-consume-files-at-startup-but-ignore-new-ones">Why does Paperless-ngx consume files at startup but ignore new ones?</a></li>
+<li class="toc-item toc-item--h3"><a href="#what-permissions-does-the-paperless-ngx-consumer-need" data-toc-link="what-permissions-does-the-paperless-ngx-consumer-need">What permissions does the Paperless-ngx consumer need?</a></li>
+<li class="toc-item toc-item--h3"><a href="#what-does-it-mean-if-the-file-disappears-but-no-document-appears" data-toc-link="what-does-it-mean-if-the-file-disappears-but-no-document-appears">What does it mean if the file disappears but no document appears?</a></li>
+<li class="toc-item toc-item--h2"><a href="#sources" data-toc-link="sources">Sources</a></li>
+              </ul>
+
+              <div class="article-share-box">
+                <span class="article-share-box__label">Share this guide</span>
+                <div class="share-buttons">
+                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=Paperless-ngx consumer not picking up files: trace and fix&amp;url=https://thinktechdaily.com/articles/paperless-ngx-consumer-not-picking-up-files.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                    <i data-lucide="twitter" aria-hidden="true"></i> X
+                  </a>
+                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https://thinktechdaily.com/articles/paperless-ngx-consumer-not-picking-up-files.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                    <i data-lucide="linkedin" aria-hidden="true"></i> LinkedIn
+                  </a>
+                  <button class="share-btn" id="share-copy-link" type="button">
+                    <i data-lucide="link" aria-hidden="true"></i> Copy Link
+                  </button>
+                </div>
+                <span class="share-copy-status" id="share-copy-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </aside>
+
+          <div>
+            <div class="article-prose" id="article-prose">
+              <p class="article-lead">If Paperless-ngx is not picking up files, trace one completed test file through each stage. Check the host folder, Docker mount, consumer discovery, OCR, and import. Verify the active path, container visibility, user, and permissions. Then make one small, reversible fix and test again with a new file.</p>
+<h2 id="is-the-consumer-missing-the-file-or-failing-after-it-finds-it">Is the consumer missing the file, or failing after it finds it?</h2>
+<p>A missing document can fail at several layers. The file may stay on the host, fail to mount, remain unseen by the consumer, or fail after discovery. A file that disappears may have entered OCR, parsing, or import without producing a searchable document.</p>
+<p>Use one small PDF created locally on the same host as Docker. Name it something simple, such as paperless-test.pdf. Keep the original outside the consume directory until the result is clear. Do not use a scanner or network share for this first test. Do not use a file that is still being written.</p>
+<p>Follow the evidence in order:</p>
+<ul><li>The file is absent on the host: check the transfer or source application.</li><li>The file exists on the host but not inside the container: check the active path and volume mount.</li><li>The container can see it but the consumer does nothing: check consumer settings, polling, permissions, and logs.</li><li>The file disappears but no document appears: check consumer, worker, OCR, parser, Redis, and PostgreSQL logs before retrying it.</li><li>The test document appears and is searchable: ingestion works. Compare the original source, filename, timing, and share with the known-good test.</li></ul>
+<h2 id="before-you-start-prove-the-active-consume-path-and-mount">Before you start: prove the active consume path and mount</h2>
+<p>This workflow assumes a self-hosted installation that you can inspect, commonly Docker Compose. Deployment details vary, so use the running configuration instead of an old Compose file or a browser directory name. If you do not use Compose, use your platform&#x27;s equivalent commands.</p>
+<ol><li>From the directory containing the active Compose file, render the resolved configuration. This includes substitutions from environment files.</li></ol>
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">Linux shell</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">docker compose config</code></pre></div>
+<p>Find the volume associated with the consume directory. The left side is the host path. The right side is the container path. /usr/src/paperless/consume is usual in Docker setups, but the active mount is authoritative.</p>
+<ol start="2"><li>Identify the running services and containers.</li></ol>
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">Linux shell</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">docker compose ps
+docker ps --format &#x27;table {{.Names}}\t{{.Image}}\t{{.Status}}&#x27;</code></pre></div>
+<p>Use the service that runs the Paperless consumer. Do not assume its name is webserver, worker, or paperless.</p>
+<ol start="3"><li>Put the finished local test file in the host directory shown by the resolved mount. Confirm that it exists there.</li></ol>
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">Linux shell</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">ls -l /path/to/host/consume/paperless-test.pdf</code></pre></div>
+<ol start="4"><li>Check for the same file inside the running consumer container. Substitute the actual container name and container path.</li></ol>
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">Linux shell</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">docker exec -it CONTAINER_NAME sh -lc &#x27;ls -l /container/path/to/consume/paperless-test.pdf&#x27;</code></pre></div>
+<p>If the host listing succeeds but the container listing fails, stop. Correct the bind mount or the path used by the file-producing process. Then repeat the visibility test. Restarting Paperless without fixing that boundary only repeats the failure. If the file is visible inside the container, continue to the consumer and permission checks.</p>
+<h2 id="check-the-container-user-permissions-polling-and-logs">Check the container user, permissions, polling, and logs</h2>
+<p>The consumer must traverse the consume directory and read the file. To remove or move a handled file, it also needs write access to that directory. Check the container identity and ownership before changing settings. Paperless documentation points to USERMAP_UID and USERMAP_GID when host and container users or groups differ.</p>
+<ol><li>Inspect the container identity and permissions on the directory and test file.</li></ol>
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">Linux shell</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">docker exec -it CONTAINER_NAME sh -lc &#x27;id; ls -ld /container/path/to/consume; ls -l /container/path/to/consume/paperless-test.pdf&#x27;</code></pre></div>
+<p>On the host, inspect numeric ownership and mode:</p>
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">Linux shell</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">stat -c &#x27;%U %G %u:%g %a %n&#x27; /path/to/host/consume /path/to/host/consume/paperless-test.pdf</code></pre></div>
+<p>The directory must allow traversal and, when required, writing. If identities or modes do not match, change only the relevant owner, group, or access setting. First confirm the intended values for your installation. Do not start with recursive chown or broad chmod commands.</p>
+<ol start="2"><li>Read recent logs for the consumer and worker services. Use the service names shown by docker compose ps.</li></ol>
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">Linux shell</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">docker compose logs --since=10m SERVICE_NAME</code></pre></div>
+<p>The exact message varies by release. Discovery or permission messages point back to the mount, ownership, or access check. OCR and parser messages mean the file was found and failed later. Redis or PostgreSQL messages indicate downstream trouble, not a missing host file.</p>
+<p>Before step 3, check service status and recent logs. The consumer may be stopped or repeatedly restarting. A restart alone does not prove that it is healthy.</p>
+<ol start="3"><li>Compare startup behavior with later behavior. If files present at startup process but new files are ignored, suspect filesystem-event watching, especially on a network filesystem. Paperless documentation recommends PAPERLESS_CONSUMER_POLLING for this symptom. Polling disables filesystem-change listening and checks the directory manually instead. A report involving NFS describes the same startup-only pattern, but it is only a deployment clue.</li><li>Check the environment file and running configuration for PAPERLESS_CONSUMER_POLLING before changing it. If you change it, recreate or restart the relevant services according to your Compose setup. Then repeat the one-file test. Confirm the setting&#x27;s behavior against current official documentation for your installed release.</li></ol>
+<p>Do not delete the consume directory, purge queues, or manually reprocess files while the original job may still run. These actions can destroy evidence or create duplicates.</p>
+<h2 id="check-the-file-when-it-is-visible-but-no-document-appears">Check the file when it is visible but no document appears</h2>
+<p>Visibility inside the container proves the mount works, not the import. Use the next log event to separate consumer discovery from OCR, parsing, and downstream processing. Check the test file first, then compare it with the original source file.</p>
+<p>Check both files:</p>
+<ul><li>Use a supported type for your installation, such as a normal PDF, rather than an archive or application-specific file.</li><li>Avoid unusual punctuation, very long names, and names that begin with a temporary-file pattern.</li><li>Confirm that the file is not zero bytes and opens in another program.</li><li>Copy a completed file into the consume directory. Do not expose one that is still being written.</li><li>Put the test at the top level unless recursive scanning is deliberately configured. PAPERLESS_CONSUMER_RECURSIVE controls subdirectory scanning. Without it, a nested file may be ignored.</li></ul>
+<p>If the local test works but a network-share upload does not, test the share or transfer timing next. A share can be readable inside the container but still fail to provide reliable filesystem events. In that case, use the documented polling setting or transfer completed files into a local watched directory. Confirm the exact setting and behavior against current official documentation for your installed release.</p>
+<p>If the source file disappears, check the Paperless document list and logs immediately before restoring it. The consumer may have moved it into OCR, parsing, or another worker stage. Look for OCR-language, parser, Redis, and PostgreSQL errors. Install or configure OCR language support only when logs show an OCR-language problem; it will not fix discovery.</p>
+<h2 id="apply-the-smallest-fix-and-verify-it-without-duplicates">Apply the smallest fix and verify it without duplicates</h2>
+<p>Once you prove the failing boundary, change only that boundary. Fix a wrong host path with the correct bind mount. Fix missing container visibility with a mount or path correction. Fix permissions with a narrow ownership or access change. For startup-only share ingestion, choose polling or adjust the transfer process. For parser or OCR errors, use a valid file or add the missing processing dependency.</p>
+<ol><li>Preserve the original test file and any important source files. Search the Paperless document list before retrying a file that disappeared.</li><li>Apply one change. Restart or recreate only the affected service when the setting requires it. Record the host path, container path, service name, container UID and GID, and relevant environment values.</li><li>Put one new, uniquely named, completed test file into the verified host directory. Do not copy the same file repeatedly while an earlier attempt might still process.</li><li>Watch the relevant service logs while the file is handled.</li></ol>
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">Linux shell</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">docker compose logs -f SERVICE_NAME</code></pre></div>
+<ol start="5"><li>Confirm that the file was handled according to the configured workflow. Confirm that exactly one document appears in the Paperless web interface with the expected filename or content.</li></ol>
+<p>If the test still fails, roll back the last change. Return to the first boundary that remains unproven. A working local test with a failing network-share upload points to the share or transfer timing. A file visible in the container but failing in the worker points to processing or service health. This evidence is safer than repeatedly re-importing files.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>Keep the verified host path, container path, mount, container identity, permissions, polling choice, and relevant logs with your deployment notes. If ingestion stops again, start with one new local test file. Prove each boundary before changing configuration.</p>
+<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+<h3 id="why-does-paperless-ngx-consume-files-at-startup-but-ignore-new-ones">Why does Paperless-ngx consume files at startup but ignore new ones?</h3>
+<p>That pattern separates startup discovery from later filesystem events. If files process after a restart but new files do not, inspect the watched filesystem and consider <code>PAPERLESS_CONSUMER_POLLING</code>, especially for NFS or another network share. Confirm the active environment and release-specific behavior before changing it.</p>
+<h3 id="what-permissions-does-the-paperless-ngx-consumer-need">What permissions does the Paperless-ngx consumer need?</h3>
+<p>The consumer needs to traverse the consume directory and read the document. It may also need directory write access to remove or move a handled file. Check the numeric container identity and host ownership first. If they differ, review <code>USERMAP_UID</code> and <code>USERMAP_GID</code> instead of applying broad recursive changes.</p>
+<h3 id="what-does-it-mean-if-the-file-disappears-but-no-document-appears">What does it mean if the file disappears but no document appears?</h3>
+<p>The file may have moved beyond discovery, so ingestion is not necessarily complete. Check consumer and worker logs, the Paperless document list, and OCR, parsing, Redis, and PostgreSQL errors before retrying. Re-adding it too early can create a duplicate if the original task is still finishing.</p>
+<h2 id="sources">Sources</h2>
+<ul><li><a href="https://eglug.org/how-to-set-up-paperless-ngx-and-fix-documents-stuck-in-the-consume-folder" target="_blank" rel="noopener noreferrer">How to Fix Paperless-ngx Consume Folder Issues 2026?</a> (eglug.org)</li><li><a href="https://git.labexposed.com/lgcosta/paperless-ngx/src/commit/c4dbd58efd09fecfc1686befc4b7f99fe395f943/docs/troubleshooting.md" target="_blank" rel="noopener noreferrer">paperless-ngx/docs/troubleshooting.md at c4dbd58efd09fecfc1686befc4b7f99fe395f943 - paperless-ngx - Gitea Labexposed</a> (git.labexposed.com)</li><li><a href="https://paperless-ngx.readthedocs.io/en/beta/troubleshooting.html" target="_blank" rel="noopener noreferrer">&lt;no title&gt; — Paperless-ngx beta documentation</a> (paperless-ngx.readthedocs.io)</li><li><a href="https://github.com/paperless-ngx/paperless-ngx/discussions/5891" target="_blank" rel="noopener noreferrer">inotify not picking up any files in consumption dir anymore · paperless-ngx/paperless-ngx · Discussion #5891 · GitHub</a> (github.com)</li></ul>
+              <div class="article-tags"><span class="badge badge--navy">Paperless-ngx</span><span class="badge badge--navy">Docker</span></div>
+            </div>
+
+            <section class="author-box" aria-label="About the author">
+              <div class="author-box__avatar" aria-hidden="true">TT</div>
+              <div>
+                <div class="author-box__role">Automation &amp; Infrastructure Desk</div>
+                <h2 class="author-box__name">Think Tech Editorial</h2>
+                <p class="author-box__bio">Engineering guides focused on reliable self-hosted workflows, reverse proxies, and production diagnostics.</p>
+              </div>
+            </section>
+
+            <nav class="prev-next-grid" aria-label="Article navigation">
+              <a class="prev-next-card" href="n8n-econnrefused-vs-timeout-fix.html">
+                <span class="prev-next-card__label"><i data-lucide="arrow-left" aria-hidden="true"></i> Previous Article</span>
+                <span class="prev-next-card__title">n8n ECONNREFUSED vs timeout: fix connections safely</span>
+              </a>
+              <a class="prev-next-card prev-next-card--next" href="coolify-server-crash-build.html">
+                <span class="prev-next-card__label">Next Article <i data-lucide="arrow-right" aria-hidden="true"></i></span>
+                <span class="prev-next-card__title">Coolify Server Crash During Build: Diagnose Safely</span>
+              </a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="section section--surface" id="related-articles-section" aria-labelledby="related-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Continue Reading</span>
+            <h2 class="section-title" id="related-heading">Related Articles</h2>
+          </div>
+          <a class="section-link" href="../category.html">
+            All stories <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="articles-grid">
+          <article class="article-card" data-category="software"><a class="article-card__media" href="n8n-webhook-413-payload-too-large.html" aria-label="Read n8n webhook 413 Payload Too Large: find limit, fix safely"><img src="../assets/images/n8n-webhooks-cover.jpg" alt="Minimalist developer workstation showing webhook API payload routing architecture" width="1200" height="675" loading="lazy"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>7 min read</span></div><h3 class="article-card__title"><a href="n8n-webhook-413-payload-too-large.html">n8n webhook 413 Payload Too Large: find limit, fix safely</a></h3><p class="article-card__excerpt">HTTP 413 Payload Too Large means a component rejected a request because its body exceeded a configured limit. With an n8n webhook, that component could be n8n, a reverse proxy, a managed platform, or another service. Use the response, route, and logs to find it. Then raise only the smallest relevant finite limit, or move large uploads elsewhere.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 5, 2026</span></div></div><a class="section-link" href="n8n-webhook-413-payload-too-large.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+<article class="article-card" data-category="software"><a class="article-card__media" href="n8n-javascript-heap-out-of-memory-docker.html" aria-label="Read n8n JavaScript Heap Out of Memory Docker: Diagnose &amp; Fix"><img src="../assets/images/n8n-runtime-memory-cover.jpg" alt="Minimalist glass and brushed aluminum blocks illustrating Node.js heap memory in Docker" width="1200" height="675" loading="lazy"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>8 min read</span></div><h3 class="article-card__title"><a href="n8n-javascript-heap-out-of-memory-docker.html">n8n JavaScript Heap Out of Memory Docker: Diagnose &amp; Fix</a></h3><p class="article-card__excerpt">In an n8n Docker container, “JavaScript heap out of memory” means Node.js hit its V8 heap limit while running a workflow. Confirm that first. Then set `NODE_OPTIONS=--max-old-space-size=...` in the Docker deployment configuration, recreate the container, and retest while watching container and host memory. If the workflow or its concurrency is too large, reduce that load instead of treating a larger heap as the complete fix.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 2, 2026</span></div></div><a class="section-link" href="n8n-javascript-heap-out-of-memory-docker.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+<article class="article-card" data-category="software"><a class="article-card__media" href="n8n-webhook-duplicate.html" aria-label="Read n8n webhook triggering twice: prove cause, stop repeats"><img src="../assets/images/n8n-workflows-editor-cover.jpg" alt="Minimalist laptop setup inspecting duplicate webhook executions and idempotency keys" width="1200" height="675" loading="lazy"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="n8n-webhook-duplicate.html">n8n webhook triggering twice: prove cause, stop repeats</a></h3><p class="article-card__excerpt">An n8n webhook that seems to trigger twice can involve two HTTP requests, two n8n executions, or one execution that repeats a side effect. Compare requests, execution IDs, payloads, headers, timestamps, and logs before changing anything. Then fix the source and add an idempotency check before any irreversible action.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Nov 24, 2026</span></div></div><a class="section-link" href="n8n-webhook-duplicate.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="newsletter" aria-labelledby="article-newsletter-heading">
+      <div class="container">
+        <div class="newsletter-box">
+          <div>
+            <span class="newsletter-box__eyebrow">
+              <i data-lucide="mail" aria-hidden="true" style="width:14px;height:14px;"></i>
+              Daily Morning Briefing
+            </span>
+            <h2 class="newsletter-box__title" id="article-newsletter-heading">Stay Ahead of Technology.</h2>
+            <p class="newsletter-box__desc">Get the latest technology insights, AI updates, and expert guides delivered straight to your inbox.</p>
+          </div>
+
+          <form class="newsletter-form" data-newsletter-form novalidate>
+            <label class="sr-only" for="article-newsletter-email">Email address</label>
+            <div class="newsletter-form__row">
+              <input class="newsletter-form__input" id="article-newsletter-email" type="email" name="email" placeholder="Enter your email address" autocomplete="email" required>
+              <button class="btn btn--accent" type="submit">
+                Subscribe <i data-lucide="send" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="newsletter-form__hint">Curated every weekday morning. Zero spam, unsubscribe in one click.</p>
+            <div class="newsletter-form__feedback" data-newsletter-feedback role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-logo" href="../index.html">
+            <span class="brand-wordmark">
+              Think<span class="brand-wordmark__accent">Tech</span>
+              <span class="brand-wordmark__tag">Daily</span>
+            </span>
+          </a>
+          <p class="footer-brand__desc">
+            Independent technology journalism crafted for engineers, product builders, and curious minds navigating the future of software and silicon.
+          </p>
+          <div class="footer-socials" aria-label="Social Media">
+            <a class="social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on X">
+              <i data-lucide="twitter" aria-hidden="true"></i>
+            </a>
+            <a class="social-btn" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on LinkedIn">
+              <i data-lucide="linkedin" aria-hidden="true"></i>
+            </a>
+            <a class="social-btn" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on GitHub">
+              <i data-lucide="github" aria-hidden="true"></i>
+            </a>
+            <a class="social-btn" href="../category.html" aria-label="Browse Feed">
+              <i data-lucide="rss" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../category.html">All Articles</a></li>
+            <li><a href="../about.html">About Us</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="#newsletter">Newsletter</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Categories</h3>
+          <ul class="footer-links">
+            <li><a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a></li>
+            <li><a href="../category.html?cat=software">Software &amp; Applications</a></li>
+            <li><a href="../category.html?cat=gadgets">Gadgets &amp; Technology</a></li>
+            <li><a href="../category.html?cat=cybersecurity">Cybersecurity</a></li>
+            <li><a href="../category.html?cat=web-development">Web Development</a></li>
+            <li><a href="../category.html?cat=future-technology">Future Technology</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Publication</h3>
+          <ul class="footer-links">
+            <li><a href="../about.html#editorial-standards">Editorial Standards</a></li>
+            <li><a href="../about.html#team">Editorial Team</a></li>
+            <li><a href="../about.html#privacy-policy">Privacy Policy</a></li>
+            <li><a href="../about.html#terms-conditions">Terms &amp; Conditions</a></li>
+            <li><a href="../contact.html">Press &amp; Tips</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Think Tech Daily. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="../about.html#privacy-policy">Privacy Policy</a>
+          <a href="../about.html#terms-conditions">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" aria-hidden="true">
+    <div class="search-modal__dialog">
+      <div class="search-modal__bar">
+        <i data-lucide="search" aria-hidden="true"></i>
+        <h2 class="sr-only" id="search-modal-title">Search Think Tech Daily</h2>
+        <input class="search-modal__input" id="search-modal-input" type="search" placeholder="Search articles, topics, or tags..." autocomplete="off">
+        <button class="search-modal__close" type="button" data-search-close>ESC</button>
+      </div>
+      <div class="search-modal__body">
+        <div class="search-modal__status" id="search-results-status"></div>
+        <div class="search-results-list" id="search-results-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+    <i data-lucide="arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="../js/articles.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

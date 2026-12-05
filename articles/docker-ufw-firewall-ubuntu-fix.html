@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Docker bypassing UFW firewall Ubuntu fix: trace ports safely | Think Tech Daily</title>
+  <meta name="description" content="Docker bypassing UFW firewall Ubuntu fix: trace published ports, verify the forwarding path, and apply a narrow rule without breaking SSH or containers.">
+  <meta name="keywords" content="docker bypassing ufw firewall ubuntu fix, Docker">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://thinktechdaily.com/articles/docker-ufw-firewall-ubuntu-fix.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Think Tech Daily">
+  <meta property="og:title" content="Docker bypassing UFW firewall Ubuntu fix: trace ports safely">
+  <meta property="og:description" content="Docker bypassing UFW firewall Ubuntu fix: trace published ports, verify the forwarding path, and apply a narrow rule without breaking SSH or containers.">
+  <meta property="og:url" content="https://thinktechdaily.com/articles/docker-ufw-firewall-ubuntu-fix.html">
+  <meta property="og:image" content="https://thinktechdaily.com/assets/images/docker-ufw-firewall-cover.jpg">
+  <meta property="article:published_time" content="2026-12-04">
+  <meta property="article:section" content="Cybersecurity">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Docker bypassing UFW firewall Ubuntu fix: trace ports safely">
+  <meta name="twitter:description" content="Docker bypassing UFW firewall Ubuntu fix: trace published ports, verify the forwarding path, and apply a narrow rule without breaking SSH or containers.">
+  <meta name="twitter:image" content="https://thinktechdaily.com/assets/images/docker-ufw-firewall-cover.jpg">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Docker bypassing UFW firewall Ubuntu fix: trace ports safely",
+  "description": "Docker bypassing UFW firewall Ubuntu fix: trace published ports, verify the forwarding path, and apply a narrow rule without breaking SSH or containers.",
+  "keywords": "docker bypassing ufw firewall ubuntu fix, Docker",
+  "image": [
+    "https://thinktechdaily.com/assets/images/docker-ufw-firewall-cover.jpg"
+  ],
+  "datePublished": "2026-12-04",
+  "dateModified": "2026-12-04",
+  "wordCount": 1878,
+  "articleSection": "Cybersecurity",
+  "author": {
+    "@type": "Organization",
+    "name": "Think Tech Editorial"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Think Tech Daily",
+    "url": "https://thinktechdaily.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://thinktechdaily.com/articles/docker-ufw-firewall-ubuntu-fix.html"
+  }
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://thinktechdaily.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Cybersecurity",
+      "item": "https://thinktechdaily.com/category.html?cat=cybersecurity"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Docker bypassing UFW firewall Ubuntu fix: trace ports safely",
+      "item": "https://thinktechdaily.com/articles/docker-ufw-firewall-ubuntu-fix.html"
+    }
+  ]
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why does `ufw deny PORT` not block my Docker container?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A published Docker port can be destination-translated and forwarded to the bridge, so the packet may not be governed by UFW\u2019s ordinary INPUT rule. Check the published bind address and forwarding path first, then bind the port narrowly or apply a version-matched forwarding policy through a Docker-aware firewall hook."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the safest fix for a container that should only be used locally?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bind the host side to 127.0.0.1, such as 127.0.0.1:8080:80, in the Docker or Compose declaration. Recreate the container and test from a genuinely separate network. A successful request from the host alone does not prove remote exposure."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I fix this by flushing iptables or disabling UFW?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Flushing rules can remove SSH access and Docker\u2019s bridge networking, while disabling UFW hides the policy problem rather than narrowing exposure. Save the current state, preserve SSH, identify the active backend, and change only the specific bind or forwarding rule that controls the published port."
+      }
+    }
+  ]
+}
+</script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/article.css">
+
+  <!-- Lucide Icons -->
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-static-article="true">
+  <a class="skip-link" href="#article-page-root">Skip to article</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../index.html" aria-label="Think Tech Daily Home">
+        <span class="brand-wordmark">
+          Think<span class="brand-wordmark__accent">Tech</span>
+          <span class="brand-wordmark__tag">Daily</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="nav-link" href="../category.html?cat=software">Software</a>
+        <a class="nav-link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="nav-link is-active" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="nav-link" href="../category.html?cat=tech-news">Tech News</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-search-open aria-label="Search articles">
+          <i data-lucide="search" aria-hidden="true"></i>
+          <span class="search-trigger__label">Search</span>
+          <span class="search-trigger__kbd" aria-hidden="true">/</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+      <div class="mobile-nav__list">
+        <a class="mobile-nav__link" href="../index.html">Home</a>
+        <a class="mobile-nav__link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="mobile-nav__link" href="../category.html?cat=software">Software</a>
+        <a class="mobile-nav__link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="mobile-nav__link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="mobile-nav__link" href="../category.html?cat=tech-news">Tech News</a>
+      </div>
+      <div class="mobile-nav__footer">
+        <a class="btn btn--secondary" style="flex: 1;" href="../about.html">About Us</a>
+        <a class="btn btn--primary" style="flex: 1;" href="../contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" id="reading-progress-bar"></div>
+  </div>
+
+  <main id="article-page-root">
+    <article id="article-reading-area">
+      <header class="article-header">
+        <div class="container">
+          <div class="article-header__inner">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              <a href="../index.html">Home</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <a href="../category.html?cat=cybersecurity">Cybersecurity</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <span aria-current="page">Docker bypassing UFW firewall Ubuntu fix: trace ports safely</span>
+            </nav>
+
+            <a class="badge" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+            <h1 class="article-header__headline">Docker bypassing UFW firewall Ubuntu fix: trace ports safely</h1>
+            <p class="article-header__subtitle">Docker bypassing UFW firewall Ubuntu fix: trace published ports, verify the forwarding path, and apply a narrow rule without breaking SSH or containers.</p>
+
+            <div class="article-byline">
+              <div class="article-byline__author">
+                <div class="article-byline__avatar" aria-hidden="true">TT</div>
+                <div>
+                  <div class="article-byline__name">Think Tech Editorial</div>
+                  <div class="article-byline__role">Security &amp; Systems Desk</div>
+                </div>
+              </div>
+
+              <div class="article-byline__meta">
+                <time datetime="2026-12-04">Dec 4, 2026</time>
+                <span aria-hidden="true">•</span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>9 min read</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <figure class="article-hero-figure" id="article-hero-figure">
+        <div class="article-hero-figure__frame">
+          <img src="../assets/images/docker-ufw-firewall-cover.jpg" alt="Architectural visualization of Docker container networking and Linux UFW firewall barrier" width="1200" height="675" fetchpriority="high">
+          <figcaption>Architectural visualization of Docker container networking and Linux UFW firewall barrier</figcaption>
+        </div>
+      </figure>
+
+      <div class="container">
+        <div class="article-layout">
+          <aside class="article-sidebar" aria-label="Article outline and sharing">
+            <div class="article-toc-card">
+              <h2 class="article-toc__title">Table of Contents</h2>
+              <ul class="toc-list" id="article-toc-list">
+                <li class="toc-item toc-item--h2"><a href="#why-the-container-is-reachable-despite-your-ufw-rule" data-toc-link="why-the-container-is-reachable-despite-your-ufw-rule">Why the container is reachable despite your UFW rule</a></li>
+<li class="toc-item toc-item--h2"><a href="#before-changing-anything-protect-ssh-and-capture-the-current-state" data-toc-link="before-changing-anything-protect-ssh-and-capture-the-current-state">Before changing anything, protect SSH and capture the current state</a></li>
+<li class="toc-item toc-item--h2"><a href="#trace-one-connection-from-the-client-to-the-container" data-toc-link="trace-one-connection-from-the-client-to-the-container">Trace one connection from the client to the container</a></li>
+<li class="toc-item toc-item--h2"><a href="#apply-the-smallest-fix-for-the-exposure-you-actually-want" data-toc-link="apply-the-smallest-fix-for-the-exposure-you-actually-want">Apply the smallest fix for the exposure you actually want</a></li>
+<li class="toc-item toc-item--h2"><a href="#verify-the-fix-and-confirm-it-survives-redeployment" data-toc-link="verify-the-fix-and-confirm-it-survives-redeployment">Verify the fix and confirm it survives redeployment</a></li>
+<li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
+<li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
+<li class="toc-item toc-item--h3"><a href="#why-does-ufw-deny-port-not-block-my-docker-container" data-toc-link="why-does-ufw-deny-port-not-block-my-docker-container">Why does `ufw deny PORT` not block my Docker container?</a></li>
+<li class="toc-item toc-item--h3"><a href="#what-is-the-safest-fix-for-a-container-that-should-only-be-used-locally" data-toc-link="what-is-the-safest-fix-for-a-container-that-should-only-be-used-locally">What is the safest fix for a container that should only be used locally?</a></li>
+<li class="toc-item toc-item--h3"><a href="#can-i-fix-this-by-flushing-iptables-or-disabling-ufw" data-toc-link="can-i-fix-this-by-flushing-iptables-or-disabling-ufw">Can I fix this by flushing iptables or disabling UFW?</a></li>
+<li class="toc-item toc-item--h2"><a href="#sources" data-toc-link="sources">Sources</a></li>
+              </ul>
+
+              <div class="article-share-box">
+                <span class="article-share-box__label">Share this guide</span>
+                <div class="share-buttons">
+                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=Docker bypassing UFW firewall Ubuntu fix: trace ports safely&amp;url=https://thinktechdaily.com/articles/docker-ufw-firewall-ubuntu-fix.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                    <i data-lucide="twitter" aria-hidden="true"></i> X
+                  </a>
+                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https://thinktechdaily.com/articles/docker-ufw-firewall-ubuntu-fix.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                    <i data-lucide="linkedin" aria-hidden="true"></i> LinkedIn
+                  </a>
+                  <button class="share-btn" id="share-copy-link" type="button">
+                    <i data-lucide="link" aria-hidden="true"></i> Copy Link
+                  </button>
+                </div>
+                <span class="share-copy-status" id="share-copy-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </aside>
+
+          <div>
+            <div class="article-prose" id="article-prose">
+              <p class="article-lead">Docker is usually not ignoring UFW; a published port can be destination-translated and sent through the kernel’s <code>FORWARD</code> path instead of the ordinary UFW <code>INPUT</code> path. Preserve SSH and capture the current state first, then use the narrowest durable fix: bind the port to <code>127.0.0.1</code> or a private address, restrict its source traffic, or add a controlled Docker-aware forwarding policy.</p>
+<h2 id="why-the-container-is-reachable-despite-your-ufw-rule">Why the container is reachable despite your UFW rule</h2>
+<p>“Docker bypassing UFW” usually means the port is published through Docker’s bridge and forwarding rules, not that every UFW rule has failed. A declaration such as -p 8080:80 or ports: - &quot;8080:80&quot; commonly publishes the host port on all host addresses unless you specify a bind address. Docker then creates netfilter rules for destination translation and forwarding. This is Docker’s normal design, not proof that the application itself is listening on the public interface.</p>
+<p>A normal host service may be checked through the host’s INPUT path. An externally published container port can instead arrive on a network interface, be translated to the container’s bridge address, and traverse FORWARD. That is why ufw deny 8080 may not stop a Docker-published port when the Docker rules are processed outside the UFW input policy.</p>
+<p>Reproduce the exposure from a genuinely separate network, such as another server or a mobile connection:</p>
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">Linux shell</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">nc -vz SERVER_IP PORT
+curl --connect-timeout 5 http://SERVER_IP:PORT</code></pre></div>
+<p>Use the command appropriate for the service. Testing from the host can mislead you because loopback traffic and local routing do not represent an Internet client. A port published on 0.0.0.0 is exposed by declaration, before UFW’s intended access policy is considered.</p>
+<p>Keep the layers separate: the application may be listening inside the container; Docker may publish it; Ubuntu may forward it; or AWS, Azure, Hetzner, a router, load balancer, or another upstream firewall may allow or block traffic before Ubuntu sees it.</p>
+<h2 id="before-changing-anything-protect-ssh-and-capture-the-current-state">Before changing anything, protect SSH and capture the current state</h2>
+<p>Keep the current SSH session open and establish a second session before changing firewall or networking policy. Do not casually restart networking over remote SSH. Have a provider console, serial console, or another tested recovery route available if possible.</p>
+<p>Record the SSH port and current client address, and preserve the existing SSH allow rule. Then capture the relevant host, UFW, Docker, socket, interface, and route state:</p>
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">Linux shell</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">sudo ufw status verbose
+sudo ufw show raw
+sudo docker version
+sudo docker ps --format &#x27;table {{.Names}}\t{{.Ports}}\t{{.Networks}}&#x27;
+sudo docker network ls
+sudo ss -lntup
+ip -br address
+ip route
+sudo docker inspect CONTAINER_NAME</code></pre></div>
+<p>Replace CONTAINER_NAME with the actual container name. In docker ps, look for values such as 0.0.0.0:8080-&gt;80/tcp, [::]:8080-&gt;80/tcp, or 127.0.0.1:8080-&gt;80/tcp. The first forms indicate wildcard host exposure; the last restricts the published host side to loopback.</p>
+<p>Save the Compose file or docker run command that defines the port mapping. That declaration must be the source of truth, because recreating a container can undo a manual workaround. Before editing UFW, Docker, iptables, or nftables, record the current rules using the backend your installation uses. Ubuntu and Docker versions can differ in whether commands display iptables compatibility rules backed by nftables, so verify the active backend and the current official documentation for your installed versions in 2026.</p>
+<p>Do not flush iptables, nftables, UFW, or Docker chains as a first fix. A flush can remove SSH access and Docker’s required networking rules without giving you a reliable rollback.</p>
+<h2 id="trace-one-connection-from-the-client-to-the-container">Trace one connection from the client to the container</h2>
+<p>Trace the same destination port from the host, a client that should be allowed, and a client that should be denied. The host result alone is not enough.</p>
+<div class="table-wrap"><table><thead><tr><th>Check</th><th>Command or evidence</th><th>What it tells you</th></tr></thead><tbody><tr><td>Published bind</td><td>docker ps, Compose file, docker inspect</td><td>Which host address and port Docker exposes</td></tr><tr><td>Host socket</td><td>ss -lntup</td><td>Whether a host process is listening, and on which address</td></tr><tr><td>Container address</td><td>docker inspect</td><td>The bridge IP and container port</td></tr><tr><td>Packet interface</td><td>ip -br address, packet capture if needed</td><td>Whether traffic arrives on public, private, or loopback interface</td></tr><tr><td>Forwarding rules</td><td>ufw show raw, iptables/nftables inspection</td><td>Which chain sees translated traffic</td></tr><tr><td>Upstream result</td><td>Cloud or router logs and policy</td><td>Whether traffic is filtered before Ubuntu</td></tr><tr><td>Application result</td><td>Container logs and local request</td><td>Whether the service accepts the connection</td></tr></tbody></table></div>
+<p>Inspect the declaration first. A Compose entry like &quot;127.0.0.1:8080:80&quot; is materially different from &quot;8080:80&quot;. Then compare the host socket with the container mapping:</p>
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">Linux shell</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">sudo docker port CONTAINER_NAME
+sudo docker inspect -f &#x27;{{json .NetworkSettings.Ports}}&#x27; CONTAINER_NAME
+sudo ss -lntup | grep &#x27;:8080&#x27;
+sudo docker inspect -f &#x27;{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}&#x27; CONTAINER_NAME</code></pre></div>
+<p>Replace 8080 with the published port. If ss shows a wildcard Docker listener and an external client connects, the bind declaration already explains broad exposure. If there is no host listener but Docker’s published mapping exists, inspect Docker’s netfilter rules rather than assuming the application is unreachable.</p>
+<p>For a live trace, capture the relevant traffic while making one test connection from the separate client:</p>
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">Linux shell</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">sudo tcpdump -ni any &#x27;tcp port 8080&#x27;</code></pre></div>
+<p>If packets appear on the public interface, Ubuntu received them. If they never appear, inspect the AWS, Azure, Hetzner, router, load balancer, DNS target, and client-network controls. A cloud or upstream rule can permit or block traffic before Ubuntu sees it, so host counters alone do not prove Docker is responsible. If packets arrive and the container responds, compare the forwarding path and Docker chains with the UFW policy. Exact chain names and backend output vary by installation; identify the active path before writing a rule.</p>
+<figure class="article-inline-figure"><img src="../assets/images/n8n-security-auth-cover.jpg" alt="An Ubuntu server terminal shows a Docker container with a published port and firewall state." width="1200" height="675" loading="lazy"><figcaption>An Ubuntu server terminal shows a Docker container with a published port and firewall state.</figcaption></figure>
+<h2 id="apply-the-smallest-fix-for-the-exposure-you-actually-want">Apply the smallest fix for the exposure you actually want</h2>
+<p>Choose the correction from the intended audience for the service. Binding is usually the cleanest fix because it removes unwanted exposure from the Docker declaration.</p>
+<ol><li>If only the host should use the service, bind the published port to loopback.</li></ol>
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">Docker run</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">docker run -p 127.0.0.1:8080:80 IMAGE_NAME</code></pre></div>
+<p>For Compose, use the equivalent declaration:</p>
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">Docker Compose</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-yaml">services:
+  app:
+    ports:
+      - &quot;127.0.0.1:8080:80&quot;</code></pre></div>
+<p>Recreate the container through the normal deployment process. A host reverse proxy can then reach 127.0.0.1:8080, while remote clients cannot use that published port directly. Test from a separate network as well as from the host.</p>
+<ol start="2"><li>If the service is needed on one private network, bind it to the host’s private address instead of 0.0.0.0.</li></ol>
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">Docker Compose</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-yaml">services:
+  app:
+    ports:
+      - &quot;PRIVATE_HOST_IP:8080:80&quot;</code></pre></div>
+<p>Use the address shown by ip -br address. A private bind is not automatically safe if that network is shared or routed broadly, so restrict the private network’s source ranges at the cloud, router, or host layer.</p>
+<ol start="3"><li>If the service is public but should accept only a small source set, apply source filtering at the layer that sees the packet. A cloud security group or provider firewall can be the first control; UFW or a Docker-aware forwarding policy can provide defense in depth. These controls are separate from Docker’s host rules.</li></ol>
+<p>The DOCKER-USER chain is a commonly used hook for filtering Docker-forwarded traffic before Docker’s own later rules. A controlled policy can allow required source addresses and drop the rest, but the exact commands depend on interface names, Docker networks, IPv4 versus IPv6, and whether the system uses iptables-nft or native nftables. Preserve an SSH exception, test during a maintenance window, and manage the policy through the UFW integration or configuration-management method used by the installation.</p>
+<p>Do not disable Docker’s networking rule management merely to make ufw status look complete. That can break published ports and bridge connectivity. If UFW must govern forwarded Docker traffic, use a documented, version-matched integration or a carefully reviewed DOCKER-USER/nftables policy. Stop and roll back if the allowed test client fails or the SSH session becomes unstable.</p>
+<h2 id="verify-the-fix-and-confirm-it-survives-redeployment">Verify the fix and confirm it survives redeployment</h2>
+<p>Test from both sides of the intended boundary. Use a separate allowed client for a service that should remain reachable and a separate denied client for a source that must be blocked.</p>
+<div class="table-wrap"><table><thead><tr><th>Test</th><th>Expected result</th></tr></thead><tbody><tr><td>Host or approved private client</td><td>Service responds when access is intended</td></tr><tr><td>Unapproved remote client</td><td>Connection is refused or times out according to the policy</td></tr><tr><td>Public address from the host</td><td>Interpret carefully; local routing is not an external test</td></tr><tr><td>Container-local request</td><td>Application still works inside its intended network</td></tr><tr><td>IPv4 and IPv6 clients, if enabled</td><td>Both follow the intended exposure policy</td></tr></tbody></table></div>
+<p>Record the result with nc or curl, and watch container logs during the test. Then restart the container and repeat. Recreate it from Compose or the deployment command, because a temporary rule or hand-edited container may disappear. After any planned Docker restart, repeat the tests. Also verify that UFW remains enabled and that the policy is loaded after an Ubuntu reboot.</p>
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">Linux shell</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">sudo ufw status verbose
+sudo docker compose config
+sudo docker compose up -d
+sudo docker ps --format &#x27;table {{.Names}}\t{{.Ports}}&#x27;
+curl --connect-timeout 5 http://SERVER_IP:8080</code></pre></div>
+<p>Run curl from the appropriate client, not automatically from the server. For non-HTTP services, use the matching client or nc.</p>
+<p>If the change causes trouble, restore the previous port mapping in the deployment declaration and recreate the container. If you added a dedicated firewall rule, remove that exact rule with the same managed tool that created it, after confirming the SSH allow rule remains. Do not flush chains. If remote access is lost, use the provider console or out-of-band recovery route and restore the saved configuration.</p>
+<p>Escalate the investigation when packets never reach Ubuntu, IPv6 behaves differently, Docker’s displayed mappings conflict with socket output, or native nftables and compatibility iptables show different policies. Those symptoms point to an upstream firewall, another network namespace, an application proxy, or a backend-specific rule—not necessarily a UFW failure. Check the current official Docker, Ubuntu, UFW, and cloud-provider documentation for the installed versions before making backend-level changes.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>Start with the published bind address and the client’s packet path. If the service should be local or private, change the deployment declaration to bind it to <code>127.0.0.1</code> or a specific private address; otherwise apply a narrowly scoped forwarding policy. Keep the SSH recovery path and repeat the tests after recreation, restart, and reboot.</p>
+<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+<h3 id="why-does-ufw-deny-port-not-block-my-docker-container">Why does <code>ufw deny PORT</code> not block my Docker container?</h3>
+<p>A published Docker port can be destination-translated and forwarded to the bridge, so the packet may not be governed by UFW’s ordinary <code>INPUT</code> rule. Check the published bind address and forwarding path first, then bind the port narrowly or apply a version-matched forwarding policy through a Docker-aware firewall hook.</p>
+<h3 id="what-is-the-safest-fix-for-a-container-that-should-only-be-used-locally">What is the safest fix for a container that should only be used locally?</h3>
+<p>Bind the host side to <code>127.0.0.1</code>, such as <code>127.0.0.1:8080:80</code>, in the Docker or Compose declaration. Recreate the container and test from a genuinely separate network. A successful request from the host alone does not prove remote exposure.</p>
+<h3 id="can-i-fix-this-by-flushing-iptables-or-disabling-ufw">Can I fix this by flushing iptables or disabling UFW?</h3>
+<p>No. Flushing rules can remove SSH access and Docker’s bridge networking, while disabling UFW hides the policy problem rather than narrowing exposure. Save the current state, preserve SSH, identify the active backend, and change only the specific bind or forwarding rule that controls the published port.</p>
+<h2 id="sources">Sources</h2>
+<ul><li><a href="https://oneuptime.com/blog/post/2026-03-02-ufw-docker-fix-bypassing-ufw-ubuntu/view" target="_blank" rel="noopener noreferrer">How to Configure UFW with Docker on Ubuntu (Fix Docker Bypassing UFW)</a> (oneuptime.com)</li><li><a href="https://gearflowlab.com/docker-bypassing-ufw-firewall-ubuntu" target="_blank" rel="noopener noreferrer">UFW Docker Firewall Bypass Fix: 127.0.0.1 &amp; DOCKER-USER</a> (gearflowlab.com)</li></ul>
+              <div class="article-tags"><span class="badge badge--navy">Docker</span></div>
+            </div>
+
+            <section class="author-box" aria-label="About the author">
+              <div class="author-box__avatar" aria-hidden="true">TT</div>
+              <div>
+                <div class="author-box__role">Security &amp; Systems Desk</div>
+                <h2 class="author-box__name">Think Tech Editorial</h2>
+                <p class="author-box__bio">Practical Linux networking, container hardening, and zero-trust infrastructure playbooks.</p>
+              </div>
+            </section>
+
+            <nav class="prev-next-grid" aria-label="Article navigation">
+              <a class="prev-next-card" href="n8n-webhook-413-payload-too-large.html">
+                <span class="prev-next-card__label"><i data-lucide="arrow-left" aria-hidden="true"></i> Previous Article</span>
+                <span class="prev-next-card__title">n8n webhook 413 Payload Too Large: find limit, fix safely</span>
+              </a>
+              <a class="prev-next-card prev-next-card--next" href="coolify-503-no-available-server-fix.html">
+                <span class="prev-next-card__label">Next Article <i data-lucide="arrow-right" aria-hidden="true"></i></span>
+                <span class="prev-next-card__title">Coolify 503 No Available Server Fix: Find the Fault</span>
+              </a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="section section--surface" id="related-articles-section" aria-labelledby="related-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Continue Reading</span>
+            <h2 class="section-title" id="related-heading">Related Articles</h2>
+          </div>
+          <a class="section-link" href="../category.html">
+            All stories <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="articles-grid">
+          <article class="article-card" data-category="cybersecurity"><a class="article-card__media" href="n8n-credentials-lost-after-restart.html" aria-label="Read n8n credentials lost after restart: diagnose, recover safely"><img src="../assets/images/n8n-security-auth-cover.jpg" alt="Frosted glass prisms and navy shields representing encrypted n8n credential storage" width="1200" height="675" loading="lazy"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=cybersecurity">Cybersecurity</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="n8n-credentials-lost-after-restart.html">n8n credentials lost after restart: diagnose, recover safely</a></h3><p class="article-card__excerpt">n8n credentials usually survive a normal restart. When they seem to disappear, the instance may be using a new or empty database, unable to decrypt records with the current `N8N_ENCRYPTION_KEY`, or running workers with different storage or key settings. Before restoring, changing keys, or recreating credentials, preserve the database, volume, configuration, key source, and logs.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Nov 28, 2026</span></div></div><a class="section-link" href="n8n-credentials-lost-after-restart.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+<article class="article-card" data-category="cybersecurity"><a class="article-card__media" href="n8n-google-oauth-token-expired-7-days.html" aria-label="Read n8n Google OAuth token expired after 7 days: fix it"><img src="../assets/images/n8n-security-auth-cover.jpg" alt="Cryptographic glass blocks illustrating Google OAuth token lifecycle and consent setup" width="1200" height="675" loading="lazy"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=cybersecurity">Cybersecurity</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>8 min read</span></div><h3 class="article-card__title"><a href="n8n-google-oauth-token-expired-7-days.html">n8n Google OAuth token expired after 7 days: fix it</a></h3><p class="article-card__excerpt">If an n8n Google credential stops working almost exactly seven days after authorization, the usual cause is a refresh token issued while an External Google OAuth app was in Testing—not a normal access-token timeout. Reconnect the credential for immediate recovery, then move the app to the appropriate published status and authorize it again. If the error appears immediately, affects only one workflow, or does not recur on a seven-day cycle, investigate the credential, scope, account, API, or redirect configuration instead.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Nov 26, 2026</span></div></div><a class="section-link" href="n8n-google-oauth-token-expired-7-days.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+<article class="article-card" data-category="software"><a class="article-card__media" href="n8n-webhook-413-payload-too-large.html" aria-label="Read n8n webhook 413 Payload Too Large: find limit, fix safely"><img src="../assets/images/n8n-webhooks-cover.jpg" alt="Minimalist developer workstation showing webhook API payload routing architecture" width="1200" height="675" loading="lazy"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>7 min read</span></div><h3 class="article-card__title"><a href="n8n-webhook-413-payload-too-large.html">n8n webhook 413 Payload Too Large: find limit, fix safely</a></h3><p class="article-card__excerpt">HTTP 413 Payload Too Large means a component rejected a request because its body exceeded a configured limit. With an n8n webhook, that component could be n8n, a reverse proxy, a managed platform, or another service. Use the response, route, and logs to find it. Then raise only the smallest relevant finite limit, or move large uploads elsewhere.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 5, 2026</span></div></div><a class="section-link" href="n8n-webhook-413-payload-too-large.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="newsletter" aria-labelledby="article-newsletter-heading">
+      <div class="container">
+        <div class="newsletter-box">
+          <div>
+            <span class="newsletter-box__eyebrow">
+              <i data-lucide="mail" aria-hidden="true" style="width:14px;height:14px;"></i>
+              Daily Morning Briefing
+            </span>
+            <h2 class="newsletter-box__title" id="article-newsletter-heading">Stay Ahead of Technology.</h2>
+            <p class="newsletter-box__desc">Get the latest technology insights, AI updates, and expert guides delivered straight to your inbox.</p>
+          </div>
+
+          <form class="newsletter-form" data-newsletter-form novalidate>
+            <label class="sr-only" for="article-newsletter-email">Email address</label>
+            <div class="newsletter-form__row">
+              <input class="newsletter-form__input" id="article-newsletter-email" type="email" name="email" placeholder="Enter your email address" autocomplete="email" required>
+              <button class="btn btn--accent" type="submit">
+                Subscribe <i data-lucide="send" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="newsletter-form__hint">Curated every weekday morning. Zero spam, unsubscribe in one click.</p>
+            <div class="newsletter-form__feedback" data-newsletter-feedback role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-logo" href="../index.html">
+            <span class="brand-wordmark">
+              Think<span class="brand-wordmark__accent">Tech</span>
+              <span class="brand-wordmark__tag">Daily</span>
+            </span>
+          </a>
+          <p class="footer-brand__desc">
+            Independent technology journalism crafted for engineers, product builders, and curious minds navigating the future of software and silicon.
+          </p>
+          <div class="footer-socials" aria-label="Social Media">
+            <a class="social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on X">
+              <i data-lucide="twitter" aria-hidden="true"></i>
+            </a>
+            <a class="social-btn" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on LinkedIn">
+              <i data-lucide="linkedin" aria-hidden="true"></i>
+            </a>
+            <a class="social-btn" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on GitHub">
+              <i data-lucide="github" aria-hidden="true"></i>
+            </a>
+            <a class="social-btn" href="../category.html" aria-label="Browse Feed">
+              <i data-lucide="rss" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../category.html">All Articles</a></li>
+            <li><a href="../about.html">About Us</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="#newsletter">Newsletter</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Categories</h3>
+          <ul class="footer-links">
+            <li><a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a></li>
+            <li><a href="../category.html?cat=software">Software &amp; Applications</a></li>
+            <li><a href="../category.html?cat=gadgets">Gadgets &amp; Technology</a></li>
+            <li><a href="../category.html?cat=cybersecurity">Cybersecurity</a></li>
+            <li><a href="../category.html?cat=web-development">Web Development</a></li>
+            <li><a href="../category.html?cat=future-technology">Future Technology</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Publication</h3>
+          <ul class="footer-links">
+            <li><a href="../about.html#editorial-standards">Editorial Standards</a></li>
+            <li><a href="../about.html#team">Editorial Team</a></li>
+            <li><a href="../about.html#privacy-policy">Privacy Policy</a></li>
+            <li><a href="../about.html#terms-conditions">Terms &amp; Conditions</a></li>
+            <li><a href="../contact.html">Press &amp; Tips</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Think Tech Daily. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="../about.html#privacy-policy">Privacy Policy</a>
+          <a href="../about.html#terms-conditions">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" aria-hidden="true">
+    <div class="search-modal__dialog">
+      <div class="search-modal__bar">
+        <i data-lucide="search" aria-hidden="true"></i>
+        <h2 class="sr-only" id="search-modal-title">Search Think Tech Daily</h2>
+        <input class="search-modal__input" id="search-modal-input" type="search" placeholder="Search articles, topics, or tags..." autocomplete="off">
+        <button class="search-modal__close" type="button" data-search-close>ESC</button>
+      </div>
+      <div class="search-modal__body">
+        <div class="search-modal__status" id="search-results-status"></div>
+        <div class="search-results-list" id="search-results-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+    <i data-lucide="arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="../js/articles.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

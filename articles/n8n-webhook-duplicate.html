@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>n8n webhook triggering twice: prove cause, stop repeats | Think Tech Daily</title>
+  <meta name="description" content="Diagnose an n8n webhook triggering twice by tracing requests, executions, retries, and side effects, then add idempotency checks to stop duplicate actions safely.">
+  <meta name="keywords" content="n8n webhook triggering twice duplicate, n8n, Webhooks">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://thinktechdaily.com/articles/n8n-webhook-duplicate.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Think Tech Daily">
+  <meta property="og:title" content="n8n webhook triggering twice: prove cause, stop repeats">
+  <meta property="og:description" content="Diagnose an n8n webhook triggering twice by tracing requests, executions, retries, and side effects, then add idempotency checks to stop duplicate actions safely.">
+  <meta property="og:url" content="https://thinktechdaily.com/articles/n8n-webhook-duplicate.html">
+  <meta property="og:image" content="https://thinktechdaily.com/assets/images/n8n-workflows-editor-cover.jpg">
+  <meta property="article:published_time" content="2026-11-24">
+  <meta property="article:section" content="Software &amp; Applications">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="n8n webhook triggering twice: prove cause, stop repeats">
+  <meta name="twitter:description" content="Diagnose an n8n webhook triggering twice by tracing requests, executions, retries, and side effects, then add idempotency checks to stop duplicate actions safely.">
+  <meta name="twitter:image" content="https://thinktechdaily.com/assets/images/n8n-workflows-editor-cover.jpg">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "n8n webhook triggering twice: prove cause, stop repeats",
+  "description": "Diagnose an n8n webhook triggering twice by tracing requests, executions, retries, and side effects, then add idempotency checks to stop duplicate actions safely.",
+  "keywords": "n8n webhook triggering twice duplicate, n8n, Webhooks",
+  "image": [
+    "https://thinktechdaily.com/assets/images/n8n-workflows-editor-cover.jpg"
+  ],
+  "datePublished": "2026-11-24",
+  "dateModified": "2026-11-24",
+  "wordCount": 1927,
+  "articleSection": "Software & Applications",
+  "author": {
+    "@type": "Organization",
+    "name": "Think Tech Editorial"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Think Tech Daily",
+    "url": "https://thinktechdaily.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://thinktechdaily.com/articles/n8n-webhook-duplicate.html"
+  }
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://thinktechdaily.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Software & Applications",
+      "item": "https://thinktechdaily.com/category.html?cat=software"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "n8n webhook triggering twice: prove cause, stop repeats",
+      "item": "https://thinktechdaily.com/articles/n8n-webhook-duplicate.html"
+    }
+  ]
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can a slow n8n webhook response cause the sender to send the request twice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. A sender may retry when acknowledgement is slow or unsuccessful, even while the first n8n execution continues. Check the provider\u2019s current retry rules and response logs. Then acknowledge after durable receipt and use the event ID to prevent repeated processing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I add a delay node to stop an n8n webhook duplicate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. A delay changes timing but doesn\u2019t deduplicate. Two requests can still pass through, and concurrent executions can race before either finishes. Store a stable idempotency key with an atomic uniqueness check before the irreversible action. Then investigate the sender, URL, proxy, or workflow path."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I know whether Test and Production webhook URLs caused the duplicate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Check the caller configuration, browser network log, proxy access log, and n8n executions for both paths. If one event reached both URLs, two configured endpoints received traffic. Keep only the intended URL, then repeat a controlled test."
+      }
+    }
+  ]
+}
+</script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/article.css">
+
+  <!-- Lucide Icons -->
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-static-article="true">
+  <a class="skip-link" href="#article-page-root">Skip to article</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../index.html" aria-label="Think Tech Daily Home">
+        <span class="brand-wordmark">
+          Think<span class="brand-wordmark__accent">Tech</span>
+          <span class="brand-wordmark__tag">Daily</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="nav-link is-active" href="../category.html?cat=software">Software</a>
+        <a class="nav-link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="nav-link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="nav-link" href="../category.html?cat=tech-news">Tech News</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-search-open aria-label="Search articles">
+          <i data-lucide="search" aria-hidden="true"></i>
+          <span class="search-trigger__label">Search</span>
+          <span class="search-trigger__kbd" aria-hidden="true">/</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+      <div class="mobile-nav__list">
+        <a class="mobile-nav__link" href="../index.html">Home</a>
+        <a class="mobile-nav__link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="mobile-nav__link" href="../category.html?cat=software">Software</a>
+        <a class="mobile-nav__link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="mobile-nav__link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="mobile-nav__link" href="../category.html?cat=tech-news">Tech News</a>
+      </div>
+      <div class="mobile-nav__footer">
+        <a class="btn btn--secondary" style="flex: 1;" href="../about.html">About Us</a>
+        <a class="btn btn--primary" style="flex: 1;" href="../contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" id="reading-progress-bar"></div>
+  </div>
+
+  <main id="article-page-root">
+    <article id="article-reading-area">
+      <header class="article-header">
+        <div class="container">
+          <div class="article-header__inner">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              <a href="../index.html">Home</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <a href="../category.html?cat=software">Software &amp; Applications</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <span aria-current="page">n8n webhook triggering twice: prove cause, stop repeats</span>
+            </nav>
+
+            <a class="badge" href="../category.html?cat=software">Software &amp; Applications</a>
+            <h1 class="article-header__headline">n8n webhook triggering twice: prove cause, stop repeats</h1>
+            <p class="article-header__subtitle">Diagnose an n8n webhook triggering twice by tracing requests, executions, retries, and side effects, then add idempotency checks to stop duplicate actions safely.</p>
+
+            <div class="article-byline">
+              <div class="article-byline__author">
+                <div class="article-byline__avatar" aria-hidden="true">TT</div>
+                <div>
+                  <div class="article-byline__name">Think Tech Editorial</div>
+                  <div class="article-byline__role">Automation &amp; Infrastructure Desk</div>
+                </div>
+              </div>
+
+              <div class="article-byline__meta">
+                <time datetime="2026-11-24">Nov 24, 2026</time>
+                <span aria-hidden="true">•</span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>9 min read</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <figure class="article-hero-figure" id="article-hero-figure">
+        <div class="article-hero-figure__frame">
+          <img src="../assets/images/n8n-workflows-editor-cover.jpg" alt="Minimalist laptop setup inspecting duplicate webhook executions and idempotency keys" width="1200" height="675" fetchpriority="high">
+          <figcaption>Minimalist laptop setup inspecting duplicate webhook executions and idempotency keys</figcaption>
+        </div>
+      </figure>
+
+      <div class="container">
+        <div class="article-layout">
+          <aside class="article-sidebar" aria-label="Article outline and sharing">
+            <div class="article-toc-card">
+              <h2 class="article-toc__title">Table of Contents</h2>
+              <ul class="toc-list" id="article-toc-list">
+                <li class="toc-item toc-item--h2"><a href="#what-you-are-seeing" data-toc-link="what-you-are-seeing">What you are seeing</a></li>
+<li class="toc-item toc-item--h2"><a href="#before-you-start" data-toc-link="before-you-start">Before you start</a></li>
+<li class="toc-item toc-item--h2"><a href="#correlate-the-request-execution-and-side-effect" data-toc-link="correlate-the-request-execution-and-side-effect">Correlate the request, execution, and side effect</a></li>
+<li class="toc-item toc-item--h2"><a href="#check-the-test-and-production-webhook-urls" data-toc-link="check-the-test-and-production-webhook-urls">Check the Test and Production webhook URLs</a></li>
+<li class="toc-item toc-item--h2"><a href="#fix-the-source-then-protect-the-side-effect" data-toc-link="fix-the-source-then-protect-the-side-effect">Fix the source, then protect the side effect</a></li>
+<li class="toc-item toc-item--h2"><a href="#acknowledge-quickly-without-losing-the-event" data-toc-link="acknowledge-quickly-without-losing-the-event">Acknowledge quickly without losing the event</a></li>
+<li class="toc-item toc-item--h2"><a href="#test-the-fix-without-causing-another-duplicate" data-toc-link="test-the-fix-without-causing-another-duplicate">Test the fix without causing another duplicate</a></li>
+<li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
+<li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
+<li class="toc-item toc-item--h3"><a href="#can-a-slow-n8n-webhook-response-cause-the-sender-to-send-the-request-twice" data-toc-link="can-a-slow-n8n-webhook-response-cause-the-sender-to-send-the-request-twice">Can a slow n8n webhook response cause the sender to send the request twice?</a></li>
+<li class="toc-item toc-item--h3"><a href="#should-i-add-a-delay-node-to-stop-an-n8n-webhook-duplicate" data-toc-link="should-i-add-a-delay-node-to-stop-an-n8n-webhook-duplicate">Should I add a delay node to stop an n8n webhook duplicate?</a></li>
+<li class="toc-item toc-item--h3"><a href="#how-do-i-know-whether-test-and-production-webhook-urls-caused-the-duplicate" data-toc-link="how-do-i-know-whether-test-and-production-webhook-urls-caused-the-duplicate">How do I know whether Test and Production webhook URLs caused the duplicate?</a></li>
+<li class="toc-item toc-item--h2"><a href="#sources" data-toc-link="sources">Sources</a></li>
+              </ul>
+
+              <div class="article-share-box">
+                <span class="article-share-box__label">Share this guide</span>
+                <div class="share-buttons">
+                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=n8n webhook triggering twice: prove cause, stop repeats&amp;url=https://thinktechdaily.com/articles/n8n-webhook-duplicate.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                    <i data-lucide="twitter" aria-hidden="true"></i> X
+                  </a>
+                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https://thinktechdaily.com/articles/n8n-webhook-duplicate.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                    <i data-lucide="linkedin" aria-hidden="true"></i> LinkedIn
+                  </a>
+                  <button class="share-btn" id="share-copy-link" type="button">
+                    <i data-lucide="link" aria-hidden="true"></i> Copy Link
+                  </button>
+                </div>
+                <span class="share-copy-status" id="share-copy-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </aside>
+
+          <div>
+            <div class="article-prose" id="article-prose">
+              <p class="article-lead">An n8n webhook that seems to trigger twice can involve two HTTP requests, two n8n executions, or one execution that repeats a side effect. Compare requests, execution IDs, payloads, headers, timestamps, and logs before changing anything. Then fix the source and add an idempotency check before any irreversible action.</p>
+<h2 id="what-you-are-seeing">What you are seeing</h2>
+<p>First, determine whether the duplicate involves requests, executions, or actions. One business event can produce two visible executions, two emails or records, or two actions inside one execution. These cases differ, so each needs a different fix.</p>
+<p>A browser can submit twice after a refresh, double-click, repeated form submission, or client-side code that calls the submit handler twice. An OPTIONS request is usually a CORS preflight, not another business event. Compare its method and payload with the POST request before counting it as a duplicate. A sender may also retry when the first response is slow or unsuccessful, while the original n8n execution continues.</p>
+<p>Before changing the workflow, check one controlled event. Count n8n executions, then count downstream actions separately. Two executions with different execution IDs mean two deliveries reached n8n, or infrastructure exposed the request twice. One execution with multiple items may come from a split, loop, merge, or branch. One execution with one incoming item but duplicate emails or records usually means a later node ran twice, branch or merge logic is wrong, or a downstream retry occurred.</p>
+<h2 id="before-you-start">Before you start</h2>
+<p>First, stop tests that could create real effects. Pause production tests that might send another email, charge a customer, create a booking, or write another record. Use a test destination or diagnostic table until you understand the duplicate path.</p>
+<p>Save the current workflow and relevant endpoint or proxy settings. This lets you roll back a change. Redact secrets from screenshots and logs. If both test and production endpoints might be configured, identify them before sending another request.</p>
+<p>The Webhook node’s response options and interface depend on your n8n version and deployment. Check the current official n8n documentation for your installation before changing response mode, status codes, queue behavior, or proxy settings.</p>
+<h2 id="correlate-the-request-execution-and-side-effect">Correlate the request, execution, and side effect</h2>
+<p>Start by linking one request to one execution and one downstream action. Open the workflow’s Executions view and compare suspicious runs. Record each execution ID, start time, status, item count, and data visible at the Webhook node. Don’t rely on the editor alone; headers, raw payloads, and timestamps help more.</p>
+<p>Use this order:</p>
+<ol><li>Choose one business event and count its n8n executions.</li><li>Compare the execution IDs, start times, and incoming item counts.</li><li>Compare the raw payload, event ID, idempotency key, HTTP method, and relevant request headers.</li><li>Check the sender’s delivery or request log for the same time window.</li><li>Check the reverse-proxy or gateway access log, if one is in the request path.</li><li>Count downstream actions separately and inspect the provider’s request log.</li></ol>
+<p>For each request, retain the timestamp with timezone, HTTP method, path, response status, response time, request ID, event ID, relevant headers, and a redacted payload. A gateway may add its own request ID. That does not show how many requests the original sender made, so compare every available log.</p>
+<div class="table-wrap"><table><thead><tr><th>Evidence</th><th>Likely direction</th><th>Next check</th></tr></thead><tbody><tr><td>Two requests with different event or request IDs</td><td>Sender, browser, or client behavior</td><td>Inspect delivery logs and submit behavior</td></tr><tr><td>Same event ID at close times, with a slow first response</td><td>Upstream retry</td><td>Check the sender’s response window and response log</td></tr><tr><td>OPTIONS followed by one POST</td><td>Preflight plus one business request</td><td>Compare methods and process only the business request</td></tr><tr><td>Test and Production URLs both receive traffic</td><td>Two configured endpoint paths</td><td>Check the caller and Webhook node URLs</td></tr><tr><td>One request in sender and proxy logs, two n8n executions</td><td>Infrastructure, registration, platform, or deployment issue</td><td>Preserve logs and check current n8n support guidance</td></tr><tr><td>One execution and two actions</td><td>Workflow logic or downstream retry</td><td>Inspect branches, loops, merges, and provider logs</td></tr></tbody></table></div>
+<p>Two n8n executions alone don’t prove an n8n bug. If the sender and proxy each show one request but n8n shows two executions milliseconds apart, stop editing the workflow repeatedly. Preserve the evidence. Similar cases have been reported as possible load-balancer or webhook-registration problems. Check current n8n service information and deployment-specific support channels before applying that explanation to your instance.</p>
+<h2 id="check-the-test-and-production-webhook-urls">Check the Test and Production webhook URLs</h2>
+<p>First, confirm which endpoint received the event. Check the caller configuration, browser network log, proxy access log, and n8n executions for both paths. The Test URL is for listening while you test. The Production URL is for an active workflow. Labels and exact behavior can vary by n8n version and deployment, so verify the current official documentation for your installation.</p>
+<p>If the same event reached both paths, n8n didn’t duplicate one request. Two configured endpoints received traffic. Keep only the intended URL in the caller. Stop the test listener when testing ends. Send one controlled event to Production only after the workflow is ready.</p>
+<p>If every log shows one URL but n8n creates two executions, return to the request, proxy, deployment, and platform evidence. Don’t add a delay.</p>
+<figure class="article-inline-figure"><img src="../assets/images/n8n-webhooks-cover.jpg" alt="An n8n webhook screen shows separate test and production URLs." width="1200" height="675" loading="lazy"><figcaption>An n8n webhook screen shows separate test and production URLs.</figcaption></figure>
+<h2 id="fix-the-source-then-protect-the-side-effect">Fix the source, then protect the side effect</h2>
+<p>Fix the cause shown by the evidence, then protect the action. Make the smallest reversible change. A delay changes timing but doesn’t deduplicate requests. Concurrent executions can still create the same record or send the same message.</p>
+<ol><li>If the sender retried, make the receiver acknowledge within the sender’s documented response window. Check the sender’s current retry rules instead of assuming providers behave alike. Keep processing behind an idempotency check.</li><li>If a browser or form submitted twice, prevent repeat submission while the request is pending and make the server-side event key unique. Disabling a button alone isn’t enough because the server must still reject the same event.</li><li>If both webhook URLs were configured, remove the unintended URL from the caller and test one endpoint at a time.</li><li>If a proxy or gateway is involved, compare its route, retry, and timeout settings with the sender’s request log. Change one setting at a time and keep the previous configuration for rollback.</li><li>If one execution performs the action twice, inspect loops, branches, merges, retries, and child-workflow calls. Add temporary diagnostic data before the action node. Remove or reduce that logging after you know the cause.</li></ol>
+<p>Put the idempotency gate before the irreversible action. Use a stable event identifier, such as the provider’s event ID. Store it in a database table with a uniqueness constraint, or another durable store suited to the deployment. Claim the key atomically when the event arrives. If it already exists, return success and stop before creating the record, charging the customer, booking the slot, or sending the notification. This makes repeated delivery harmless.</p>
+<p>A payload hash can help when the provider supplies no event ID. It is weaker when two legitimate events can have identical payloads. Prefer a documented event identifier. Include the event type or account scope when the same ID could occur in more than one context. A Google Sheet may suit a small, low-risk build. A transactional database is better for concurrent production requests because the claim must be atomic.</p>
+<h2 id="acknowledge-quickly-without-losing-the-event">Acknowledge quickly without losing the event</h2>
+<p>Acknowledge quickly, but don’t rely on acknowledgement alone. For an important event, validate enough to identify it, record or enqueue it durably, acknowledge the request, and process it behind the idempotency gate. This reduces avoidable retries while keeping the event recoverable.</p>
+<p>The exact n8n response setup depends on the Webhook node, the Respond to Webhook node, your n8n version, and whether a queue or external worker is in front of the workflow. Check the current documentation for your deployment before changing it. The practical requirement is a quick intended response and a recoverable event before you claim successful receipt.</p>
+<p>Don’t return success before durable storage if losing the event would be unacceptable. Also avoid keeping the HTTP request open while a payment API, email provider, or other slow service works. The sender may retry while the original execution continues.</p>
+<p>Design acknowledgement and idempotency state together. If you acknowledge first and crash before storing the event, it can be lost. If you mark it processed before the action and crash during that action, a retry can be suppressed even though the action failed. For high-value actions, use durable states such as received, processing, and completed, with a recovery policy for interrupted work. Database and provider documentation for your stack should define the transaction and recovery details.</p>
+<h2 id="test-the-fix-without-causing-another-duplicate">Test the fix without causing another duplicate</h2>
+<p>Test with a harmless action before restoring real effects. The expected result is one incoming request, one n8n execution, one idempotency record, and one controlled output. Replaying the same event shouldn’t create another action. A new event ID should process once, so you can distinguish deduplication from rejecting every event.</p>
+<ol><li>Disable or replace real email, payment, booking, ticket, and record-creation nodes with a test destination or diagnostic table.</li><li>Save the current workflow and endpoint or proxy configuration so you can roll back.</li><li>Create one synthetic payload with a clearly marked event ID such as diagnostic-event-001. Don’t reuse a production event ID unless the provider specifically supports safe replay.</li><li>Send it once to the intended Test URL or Production URL, not both. Capture the sender log, proxy log, webhook response, and n8n execution ID.</li><li>Confirm that the response arrives within the sender’s documented window and that the event is durably recorded.</li><li>Replay the exact same payload and headers once. Confirm that a second delivery doesn’t create another action.</li><li>Send a new event ID and confirm that it is processed once. This distinguishes deduplication from rejecting every event.</li><li>Restore the real downstream nodes only after both checks pass. Monitor request counts, execution counts, idempotency conflicts, response times, and downstream results.</li></ol>
+<p>If one test request still creates two executions, stop production testing. Compare sender, proxy, and n8n counts again. If the counts are correct but the action is still doubled, trace the node path and the provider’s request log. Keep the test destination in place until both duplicate-delivery and duplicate-action cases are explained.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>Start with the logs, not a delay. Identify whether the sender, URL, infrastructure, n8n execution, or workflow path produced the duplicate. Then make the smallest reversible fix and keep an atomic idempotency check before every irreversible action.</p>
+<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+<h3 id="can-a-slow-n8n-webhook-response-cause-the-sender-to-send-the-request-twice">Can a slow n8n webhook response cause the sender to send the request twice?</h3>
+<p>Yes. A sender may retry when acknowledgement is slow or unsuccessful, even while the first n8n execution continues. Check the provider’s current retry rules and response logs. Then acknowledge after durable receipt and use the event ID to prevent repeated processing.</p>
+<h3 id="should-i-add-a-delay-node-to-stop-an-n8n-webhook-duplicate">Should I add a delay node to stop an n8n webhook duplicate?</h3>
+<p>No. A delay changes timing but doesn’t deduplicate. Two requests can still pass through, and concurrent executions can race before either finishes. Store a stable idempotency key with an atomic uniqueness check before the irreversible action. Then investigate the sender, URL, proxy, or workflow path.</p>
+<h3 id="how-do-i-know-whether-test-and-production-webhook-urls-caused-the-duplicate">How do I know whether Test and Production webhook URLs caused the duplicate?</h3>
+<p>Check the caller configuration, browser network log, proxy access log, and n8n executions for both paths. If one event reached both URLs, two configured endpoints received traffic. Keep only the intended URL, then repeat a controlled test.</p>
+<h2 id="sources">Sources</h2>
+<ul><li><a href="https://www.linkedin.com/posts/usman-abbas-automation-developer_n8n-automation-workflowautomation-activity-7508862014342230017-P0iO" target="_blank" rel="noopener noreferrer">Preventing Duplicate Webhook Firing in n8n Workflows | Usman Abbas posted on the topic | LinkedIn</a> (linkedin.com)</li><li><a href="https://community.n8n.io/t/webhook-receiving-duplicate-executions-doubling-execution-count/197126" target="_blank" rel="noopener noreferrer">Webhook receiving duplicate executions, doubling execution count - Questions - n8n Community</a> (community.n8n.io)</li><li><a href="https://metaflowkit.com/n8n-webhook-fires-twice" target="_blank" rel="noopener noreferrer">Why Your n8n Webhook Fires Twice and How to Stop It</a> (metaflowkit.com)</li></ul>
+              <div class="article-tags"><span class="badge badge--navy">n8n</span><span class="badge badge--navy">Webhooks</span></div>
+            </div>
+
+            <section class="author-box" aria-label="About the author">
+              <div class="author-box__avatar" aria-hidden="true">TT</div>
+              <div>
+                <div class="author-box__role">Automation &amp; Infrastructure Desk</div>
+                <h2 class="author-box__name">Think Tech Editorial</h2>
+                <p class="author-box__bio">Engineering guides focused on reliable self-hosted workflows, reverse proxies, and production diagnostics.</p>
+              </div>
+            </section>
+
+            <nav class="prev-next-grid" aria-label="Article navigation">
+              <a class="prev-next-card" href="n8n-google-oauth-token-expired-7-days.html">
+                <span class="prev-next-card__label"><i data-lucide="arrow-left" aria-hidden="true"></i> Previous Article</span>
+                <span class="prev-next-card__title">n8n Google OAuth token expired after 7 days: fix it</span>
+              </a>
+              <a class="prev-next-card prev-next-card--next" href="n8n-econnrefused-vs-timeout-fix.html">
+                <span class="prev-next-card__label">Next Article <i data-lucide="arrow-right" aria-hidden="true"></i></span>
+                <span class="prev-next-card__title">n8n ECONNREFUSED vs timeout: fix connections safely</span>
+              </a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="section section--surface" id="related-articles-section" aria-labelledby="related-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Continue Reading</span>
+            <h2 class="section-title" id="related-heading">Related Articles</h2>
+          </div>
+          <a class="section-link" href="../category.html">
+            All stories <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="articles-grid">
+          <article class="article-card" data-category="software"><a class="article-card__media" href="n8n-webhook-413-payload-too-large.html" aria-label="Read n8n webhook 413 Payload Too Large: find limit, fix safely"><img src="../assets/images/n8n-webhooks-cover.jpg" alt="Minimalist developer workstation showing webhook API payload routing architecture" width="1200" height="675" loading="lazy"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>7 min read</span></div><h3 class="article-card__title"><a href="n8n-webhook-413-payload-too-large.html">n8n webhook 413 Payload Too Large: find limit, fix safely</a></h3><p class="article-card__excerpt">HTTP 413 Payload Too Large means a component rejected a request because its body exceeded a configured limit. With an n8n webhook, that component could be n8n, a reverse proxy, a managed platform, or another service. Use the response, route, and logs to find it. Then raise only the smallest relevant finite limit, or move large uploads elsewhere.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 5, 2026</span></div></div><a class="section-link" href="n8n-webhook-413-payload-too-large.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+<article class="article-card" data-category="software"><a class="article-card__media" href="n8n-javascript-heap-out-of-memory-docker.html" aria-label="Read n8n JavaScript Heap Out of Memory Docker: Diagnose &amp; Fix"><img src="../assets/images/n8n-runtime-memory-cover.jpg" alt="Minimalist glass and brushed aluminum blocks illustrating Node.js heap memory in Docker" width="1200" height="675" loading="lazy"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>8 min read</span></div><h3 class="article-card__title"><a href="n8n-javascript-heap-out-of-memory-docker.html">n8n JavaScript Heap Out of Memory Docker: Diagnose &amp; Fix</a></h3><p class="article-card__excerpt">In an n8n Docker container, “JavaScript heap out of memory” means Node.js hit its V8 heap limit while running a workflow. Confirm that first. Then set `NODE_OPTIONS=--max-old-space-size=...` in the Docker deployment configuration, recreate the container, and retest while watching container and host memory. If the workflow or its concurrency is too large, reduce that load instead of treating a larger heap as the complete fix.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 2, 2026</span></div></div><a class="section-link" href="n8n-javascript-heap-out-of-memory-docker.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+<article class="article-card" data-category="software"><a class="article-card__media" href="paperless-ngx-consumer-not-picking-up-files.html" aria-label="Read Paperless-ngx consumer not picking up files: trace and fix"><img src="../assets/images/paperless-ngx-consumer-cover.jpg" alt="Sheet-fed archival document scanner and paper folders beside workstation for Paperless-ngx" width="1200" height="675" loading="lazy"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>8 min read</span></div><h3 class="article-card__title"><a href="paperless-ngx-consumer-not-picking-up-files.html">Paperless-ngx consumer not picking up files: trace and fix</a></h3><p class="article-card__excerpt">If Paperless-ngx is not picking up files, trace one completed test file through each stage. Check the host folder, Docker mount, consumer discovery, OCR, and import. Verify the active path, container visibility, user, and permissions. Then make one small, reversible fix and test again with a new file.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Nov 20, 2026</span></div></div><a class="section-link" href="paperless-ngx-consumer-not-picking-up-files.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="newsletter" aria-labelledby="article-newsletter-heading">
+      <div class="container">
+        <div class="newsletter-box">
+          <div>
+            <span class="newsletter-box__eyebrow">
+              <i data-lucide="mail" aria-hidden="true" style="width:14px;height:14px;"></i>
+              Daily Morning Briefing
+            </span>
+            <h2 class="newsletter-box__title" id="article-newsletter-heading">Stay Ahead of Technology.</h2>
+            <p class="newsletter-box__desc">Get the latest technology insights, AI updates, and expert guides delivered straight to your inbox.</p>
+          </div>
+
+          <form class="newsletter-form" data-newsletter-form novalidate>
+            <label class="sr-only" for="article-newsletter-email">Email address</label>
+            <div class="newsletter-form__row">
+              <input class="newsletter-form__input" id="article-newsletter-email" type="email" name="email" placeholder="Enter your email address" autocomplete="email" required>
+              <button class="btn btn--accent" type="submit">
+                Subscribe <i data-lucide="send" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="newsletter-form__hint">Curated every weekday morning. Zero spam, unsubscribe in one click.</p>
+            <div class="newsletter-form__feedback" data-newsletter-feedback role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-logo" href="../index.html">
+            <span class="brand-wordmark">
+              Think<span class="brand-wordmark__accent">Tech</span>
+              <span class="brand-wordmark__tag">Daily</span>
+            </span>
+          </a>
+          <p class="footer-brand__desc">
+            Independent technology journalism crafted for engineers, product builders, and curious minds navigating the future of software and silicon.
+          </p>
+          <div class="footer-socials" aria-label="Social Media">
+            <a class="social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on X">
+              <i data-lucide="twitter" aria-hidden="true"></i>
+            </a>
+            <a class="social-btn" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on LinkedIn">
+              <i data-lucide="linkedin" aria-hidden="true"></i>
+            </a>
+            <a class="social-btn" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on GitHub">
+              <i data-lucide="github" aria-hidden="true"></i>
+            </a>
+            <a class="social-btn" href="../category.html" aria-label="Browse Feed">
+              <i data-lucide="rss" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../category.html">All Articles</a></li>
+            <li><a href="../about.html">About Us</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="#newsletter">Newsletter</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Categories</h3>
+          <ul class="footer-links">
+            <li><a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a></li>
+            <li><a href="../category.html?cat=software">Software &amp; Applications</a></li>
+            <li><a href="../category.html?cat=gadgets">Gadgets &amp; Technology</a></li>
+            <li><a href="../category.html?cat=cybersecurity">Cybersecurity</a></li>
+            <li><a href="../category.html?cat=web-development">Web Development</a></li>
+            <li><a href="../category.html?cat=future-technology">Future Technology</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Publication</h3>
+          <ul class="footer-links">
+            <li><a href="../about.html#editorial-standards">Editorial Standards</a></li>
+            <li><a href="../about.html#team">Editorial Team</a></li>
+            <li><a href="../about.html#privacy-policy">Privacy Policy</a></li>
+            <li><a href="../about.html#terms-conditions">Terms &amp; Conditions</a></li>
+            <li><a href="../contact.html">Press &amp; Tips</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Think Tech Daily. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="../about.html#privacy-policy">Privacy Policy</a>
+          <a href="../about.html#terms-conditions">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" aria-hidden="true">
+    <div class="search-modal__dialog">
+      <div class="search-modal__bar">
+        <i data-lucide="search" aria-hidden="true"></i>
+        <h2 class="sr-only" id="search-modal-title">Search Think Tech Daily</h2>
+        <input class="search-modal__input" id="search-modal-input" type="search" placeholder="Search articles, topics, or tags..." autocomplete="off">
+        <button class="search-modal__close" type="button" data-search-close>ESC</button>
+      </div>
+      <div class="search-modal__body">
+        <div class="search-modal__status" id="search-results-status"></div>
+        <div class="search-results-list" id="search-results-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+    <i data-lucide="arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="../js/articles.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

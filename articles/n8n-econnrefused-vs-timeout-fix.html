@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>n8n ECONNREFUSED vs timeout: fix connections safely | Think Tech Daily</title>
+  <meta name="description" content="Learn to distinguish n8n ECONNREFUSED from a timeout, test DNS, TCP, and HTTP from the failing runtime, and fix the right layer safely.">
+  <meta name="keywords" content="n8n econnrefused vs timeout fix, n8n">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://thinktechdaily.com/articles/n8n-econnrefused-vs-timeout-fix.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Think Tech Daily">
+  <meta property="og:title" content="n8n ECONNREFUSED vs timeout: fix connections safely">
+  <meta property="og:description" content="Learn to distinguish n8n ECONNREFUSED from a timeout, test DNS, TCP, and HTTP from the failing runtime, and fix the right layer safely.">
+  <meta property="og:url" content="https://thinktechdaily.com/articles/n8n-econnrefused-vs-timeout-fix.html">
+  <meta property="og:image" content="https://thinktechdaily.com/assets/images/n8n-runtime-memory-cover.jpg">
+  <meta property="article:published_time" content="2026-11-22">
+  <meta property="article:section" content="Web Development">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="n8n ECONNREFUSED vs timeout: fix connections safely">
+  <meta name="twitter:description" content="Learn to distinguish n8n ECONNREFUSED from a timeout, test DNS, TCP, and HTTP from the failing runtime, and fix the right layer safely.">
+  <meta name="twitter:image" content="https://thinktechdaily.com/assets/images/n8n-runtime-memory-cover.jpg">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "n8n ECONNREFUSED vs timeout: fix connections safely",
+  "description": "Learn to distinguish n8n ECONNREFUSED from a timeout, test DNS, TCP, and HTTP from the failing runtime, and fix the right layer safely.",
+  "keywords": "n8n econnrefused vs timeout fix, n8n",
+  "image": [
+    "https://thinktechdaily.com/assets/images/n8n-runtime-memory-cover.jpg"
+  ],
+  "datePublished": "2026-11-22",
+  "dateModified": "2026-11-22",
+  "wordCount": 1689,
+  "articleSection": "Web Development",
+  "author": {
+    "@type": "Organization",
+    "name": "Think Tech Editorial"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Think Tech Daily",
+    "url": "https://thinktechdaily.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://thinktechdaily.com/articles/n8n-econnrefused-vs-timeout-fix.html"
+  }
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://thinktechdaily.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Web Development",
+      "item": "https://thinktechdaily.com/category.html?cat=web-development"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "n8n ECONNREFUSED vs timeout: fix connections safely",
+      "item": "https://thinktechdaily.com/articles/n8n-econnrefused-vs-timeout-fix.html"
+    }
+  ]
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why does `localhost` cause `ECONNREFUSED` in n8n Docker setups?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "localhost usually points to the n8n container itself, not the host or another service. The request can therefore reach a network namespace where nothing listens on that port. Use the target service name on the shared Docker network, or the approved host gateway when the service runs on the host. Confirm the choice with a TCP test from the n8n container."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a successful `nc` test prove that the n8n HTTP Request node will work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. nc confirms only that TCP connected to an address and port. The HTTP path, method, credentials, proxy route, response behavior, and TLS certificate can still fail. Follow it with a bounded curl request using the same protocol and hostname. Then run the actual n8n node."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why can the Docker host reach an API while n8n cannot?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The host and n8n container may use different DNS settings, routes, firewall treatment, proxy variables, or network attachments. Queue mode can create the same difference between the worker and main process. Run the checks from the container or worker that executed the workflow."
+      }
+    }
+  ]
+}
+</script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/article.css">
+
+  <!-- Lucide Icons -->
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-static-article="true">
+  <a class="skip-link" href="#article-page-root">Skip to article</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../index.html" aria-label="Think Tech Daily Home">
+        <span class="brand-wordmark">
+          Think<span class="brand-wordmark__accent">Tech</span>
+          <span class="brand-wordmark__tag">Daily</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="nav-link" href="../category.html?cat=software">Software</a>
+        <a class="nav-link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="nav-link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="nav-link" href="../category.html?cat=tech-news">Tech News</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-search-open aria-label="Search articles">
+          <i data-lucide="search" aria-hidden="true"></i>
+          <span class="search-trigger__label">Search</span>
+          <span class="search-trigger__kbd" aria-hidden="true">/</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+      <div class="mobile-nav__list">
+        <a class="mobile-nav__link" href="../index.html">Home</a>
+        <a class="mobile-nav__link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="mobile-nav__link" href="../category.html?cat=software">Software</a>
+        <a class="mobile-nav__link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="mobile-nav__link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="mobile-nav__link" href="../category.html?cat=tech-news">Tech News</a>
+      </div>
+      <div class="mobile-nav__footer">
+        <a class="btn btn--secondary" style="flex: 1;" href="../about.html">About Us</a>
+        <a class="btn btn--primary" style="flex: 1;" href="../contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" id="reading-progress-bar"></div>
+  </div>
+
+  <main id="article-page-root">
+    <article id="article-reading-area">
+      <header class="article-header">
+        <div class="container">
+          <div class="article-header__inner">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              <a href="../index.html">Home</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <a href="../category.html?cat=web-development">Web Development</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <span aria-current="page">n8n ECONNREFUSED vs timeout: fix connections safely</span>
+            </nav>
+
+            <a class="badge" href="../category.html?cat=web-development">Web Development</a>
+            <h1 class="article-header__headline">n8n ECONNREFUSED vs timeout: fix connections safely</h1>
+            <p class="article-header__subtitle">Learn to distinguish n8n ECONNREFUSED from a timeout, test DNS, TCP, and HTTP from the failing runtime, and fix the right layer safely.</p>
+
+            <div class="article-byline">
+              <div class="article-byline__author">
+                <div class="article-byline__avatar" aria-hidden="true">TT</div>
+                <div>
+                  <div class="article-byline__name">Think Tech Editorial</div>
+                  <div class="article-byline__role">Cloud &amp; Routing Desk</div>
+                </div>
+              </div>
+
+              <div class="article-byline__meta">
+                <time datetime="2026-11-22">Nov 22, 2026</time>
+                <span aria-hidden="true">•</span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>8 min read</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <figure class="article-hero-figure" id="article-hero-figure">
+        <div class="article-hero-figure__frame">
+          <img src="../assets/images/n8n-runtime-memory-cover.jpg" alt="Containerized networking blocks representing ECONNREFUSED vs TCP timeout diagnostics" width="1200" height="675" fetchpriority="high">
+          <figcaption>Containerized networking blocks representing ECONNREFUSED vs TCP timeout diagnostics</figcaption>
+        </div>
+      </figure>
+
+      <div class="container">
+        <div class="article-layout">
+          <aside class="article-sidebar" aria-label="Article outline and sharing">
+            <div class="article-toc-card">
+              <h2 class="article-toc__title">Table of Contents</h2>
+              <ul class="toc-list" id="article-toc-list">
+                <li class="toc-item toc-item--h2"><a href="#is-n8n-being-refused-or-is-it-waiting-for-a-reply" data-toc-link="is-n8n-being-refused-or-is-it-waiting-for-a-reply">Is n8n being refused, or is it waiting for a reply?</a></li>
+<li class="toc-item toc-item--h2"><a href="#before-you-start-confirm-the-destination-and-execution-environment" data-toc-link="before-you-start-confirm-the-destination-and-execution-environment">Before you start: confirm the destination and execution environment</a></li>
+<li class="toc-item toc-item--h2"><a href="#run-dns-tcp-and-http-tests-from-the-n8n-runtime" data-toc-link="run-dns-tcp-and-http-tests-from-the-n8n-runtime">Run DNS, TCP, and HTTP tests from the n8n runtime</a></li>
+<li class="toc-item toc-item--h2"><a href="#fix-the-layer-that-caused-the-refusal-or-timeout" data-toc-link="fix-the-layer-that-caused-the-refusal-or-timeout">Fix the layer that caused the refusal or timeout</a></li>
+<li class="toc-item toc-item--h2"><a href="#verify-the-workflow-and-record-what-happened" data-toc-link="verify-the-workflow-and-record-what-happened">Verify the workflow and record what happened</a></li>
+<li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
+<li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
+<li class="toc-item toc-item--h3"><a href="#why-does-localhost-cause-econnrefused-in-n8n-docker-setups" data-toc-link="why-does-localhost-cause-econnrefused-in-n8n-docker-setups">Why does `localhost` cause `ECONNREFUSED` in n8n Docker setups?</a></li>
+<li class="toc-item toc-item--h3"><a href="#does-a-successful-nc-test-prove-that-the-n8n-http-request-node-will-work" data-toc-link="does-a-successful-nc-test-prove-that-the-n8n-http-request-node-will-work">Does a successful `nc` test prove that the n8n HTTP Request node will work?</a></li>
+<li class="toc-item toc-item--h3"><a href="#why-can-the-docker-host-reach-an-api-while-n8n-cannot" data-toc-link="why-can-the-docker-host-reach-an-api-while-n8n-cannot">Why can the Docker host reach an API while n8n cannot?</a></li>
+<li class="toc-item toc-item--h2"><a href="#sources" data-toc-link="sources">Sources</a></li>
+              </ul>
+
+              <div class="article-share-box">
+                <span class="article-share-box__label">Share this guide</span>
+                <div class="share-buttons">
+                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=n8n ECONNREFUSED vs timeout: fix connections safely&amp;url=https://thinktechdaily.com/articles/n8n-econnrefused-vs-timeout-fix.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                    <i data-lucide="twitter" aria-hidden="true"></i> X
+                  </a>
+                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https://thinktechdaily.com/articles/n8n-econnrefused-vs-timeout-fix.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                    <i data-lucide="linkedin" aria-hidden="true"></i> LinkedIn
+                  </a>
+                  <button class="share-btn" id="share-copy-link" type="button">
+                    <i data-lucide="link" aria-hidden="true"></i> Copy Link
+                  </button>
+                </div>
+                <span class="share-copy-status" id="share-copy-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </aside>
+
+          <div>
+            <div class="article-prose" id="article-prose">
+              <p class="article-lead"><code>ECONNREFUSED</code> means TCP reached an address, but no service accepted the requested port. A connection timeout means n8n received no reply within the wait period. Save the original error and execution environment. Then test DNS, TCP, and HTTP from the exact container, pod, host, or queue worker involved. Change only the layer those tests support. Verify the real n8n node without masking the cause with retries, longer timeouts, or disabled TLS checks.</p>
+<h2 id="is-n8n-being-refused-or-is-it-waiting-for-a-reply">Is n8n being refused, or is it waiting for a reply?</h2>
+<p>The error type chooses the first test, but it doesn&#x27;t identify the final cause. A refusal often means a wrong port, stopped service, or listener on another interface. A timeout more often involves filtering, routing, proxy behavior, egress rules, or a target that accepts traffic without replying.</p>
+<div class="table-wrap"><table><thead><tr><th>Symptom</th><th>Likely layer</th><th>First safe test</th></tr></thead><tbody><tr><td>ECONNREFUSED</td><td>TCP reached an address, but no process accepted the port</td><td>Test the exact host and port with nc</td></tr><tr><td>Connection timeout</td><td>Packets or replies are delayed, filtered, or lost</td><td>Test DNS, then TCP with a bounded timeout</td></tr><tr><td>ENOTFOUND or a DNS error</td><td>The hostname cannot be resolved</td><td>Run a DNS lookup in the n8n runtime</td></tr><tr><td>TLS or certificate error</td><td>TCP and usually HTTP reached the target, but TLS validation failed</td><td>Check the protocol, certificate name, and trust chain</td></tr><tr><td>HTTP 401, 403, or 404</td><td>The network path works; the application rejected the request</td><td>Check credentials, path, method, and proxy routing</td></tr></tbody></table></div>
+<p>Before changing the node, save the complete original error, timestamp, workflow and execution IDs, node name, exact URL, hostname, port, protocol, and HTTP method. Record whether the execution used the main n8n process, a Docker container, a Kubernetes pod, or a queue-mode worker. Keep tokens and authorization headers out of screenshots and command output.</p>
+<p>A refusal suggests that the route may have reached the destination, but nothing is listening on that port. A timeout has several possible causes. Don&#x27;t mask either symptom with retries, a much longer timeout, or disabled TLS verification before you understand the failure.</p>
+<h2 id="before-you-start-confirm-the-destination-and-execution-environment">Before you start: confirm the destination and execution environment</h2>
+<p>First confirm the destination n8n actually uses. Don&#x27;t rely on the URL you remember configuring. Inspect the HTTP Request node, URL-building expressions, credentials, and proxy settings. These details determine where the request runs and which path it takes.</p>
+<p>Write down:</p>
+<ul><li>The final protocol, such as http or https.</li><li>The hostname and port, including non-default ports.</li><li>The path and method.</li><li>Proxy-related node options and HTTP_PROXY, HTTPS_PROXY, or ALL_PROXY environment variables. These can change the outbound route.</li><li>The runtime that executed the request and its network attachments.</li></ul>
+<p>localhost means the current network namespace. It doesn&#x27;t automatically mean the machine running n8n. In Docker, localhost inside the n8n container normally points back to that container. In Docker Compose, another service is usually reached by its Compose service name on the shared Docker network. In Kubernetes, use the appropriate Kubernetes Service DNS name and port. Don&#x27;t assume the node or pod address.</p>
+<p>If n8n uses queue mode, inspect the worker that ran the failed job. The main process and worker can have different DNS, routes, environment variables, proxy settings, or network attachments. Run the checks from the worker, not only from the n8n editor or host.</p>
+<p>Stop if the final URL, execution runtime, or original error is unclear. Those details decide whether to test DNS, TCP, HTTP, a proxy, or the application.</p>
+<h2 id="run-dns-tcp-and-http-tests-from-the-n8n-runtime">Run DNS, TCP, and HTTP tests from the n8n runtime</h2>
+<p>Run every check inside the failing container or pod. If n8n runs directly on a host or worker, use that system instead. A laptop or Docker host can have different DNS, routes, proxy settings, and firewall treatment, so its successful test doesn&#x27;t validate the n8n runtime.</p>
+<ol><li>Open a shell in the runtime that made the request. Use the actual container or pod name.</li></ol>
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">Docker shell</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">docker exec -it &lt;n8n-container&gt; sh</code></pre></div>
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">Kubernetes shell</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">kubectl exec -it &lt;n8n-pod&gt; -- sh</code></pre></div>
+<p>If the image has no shell or diagnostic tools, use a temporary diagnostic container attached to the same network or pod. Follow your platform&#x27;s current documentation. Don&#x27;t install packages permanently just to investigate unless that change is approved.</p>
+<ol start="2"><li>Test DNS for the exact hostname.</li></ol>
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">DNS lookup</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">getent hosts &lt;hostname&gt;</code></pre></div>
+<p>If getent isn&#x27;t available, use nslookup or dig when present. No result means a DNS or hostname problem. A returned address confirms name resolution only. It doesn&#x27;t show that the port is reachable.</p>
+<ol start="3"><li>Test the TCP port with a bounded wait.</li></ol>
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">TCP check</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">nc -vz -w 5 &lt;hostname&gt; &lt;port&gt;</code></pre></div>
+<p>A successful connection shows that something accepted TCP on that address and port. It doesn&#x27;t validate the HTTP path, authentication, proxy route, or TLS handshake. A refusal supports a stopped service, wrong port, or listener bound to another interface. A timeout suggests filtering, routing, an egress rule, or a silent intermediary.</p>
+<ol start="4"><li>Test the configured protocol and path without printing secrets.</li></ol>
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">HTTP check</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">curl --connect-timeout 5 --max-time 15 -sS -D - -o /dev/null https://&lt;hostname&gt;:&lt;port&gt;/&lt;path&gt;</code></pre></div>
+<p>Use http:// when that is the configured protocol. A response status shows that the request reached an HTTP-speaking endpoint. A redirect may indicate a reverse proxy. TLS errors show that TCP connected, but certificate, protocol, or trust validation failed. If the earlier checks succeed but this request times out, examine the HTTP server, proxy route, request path, or response handling.</p>
+<h2 id="fix-the-layer-that-caused-the-refusal-or-timeout">Fix the layer that caused the refusal or timeout</h2>
+<p>Make one reversible change supported by the evidence. Repeat the same bounded test afterward. Avoid broad firewall changes, permanent retries, and disabled certificate checks as first responses.</p>
+<ol><li>For ECONNREFUSED, check the target service&#x27;s running state, listening interface, and configured port. Compare the n8n URL with the service configuration. If the service is stopped, restore it through the normal deployment process. If the port is wrong, change only the n8n URL or environment value that supplied it. Then rerun the TCP test.</li></ol>
+<p>If n8n is in Docker, replace an invalid localhost target with the correct Compose service name when both services share a Docker network. If the target is on the host, use the host address or the platform-supported host gateway for your installation. Don&#x27;t guess a new port. Confirm it from the service or deployment configuration.</p>
+<ol start="2"><li>For a timeout, check these items in order: DNS result, destination address, egress rule, firewall rules, proxy requirement, and reverse-proxy route. If outbound traffic must use a proxy, configure the n8n node or approved environment variables instead of bypassing the policy. If a Kubernetes NetworkPolicy blocks egress, make the narrowest policy change for the required destination and port. Then retest.</li><li>If TCP succeeds but HTTP fails, inspect the reverse proxy and application route. Nginx, Traefik, Cloudflare, or another intermediary may expose one hostname while forwarding to a different internal service. Confirm the host header, path, method, and upstream health. A 404 or 401 means the network path works; it isn&#x27;t a connection failure.</li><li>If HTTPS reaches the server but TLS validation fails, use the correct hostname and certificate chain. Install the needed trust certificate in the approved runtime or correct the endpoint&#x27;s certificate. Don&#x27;t disable TLS verification to make the node pass. That removes the protection you need.</li></ol>
+<p>If the same bounded test still fails after one targeted change, stop changing settings and keep the evidence. Repeated edits make the changed layer unclear.</p>
+<h2 id="verify-the-workflow-and-record-what-happened">Verify the workflow and record what happened</h2>
+<p>Verification requires rerunning the same n8n HTTP Request node from the same execution environment. Seeing that the editor loads isn&#x27;t enough. Repeat the diagnostic checks first. Then run the workflow with the real method, path, credentials, and expected request body.</p>
+<p>Confirm that:</p>
+<ul><li>The execution uses the intended main process or queue worker.</li><li>The resolved hostname and port are correct for that environment.</li><li>The node receives the expected HTTP status and response shape.</li><li>Authentication still works without exposing the credential.</li><li>A reverse proxy doesn&#x27;t redirect the request to an unintended host.</li><li>TLS validation remains enabled.</li><li>The workflow doesn&#x27;t depend on a host-only URL that workers can&#x27;t reach.</li></ul>
+<p>For a long-running endpoint, an asynchronous workflow can avoid holding one HTTP connection open throughout the operation. One documented pattern is to accept the request, return a job identifier, and poll or resume later. This is an application-design change, not a replacement for fixing a broken route.</p>
+<p>Record the original error and UTC timestamp. Also record the node and execution IDs, runtime identity, URL with secrets removed, DNS result, resolved address, TCP result, HTTP status or bounded timeout, proxy involvement, and exact reversible change. If you need escalation, include the remaining error and say whether the failure occurred only on workers, only through a proxy, or only in one environment.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>Run the checks from the runtime that failed. Change only the layer supported by the evidence, then rerun the actual n8n node. If the bounded test still fails, roll back the targeted change and escalate with the recorded execution details instead of masking the problem.</p>
+<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+<h3 id="why-does-localhost-cause-econnrefused-in-n8n-docker-setups">Why does <code>localhost</code> cause <code>ECONNREFUSED</code> in n8n Docker setups?</h3>
+<p><code>localhost</code> usually points to the n8n container itself, not the host or another service. The request can therefore reach a network namespace where nothing listens on that port. Use the target service name on the shared Docker network, or the approved host gateway when the service runs on the host. Confirm the choice with a TCP test from the n8n container.</p>
+<h3 id="does-a-successful-nc-test-prove-that-the-n8n-http-request-node-will-work">Does a successful <code>nc</code> test prove that the n8n HTTP Request node will work?</h3>
+<p>No. <code>nc</code> confirms only that TCP connected to an address and port. The HTTP path, method, credentials, proxy route, response behavior, and TLS certificate can still fail. Follow it with a bounded <code>curl</code> request using the same protocol and hostname. Then run the actual n8n node.</p>
+<h3 id="why-can-the-docker-host-reach-an-api-while-n8n-cannot">Why can the Docker host reach an API while n8n cannot?</h3>
+<p>The host and n8n container may use different DNS settings, routes, firewall treatment, proxy variables, or network attachments. Queue mode can create the same difference between the worker and main process. Run the checks from the container or worker that executed the workflow.</p>
+<h2 id="sources">Sources</h2>
+<ul><li><a href="https://www.purist.online/pages/blog/n8n-http-request-timeout" target="_blank" rel="noopener noreferrer">n8n HTTP Request Timeout and Aborted Errors: Fixes | PURIST</a> (purist.online)</li><li><a href="https://devidevs.com/blog/n8n-webhook-timeout-troubleshooting" target="_blank" rel="noopener noreferrer">n8n Webhook Timeout Errors: Complete Troubleshooting Guide | DeviDevs</a> (devidevs.com)</li></ul>
+              <div class="article-tags"><span class="badge badge--navy">n8n</span></div>
+            </div>
+
+            <section class="author-box" aria-label="About the author">
+              <div class="author-box__avatar" aria-hidden="true">TT</div>
+              <div>
+                <div class="author-box__role">Cloud &amp; Routing Desk</div>
+                <h2 class="author-box__name">Think Tech Editorial</h2>
+                <p class="author-box__bio">Troubleshooting guides for reverse proxies, TLS routing, and self-hosted PaaS deployments.</p>
+              </div>
+            </section>
+
+            <nav class="prev-next-grid" aria-label="Article navigation">
+              <a class="prev-next-card" href="n8n-webhook-duplicate.html">
+                <span class="prev-next-card__label"><i data-lucide="arrow-left" aria-hidden="true"></i> Previous Article</span>
+                <span class="prev-next-card__title">n8n webhook triggering twice: prove cause, stop repeats</span>
+              </a>
+              <a class="prev-next-card prev-next-card--next" href="paperless-ngx-consumer-not-picking-up-files.html">
+                <span class="prev-next-card__label">Next Article <i data-lucide="arrow-right" aria-hidden="true"></i></span>
+                <span class="prev-next-card__title">Paperless-ngx consumer not picking up files: trace and fix</span>
+              </a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="section section--surface" id="related-articles-section" aria-labelledby="related-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Continue Reading</span>
+            <h2 class="section-title" id="related-heading">Related Articles</h2>
+          </div>
+          <a class="section-link" href="../category.html">
+            All stories <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="articles-grid">
+          <article class="article-card" data-category="web-development"><a class="article-card__media" href="coolify-503-no-available-server-fix.html" aria-label="Read Coolify 503 No Available Server Fix: Find the Fault"><img src="../assets/images/coolify-deployment-cover.jpg" alt="Modern server deployment architecture for Coolify and Traefik HTTPS routing" width="1200" height="675" loading="lazy"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=web-development">Web Development</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="coolify-503-no-available-server-fix.html">Coolify 503 No Available Server Fix: Find the Fault</a></h3><p class="article-card__excerpt">Coolify’s “503 no available server” usually means the reverse proxy received the HTTPS request but found no healthy application container to handle it. First, capture deployment, container, proxy, and host evidence. Then fix the cause, such as a stopped container, failed health check, wrong internal port, stale proxy state, or exhausted host resources. Avoid blindly restarting or redeploying.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 3, 2026</span></div></div><a class="section-link" href="coolify-503-no-available-server-fix.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+<article class="article-card" data-category="web-development"><a class="article-card__media" href="n8n-webhook-404-not-registered-fix.html" aria-label="Read n8n webhook 404 not registered fix: find the right URL"><img src="../assets/images/n8n-workflows-editor-cover.jpg" alt="Clean developer desk with open laptop displaying webhook routing configuration" width="1200" height="675" loading="lazy"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=web-development">Web Development</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>7 min read</span></div><h3 class="article-card__title"><a href="n8n-webhook-404-not-registered-fix.html">n8n webhook 404 not registered fix: find the right URL</a></h3><p class="article-card__excerpt">An n8n “webhook not registered” 404 means n8n received the request, but no registered webhook matched its URL and HTTP method. Compare the Webhook node’s test or production URL, method, and path. Then confirm that the workflow is listening or published before changing proxy or container settings.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 1, 2026</span></div></div><a class="section-link" href="n8n-webhook-404-not-registered-fix.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+<article class="article-card" data-category="web-development"><a class="article-card__media" href="n8n-webhook-524-timeout-cloudflare.html" aria-label="Read n8n webhook 524 timeout Cloudflare: Find and fix it"><img src="../assets/images/n8n-webhooks-cover.jpg" alt="Developer workstation analyzing Cloudflare 524 webhook timeout request flows" width="1200" height="675" loading="lazy"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=web-development">Web Development</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="n8n-webhook-524-timeout-cloudflare.html">n8n webhook 524 timeout Cloudflare: Find and fix it</a></h3><p class="article-card__excerpt">A Cloudflare 524 means Cloudflare reached the origin but received no HTTP response within its allowed wait. An n8n webhook may keep running after Cloudflare closes the connection. Trace the request through Cloudflare, the reverse proxy, n8n, and the workflow before changing any timeout.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Nov 30, 2026</span></div></div><a class="section-link" href="n8n-webhook-524-timeout-cloudflare.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="newsletter" aria-labelledby="article-newsletter-heading">
+      <div class="container">
+        <div class="newsletter-box">
+          <div>
+            <span class="newsletter-box__eyebrow">
+              <i data-lucide="mail" aria-hidden="true" style="width:14px;height:14px;"></i>
+              Daily Morning Briefing
+            </span>
+            <h2 class="newsletter-box__title" id="article-newsletter-heading">Stay Ahead of Technology.</h2>
+            <p class="newsletter-box__desc">Get the latest technology insights, AI updates, and expert guides delivered straight to your inbox.</p>
+          </div>
+
+          <form class="newsletter-form" data-newsletter-form novalidate>
+            <label class="sr-only" for="article-newsletter-email">Email address</label>
+            <div class="newsletter-form__row">
+              <input class="newsletter-form__input" id="article-newsletter-email" type="email" name="email" placeholder="Enter your email address" autocomplete="email" required>
+              <button class="btn btn--accent" type="submit">
+                Subscribe <i data-lucide="send" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="newsletter-form__hint">Curated every weekday morning. Zero spam, unsubscribe in one click.</p>
+            <div class="newsletter-form__feedback" data-newsletter-feedback role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-logo" href="../index.html">
+            <span class="brand-wordmark">
+              Think<span class="brand-wordmark__accent">Tech</span>
+              <span class="brand-wordmark__tag">Daily</span>
+            </span>
+          </a>
+          <p class="footer-brand__desc">
+            Independent technology journalism crafted for engineers, product builders, and curious minds navigating the future of software and silicon.
+          </p>
+          <div class="footer-socials" aria-label="Social Media">
+            <a class="social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on X">
+              <i data-lucide="twitter" aria-hidden="true"></i>
+            </a>
+            <a class="social-btn" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on LinkedIn">
+              <i data-lucide="linkedin" aria-hidden="true"></i>
+            </a>
+            <a class="social-btn" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on GitHub">
+              <i data-lucide="github" aria-hidden="true"></i>
+            </a>
+            <a class="social-btn" href="../category.html" aria-label="Browse Feed">
+              <i data-lucide="rss" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../category.html">All Articles</a></li>
+            <li><a href="../about.html">About Us</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="#newsletter">Newsletter</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Categories</h3>
+          <ul class="footer-links">
+            <li><a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a></li>
+            <li><a href="../category.html?cat=software">Software &amp; Applications</a></li>
+            <li><a href="../category.html?cat=gadgets">Gadgets &amp; Technology</a></li>
+            <li><a href="../category.html?cat=cybersecurity">Cybersecurity</a></li>
+            <li><a href="../category.html?cat=web-development">Web Development</a></li>
+            <li><a href="../category.html?cat=future-technology">Future Technology</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Publication</h3>
+          <ul class="footer-links">
+            <li><a href="../about.html#editorial-standards">Editorial Standards</a></li>
+            <li><a href="../about.html#team">Editorial Team</a></li>
+            <li><a href="../about.html#privacy-policy">Privacy Policy</a></li>
+            <li><a href="../about.html#terms-conditions">Terms &amp; Conditions</a></li>
+            <li><a href="../contact.html">Press &amp; Tips</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Think Tech Daily. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="../about.html#privacy-policy">Privacy Policy</a>
+          <a href="../about.html#terms-conditions">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" aria-hidden="true">
+    <div class="search-modal__dialog">
+      <div class="search-modal__bar">
+        <i data-lucide="search" aria-hidden="true"></i>
+        <h2 class="sr-only" id="search-modal-title">Search Think Tech Daily</h2>
+        <input class="search-modal__input" id="search-modal-input" type="search" placeholder="Search articles, topics, or tags..." autocomplete="off">
+        <button class="search-modal__close" type="button" data-search-close>ESC</button>
+      </div>
+      <div class="search-modal__body">
+        <div class="search-modal__status" id="search-results-status"></div>
+        <div class="search-results-list" id="search-results-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+    <i data-lucide="arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="../js/articles.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

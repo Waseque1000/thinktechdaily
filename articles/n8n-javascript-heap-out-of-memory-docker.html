@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>n8n JavaScript Heap Out of Memory Docker: Diagnose &amp; Fix | Think Tech Daily</title>
+  <meta name="description" content="Diagnose n8n JavaScript heap out of memory in Docker, set NODE_OPTIONS safely, verify the limit, and separate heap errors clearly from Docker OOMKilled.">
+  <meta name="keywords" content="n8n javascript heap out of memory docker">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://thinktechdaily.com/articles/n8n-javascript-heap-out-of-memory-docker.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Think Tech Daily">
+  <meta property="og:title" content="n8n JavaScript Heap Out of Memory Docker: Diagnose &amp; Fix">
+  <meta property="og:description" content="Diagnose n8n JavaScript heap out of memory in Docker, set NODE_OPTIONS safely, verify the limit, and separate heap errors clearly from Docker OOMKilled.">
+  <meta property="og:url" content="https://thinktechdaily.com/articles/n8n-javascript-heap-out-of-memory-docker.html">
+  <meta property="og:image" content="https://thinktechdaily.com/assets/images/n8n-runtime-memory-cover.jpg">
+  <meta property="article:published_time" content="2026-12-02">
+  <meta property="article:section" content="Software &amp; Applications">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="n8n JavaScript Heap Out of Memory Docker: Diagnose &amp; Fix">
+  <meta name="twitter:description" content="Diagnose n8n JavaScript heap out of memory in Docker, set NODE_OPTIONS safely, verify the limit, and separate heap errors clearly from Docker OOMKilled.">
+  <meta name="twitter:image" content="https://thinktechdaily.com/assets/images/n8n-runtime-memory-cover.jpg">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "n8n JavaScript Heap Out of Memory Docker: Diagnose & Fix",
+  "description": "Diagnose n8n JavaScript heap out of memory in Docker, set NODE_OPTIONS safely, verify the limit, and separate heap errors clearly from Docker OOMKilled.",
+  "keywords": "n8n javascript heap out of memory docker",
+  "image": [
+    "https://thinktechdaily.com/assets/images/n8n-runtime-memory-cover.jpg"
+  ],
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-02",
+  "wordCount": 1832,
+  "articleSection": "Software & Applications",
+  "author": {
+    "@type": "Organization",
+    "name": "Think Tech Editorial"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Think Tech Daily",
+    "url": "https://thinktechdaily.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://thinktechdaily.com/articles/n8n-javascript-heap-out-of-memory-docker.html"
+  }
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://thinktechdaily.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Software & Applications",
+      "item": "https://thinktechdaily.com/category.html?cat=software"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "n8n JavaScript Heap Out of Memory Docker: Diagnose & Fix",
+      "item": "https://thinktechdaily.com/articles/n8n-javascript-heap-out-of-memory-docker.html"
+    }
+  ]
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do I need to recreate the n8n container after changing `NODE_OPTIONS`?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Normally, yes. Update the deployment configuration, recreate the container, and verify the result with docker exec n8n printenv NODE_OPTIONS. Changing a variable in your current shell does not modify an existing container."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between JavaScript heap out of memory and `OOMKilled`?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A JavaScript heap error means Node.js could not allocate more managed V8 heap space. OOMKilled means Docker reports that the container was killed because of an out-of-memory condition. The first often leaves a fatal JavaScript message. The second can appear as an abrupt stop, so check logs, Docker state, container statistics, and host memory together."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I raise the heap or lower n8n concurrency?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Lower concurrency when executions overlap or the container and host are near their limits. Raise the heap only when the evidence points to V8 reaching its limit and safe headroom exists. Queue mode, workers, task runners, and concurrency multiply simultaneous memory use, so a larger heap can worsen an unstable deployment."
+      }
+    }
+  ]
+}
+</script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/article.css">
+
+  <!-- Lucide Icons -->
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-static-article="true">
+  <a class="skip-link" href="#article-page-root">Skip to article</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../index.html" aria-label="Think Tech Daily Home">
+        <span class="brand-wordmark">
+          Think<span class="brand-wordmark__accent">Tech</span>
+          <span class="brand-wordmark__tag">Daily</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="nav-link is-active" href="../category.html?cat=software">Software</a>
+        <a class="nav-link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="nav-link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="nav-link" href="../category.html?cat=tech-news">Tech News</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-search-open aria-label="Search articles">
+          <i data-lucide="search" aria-hidden="true"></i>
+          <span class="search-trigger__label">Search</span>
+          <span class="search-trigger__kbd" aria-hidden="true">/</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+      <div class="mobile-nav__list">
+        <a class="mobile-nav__link" href="../index.html">Home</a>
+        <a class="mobile-nav__link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="mobile-nav__link" href="../category.html?cat=software">Software</a>
+        <a class="mobile-nav__link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="mobile-nav__link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="mobile-nav__link" href="../category.html?cat=tech-news">Tech News</a>
+      </div>
+      <div class="mobile-nav__footer">
+        <a class="btn btn--secondary" style="flex: 1;" href="../about.html">About Us</a>
+        <a class="btn btn--primary" style="flex: 1;" href="../contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" id="reading-progress-bar"></div>
+  </div>
+
+  <main id="article-page-root">
+    <article id="article-reading-area">
+      <header class="article-header">
+        <div class="container">
+          <div class="article-header__inner">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              <a href="../index.html">Home</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <a href="../category.html?cat=software">Software &amp; Applications</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <span aria-current="page">n8n JavaScript Heap Out of Memory Docker: Diagnose &amp; Fix</span>
+            </nav>
+
+            <a class="badge" href="../category.html?cat=software">Software &amp; Applications</a>
+            <h1 class="article-header__headline">n8n JavaScript Heap Out of Memory Docker: Diagnose &amp; Fix</h1>
+            <p class="article-header__subtitle">Diagnose n8n JavaScript heap out of memory in Docker, set NODE_OPTIONS safely, verify the limit, and separate heap errors clearly from Docker OOMKilled.</p>
+
+            <div class="article-byline">
+              <div class="article-byline__author">
+                <div class="article-byline__avatar" aria-hidden="true">TT</div>
+                <div>
+                  <div class="article-byline__name">Think Tech Editorial</div>
+                  <div class="article-byline__role">Automation &amp; Infrastructure Desk</div>
+                </div>
+              </div>
+
+              <div class="article-byline__meta">
+                <time datetime="2026-12-02">Dec 2, 2026</time>
+                <span aria-hidden="true">•</span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>8 min read</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <figure class="article-hero-figure" id="article-hero-figure">
+        <div class="article-hero-figure__frame">
+          <img src="../assets/images/n8n-runtime-memory-cover.jpg" alt="Minimalist glass and brushed aluminum blocks illustrating Node.js heap memory in Docker" width="1200" height="675" fetchpriority="high">
+          <figcaption>Minimalist glass and brushed aluminum blocks illustrating Node.js heap memory in Docker</figcaption>
+        </div>
+      </figure>
+
+      <div class="container">
+        <div class="article-layout">
+          <aside class="article-sidebar" aria-label="Article outline and sharing">
+            <div class="article-toc-card">
+              <h2 class="article-toc__title">Table of Contents</h2>
+              <ul class="toc-list" id="article-toc-list">
+                <li class="toc-item toc-item--h2"><a href="#identify-which-memory-limit-failed" data-toc-link="identify-which-memory-limit-failed">Identify which memory limit failed</a></li>
+<li class="toc-item toc-item--h2"><a href="#before-changing-the-heap-setting" data-toc-link="before-changing-the-heap-setting">Before changing the heap setting</a></li>
+<li class="toc-item toc-item--h2"><a href="#raise-node-js-heap-in-docker" data-toc-link="raise-node-js-heap-in-docker">Raise Node.js heap in Docker</a></li>
+<li class="toc-item toc-item--h2"><a href="#reduce-workflow-memory-before-raising-the-limit-again" data-toc-link="reduce-workflow-memory-before-raising-the-limit-again">Reduce workflow memory before raising the limit again</a></li>
+<li class="toc-item toc-item--h2"><a href="#account-for-queue-mode-workers-task-runners-and-concurrency" data-toc-link="account-for-queue-mode-workers-task-runners-and-concurrency">Account for queue mode, workers, task runners, and concurrency</a></li>
+<li class="toc-item toc-item--h2"><a href="#validate-the-fix-safely" data-toc-link="validate-the-fix-safely">Validate the fix safely</a></li>
+<li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
+<li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
+<li class="toc-item toc-item--h3"><a href="#do-i-need-to-recreate-the-n8n-container-after-changing-node-options" data-toc-link="do-i-need-to-recreate-the-n8n-container-after-changing-node-options">Do I need to recreate the n8n container after changing `NODE_OPTIONS`?</a></li>
+<li class="toc-item toc-item--h3"><a href="#what-is-the-difference-between-javascript-heap-out-of-memory-and-oomkilled" data-toc-link="what-is-the-difference-between-javascript-heap-out-of-memory-and-oomkilled">What is the difference between JavaScript heap out of memory and `OOMKilled`?</a></li>
+<li class="toc-item toc-item--h3"><a href="#should-i-raise-the-heap-or-lower-n8n-concurrency" data-toc-link="should-i-raise-the-heap-or-lower-n8n-concurrency">Should I raise the heap or lower n8n concurrency?</a></li>
+<li class="toc-item toc-item--h2"><a href="#sources" data-toc-link="sources">Sources</a></li>
+              </ul>
+
+              <div class="article-share-box">
+                <span class="article-share-box__label">Share this guide</span>
+                <div class="share-buttons">
+                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=n8n JavaScript Heap Out of Memory Docker: Diagnose &amp; Fix&amp;url=https://thinktechdaily.com/articles/n8n-javascript-heap-out-of-memory-docker.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                    <i data-lucide="twitter" aria-hidden="true"></i> X
+                  </a>
+                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https://thinktechdaily.com/articles/n8n-javascript-heap-out-of-memory-docker.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                    <i data-lucide="linkedin" aria-hidden="true"></i> LinkedIn
+                  </a>
+                  <button class="share-btn" id="share-copy-link" type="button">
+                    <i data-lucide="link" aria-hidden="true"></i> Copy Link
+                  </button>
+                </div>
+                <span class="share-copy-status" id="share-copy-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </aside>
+
+          <div>
+            <div class="article-prose" id="article-prose">
+              <p class="article-lead">In an n8n Docker container, “JavaScript heap out of memory” means Node.js hit its V8 heap limit while running a workflow. Confirm that first. Then set <code>NODE_OPTIONS=--max-old-space-size=...</code> in the Docker deployment configuration, recreate the container, and retest while watching container and host memory. If the workflow or its concurrency is too large, reduce that load instead of treating a larger heap as the complete fix.</p>
+<h2 id="identify-which-memory-limit-failed">Identify which memory limit failed</h2>
+<p>First, identify whether Node.js, Docker, or the host ran out of memory. A fatal JavaScript heap message suggests V8 heap exhaustion. OOMKilled suggests Docker or the kernel killed the container. A lost connection or HTTP 503 alone does not identify the cause.</p>
+<p>Save the logs and execution details before changing settings. Check recent container output and Docker’s recorded state.</p>
+<ol><li>Read the recent n8n logs.</li></ol>
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">Linux shell</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">docker logs --tail 100 n8n</code></pre></div>
+<p>A message containing JavaScript heap out of memory or Reached heap limit supports a V8 heap diagnosis. The exact wording can vary by Node.js version and failure path.</p>
+<ol start="2"><li>Check whether Docker recorded an out-of-memory kill.</li></ol>
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">Linux shell</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">docker inspect n8n --format=&#x27;{{.State.OOMKilled}} {{.State.ExitCode}}&#x27;</code></pre></div>
+<p>true for OOMKilled means Docker reports that the container was killed because of an out-of-memory condition. An exit code alone does not prove the cause.</p>
+<ol start="3"><li>Watch memory while reproducing the problem.</li></ol>
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">Linux shell</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">docker stats n8n</code></pre></div>
+<p>A climb toward the container limit supports a container-budget or workload-capacity problem. A fatal V8 message while Docker still shows room can mean Node.js hit its heap limit first. Both conditions can occur in one deployment.</p>
+<ol start="4"><li>Check the host as well. Look for low available RAM, swapping, and kernel OOM messages. The host can be under pressure even when n8n is below its container limit. If the host begins swapping heavily, unrelated services are killed, or the container repeatedly restarts, stop the workload. Save the evidence before changing more settings.</li></ol>
+<div class="table-wrap"><table><thead><tr><th>Signal</th><th>More likely explanation</th><th>Next check</th></tr></thead><tbody><tr><td>Fatal JavaScript heap message</td><td>Node.js V8 heap limit</td><td>Verify NODE_OPTIONS and inspect the workflow peak</td></tr><tr><td>OOMKilled is true</td><td>Container or host memory kill</td><td>Check the Docker limit, docker stats, and host pressure</td></tr><tr><td>Memory reaches the container limit</td><td>Container budget is too small for the peak</td><td>Reduce workload or concurrency before raising limits</td></tr><tr><td>Host swaps or other services fail</td><td>Insufficient host RAM or competing services</td><td>Stop the test and review the total host budget</td></tr></tbody></table></div>
+<h2 id="before-changing-the-heap-setting">Before changing the heap setting</h2>
+<p>Use the deployment configuration that creates the n8n container. Changing an environment variable in your current shell or in a running process does not change an existing container. First, check the current setting, memory limit, and rollback path.</p>
+<ol><li>Inspect the environment received by the existing container.</li></ol>
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">Linux shell</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">docker inspect n8n --format=&#x27;{{range .Config.Env}}{{println .}}{{end}}&#x27; | grep &#x27;^NODE_OPTIONS=&#x27;</code></pre></div>
+<p>If nothing prints, the running container did not receive NODE_OPTIONS. If an older value prints, the deployment file has not been applied.</p>
+<ol start="2"><li>Record the current container statistics and configured memory limit.</li></ol>
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">Linux shell</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">docker inspect n8n --format=&#x27;{{.HostConfig.Memory}}&#x27;
+docker stats --no-stream n8n</code></pre></div>
+<p>A zero value for the configured memory field can mean Docker has no explicit container memory limit. It does not mean the host has unlimited usable RAM.</p>
+<ol start="3"><li>Preserve a rollback path. Keep the previous Compose file or deployment definition. Do not remove containers or volumes as a first response. They may contain configuration or execution data. Adjust execution-data retention only with reference to your recovery requirements and the current n8n documentation. Do not delete execution data blindly.</li></ol>
+<h2 id="raise-node-js-heap-in-docker">Raise Node.js heap in Docker</h2>
+<p>Raise the heap only when the checks point to V8 exhaustion and the container and host have headroom. --max-old-space-size uses megabytes. A value of 2048 asks Node.js to allow about 2 GB for its V8 old-generation heap. It does not reserve that amount. It also excludes memory used by n8n, Node.js, libraries, buffers, the operating system, and other processes.</p>
+<p>Do not copy 2048 blindly. The heap value must fit within the container’s available memory. Leave room for non-heap memory and services such as PostgreSQL, Redis, workers, and the reverse proxy. If the host is already short of RAM, a larger heap can cause an OOM kill, heavy swapping, or a wider outage.</p>
+<ol><li>For Docker Compose, place the setting under the n8n service’s environment section.</li></ol>
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">compose.yaml</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-yaml">services:
+  n8n:
+    image: n8nio/n8n:latest
+    environment:
+      - NODE_OPTIONS=--max-old-space-size=2048</code></pre></div>
+<p>The image tag and Compose resource-limit syntax must match your deployment. Check the current Docker Compose and n8n documentation if another configuration layer supplies environment variables or memory limits.</p>
+<ol start="2"><li>For a standalone container, pass the same variable when creating the container.</li></ol>
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">Linux shell</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">docker run --name n8n -e NODE_OPTIONS=--max-old-space-size=2048 n8nio/n8n:latest</code></pre></div>
+<ol start="3"><li>Recreate the container after changing the environment configuration.</li></ol>
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">Linux shell</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">docker compose up -d --force-recreate n8n</code></pre></div>
+<p>Use the project directory and service name from your deployment. Recreating reliably applies changed container environment settings. Changing the variable only in your shell does not alter an existing container. Do not remove volumes during this step.</p>
+<ol start="4"><li>Verify the setting in the running container.</li></ol>
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">Linux shell</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">docker exec n8n printenv NODE_OPTIONS
+docker exec n8n node -p &quot;process.execArgv&quot;
+docker exec n8n node -e &quot;console.log(process.env.NODE_OPTIONS); console.log(process.memoryUsage())&quot;</code></pre></div>
+<p>The first command should print the configured value. process.execArgv can omit options supplied through NODE_OPTIONS in some Node.js versions. The environment value is therefore the clearest check that the container received the setting. The memory command shows current process information, not the workload peak.</p>
+<ol start="5"><li>If the expected value is missing, do not treat the change as applied. Inspect the rendered Compose configuration or platform deployment settings. Correct the source configuration, recreate the container again, and repeat the checks.</li></ol>
+<h2 id="reduce-workflow-memory-before-raising-the-limit-again">Reduce workflow memory before raising the limit again</h2>
+<p>A larger heap does not make a large in-memory workload cheap. Review the failed execution and find the node where item counts, JSON size, or binary content first expands.</p>
+<p>Common memory-heavy patterns include:</p>
+<ul><li>Fetching a whole dataset instead of using pagination, filters, or a smaller response.</li><li>A Code node copying items, repeatedly joining arrays, or building a second large array while the first remains live.</li><li>Keeping every result in memory instead of processing smaller batches and releasing references.</li><li>Converting files to base64 or carrying binary data through nodes that do not need it.</li><li>Retaining large inputs and outputs in execution history longer than operational needs require.</li><li>Starting another scheduled execution before the previous one finishes.</li></ul>
+<p>Reduce the peak before increasing the limit again. Paginate upstream calls, filter fields, split batches, avoid unnecessary Code-node copies, and stream or externalize large files where the integration supports it. Processing one customer, file, or page at a time is generally easier to budget than one large in-memory collection.</p>
+<p>Lower concurrency while testing. One execution may fit, yet several overlapping executions may fail. If the same workflow shape repeatedly creates the spike, profile or rewrite the Code node, reduce the payload, or redesign the workflow. Do not use a larger heap only to delay the failure.</p>
+<h2 id="account-for-queue-mode-workers-task-runners-and-concurrency">Account for queue mode, workers, task runners, and concurrency</h2>
+<p>Queue mode does not remove memory costs. It changes where some work runs. The main n8n process, each worker, task runners, Redis, PostgreSQL, and Docker overhead all need memory. More workers or higher worker concurrency can multiply simultaneous workflow peaks.</p>
+<p>Task runners can also change where Code-node work occurs. Check the current n8n documentation for your n8n version and deployment mode before assuming memory belongs only to the main container.</p>
+<p>Build the budget around intended peak use, not idle usage. Include the main process, every worker, task-runner processes, queue and database services, other containers, and the operating system. If the container or host becomes unstable when workers or concurrency increase, lower those settings first. Add host memory only after measuring the total deployment requirement and confirming that the workload itself is not unnecessarily large.</p>
+<h2 id="validate-the-fix-safely">Validate the fix safely</h2>
+<p>Validate the change as a controlled test. Use a representative path and payload shape, but reduce item count or concurrency first if the test could affect production data. Keep the old deployment definition so you can revert.</p>
+<ol><li>Run the smallest representative workload. Use the node path that triggered the error and an approximate payload shape. Avoid a destructive production run unless you have a recovery path.</li><li>Follow the n8n logs during the run.</li></ol>
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">Linux shell</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">docker logs -f n8n</code></pre></div>
+<p>A useful result is a completed execution without a new fatal heap message or repeated restart. A clean log does not prove that the host has enough capacity.</p>
+<ol start="3"><li>Watch the container during the peak.</li></ol>
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">Linux shell</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">docker stats n8n</code></pre></div>
+<p>Record the memory trend instead of relying on an idle snapshot. Check host RAM and swap, plus PostgreSQL, Redis, workers, and other containers. Stop the test if the container reaches its limit, the host starts swapping heavily, or unrelated services become unstable.</p>
+<ol start="4"><li>Inspect execution data. Identify where item counts, JSON size, or binary content expands. Confirm that execution-history retention still matches operational and recovery needs. A successful run is not a complete fix if it leaves an unsafe amount of data behind.</li><li>Test the intended overlap. Run the workflow at its real schedule and concurrency. Include queue mode, worker count, task-runner settings, and per-worker concurrency. These settings belong in the same memory calculation.</li><li>Verify the deployment configuration after a normal redeploy. Confirm that NODE_OPTIONS, concurrency settings, worker settings, and workflow changes still exist after the deployment process creates the container again.</li></ol>
+<p>If the heap message disappears but Docker reports OOMKilled, the host swaps, or unrelated services become unstable, the heap change did not solve the problem. Revert it, save the logs and statistics, and address the workflow peak, container budget, or host capacity instead.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>Start with the evidence. Distinguish a V8 heap failure from a container or host memory kill. Then apply <code>NODE_OPTIONS</code> through the Docker deployment configuration, recreate and verify the container, and retest the real workload. If the workload remains too large or too concurrent, reduce it before raising the limit again.</p>
+<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+<h3 id="do-i-need-to-recreate-the-n8n-container-after-changing-node-options">Do I need to recreate the n8n container after changing <code>NODE_OPTIONS</code>?</h3>
+<p>Normally, yes. Update the deployment configuration, recreate the container, and verify the result with <code>docker exec n8n printenv NODE_OPTIONS</code>. Changing a variable in your current shell does not modify an existing container.</p>
+<h3 id="what-is-the-difference-between-javascript-heap-out-of-memory-and-oomkilled">What is the difference between JavaScript heap out of memory and <code>OOMKilled</code>?</h3>
+<p>A JavaScript heap error means Node.js could not allocate more managed V8 heap space. <code>OOMKilled</code> means Docker reports that the container was killed because of an out-of-memory condition. The first often leaves a fatal JavaScript message. The second can appear as an abrupt stop, so check logs, Docker state, container statistics, and host memory together.</p>
+<h3 id="should-i-raise-the-heap-or-lower-n8n-concurrency">Should I raise the heap or lower n8n concurrency?</h3>
+<p>Lower concurrency when executions overlap or the container and host are near their limits. Raise the heap only when the evidence points to V8 reaching its limit and safe headroom exists. Queue mode, workers, task runners, and concurrency multiply simultaneous memory use, so a larger heap can worsen an unstable deployment.</p>
+<h2 id="sources">Sources</h2>
+<ul><li><a href="https://accuweb.cloud/resource/cs/n8n-workflow-out-of-memory" target="_blank" rel="noopener noreferrer">n8n Workflow Running Out of Memory? Find and Fix the Cause</a> (accuweb.cloud)</li></ul>
+              <div class="article-tags"></div>
+            </div>
+
+            <section class="author-box" aria-label="About the author">
+              <div class="author-box__avatar" aria-hidden="true">TT</div>
+              <div>
+                <div class="author-box__role">Automation &amp; Infrastructure Desk</div>
+                <h2 class="author-box__name">Think Tech Editorial</h2>
+                <p class="author-box__bio">Engineering guides focused on reliable self-hosted workflows, reverse proxies, and production diagnostics.</p>
+              </div>
+            </section>
+
+            <nav class="prev-next-grid" aria-label="Article navigation">
+              <a class="prev-next-card" href="coolify-503-no-available-server-fix.html">
+                <span class="prev-next-card__label"><i data-lucide="arrow-left" aria-hidden="true"></i> Previous Article</span>
+                <span class="prev-next-card__title">Coolify 503 No Available Server Fix: Find the Fault</span>
+              </a>
+              <a class="prev-next-card prev-next-card--next" href="n8n-webhook-404-not-registered-fix.html">
+                <span class="prev-next-card__label">Next Article <i data-lucide="arrow-right" aria-hidden="true"></i></span>
+                <span class="prev-next-card__title">n8n webhook 404 not registered fix: find the right URL</span>
+              </a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="section section--surface" id="related-articles-section" aria-labelledby="related-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Continue Reading</span>
+            <h2 class="section-title" id="related-heading">Related Articles</h2>
+          </div>
+          <a class="section-link" href="../category.html">
+            All stories <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="articles-grid">
+          <article class="article-card" data-category="software"><a class="article-card__media" href="n8n-webhook-413-payload-too-large.html" aria-label="Read n8n webhook 413 Payload Too Large: find limit, fix safely"><img src="../assets/images/n8n-webhooks-cover.jpg" alt="Minimalist developer workstation showing webhook API payload routing architecture" width="1200" height="675" loading="lazy"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>7 min read</span></div><h3 class="article-card__title"><a href="n8n-webhook-413-payload-too-large.html">n8n webhook 413 Payload Too Large: find limit, fix safely</a></h3><p class="article-card__excerpt">HTTP 413 Payload Too Large means a component rejected a request because its body exceeded a configured limit. With an n8n webhook, that component could be n8n, a reverse proxy, a managed platform, or another service. Use the response, route, and logs to find it. Then raise only the smallest relevant finite limit, or move large uploads elsewhere.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 5, 2026</span></div></div><a class="section-link" href="n8n-webhook-413-payload-too-large.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+<article class="article-card" data-category="software"><a class="article-card__media" href="n8n-webhook-duplicate.html" aria-label="Read n8n webhook triggering twice: prove cause, stop repeats"><img src="../assets/images/n8n-workflows-editor-cover.jpg" alt="Minimalist laptop setup inspecting duplicate webhook executions and idempotency keys" width="1200" height="675" loading="lazy"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="n8n-webhook-duplicate.html">n8n webhook triggering twice: prove cause, stop repeats</a></h3><p class="article-card__excerpt">An n8n webhook that seems to trigger twice can involve two HTTP requests, two n8n executions, or one execution that repeats a side effect. Compare requests, execution IDs, payloads, headers, timestamps, and logs before changing anything. Then fix the source and add an idempotency check before any irreversible action.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Nov 24, 2026</span></div></div><a class="section-link" href="n8n-webhook-duplicate.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+<article class="article-card" data-category="software"><a class="article-card__media" href="paperless-ngx-consumer-not-picking-up-files.html" aria-label="Read Paperless-ngx consumer not picking up files: trace and fix"><img src="../assets/images/paperless-ngx-consumer-cover.jpg" alt="Sheet-fed archival document scanner and paper folders beside workstation for Paperless-ngx" width="1200" height="675" loading="lazy"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>8 min read</span></div><h3 class="article-card__title"><a href="paperless-ngx-consumer-not-picking-up-files.html">Paperless-ngx consumer not picking up files: trace and fix</a></h3><p class="article-card__excerpt">If Paperless-ngx is not picking up files, trace one completed test file through each stage. Check the host folder, Docker mount, consumer discovery, OCR, and import. Verify the active path, container visibility, user, and permissions. Then make one small, reversible fix and test again with a new file.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Nov 20, 2026</span></div></div><a class="section-link" href="paperless-ngx-consumer-not-picking-up-files.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="newsletter" aria-labelledby="article-newsletter-heading">
+      <div class="container">
+        <div class="newsletter-box">
+          <div>
+            <span class="newsletter-box__eyebrow">
+              <i data-lucide="mail" aria-hidden="true" style="width:14px;height:14px;"></i>
+              Daily Morning Briefing
+            </span>
+            <h2 class="newsletter-box__title" id="article-newsletter-heading">Stay Ahead of Technology.</h2>
+            <p class="newsletter-box__desc">Get the latest technology insights, AI updates, and expert guides delivered straight to your inbox.</p>
+          </div>
+
+          <form class="newsletter-form" data-newsletter-form novalidate>
+            <label class="sr-only" for="article-newsletter-email">Email address</label>
+            <div class="newsletter-form__row">
+              <input class="newsletter-form__input" id="article-newsletter-email" type="email" name="email" placeholder="Enter your email address" autocomplete="email" required>
+              <button class="btn btn--accent" type="submit">
+                Subscribe <i data-lucide="send" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="newsletter-form__hint">Curated every weekday morning. Zero spam, unsubscribe in one click.</p>
+            <div class="newsletter-form__feedback" data-newsletter-feedback role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-logo" href="../index.html">
+            <span class="brand-wordmark">
+              Think<span class="brand-wordmark__accent">Tech</span>
+              <span class="brand-wordmark__tag">Daily</span>
+            </span>
+          </a>
+          <p class="footer-brand__desc">
+            Independent technology journalism crafted for engineers, product builders, and curious minds navigating the future of software and silicon.
+          </p>
+          <div class="footer-socials" aria-label="Social Media">
+            <a class="social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on X">
+              <i data-lucide="twitter" aria-hidden="true"></i>
+            </a>
+            <a class="social-btn" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on LinkedIn">
+              <i data-lucide="linkedin" aria-hidden="true"></i>
+            </a>
+            <a class="social-btn" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on GitHub">
+              <i data-lucide="github" aria-hidden="true"></i>
+            </a>
+            <a class="social-btn" href="../category.html" aria-label="Browse Feed">
+              <i data-lucide="rss" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../category.html">All Articles</a></li>
+            <li><a href="../about.html">About Us</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="#newsletter">Newsletter</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Categories</h3>
+          <ul class="footer-links">
+            <li><a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a></li>
+            <li><a href="../category.html?cat=software">Software &amp; Applications</a></li>
+            <li><a href="../category.html?cat=gadgets">Gadgets &amp; Technology</a></li>
+            <li><a href="../category.html?cat=cybersecurity">Cybersecurity</a></li>
+            <li><a href="../category.html?cat=web-development">Web Development</a></li>
+            <li><a href="../category.html?cat=future-technology">Future Technology</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Publication</h3>
+          <ul class="footer-links">
+            <li><a href="../about.html#editorial-standards">Editorial Standards</a></li>
+            <li><a href="../about.html#team">Editorial Team</a></li>
+            <li><a href="../about.html#privacy-policy">Privacy Policy</a></li>
+            <li><a href="../about.html#terms-conditions">Terms &amp; Conditions</a></li>
+            <li><a href="../contact.html">Press &amp; Tips</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Think Tech Daily. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="../about.html#privacy-policy">Privacy Policy</a>
+          <a href="../about.html#terms-conditions">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" aria-hidden="true">
+    <div class="search-modal__dialog">
+      <div class="search-modal__bar">
+        <i data-lucide="search" aria-hidden="true"></i>
+        <h2 class="sr-only" id="search-modal-title">Search Think Tech Daily</h2>
+        <input class="search-modal__input" id="search-modal-input" type="search" placeholder="Search articles, topics, or tags..." autocomplete="off">
+        <button class="search-modal__close" type="button" data-search-close>ESC</button>
+      </div>
+      <div class="search-modal__body">
+        <div class="search-modal__status" id="search-results-status"></div>
+        <div class="search-results-list" id="search-results-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+    <i data-lucide="arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="../js/articles.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

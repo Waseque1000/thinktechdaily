@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>n8n webhook 413 Payload Too Large: find limit, fix safely | Think Tech Daily</title>
+  <meta name="description" content="Diagnose which layer returned an n8n webhook 413 Payload Too Large, then apply the smallest safe limit fix or move large uploads elsewhere securely.">
+  <meta name="keywords" content="n8n webhook 413 payload too large, Webhooks">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://thinktechdaily.com/articles/n8n-webhook-413-payload-too-large.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Think Tech Daily">
+  <meta property="og:title" content="n8n webhook 413 Payload Too Large: find limit, fix safely">
+  <meta property="og:description" content="Diagnose which layer returned an n8n webhook 413 Payload Too Large, then apply the smallest safe limit fix or move large uploads elsewhere securely.">
+  <meta property="og:url" content="https://thinktechdaily.com/articles/n8n-webhook-413-payload-too-large.html">
+  <meta property="og:image" content="https://thinktechdaily.com/assets/images/n8n-webhooks-cover.jpg">
+  <meta property="article:published_time" content="2026-12-05">
+  <meta property="article:section" content="Software &amp; Applications">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="n8n webhook 413 Payload Too Large: find limit, fix safely">
+  <meta name="twitter:description" content="Diagnose which layer returned an n8n webhook 413 Payload Too Large, then apply the smallest safe limit fix or move large uploads elsewhere securely.">
+  <meta name="twitter:image" content="https://thinktechdaily.com/assets/images/n8n-webhooks-cover.jpg">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "n8n webhook 413 Payload Too Large: find limit, fix safely",
+  "description": "Diagnose which layer returned an n8n webhook 413 Payload Too Large, then apply the smallest safe limit fix or move large uploads elsewhere securely.",
+  "keywords": "n8n webhook 413 payload too large, Webhooks",
+  "image": [
+    "https://thinktechdaily.com/assets/images/n8n-webhooks-cover.jpg"
+  ],
+  "datePublished": "2026-12-05",
+  "dateModified": "2026-12-05",
+  "wordCount": 1583,
+  "articleSection": "Software & Applications",
+  "author": {
+    "@type": "Organization",
+    "name": "Think Tech Editorial"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Think Tech Daily",
+    "url": "https://thinktechdaily.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://thinktechdaily.com/articles/n8n-webhook-413-payload-too-large.html"
+  }
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://thinktechdaily.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Software & Applications",
+      "item": "https://thinktechdaily.com/category.html?cat=software"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "n8n webhook 413 Payload Too Large: find limit, fix safely",
+      "item": "https://thinktechdaily.com/articles/n8n-webhook-413-payload-too-large.html"
+    }
+  ]
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does an HTTP 413 always come from n8n?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Nginx, Apache, Traefik, a CDN, load balancer, managed platform, n8n, or the remote API can return it. Response headers, branded error pages, proxy logs, and n8n logs help locate the refusal. If n8n has no log entry, the request probably stopped earlier."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does a small JSON webhook work while a file upload fails?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A small request proves only that routing and authentication work. Multipart boundaries, binary fields, base64 encoding, field names, and file content increase the effective request size. Test the actual upload format and check every proxy, platform, and n8n limit on that route."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I make the n8n webhook payload limit unlimited?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Use a finite limit that fits the workflow. Authenticate the endpoint, validate content, and apply timeouts and rate limits. For larger files, use object storage or a pre-signed upload URL."
+      }
+    }
+  ]
+}
+</script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/article.css">
+
+  <!-- Lucide Icons -->
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-static-article="true">
+  <a class="skip-link" href="#article-page-root">Skip to article</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../index.html" aria-label="Think Tech Daily Home">
+        <span class="brand-wordmark">
+          Think<span class="brand-wordmark__accent">Tech</span>
+          <span class="brand-wordmark__tag">Daily</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="nav-link is-active" href="../category.html?cat=software">Software</a>
+        <a class="nav-link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="nav-link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="nav-link" href="../category.html?cat=tech-news">Tech News</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-search-open aria-label="Search articles">
+          <i data-lucide="search" aria-hidden="true"></i>
+          <span class="search-trigger__label">Search</span>
+          <span class="search-trigger__kbd" aria-hidden="true">/</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+      <div class="mobile-nav__list">
+        <a class="mobile-nav__link" href="../index.html">Home</a>
+        <a class="mobile-nav__link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="mobile-nav__link" href="../category.html?cat=software">Software</a>
+        <a class="mobile-nav__link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="mobile-nav__link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="mobile-nav__link" href="../category.html?cat=tech-news">Tech News</a>
+      </div>
+      <div class="mobile-nav__footer">
+        <a class="btn btn--secondary" style="flex: 1;" href="../about.html">About Us</a>
+        <a class="btn btn--primary" style="flex: 1;" href="../contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" id="reading-progress-bar"></div>
+  </div>
+
+  <main id="article-page-root">
+    <article id="article-reading-area">
+      <header class="article-header">
+        <div class="container">
+          <div class="article-header__inner">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              <a href="../index.html">Home</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <a href="../category.html?cat=software">Software &amp; Applications</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <span aria-current="page">n8n webhook 413 Payload Too Large: find limit, fix safely</span>
+            </nav>
+
+            <a class="badge" href="../category.html?cat=software">Software &amp; Applications</a>
+            <h1 class="article-header__headline">n8n webhook 413 Payload Too Large: find limit, fix safely</h1>
+            <p class="article-header__subtitle">Diagnose which layer returned an n8n webhook 413 Payload Too Large, then apply the smallest safe limit fix or move large uploads elsewhere securely.</p>
+
+            <div class="article-byline">
+              <div class="article-byline__author">
+                <div class="article-byline__avatar" aria-hidden="true">TT</div>
+                <div>
+                  <div class="article-byline__name">Think Tech Editorial</div>
+                  <div class="article-byline__role">Automation &amp; Infrastructure Desk</div>
+                </div>
+              </div>
+
+              <div class="article-byline__meta">
+                <time datetime="2026-12-05">Dec 5, 2026</time>
+                <span aria-hidden="true">•</span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>7 min read</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <figure class="article-hero-figure" id="article-hero-figure">
+        <div class="article-hero-figure__frame">
+          <img src="../assets/images/n8n-webhooks-cover.jpg" alt="Minimalist developer workstation showing webhook API payload routing architecture" width="1200" height="675" fetchpriority="high">
+          <figcaption>Minimalist developer workstation showing webhook API payload routing architecture</figcaption>
+        </div>
+      </figure>
+
+      <div class="container">
+        <div class="article-layout">
+          <aside class="article-sidebar" aria-label="Article outline and sharing">
+            <div class="article-toc-card">
+              <h2 class="article-toc__title">Table of Contents</h2>
+              <ul class="toc-list" id="article-toc-list">
+                <li class="toc-item toc-item--h2"><a href="#what-you-observe" data-toc-link="what-you-observe">What you observe</a></li>
+<li class="toc-item toc-item--h2"><a href="#before-you-start-locate-the-rejecting-layer" data-toc-link="before-you-start-locate-the-rejecting-layer">Before you start: locate the rejecting layer</a></li>
+<li class="toc-item toc-item--h2"><a href="#fix-the-layer-that-rejected-the-request" data-toc-link="fix-the-layer-that-rejected-the-request">Fix the layer that rejected the request</a></li>
+<li class="toc-item toc-item--h2"><a href="#reduce-the-payload-or-move-the-file-transfer" data-toc-link="reduce-the-payload-or-move-the-file-transfer">Reduce the payload or move the file transfer</a></li>
+<li class="toc-item toc-item--h2"><a href="#verify-the-fix-without-accepting-unsafe-uploads" data-toc-link="verify-the-fix-without-accepting-unsafe-uploads">Verify the fix without accepting unsafe uploads</a></li>
+<li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
+<li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
+<li class="toc-item toc-item--h3"><a href="#does-an-http-413-always-come-from-n8n" data-toc-link="does-an-http-413-always-come-from-n8n">Does an HTTP 413 always come from n8n?</a></li>
+<li class="toc-item toc-item--h3"><a href="#why-does-a-small-json-webhook-work-while-a-file-upload-fails" data-toc-link="why-does-a-small-json-webhook-work-while-a-file-upload-fails">Why does a small JSON webhook work while a file upload fails?</a></li>
+<li class="toc-item toc-item--h3"><a href="#should-i-make-the-n8n-webhook-payload-limit-unlimited" data-toc-link="should-i-make-the-n8n-webhook-payload-limit-unlimited">Should I make the n8n webhook payload limit unlimited?</a></li>
+<li class="toc-item toc-item--h2"><a href="#sources" data-toc-link="sources">Sources</a></li>
+              </ul>
+
+              <div class="article-share-box">
+                <span class="article-share-box__label">Share this guide</span>
+                <div class="share-buttons">
+                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=n8n webhook 413 Payload Too Large: find limit, fix safely&amp;url=https://thinktechdaily.com/articles/n8n-webhook-413-payload-too-large.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                    <i data-lucide="twitter" aria-hidden="true"></i> X
+                  </a>
+                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https://thinktechdaily.com/articles/n8n-webhook-413-payload-too-large.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                    <i data-lucide="linkedin" aria-hidden="true"></i> LinkedIn
+                  </a>
+                  <button class="share-btn" id="share-copy-link" type="button">
+                    <i data-lucide="link" aria-hidden="true"></i> Copy Link
+                  </button>
+                </div>
+                <span class="share-copy-status" id="share-copy-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </aside>
+
+          <div>
+            <div class="article-prose" id="article-prose">
+              <p class="article-lead">HTTP 413 Payload Too Large means a component rejected a request because its body exceeded a configured limit. With an n8n webhook, that component could be n8n, a reverse proxy, a managed platform, or another service. Use the response, route, and logs to find it. Then raise only the smallest relevant finite limit, or move large uploads elsewhere.</p>
+<h2 id="what-you-observe">What you observe</h2>
+<p>A webhook that worked before may return 413 when the request gets larger. A small JSON request can succeed while a multipart form, binary upload, base64 value, or large JSON array fails. The status code alone doesn&#x27;t identify the rejecting layer.</p>
+<p>A request may pass through DNS, a CDN or WAF, a load balancer, a managed platform, a reverse proxy, and n8n. If an n8n HTTP Request node receives 413 from another service, that remote service rejected n8n&#x27;s outgoing request. Changing an inbound webhook setting won&#x27;t fix it.</p>
+<p>Self-hosted n8n can also reject large data internally. The caller may not always receive a clean 413. In a report using n8n 2.41.5 behind Nginx, Nginx returned an HTML 413 before n8n logged the request. An n8n webhook limit instead produced HTTP 500 for the caller and a related server-log error. Treat 413 as a symptom, not proof of the source.</p>
+<h2 id="before-you-start-locate-the-rejecting-layer">Before you start: locate the rejecting layer</h2>
+<p>First, identify which component rejected the request. Save the current configuration and capture the complete response. A proxy-branded HTML page, a Server header naming a proxy, or a platform-specific error page can help. Avoid repeated large-file retries during diagnosis. They can fill logs or trigger rate limits.</p>
+<ol><li>Map the route used by the sender. Identify the hostname and DNS target. Then check for a CDN, WAF, load balancer, ingress controller, managed platform, Nginx, Apache HTTP Server, Traefik, or another proxy.</li><li>Confirm which container, pod, or n8n instance should receive the webhook. A Docker or Kubernetes memory setting isn&#x27;t the same as an HTTP body-size limit.</li><li>Send a harmless small JSON request with the expected authentication. This confirms routing and credentials. It doesn&#x27;t prove that multipart or binary requests are allowed.</li><li>Compare access and application logs for the same request. If a proxy records 413 and n8n has no matching entry, a proxy or platform stopped the request first. If n8n logs a body-size error, inspect its current payload setting. If only an HTTP Request node reports 413, inspect the remote API&#x27;s response headers and documentation.</li></ol>
+<div class="table-wrap"><table><thead><tr><th>Evidence</th><th>Likely rejecting layer</th><th>Next check</th></tr></thead><tbody><tr><td>Proxy-branded HTML 413</td><td>Nginx, Apache, Traefik, CDN, or ingress</td><td>Proxy and platform logs</td></tr><tr><td>No n8n log entry</td><td>Component before n8n</td><td>Reverse proxy, load balancer, or host</td></tr><tr><td>n8n error in the server log</td><td>n8n runtime</td><td>Current n8n payload setting</td></tr><tr><td>413 inside an HTTP Request node</td><td>Remote API</td><td>That API&#x27;s request limit</td></tr><tr><td>Small JSON works, file upload fails</td><td>Format or body-size limit</td><td>Multipart, binary, and encoding size</td></tr></tbody></table></div>
+<p>Managed services may impose limits you can&#x27;t change. Check the current official documentation for the exact n8n Cloud plan, CDN, load balancer, Kubernetes ingress, Cloud Run, Azure, or other platform in the route. Record the old configuration. Confirm that you can reload or restart the affected service before editing it.</p>
+<h2 id="fix-the-layer-that-rejected-the-request">Fix the layer that rejected the request</h2>
+<p>Change one setting at a time, beginning with the smallest relevant component. After each change, reload or restart only the required service. Then repeat the controlled check described in the next section.</p>
+<p>For self-hosted n8n, inspect the environment variables supported by your exact n8n version. Recent material identifies N8N_PAYLOAD_SIZE_MAX and reports a 16 MiB default in n8n 2.41.5. Another source describes N8N_MAX_PAYLOAD_SIZE and a different default. Because the names and defaults conflict, don&#x27;t copy either value blindly. Confirm the supported variable, unit, scope, and restart requirement in the current official n8n documentation for the deployed version.</p>
+<p>If Nginx is in front of n8n, inspect the active server and location block that proxies the webhook. The usual directive is client_max_body_size. In the reported Nginx setup, its default was 1 MB. Set a deliberate finite value in the correct virtual host, validate the configuration, and reload Nginx. If the reload fails or you changed another virtual host, the request will behave as before.</p>
+<p>For Apache HTTP Server, check LimitRequestBody in the active virtual host or directory configuration. For Traefik, inspect the middleware and entry point attached to the webhook router. The syntax depends on whether Traefik uses Docker labels, a file provider, Kubernetes IngressRoute, or another provider. Verify it against the current official documentation for that deployment.</p>
+<p>For another reverse proxy or ingress controller, check the body-size control on the active route. On a managed platform, check its maximum request body, timeout, proxy, and function or container limits. n8n Cloud doesn&#x27;t provide the same server-level access as a self-hosted instance. Check the current n8n Cloud documentation or support channel for the applicable limit.</p>
+<p>If the smallest relevant limit changes nothing, stop increasing limits. Return to the topology and logs. A different proxy, a platform ceiling, or a larger-than-measured request may be responsible.</p>
+<h2 id="reduce-the-payload-or-move-the-file-transfer">Reduce the payload or move the file transfer</h2>
+<p>A file&#x27;s disk size isn&#x27;t necessarily its HTTP request size. JSON adds syntax and field names. Multipart forms add boundaries and part headers. Base64 turns binary data into text before JSON adds its structure. The receiving limit therefore applies to the complete encoded request, not only the original file.</p>
+<p>Reduce the request before raising limits:</p>
+<ul><li>Send only the fields the workflow needs.</li><li>Batch large record sets instead of posting one unbounded array.</li><li>Use compression only when the receiver supports the chosen encoding.</li><li>Avoid base64 when the receiving API accepts binary or multipart data directly.</li><li>Remove duplicated metadata and unused file content.</li></ul>
+<p>For a large file, upload it to object storage and send n8n a reference, such as a URL, object key, checksum, and metadata. A pre-signed upload URL lets the client upload without exposing permanent storage credentials. A separate upload service can handle authentication, virus scanning, file validation, and resumable or multipart uploads.</p>
+<p>If the receiving API rejects the request, use its documented chunked or multipart upload. You can also send bounded batches that fit its published constraints. Raising n8n&#x27;s limit doesn&#x27;t change the recipient&#x27;s limit.</p>
+<h2 id="verify-the-fix-without-accepting-unsafe-uploads">Verify the fix without accepting unsafe uploads</h2>
+<p>Verify the change with controlled requests. Keep the new limit finite, test the real upload format, and check both logs and resource use. A successful small JSON request proves only that routing and authentication still work; it doesn&#x27;t prove that larger or different requests are safe.</p>
+<p>Don&#x27;t set the body limit to unlimited just to make the error disappear. Larger requests can increase memory use, execution data, proxy buffering, timeout risk, storage growth, and denial-of-service exposure.</p>
+<ol><li>Send the original small JSON request. Confirm that routing and authentication still work.</li><li>Send a controlled test body just below the intended finite limit. Use test data rather than sensitive files. Set the correct Content-Type.</li><li>Increase the body in small steps until you confirm the intended boundary. Stop if latency, memory use, timeouts, or error rates rise unexpectedly.</li><li>Test the real format separately. JSON, multipart form data, and binary requests can use different parsing paths and produce different effective sizes.</li><li>Check the response status, headers, body, proxy logs, n8n logs, execution data, and elapsed time. If the proxy still returns 413, inspect the active route and reload result. If n8n now receives the request but fails internally, stop raising the proxy limit. Troubleshoot n8n or workflow memory instead.</li><li>Repeat the test after the next service restart or deployment. This confirms that the setting isn&#x27;t only a temporary runtime change.</li></ol>
+<p>Before accepting larger uploads, keep these controls in place:</p>
+<ul><li>Set a finite maximum body size.</li><li>Require webhook authentication or a signed request.</li><li>Allow expected content types and validate file signatures, not only extensions.</li><li>Apply request timeouts, rate limits, and concurrency controls.</li><li>Enforce storage quotas and clean up abandoned uploads.</li><li>Scan or isolate untrusted files before downstream processing.</li><li>Prevent filenames, paths, and metadata from controlling storage locations.</li><li>Keep a rollback copy of the configuration and define when to revert.</li></ul>
+<p>If the upload is optional for the automation, the safer reversible choice is often to restore the smaller limit and move the files to object storage.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>Start with the response, route, and logs to identify the rejecting layer. Make one finite, version-appropriate change there. Verify it with controlled requests. If large files become the webhook&#x27;s main purpose, use object storage or a dedicated upload service instead.</p>
+<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+<h3 id="does-an-http-413-always-come-from-n8n">Does an HTTP 413 always come from n8n?</h3>
+<p>No. Nginx, Apache, Traefik, a CDN, load balancer, managed platform, n8n, or the remote API can return it. Response headers, branded error pages, proxy logs, and n8n logs help locate the refusal. If n8n has no log entry, the request probably stopped earlier.</p>
+<h3 id="why-does-a-small-json-webhook-work-while-a-file-upload-fails">Why does a small JSON webhook work while a file upload fails?</h3>
+<p>A small request proves only that routing and authentication work. Multipart boundaries, binary fields, base64 encoding, field names, and file content increase the effective request size. Test the actual upload format and check every proxy, platform, and n8n limit on that route.</p>
+<h3 id="should-i-make-the-n8n-webhook-payload-limit-unlimited">Should I make the n8n webhook payload limit unlimited?</h3>
+<p>No. Use a finite limit that fits the workflow. Authenticate the endpoint, validate content, and apply timeouts and rate limits. For larger files, use object storage or a pre-signed upload URL.</p>
+<h2 id="sources">Sources</h2>
+<ul><li><a href="https://flowtemplates.app/n8n-request-entity-too-large" target="_blank" rel="noopener noreferrer">n8n 413 Request Entity Too Large: Which Limit You Hit</a> (flowtemplates.app)</li><li><a href="https://flowgenius.in/payload-size-limit" target="_blank" rel="noopener noreferrer">How to Fix n8n webhook payload too large Error - flowgenius.in</a> (flowgenius.in)</li><li><a href="https://getflowkit.fr/en/blog/n8n-erreur-413-payload-trop-volumineux" target="_blank" rel="noopener noreferrer">Fixing n8n error 413: payload too large | FlowKit</a> (getflowkit.fr)</li></ul>
+              <div class="article-tags"><span class="badge badge--navy">Webhooks</span></div>
+            </div>
+
+            <section class="author-box" aria-label="About the author">
+              <div class="author-box__avatar" aria-hidden="true">TT</div>
+              <div>
+                <div class="author-box__role">Automation &amp; Infrastructure Desk</div>
+                <h2 class="author-box__name">Think Tech Editorial</h2>
+                <p class="author-box__bio">Engineering guides focused on reliable self-hosted workflows, reverse proxies, and production diagnostics.</p>
+              </div>
+            </section>
+
+            <nav class="prev-next-grid" aria-label="Article navigation">
+              <a class="prev-next-card" href="coolify-server-crash-build.html">
+                <span class="prev-next-card__label"><i data-lucide="arrow-left" aria-hidden="true"></i> Previous Article</span>
+                <span class="prev-next-card__title">Coolify Server Crash During Build: Diagnose Safely</span>
+              </a>
+              <a class="prev-next-card prev-next-card--next" href="docker-ufw-firewall-ubuntu-fix.html">
+                <span class="prev-next-card__label">Next Article <i data-lucide="arrow-right" aria-hidden="true"></i></span>
+                <span class="prev-next-card__title">Docker bypassing UFW firewall Ubuntu fix: trace ports safely</span>
+              </a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="section section--surface" id="related-articles-section" aria-labelledby="related-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Continue Reading</span>
+            <h2 class="section-title" id="related-heading">Related Articles</h2>
+          </div>
+          <a class="section-link" href="../category.html">
+            All stories <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="articles-grid">
+          <article class="article-card" data-category="software"><a class="article-card__media" href="n8n-javascript-heap-out-of-memory-docker.html" aria-label="Read n8n JavaScript Heap Out of Memory Docker: Diagnose &amp; Fix"><img src="../assets/images/n8n-runtime-memory-cover.jpg" alt="Minimalist glass and brushed aluminum blocks illustrating Node.js heap memory in Docker" width="1200" height="675" loading="lazy"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>8 min read</span></div><h3 class="article-card__title"><a href="n8n-javascript-heap-out-of-memory-docker.html">n8n JavaScript Heap Out of Memory Docker: Diagnose &amp; Fix</a></h3><p class="article-card__excerpt">In an n8n Docker container, “JavaScript heap out of memory” means Node.js hit its V8 heap limit while running a workflow. Confirm that first. Then set `NODE_OPTIONS=--max-old-space-size=...` in the Docker deployment configuration, recreate the container, and retest while watching container and host memory. If the workflow or its concurrency is too large, reduce that load instead of treating a larger heap as the complete fix.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 2, 2026</span></div></div><a class="section-link" href="n8n-javascript-heap-out-of-memory-docker.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+<article class="article-card" data-category="software"><a class="article-card__media" href="n8n-webhook-duplicate.html" aria-label="Read n8n webhook triggering twice: prove cause, stop repeats"><img src="../assets/images/n8n-workflows-editor-cover.jpg" alt="Minimalist laptop setup inspecting duplicate webhook executions and idempotency keys" width="1200" height="675" loading="lazy"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="n8n-webhook-duplicate.html">n8n webhook triggering twice: prove cause, stop repeats</a></h3><p class="article-card__excerpt">An n8n webhook that seems to trigger twice can involve two HTTP requests, two n8n executions, or one execution that repeats a side effect. Compare requests, execution IDs, payloads, headers, timestamps, and logs before changing anything. Then fix the source and add an idempotency check before any irreversible action.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Nov 24, 2026</span></div></div><a class="section-link" href="n8n-webhook-duplicate.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+<article class="article-card" data-category="software"><a class="article-card__media" href="paperless-ngx-consumer-not-picking-up-files.html" aria-label="Read Paperless-ngx consumer not picking up files: trace and fix"><img src="../assets/images/paperless-ngx-consumer-cover.jpg" alt="Sheet-fed archival document scanner and paper folders beside workstation for Paperless-ngx" width="1200" height="675" loading="lazy"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>8 min read</span></div><h3 class="article-card__title"><a href="paperless-ngx-consumer-not-picking-up-files.html">Paperless-ngx consumer not picking up files: trace and fix</a></h3><p class="article-card__excerpt">If Paperless-ngx is not picking up files, trace one completed test file through each stage. Check the host folder, Docker mount, consumer discovery, OCR, and import. Verify the active path, container visibility, user, and permissions. Then make one small, reversible fix and test again with a new file.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Nov 20, 2026</span></div></div><a class="section-link" href="paperless-ngx-consumer-not-picking-up-files.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="newsletter" aria-labelledby="article-newsletter-heading">
+      <div class="container">
+        <div class="newsletter-box">
+          <div>
+            <span class="newsletter-box__eyebrow">
+              <i data-lucide="mail" aria-hidden="true" style="width:14px;height:14px;"></i>
+              Daily Morning Briefing
+            </span>
+            <h2 class="newsletter-box__title" id="article-newsletter-heading">Stay Ahead of Technology.</h2>
+            <p class="newsletter-box__desc">Get the latest technology insights, AI updates, and expert guides delivered straight to your inbox.</p>
+          </div>
+
+          <form class="newsletter-form" data-newsletter-form novalidate>
+            <label class="sr-only" for="article-newsletter-email">Email address</label>
+            <div class="newsletter-form__row">
+              <input class="newsletter-form__input" id="article-newsletter-email" type="email" name="email" placeholder="Enter your email address" autocomplete="email" required>
+              <button class="btn btn--accent" type="submit">
+                Subscribe <i data-lucide="send" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="newsletter-form__hint">Curated every weekday morning. Zero spam, unsubscribe in one click.</p>
+            <div class="newsletter-form__feedback" data-newsletter-feedback role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-logo" href="../index.html">
+            <span class="brand-wordmark">
+              Think<span class="brand-wordmark__accent">Tech</span>
+              <span class="brand-wordmark__tag">Daily</span>
+            </span>
+          </a>
+          <p class="footer-brand__desc">
+            Independent technology journalism crafted for engineers, product builders, and curious minds navigating the future of software and silicon.
+          </p>
+          <div class="footer-socials" aria-label="Social Media">
+            <a class="social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on X">
+              <i data-lucide="twitter" aria-hidden="true"></i>
+            </a>
+            <a class="social-btn" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on LinkedIn">
+              <i data-lucide="linkedin" aria-hidden="true"></i>
+            </a>
+            <a class="social-btn" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on GitHub">
+              <i data-lucide="github" aria-hidden="true"></i>
+            </a>
+            <a class="social-btn" href="../category.html" aria-label="Browse Feed">
+              <i data-lucide="rss" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../category.html">All Articles</a></li>
+            <li><a href="../about.html">About Us</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="#newsletter">Newsletter</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Categories</h3>
+          <ul class="footer-links">
+            <li><a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a></li>
+            <li><a href="../category.html?cat=software">Software &amp; Applications</a></li>
+            <li><a href="../category.html?cat=gadgets">Gadgets &amp; Technology</a></li>
+            <li><a href="../category.html?cat=cybersecurity">Cybersecurity</a></li>
+            <li><a href="../category.html?cat=web-development">Web Development</a></li>
+            <li><a href="../category.html?cat=future-technology">Future Technology</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Publication</h3>
+          <ul class="footer-links">
+            <li><a href="../about.html#editorial-standards">Editorial Standards</a></li>
+            <li><a href="../about.html#team">Editorial Team</a></li>
+            <li><a href="../about.html#privacy-policy">Privacy Policy</a></li>
+            <li><a href="../about.html#terms-conditions">Terms &amp; Conditions</a></li>
+            <li><a href="../contact.html">Press &amp; Tips</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Think Tech Daily. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="../about.html#privacy-policy">Privacy Policy</a>
+          <a href="../about.html#terms-conditions">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" aria-hidden="true">
+    <div class="search-modal__dialog">
+      <div class="search-modal__bar">
+        <i data-lucide="search" aria-hidden="true"></i>
+        <h2 class="sr-only" id="search-modal-title">Search Think Tech Daily</h2>
+        <input class="search-modal__input" id="search-modal-input" type="search" placeholder="Search articles, topics, or tags..." autocomplete="off">
+        <button class="search-modal__close" type="button" data-search-close>ESC</button>
+      </div>
+      <div class="search-modal__body">
+        <div class="search-modal__status" id="search-results-status"></div>
+        <div class="search-results-list" id="search-results-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+    <i data-lucide="arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="../js/articles.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>
