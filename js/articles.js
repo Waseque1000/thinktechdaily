@@ -61,1726 +61,6 @@
 
   const ARTICLES = [
   {
-    "id": "art-23",
-    "slug": "what-is-self-hosting-beginners-guide",
-    "title": "What Is Self-Hosting? A Beginner’s Guide",
-    "subtitle": "Understand what self-hosting actually means, how it works on home hardware or a VPS, what it costs, and how to launch your first service safely.",
-    "excerpt": "Self-hosting means running software on hardware you control—such as a mini PC at home, a NAS, or a rented virtual server—instead of relying solely on third-party cloud subscriptions. Learn the core building blocks, real trade-offs, and the safest path from zero to your first private app.",
-    "description": "What Is Self-Hosting? A Beginner's Guide covering hardware, Docker, networking, backups, costs, and how to start safely without breaking your network.",
-    "keyword": "what is self-hosting",
-    "category": "software",
-    "categoryLabel": "Software & Applications",
-    "author": {
-      "name": "Think Tech Editorial",
-      "role": "Everyday Self-Hosting Desk",
-      "bio": "Practical guides on running reliable home servers, private cloud apps, and resilient self-hosted infrastructure."
-    },
-    "date": "2026-12-06",
-    "displayDate": "Dec 6, 2026",
-    "image": "https://www.bing.com/th?id=OIP.pW6mFm30mK9ryAC6GYLbgQHaEO&w=1200&h=675&c=7&rs=1",
-    "imageAlt": "Home lab server enclosure with mini PCs and network switch for self-hosting",
-    "tags": [
-      "Self-Hosting",
-      "Homelab",
-      "Beginners"
-    ],
-    "faqs": [
-      {
-        "question": "Do I need an expensive server rack to start self-hosting?",
-        "answer": "No. An old laptop, a $150–$250 mini PC, or a basic 2-bay NAS is more than enough to run photos, password management, ad-blocking DNS, and document storage for a household."
-      },
-      {
-        "question": "Is self-hosting always cheaper than cloud subscriptions?",
-        "answer": "Over two to three years, self-hosting large photo libraries, media servers, and file sync usually beats recurring per-terabyte cloud fees. However, you trade money for your own time, electricity, and backup discipline."
-      },
-      {
-        "question": "Can I access self-hosted apps outside my house?",
-        "answer": "Yes. The safest beginner method is a private mesh VPN such as Tailscale or WireGuard rather than opening router ports directly to the public internet."
-      }
-    ],
-    "contentHtml": "<p class=\"article-lead\">Self-hosting means running applications and storing data on a computer you control—a mini PC on your desk, a NAS in a closet, or a small rented VPS—instead of handing everything to commercial cloud platforms. You trade turnkey convenience for privacy, predictable costs, and ownership of your files.</p>\n<h2 id=\"how-self-hosting-works-in-plain-english\">How Self-Hosting Works in Plain English</h2>\n<p>Every cloud app you use today—Google Photos, Dropbox, Spotify, or 1Password—is simply software running on someone else’s Linux server. When you self-host, you run open-source equivalents on your own machine and connect to them over your home Wi-Fi or an encrypted tunnel.</p>\n<p>Modern self-hosting relies on three simple layers rather than complex manual setup:</p>\n<ul><li><strong>Host hardware &amp; OS:</strong> A mini PC, NAS, or VPS running Ubuntu Server, Debian, Proxmox, or an appliance OS like CasaOS or TrueNAS.</li><li><strong>Containers (Docker):</strong> Isolated app packages so Immich, Jellyfin, and Vaultwarden each bring their own dependencies without breaking one another.</li><li><strong>Access &amp; Storage:</strong> A local IP or reverse proxy inside your LAN, paired with a VPN (like Tailscale) when you are away from home.</li></ul>\n<h2 id=\"why-people-self-host-and-what-the-trade-offs-are\">Why People Self-Host—and What the Trade-Offs Are</h2>\n<div class=\"table-wrap\"><table><thead><tr><th>Dimension</th><th>Commercial Cloud SaaS</th><th>Self-Hosted Setup</th></tr></thead><tbody><tr><td>Data Ownership</td><td>Vendor terms, scanning policies, and lock-in</td><td>Plain files on drives you physically or logically control</td></tr><tr><td>Ongoing Cost</td><td>Monthly per-user or per-TB subscriptions</td><td>One-time hardware + modest power + off-site backup storage</td></tr><tr><td>Maintenance</td><td>Handled automatically by the provider</td><td>OS updates, container upgrades, and disk monitoring are yours</td></tr><tr><td>Reliability</td><td>High uptime SLAs across global data centers</td><td>Depends on your home power, ISP, and backup discipline</td></tr></tbody></table></div>\n<p>Self-hosting is not all-or-nothing. Many beginners keep critical email on a managed provider while self-hosting photos, media, home automation, and notes.</p>\n<h2 id=\"what-you-actually-need-to-get-started\">What You Actually Need to Get Started</h2>\n<p>Resist buying enterprise rack servers on day one—they are loud, power-hungry, and overkill. A quiet Intel N100/N150 mini PC with 16 GB RAM and a 1 TB NVMe SSD draws 8–15 watts at idle and handles dozens of Docker containers effortlessly.</p>\n<ol><li><strong>Pick one reliable machine:</strong> A mini PC, spare desktop, or existing NAS.</li><li><strong>Install a stable Linux base:</strong> Ubuntu LTS or Debian with Docker Engine and Docker Compose.</li><li><strong>Start with one non-critical app:</strong> Try Homepage, Uptime Kuma, or Jellyfin before moving irreplaceable family photos or passwords.</li><li><strong>Set up remote access safely:</strong> Install Tailscale on your server and phone instead of forwarding router ports.</li><li><strong>Automate backups early:</strong> Follow the 3-2-1 backup rule before trusting the server with important files.</li></ol>\n<h2 id=\"your-first-minimal-self-hosted-stack\">Your First Minimal Self-Hosted Stack</h2>\n<p>Once Docker is installed, spinning up your first service takes a single <code>compose.yaml</code> file. Here is Uptime Kuma, a lightweight status monitor that lets you verify your setup without touching sensitive data:</p>\n<div class=\"code-block\"><div class=\"code-block__header\"><span class=\"code-block__title\">compose.yaml</span><button class=\"code-block__copy\" type=\"button\">Copy</button></div><pre><code class=\"language-yaml\">services:\n  uptime-kuma:\n    image: louislam/uptime-kuma:1\n    container_name: uptime-kuma\n    restart: unless-stopped\n    ports:\n      - \"127.0.0.1:3001:3001\"\n    volumes:\n      - ./uptime-kuma-data:/app/data</code></pre></div>\n<p>Binding to <code>127.0.0.1</code> (or your LAN IP) keeps the service off random public exposure while you learn how volumes and reverse proxies work.</p>\n<h2 id=\"conclusion\">Conclusion</h2>\n<p>Self-hosting gives you control over your digital life without needing a computer science degree. Start small on quiet hardware, isolate every service in Docker, avoid raw port forwarding, and build automated backups before you migrate your most important data.</p>\n<h2 id=\"frequently-asked-questions\">Frequently Asked Questions</h2>\n<h3 id=\"do-i-need-an-expensive-server-rack-to-start-self-hosting\">Do I need an expensive server rack to start self-hosting?</h3>\n<p>No. An old laptop, a $150–$250 mini PC, or a basic 2-bay NAS is more than enough to run photos, password management, ad-blocking DNS, and document storage for a household.</p>\n<h3 id=\"is-self-hosting-always-cheaper-than-cloud-subscriptions\">Is self-hosting always cheaper than cloud subscriptions?</h3>\n<p>Over two to three years, self-hosting large photo libraries, media servers, and file sync usually beats recurring per-terabyte cloud fees. However, you trade money for your own time, electricity, and backup discipline.</p>\n<h3 id=\"can-i-access-self-hosted-apps-outside-my-house\">Can I access self-hosted apps outside my house?</h3>\n<p>Yes. The safest beginner method is a private mesh VPN such as Tailscale or WireGuard rather than opening router ports directly to the public internet.</p>",
-    "toc": [
-      {
-        "id": "how-self-hosting-works-in-plain-english",
-        "title": "How Self-Hosting Works in Plain English",
-        "level": 2
-      },
-      {
-        "id": "why-people-self-host-and-what-the-trade-offs-are",
-        "title": "Why People Self-Host—and What the Trade-Offs Are",
-        "level": 2
-      },
-      {
-        "id": "what-you-actually-need-to-get-started",
-        "title": "What You Actually Need to Get Started",
-        "level": 2
-      },
-      {
-        "id": "your-first-minimal-self-hosted-stack",
-        "title": "Your First Minimal Self-Hosted Stack",
-        "level": 2
-      },
-      {
-        "id": "conclusion",
-        "title": "Conclusion",
-        "level": 2
-      },
-      {
-        "id": "frequently-asked-questions",
-        "title": "Frequently Asked Questions",
-        "level": 2
-      },
-      {
-        "id": "do-i-need-an-expensive-server-rack-to-start-self-hosting",
-        "title": "Do I need an expensive server rack to start self-hosting?",
-        "level": 3
-      },
-      {
-        "id": "is-self-hosting-always-cheaper-than-cloud-subscriptions",
-        "title": "Is self-hosting always cheaper than cloud subscriptions?",
-        "level": 3
-      },
-      {
-        "id": "can-i-access-self-hosted-apps-outside-my-house",
-        "title": "Can I access self-hosted apps outside my house?",
-        "level": 3
-      }
-    ],
-    "wordCount": 683,
-    "readingTime": "4 min read"
-  },
-  {
-    "id": "art-24",
-    "slug": "is-self-hosting-safe-risks-benefits",
-    "title": "Is Self-Hosting Safe? Risks, Benefits, and When Not To",
-    "subtitle": "An honest threat model for home servers: what self-hosting protects you from, where real risks hide, and which services are better left to managed providers.",
-    "excerpt": "Self-hosting eliminates third-party data mining and vendor lock-in, but it also puts patching, backups, and network exposure on your shoulders. Here is how to evaluate the real security trade-offs—and when you should not self-host a service.",
-    "description": "Is self-hosting safe? Explore real security risks, privacy benefits, threat models, and when not to self-host critical services like email.",
-    "keyword": "is self-hosting safe",
-    "category": "cybersecurity",
-    "categoryLabel": "Cybersecurity",
-    "author": {
-      "name": "Think Tech Editorial",
-      "role": "Security & Systems Desk",
-      "bio": "Practical Linux networking, container hardening, and zero-trust infrastructure playbooks."
-    },
-    "date": "2026-12-06",
-    "displayDate": "Dec 6, 2026",
-    "image": "https://www.bing.com/th?id=OIP.Ll1GW7Nswt0o_CZPrDAq0QHaFy&w=1200&h=675&c=7&rs=1",
-    "imageAlt": "Home network firewall topology protecting internal self-hosted servers",
-    "tags": [
-      "Security",
-      "Self-Hosting",
-      "Threat Model"
-    ],
-    "faqs": [
-      {
-        "question": "Can hackers break into my home Wi-Fi if I run a home server?",
-        "answer": "If you never open router ports and keep services restricted to your LAN or an authenticated VPN like Tailscale, external attackers cannot directly reach your server's services."
-      },
-      {
-        "question": "Is data loss a bigger risk than hackers for home servers?",
-        "answer": "Yes. For most beginners, a failed SSD, accidental deletion, or botched upgrade causes far more real-world harm than targeted hacking—making automated off-site backups essential."
-      },
-      {
-        "question": "Should beginners self-host their own email server?",
-        "answer": "Almost never. Mail deliverability, IP reputation, spam filtering, and 24/7 uptime requirements make self-hosted email far harder and riskier than using a reputable mail provider."
-      }
-    ],
-    "contentHtml": "<p class=\"article-lead\">Self-hosting can be remarkably safe—or surprisingly risky—depending entirely on how you expose your server and back up your data. Running apps at home removes corporate surveillance and third-party breaches from the equation, while shifting patching and availability responsibility onto you.</p>\n<h2 id=\"the-real-benefits-of-self-hosting\">The Real Benefits of Self-Hosting</h2>\n<ul><li><strong>Smaller target profile:</strong> Major SaaS breaches leak millions of accounts at once; a private server locked behind a VPN rarely faces targeted attacks.</li><li><strong>Zero third-party scanning:</strong> Your photos, documents, and notes stay on your drives rather than feeding ad profiles or AI training pipelines.</li><li><strong>Full lifecycle control:</strong> Vendors cannot abruptly raise prices, sunset features, or lock your account by automated mistake.</li></ul>\n<h2 id=\"the-four-biggest-risks-and-how-to-neutralize-them\">The Four Biggest Risks—and How to Neutralize Them</h2>\n<div class=\"table-wrap\"><table><thead><tr><th>Risk</th><th>How It Happens</th><th>Practical Mitigation</th></tr></thead><tbody><tr><td>Unprotected Port Forwarding</td><td>Opening port 80/443/22 directly on your router without hardening</td><td>Use Tailscale/WireGuard for private access or Cloudflare Tunnel + Access</td></tr><tr><td>Data Loss</td><td>Single drive failure, ransomware, or accidental <code>rm -rf</code></td><td>Automated encrypted 3-2-1 backups with periodic restore tests</td></tr><tr><td>Stale Software &amp; CVEs</td><td>Never updating host OS or Docker images for years</td><td>Enable unattended security updates and review release notes monthly</td></tr><tr><td>Docker Firewall Bypass</td><td>Using <code>0.0.0.0:PORT</code> unknowingly bypassing UFW</td><td>Bind internal ports to <code>127.0.0.1</code> and verify with external port scans</td></tr></tbody></table></div>\n<h2 id=\"when-you-should-not-self-host\">When You Should Not Self-Host</h2>\n<p>Knowing what <em>not</em> to host is a sign of mature engineering. Avoid self-hosting a service when:</p>\n<ol><li><strong>You need 99.99% uptime for income or safety:</strong> Home ISPs go down, power blinks, and hardware fails while you are traveling.</li><li><strong>Deliverability depends on IP reputation:</strong> Self-hosting outbound email on residential or cheap VPS IPs leads to constant spam-folder rejections.</li><li><strong>You lack tested backups for irreplaceable records:</strong> Never move your sole copy of family photos or password vaults onto a server without a verified off-site backup.</li><li><strong>You cannot commit 30 minutes a month to maintenance:</strong> Unpatched internet-facing services eventually become liabilities.</li></ol>\n<h2 id=\"a-safe-security-baseline-in-10-minutes\">A Safe Security Baseline in 10 Minutes</h2>\n<div class=\"code-block\"><div class=\"code-block__header\"><span class=\"code-block__title\">Basic Ubuntu Server Hardening</span><button class=\"code-block__copy\" type=\"button\">Copy</button></div><pre><code class=\"language-bash\"># Enable SSH keys only and disable password logins in /etc/ssh/sshd_config\nsudo ufw default deny incoming\nsudo ufw default allow outgoing\nsudo ufw allow in on tailscale0\nsudo ufw enable</code></pre></div>\n<p>Pairing key-only SSH with a deny-all firewall policy and private VPN access eliminates nearly all automated internet noise.</p>\n<h2 id=\"conclusion\">Conclusion</h2>\n<p>Self-hosting is safe when your threat model matches your habits: keep private apps off the open internet, bind Docker ports conservatively, automate off-site backups, and leave high-stakes email or public mission-critical workloads to specialized providers.</p>\n<h2 id=\"frequently-asked-questions\">Frequently Asked Questions</h2>\n<h3 id=\"can-hackers-break-into-my-home-wi-fi-if-i-run-a-home-server\">Can hackers break into my home Wi-Fi if I run a home server?</h3>\n<p>If you never open router ports and keep services restricted to your LAN or an authenticated VPN like Tailscale, external attackers cannot directly reach your server's services.</p>\n<h3 id=\"is-data-loss-a-bigger-risk-than-hackers-for-home-servers\">Is data loss a bigger risk than hackers for home servers?</h3>\n<p>Yes. For most beginners, a failed SSD, accidental deletion, or botched upgrade causes far more real-world harm than targeted hacking—making automated off-site backups essential.</p>\n<h3 id=\"should-beginners-self-host-their-own-email-server\">Should beginners self-host their own email server?</h3>\n<p>Almost never. Mail deliverability, IP reputation, spam filtering, and 24/7 uptime requirements make self-hosted email far harder and riskier than using a reputable mail provider.</p>",
-    "toc": [
-      {
-        "id": "the-real-benefits-of-self-hosting",
-        "title": "The Real Benefits of Self-Hosting",
-        "level": 2
-      },
-      {
-        "id": "the-four-biggest-risks-and-how-to-neutralize-them",
-        "title": "The Four Biggest Risks—and How to Neutralize Them",
-        "level": 2
-      },
-      {
-        "id": "when-you-should-not-self-host",
-        "title": "When You Should Not Self-Host",
-        "level": 2
-      },
-      {
-        "id": "a-safe-security-baseline-in-10-minutes",
-        "title": "A Safe Security Baseline in 10 Minutes",
-        "level": 2
-      },
-      {
-        "id": "conclusion",
-        "title": "Conclusion",
-        "level": 2
-      },
-      {
-        "id": "frequently-asked-questions",
-        "title": "Frequently Asked Questions",
-        "level": 2
-      },
-      {
-        "id": "can-hackers-break-into-my-home-wi-fi-if-i-run-a-home-server",
-        "title": "Can hackers break into my home Wi-Fi if I run a home server?",
-        "level": 3
-      },
-      {
-        "id": "is-data-loss-a-bigger-risk-than-hackers-for-home-servers",
-        "title": "Is data loss a bigger risk than hackers for home servers?",
-        "level": 3
-      },
-      {
-        "id": "should-beginners-self-host-their-own-email-server",
-        "title": "Should beginners self-host their own email server?",
-        "level": 3
-      }
-    ],
-    "wordCount": 548,
-    "readingTime": "3 min read"
-  },
-  {
-    "id": "art-25",
-    "slug": "best-mini-pc-home-server-2026",
-    "title": "Best Mini PC for a Home Server in 2026",
-    "subtitle": "Compare Intel N100/N150 boxes, Core Ultra/Ryzen mini PCs, and refurbished corporate TinyMiniMicro desktops for efficiency, transcoding, and NVMe expansion.",
-    "excerpt": "A modern mini PC delivers quiet operation, 10W idle power draw, hardware video transcoding, and plenty of RAM for Docker or Proxmox—all in a footprint smaller than a paperback book. Here is how to pick the best mini PC for your home server in 2026.",
-    "description": "Best mini PC for a home server in 2026: compare Intel N100/N150, Ryzen 7000/8000, refurbished Dell/Lenovo Tiny PCs, power draw, and NIC specs.",
-    "keyword": "best mini pc for a home server 2026",
-    "category": "gadgets",
-    "categoryLabel": "Gadgets & Technology",
-    "author": {
-      "name": "Think Tech Editorial",
-      "role": "Hardware & Infrastructure Desk",
-      "bio": "Hands-on hardware benchmarks, homelab power efficiency testing, and storage architecture guides."
-    },
-    "date": "2026-12-06",
-    "displayDate": "Dec 6, 2026",
-    "image": "https://www.bing.com/th?id=OIP.rvHNCEcIR5bQjhuvgc6ZRwHaFj&w=1200&h=675&c=7&rs=1",
-    "imageAlt": "Compact mini PC cluster mounted inside a desktop 10-inch home server rack",
-    "tags": [
-      "Mini PC",
-      "Home Server",
-      "Hardware"
-    ],
-    "faqs": [
-      {
-        "question": "Is an Intel N100 or N150 mini PC fast enough for Docker and Jellyfin?",
-        "answer": "Yes. Intel N100/N150 chips include Intel Quick Sync Video, allowing smooth 4K hardware transcoding alongside 15–25 typical Docker services at under 15 watts."
-      },
-      {
-        "question": "Should I buy Intel or AMD for a home media server?",
-        "answer": "Intel remains the safer pick for Plex and Jellyfin because Quick Sync hardware transcoding works reliably out of the box on Linux with low idle power draw. Choose AMD Ryzen if you run heavy CPU compilation, game servers, or multiple VMs."
-      },
-      {
-        "question": "How much RAM should a home server mini PC have in 2026?",
-        "answer": "Aim for at least 16 GB if you run Docker containers like Immich and Nextcloud, and 32 GB+ if you plan to run Proxmox virtual machines or ZFS caching."
-      }
-    ],
-    "contentHtml": "<p class=\"article-lead\">Mini PCs have become the default starter hardware for home servers in 2026, replacing noisy used enterprise rack servers for almost every household workload. With 8–15W idle draw, dual 2.5GbE networking, and M.2 NVMe storage, a single palm-sized box comfortably runs an entire family’s self-hosted stack.</p>\n<h2 id=\"what-makes-a-great-home-server-mini-pc\">What Makes a Great Home Server Mini PC</h2>\n<p>Consumer benchmarks focus on burst gaming speed, but a 24/7 home server cares about four very different metrics:</p>\n<ul><li><strong>Idle power consumption:</strong> Every 10 watts of continuous draw costs roughly 88 kWh per year. Modern Intel N-series and corporate Tiny PCs idle between 6W and 14W.</li><li><strong>Intel Quick Sync / media engine:</strong> Crucial if you plan to stream 4K HDR movies to phones or TVs using Jellyfin or Plex.</li><li><strong>Dual-channel or expandable RAM:</strong> Many ultra-cheap mini PCs solder 8 GB or 16 GB RAM; upgradable SO-DIMM slots give you headroom for Immich ML, Home Assistant, and VMs.</li><li><strong>2.5GbE LAN &amp; thermal sanity:</strong> Look for Intel i226-V or solid Realtek 2.5GbE ports and an accessible fan curve that stays whisper-quiet under load.</li></ul>\n<h2 id=\"top-mini-pc-tiers-compared-for-2026\">Top Mini PC Tiers Compared for 2026</h2>\n<div class=\"table-wrap\"><table><thead><tr><th>Tier &amp; Representative Models</th><th>CPU / Platform</th><th>Best Use Case</th><th>Typical RAM / Storage</th></tr></thead><tbody><tr><td>Budget Efficiency ($150–$220)<br>Beelink EQ13 / GMKtec G3 Plus / Minisforum UN100P</td><td>Intel N100 / N150 (4C/4T)</td><td>Docker stack, Immich, Vaultwarden, Jellyfin (Quick Sync), Pi-hole</td><td>16 GB DDR4/DDR5, 1x M.2 NVMe + optional SATA</td></tr><tr><td>Proxmox &amp; Multi-VM Sweet Spot ($320–$480)<br>Minisforum MS-01 / Beelink SER8 / ASUS NUC 14</td><td>Intel Core i5/Ultra or AMD Ryzen 7 8845HS</td><td>Proxmox virtualization, local AI embeddings, game servers, 10GbE labs</td><td>32–64 GB DDR5, Dual M.2 PCIe 4.0 NVMe</td></tr><tr><td>Refurbished Enterprise ($120–$240)<br>Lenovo ThinkCentre M720q/M920q, Dell OptiPlex Micro</td><td>Intel 8th–12th Gen Core i5T</td><td>Bulletproof 24/7 reliability, PCIe riser for 10GbE NICs, quiet BIOS</td><td>16–64 GB DDR4, NVMe + 2.5\" SATA bay</td></tr></tbody></table></div>\n<h2 id=\"storage-limitations-and-how-to-handle-them\">Storage Limitations and How to Handle Them</h2>\n<p>The one weakness of standard mini PCs is bulk spinning-disk capacity. If you need 20 TB+ of media or photo storage, avoid chaining cheap USB hard drive hubs—USB bridges frequently drop connections during heavy parity rebuilds.</p>\n<p>Instead, pair an efficient mini PC (handling compute and Docker) with a dedicated 2-bay or 4-bay NAS over gigabit or 2.5GbE Ethernet, or pick a multi-bay enclosure designed for native SATA/PCIe attachment.</p>\n<h2 id=\"bios-settings-to-enable-before-deploying\">BIOS Settings to Enable Before Deploying</h2>\n<ol><li><strong>Restore on AC Power Loss:</strong> Set to <em>Power On</em> so your server boots automatically after an outage.</li><li><strong>Disable unused audio/RGB controllers:</strong> Reduces unnecessary interrupts and power draw.</li><li><strong>Enable Virtualization (VT-x / AMD-V &amp; IOMMU):</strong> Essential if you decide to install Proxmox VE or pass through an iGPU to containers.</li></ol>\n<h2 id=\"conclusion\">Conclusion</h2>\n<p>For most beginners and everyday homelabs in 2026, an Intel N100/N150 mini PC with 16–32 GB RAM hits the ideal balance of price, silence, and Quick Sync transcoding. Step up to a Ryzen or Core Ultra mini PC—or a refurbished corporate Tiny PC—when you need multiple Proxmox VMs or 10GbE networking.</p>\n<h2 id=\"frequently-asked-questions\">Frequently Asked Questions</h2>\n<h3 id=\"is-an-intel-n100-or-n150-mini-pc-fast-enough-for-docker-and-jellyfin\">Is an Intel N100 or N150 mini PC fast enough for Docker and Jellyfin?</h3>\n<p>Yes. Intel N100/N150 chips include Intel Quick Sync Video, allowing smooth 4K hardware transcoding alongside 15–25 typical Docker services at under 15 watts.</p>\n<h3 id=\"should-i-buy-intel-or-amd-for-a-home-media-server\">Should I buy Intel or AMD for a home media server?</h3>\n<p>Intel remains the safer pick for Plex and Jellyfin because Quick Sync hardware transcoding works reliably out of the box on Linux with low idle power draw. Choose AMD Ryzen if you run heavy CPU compilation, game servers, or multiple VMs.</p>\n<h3 id=\"how-much-ram-should-a-home-server-mini-pc-have-in-2026\">How much RAM should a home server mini PC have in 2026?</h3>\n<p>Aim for at least 16 GB if you run Docker containers like Immich and Nextcloud, and 32 GB+ if you plan to run Proxmox virtual machines or ZFS caching.</p>",
-    "toc": [
-      {
-        "id": "what-makes-a-great-home-server-mini-pc",
-        "title": "What Makes a Great Home Server Mini PC",
-        "level": 2
-      },
-      {
-        "id": "top-mini-pc-tiers-compared-for-2026",
-        "title": "Top Mini PC Tiers Compared for 2026",
-        "level": 2
-      },
-      {
-        "id": "storage-limitations-and-how-to-handle-them",
-        "title": "Storage Limitations and How to Handle Them",
-        "level": 2
-      },
-      {
-        "id": "bios-settings-to-enable-before-deploying",
-        "title": "BIOS Settings to Enable Before Deploying",
-        "level": 2
-      },
-      {
-        "id": "conclusion",
-        "title": "Conclusion",
-        "level": 2
-      },
-      {
-        "id": "frequently-asked-questions",
-        "title": "Frequently Asked Questions",
-        "level": 2
-      },
-      {
-        "id": "is-an-intel-n100-or-n150-mini-pc-fast-enough-for-docker-and-jellyfin",
-        "title": "Is an Intel N100 or N150 mini PC fast enough for Docker and Jellyfin?",
-        "level": 3
-      },
-      {
-        "id": "should-i-buy-intel-or-amd-for-a-home-media-server",
-        "title": "Should I buy Intel or AMD for a home media server?",
-        "level": 3
-      },
-      {
-        "id": "how-much-ram-should-a-home-server-mini-pc-have-in-2026",
-        "title": "How much RAM should a home server mini PC have in 2026?",
-        "level": 3
-      }
-    ],
-    "wordCount": 650,
-    "readingTime": "4 min read"
-  },
-  {
-    "id": "art-26",
-    "slug": "raspberry-pi-vs-mini-pc-self-hosting",
-    "title": "Raspberry Pi vs Mini PC for Self-Hosting",
-    "subtitle": "Total cost, storage reliability, ARM vs x86 software support, and power draw compared—so you pick the right starter hardware the first time.",
-    "excerpt": "A Raspberry Pi looks inexpensive until you add a case, power supply, microSD or NVMe HAT, and cooling—often matching the price of an Intel N100 mini PC with twice the RAM and native x86 compatibility. Here is when each platform wins.",
-    "description": "Raspberry Pi vs Mini PC for self-hosting: compare true total cost, microSD wear, x86 vs ARM Docker images, power draw, and GPIO use cases.",
-    "keyword": "raspberry pi vs mini pc for self-hosting",
-    "category": "gadgets",
-    "categoryLabel": "Gadgets & Technology",
-    "author": {
-      "name": "Think Tech Editorial",
-      "role": "Hardware & Infrastructure Desk",
-      "bio": "Hands-on hardware benchmarks, homelab power efficiency testing, and storage architecture guides."
-    },
-    "date": "2026-12-06",
-    "displayDate": "Dec 6, 2026",
-    "image": "https://www.bing.com/th?id=OIP.nHkQaHMkNWrqZzIas11IPwAAAA&w=1200&h=675&c=7&rs=1",
-    "imageAlt": "Raspberry Pi 5 single-board computer compared beside a compact Intel N100 mini PC",
-    "tags": [
-      "Raspberry Pi",
-      "Mini PC",
-      "Hardware"
-    ],
-    "faqs": [
-      {
-        "question": "Is a Raspberry Pi 5 cheaper than an N100 mini PC?",
-        "answer": "Usually not once you include the official power supply, case, active cooler, and NVMe HAT + SSD. A fully kitted Raspberry Pi 5 (8 GB) often costs $140–$170, nearly identical to a complete 16 GB N100 mini PC."
-      },
-      {
-        "question": "Why should I avoid running Docker databases on a microSD card?",
-        "answer": "Containers constantly write logs and database WAL files. Cheap microSD cards wear out quickly under random writes, leading to corruption. Always boot or store data on an NVMe SSD if using a Pi."
-      },
-      {
-        "question": "When does a Raspberry Pi still beat a mini PC?",
-        "answer": "When you need GPIO pins for electronics sensors, ultra-low 3–5W idle power on battery/UPS backup, or PoE-powered single-purpose nodes like Pi-hole or Home Assistant."
-      }
-    ],
-    "contentHtml": "<p class=\"article-lead\">For years, the Raspberry Pi was the universal answer for anyone building a first home server. Today, inexpensive x86 mini PCs have flipped that math: once you add accessories to a Raspberry Pi 5, an Intel N100 mini PC often costs roughly the same while delivering faster storage, more RAM, and broader software support.</p>\n<h2 id=\"true-out-of-the-box-cost-comparison\">True Out-of-the-Box Cost Comparison</h2>\n<div class=\"table-wrap\"><table><thead><tr><th>Component</th><th>Raspberry Pi 5 (8 GB Setup)</th><th>Intel N100 Mini PC (16 GB Setup)</th></tr></thead><tbody><tr><td>Base Unit</td><td>~$80 (board only)</td><td>~$150–$180 (complete box)</td></tr><tr><td>Power Supply &amp; Case + Cooler</td><td>~$35–$45</td><td>Included</td></tr><tr><td>NVMe Storage (500 GB + HAT)</td><td>~$55 (PCIe HAT + SSD)</td><td>500 GB NVMe included</td></tr><tr><td>Architecture</td><td>ARM64</td><td>x86_64</td></tr><tr><td>Idle Power Draw</td><td>3W – 5W</td><td>7W – 12W</td></tr><tr><td>Hardware Video Transcoding</td><td>Very limited for 4K HDR</td><td>Full Intel Quick Sync</td></tr></tbody></table></div>\n<h2 id=\"where-a-mini-pc-wins-for-self-hosting\">Where a Mini PC Wins for Self-Hosting</h2>\n<ul><li><strong>x86_64 Docker compatibility:</strong> Nearly every open-source project ships tested <code>linux/amd64</code> images first; obscure tools and game servers occasionally lack ARM64 builds.</li><li><strong>Real NVMe and SATA speed:</strong> Mini PCs provide full-bandwidth PCIe lanes, standard M.2 slots, and often a 2.5-inch SATA bay without fragile ribbon cables.</li><li><strong>Memory headroom:</strong> 16 GB or 32 GB of RAM lets you run Immich machine learning, Nextcloud, and Paperless-ngx simultaneously without swapping.</li><li><strong>Jellyfin &amp; Plex transcoding:</strong> Intel Quick Sync handles multiple 1080p/4K streams effortlessly, whereas a Pi struggles to transcode high-bitrate HEVC streams in real time.</li></ul>\n<h2 id=\"where-the-raspberry-pi-still-shines\">Where the Raspberry Pi Still Shines</h2>\n<ul><li><strong>GPIO &amp; hardware hacking:</strong> Direct hardware pins for temperature probes, relays, e-ink displays, and custom IoT bridges.</li><li><strong>Power over Ethernet (PoE) &amp; battery resilience:</strong> A 4-watt Pi running Pi-hole or WireGuard stays online for hours on a tiny USB-C UPS when the power goes out.</li><li><strong>Dedicated single-purpose appliances:</strong> Keeping DNS (Pi-hole/AdGuard Home) on a separate Pi ensures your home internet stays up even when you reboot your main mini PC lab.</li></ul>\n<h2 id=\"conclusion\">Conclusion</h2>\n<p>If you are buying one machine to run Docker apps, photos, passwords, and media, choose an x86 mini PC—it gives you more RAM, built-in NVMe storage, and painless transcoding for roughly the same money. Pick a Raspberry Pi when you need GPIO pins, PoE mounting, or a tiny always-on DNS backup node.</p>\n<h2 id=\"frequently-asked-questions\">Frequently Asked Questions</h2>\n<h3 id=\"is-a-raspberry-pi-5-cheaper-than-an-n100-mini-pc\">Is a Raspberry Pi 5 cheaper than an N100 mini PC?</h3>\n<p>Usually not once you include the official power supply, case, active cooler, and NVMe HAT + SSD. A fully kitted Raspberry Pi 5 (8 GB) often costs $140–$170, nearly identical to a complete 16 GB N100 mini PC.</p>\n<h3 id=\"why-should-i-avoid-running-docker-databases-on-a-microsd-card\">Why should I avoid running Docker databases on a microSD card?</h3>\n<p>Containers constantly write logs and database WAL files. Cheap microSD cards wear out quickly under random writes, leading to corruption. Always boot or store data on an NVMe SSD if using a Pi.</p>\n<h3 id=\"when-does-a-raspberry-pi-still-beat-a-mini-pc\">When does a Raspberry Pi still beat a mini PC?</h3>\n<p>When you need GPIO pins for electronics sensors, ultra-low 3–5W idle power on battery/UPS backup, or PoE-powered single-purpose nodes like Pi-hole or Home Assistant.</p>",
-    "toc": [
-      {
-        "id": "true-out-of-the-box-cost-comparison",
-        "title": "True Out-of-the-Box Cost Comparison",
-        "level": 2
-      },
-      {
-        "id": "where-a-mini-pc-wins-for-self-hosting",
-        "title": "Where a Mini PC Wins for Self-Hosting",
-        "level": 2
-      },
-      {
-        "id": "where-the-raspberry-pi-still-shines",
-        "title": "Where the Raspberry Pi Still Shines",
-        "level": 2
-      },
-      {
-        "id": "conclusion",
-        "title": "Conclusion",
-        "level": 2
-      },
-      {
-        "id": "frequently-asked-questions",
-        "title": "Frequently Asked Questions",
-        "level": 2
-      },
-      {
-        "id": "is-a-raspberry-pi-5-cheaper-than-an-n100-mini-pc",
-        "title": "Is a Raspberry Pi 5 cheaper than an N100 mini PC?",
-        "level": 3
-      },
-      {
-        "id": "why-should-i-avoid-running-docker-databases-on-a-microsd-card",
-        "title": "Why should I avoid running Docker databases on a microSD card?",
-        "level": 3
-      },
-      {
-        "id": "when-does-a-raspberry-pi-still-beat-a-mini-pc",
-        "title": "When does a Raspberry Pi still beat a mini PC?",
-        "level": 3
-      }
-    ],
-    "wordCount": 506,
-    "readingTime": "3 min read"
-  },
-  {
-    "id": "art-27",
-    "slug": "how-to-choose-nas-for-self-hosting",
-    "title": "How to Choose a NAS for Self-Hosting",
-    "subtitle": "Pre-built Synology/UGREEN appliances vs DIY TrueNAS or Unraid builds, bay counts, RAID pitfalls, ECC memory, and networking explained.",
-    "excerpt": "Choosing a NAS for self-hosting comes down to two questions: how many terabytes do you need in three years, and do you want a plug-and-play appliance or full DIY control? Here is a clear buying framework without the marketing fluff.",
-    "description": "How to choose a NAS for self-hosting: Synology vs UGREEN vs DIY TrueNAS/Unraid, 2-bay vs 4-bay sizing, RAID vs backups, and 2.5GbE networking.",
-    "keyword": "how to choose a nas for self-hosting",
-    "category": "gadgets",
-    "categoryLabel": "Gadgets & Technology",
-    "author": {
-      "name": "Think Tech Editorial",
-      "role": "Storage & Hardware Desk",
-      "bio": "Hands-on storage architecture, NAS comparisons, and resilient home backup engineering."
-    },
-    "date": "2026-12-06",
-    "displayDate": "Dec 6, 2026",
-    "image": "https://www.bing.com/th?id=OIP.OfODxVGhbG3gofHFo8-M2QHaE8&w=1200&h=675&c=7&rs=1",
-    "imageAlt": "Network Attached Storage (NAS) unit on a desk configured for home server file and photo storage",
-    "tags": [
-      "NAS",
-      "Storage",
-      "Self-Hosting"
-    ],
-    "faqs": [
-      {
-        "question": "Should I buy a 2-bay or 4-bay NAS?",
-        "answer": "If you only store documents and family photos under 8–12 TB, a 2-bay NAS in RAID 1 (mirroring) works well. If you host 4K media, surveillance video, or plan to expand without replacing all drives at once, a 4-bay NAS saves money long term."
-      },
-      {
-        "question": "Does RAID replace backups?",
-        "answer": "No. RAID protects uptime if one physical drive dies; it will not save you from accidental deletion, ransomware, fire, or a corrupted filesystem. You still need external or cloud backups."
-      },
-      {
-        "question": "Should I run Docker containers directly on my NAS or on a separate mini PC?",
-        "answer": "Both work. Appliances with weak ARM CPUs should stick to file storage while a mini PC runs apps over SMB/NFS. Intel-based 4-bay NAS units with upgraded RAM can run containers directly."
-      }
-    ],
-    "contentHtml": "<p class=\"article-lead\">A Network Attached Storage (NAS) box is the backbone of many self-hosted setups—holding terabytes of photos, movies, and backups reliably on your local network. Choosing the wrong bay count, CPU architecture, or drive type quickly becomes expensive, so it pays to plan for three years ahead.</p>\n<h2 id=\"appliance-nas-vs-diy-nas-which-fits-you\">Appliance NAS vs. DIY NAS: Which Fits You?</h2>\n<div class=\"table-wrap\"><table><thead><tr><th>Approach</th><th>Examples</th><th>Pros</th><th>Cons</th></tr></thead><tbody><tr><td>Turnkey Appliance</td><td>Synology DS224+ / DS423+</td><td>Polished DSM software, Snapshots, Hyper Backup, low effort</td><td>Hardware markup, 1GbE on older models, strict vendor drive lists on newer lines</td></tr><tr><td>Modern Hardware Appliance</td><td>UGREEN NASync, TerraMaster (with custom OS option)</td><td>2.5GbE/10GbE ports, faster Intel CPUs, NVMe cache slots</td><td>Stock software matures slower than Synology DSM</td></tr><tr><td>DIY NAS Build</td><td>TrueNAS Scale, Unraid, OpenMediaVault on tower/mini-ITX</td><td>Total hardware freedom, ZFS snapshots, huge RAM/PCIe headroom</td><td>Larger chassis, higher idle wattage, you own hardware troubleshooting</td></tr></tbody></table></div>\n<h2 id=\"size-your-bays-and-drives-correctly\">Size Your Bays and Drives Correctly</h2>\n<p>Always calculate usable capacity after parity:</p>\n<ul><li><strong>2-Bay NAS (RAID 1 / SHR):</strong> Two 12 TB drives give you 12 TB usable storage with 1-drive fault tolerance (50% overhead).</li><li><strong>4-Bay NAS (RAID 5 / RAIDZ1 / SHR):</strong> Four 12 TB drives give you 36 TB usable storage with 1-drive fault tolerance (only 25% overhead).</li><li><strong>Avoid SMR drives:</strong> Always buy <strong>CMR (Conventional Magnetic Recording)</strong> NAS drives such as WD Red Plus, Seagate IronWolf, or Toshiba N300. Shingled (SMR) drives crawl during RAID rebuilds.</li></ul>\n<h2 id=\"separate-compute-from-storage-when-needed\">Separate Compute From Storage When Needed</h2>\n<p>Many self-hosters discover a sweet spot: let a quiet, ultra-reliable 2-bay or 4-bay NAS focus purely on serving storage over NFS or SMB, while an inexpensive Intel N100 mini PC runs Docker apps like Immich, Jellyfin, and Nextcloud. You get Synology-level storage stability alongside cheap, easily upgradable compute.</p>\n<h2 id=\"networking-and-ups-checklist\">Networking and UPS Checklist</h2>\n<ol><li><strong>Aim for 2.5GbE if buying new:</strong> Transferring 50 GB photo shoots or RAW video at 280 MB/s instead of 110 MB/s feels night-and-day different.</li><li><strong>Never skip an uninterruptible power supply (UPS):</strong> A $70–$120 USB-connected UPS gracefully shuts down your NAS during power outages before dirty shutdowns damage pools.</li><li><strong>Keep backups separate:</strong> Plug an external USB drive or sync encrypted backups to Backblaze B2 / Hetzner Storage Box—RAID is uptime, not a backup.</li></ol>\n<h2 id=\"conclusion\">Conclusion</h2>\n<p>Choose a turnkey 2-bay or 4-bay Intel-based NAS if you value quiet reliability and polished backup tooling out of the box, or build a DIY TrueNAS/Unraid machine if you want maximum terabytes per dollar and ZFS flexibility. Either way, insist on CMR drives and budget for an off-site backup from day one.</p>\n<h2 id=\"frequently-asked-questions\">Frequently Asked Questions</h2>\n<h3 id=\"should-i-buy-a-2-bay-or-4-bay-nas\">Should I buy a 2-bay or 4-bay NAS?</h3>\n<p>If you only store documents and family photos under 8–12 TB, a 2-bay NAS in RAID 1 (mirroring) works well. If you host 4K media, surveillance video, or plan to expand without replacing all drives at once, a 4-bay NAS saves money long term.</p>\n<h3 id=\"does-raid-replace-backups\">Does RAID replace backups?</h3>\n<p>No. RAID protects uptime if one physical drive dies; it will not save you from accidental deletion, ransomware, fire, or a corrupted filesystem. You still need external or cloud backups.</p>\n<h3 id=\"should-i-run-docker-containers-directly-on-my-nas-or-on-a-separate-mini-pc\">Should I run Docker containers directly on my NAS or on a separate mini PC?</h3>\n<p>Both work. Appliances with weak ARM CPUs should stick to file storage while a mini PC runs apps over SMB/NFS. Intel-based 4-bay NAS units with upgraded RAM can run containers directly.</p>",
-    "toc": [
-      {
-        "id": "appliance-nas-vs-diy-nas-which-fits-you",
-        "title": "Appliance NAS vs. DIY NAS: Which Fits You?",
-        "level": 2
-      },
-      {
-        "id": "size-your-bays-and-drives-correctly",
-        "title": "Size Your Bays and Drives Correctly",
-        "level": 2
-      },
-      {
-        "id": "separate-compute-from-storage-when-needed",
-        "title": "Separate Compute From Storage When Needed",
-        "level": 2
-      },
-      {
-        "id": "networking-and-ups-checklist",
-        "title": "Networking and UPS Checklist",
-        "level": 2
-      },
-      {
-        "id": "conclusion",
-        "title": "Conclusion",
-        "level": 2
-      },
-      {
-        "id": "frequently-asked-questions",
-        "title": "Frequently Asked Questions",
-        "level": 2
-      },
-      {
-        "id": "should-i-buy-a-2-bay-or-4-bay-nas",
-        "title": "Should I buy a 2-bay or 4-bay NAS?",
-        "level": 3
-      },
-      {
-        "id": "does-raid-replace-backups",
-        "title": "Does RAID replace backups?",
-        "level": 3
-      },
-      {
-        "id": "should-i-run-docker-containers-directly-on-my-nas-or-on-a-separate-mini-pc",
-        "title": "Should I run Docker containers directly on my NAS or on a separate mini PC?",
-        "level": 3
-      }
-    ],
-    "wordCount": 573,
-    "readingTime": "3 min read"
-  },
-  {
-    "id": "art-28",
-    "slug": "docker-compose-beginners-safe-template",
-    "title": "Docker Compose for Beginners: A Safe Starting Template",
-    "subtitle": "Stop pasting risky docker run one-liners. Use this clean, documented compose.yaml baseline with loopback port binding, healthchecks, log limits, and explicit volumes.",
-    "excerpt": "Docker Compose replaces fragile terminal commands with a single readable YAML file you can back up, version, and recreate reliably. Here is a safe starting template built specifically for home servers—and an explanation of every line.",
-    "description": "Docker Compose for beginners: a safe starting template with loopback port binding, pinned tags, log rotation, named volumes, and restart policies.",
-    "keyword": "docker compose for beginners safe starting template",
-    "category": "software",
-    "categoryLabel": "Software & Applications",
-    "author": {
-      "name": "Think Tech Editorial",
-      "role": "Containers & Automation Desk",
-      "bio": "Engineering guides focused on Docker Compose hygiene, reproducible homelabs, and safe self-hosted deployments."
-    },
-    "date": "2026-12-06",
-    "displayDate": "Dec 6, 2026",
-    "image": "https://www.bing.com/th?id=OIP.On2FPm4u1R-8Q-uENAvuHwHaE8&w=1200&h=675&c=7&rs=1",
-    "imageAlt": "Diagram explaining Docker Compose YAML services, volumes, and isolated container networks",
-    "tags": [
-      "Docker Compose",
-      "Self-Hosting",
-      "Containers"
-    ],
-    "faqs": [
-      {
-        "question": "Why is Docker Compose better than docker run commands?",
-        "answer": "Compose saves every port, volume, environment variable, and network flag in a readable compose.yaml file so you can inspect, back up, edit, and recreate containers identically months later."
-      },
-      {
-        "question": "Should I use :latest image tags in production?",
-        "answer": "Pinning a major or minor version tag (like :1 or :v2.4) prevents surprise breaking changes during automatic pulls while still letting you apply deliberate upgrades."
-      },
-      {
-        "question": "Where should I store Compose files and app data on Linux?",
-        "answer": "A clean convention is one folder per stack under /opt/stacks/<app>/ or ~/stacks/<app>/, with compose.yaml, .env, and a local ./data subfolder so backing up the entire folder backs up the app."
-      }
-    ],
-    "contentHtml": "<p class=\"article-lead\">Most beginner self-hosting guides hand you a wall of <code>docker run</code> flags—or a <code>compose.yaml</code> snippet that exposes ports to every network interface and lets logs grow without limit. A clean starting template prevents those mistakes before you deploy your second app.</p>\n<h2 id=\"a-safe-annotated-compose-yaml-template\">A Safe, Annotated <code>compose.yaml</code> Template</h2>\n<p>Copy this structure as the starting skeleton for any new self-hosted service:</p>\n<div class=\"code-block\"><div class=\"code-block__header\"><span class=\"code-block__title\">compose.yaml</span><button class=\"code-block__copy\" type=\"button\">Copy</button></div><pre><code class=\"language-yaml\">services:\n  app:\n    image: ghcr.io/example/app:1.4\n    container_name: example-app\n    restart: unless-stopped\n    security_opt:\n      - no-new-privileges:true\n    env_file:\n      - .env\n    ports:\n      - \"127.0.0.1:8080:8080\"\n    volumes:\n      - ./data:/app/data\n    networks:\n      - internal\n    logging:\n      driver: json-file\n      options:\n        max-size: \"10m\"\n        max-file: \"3\"\n\nnetworks:\n  internal:\n    driver: bridge</code></pre></div>\n<h2 id=\"why-each-guardrail-matters\">Why Each Guardrail Matters</h2>\n<div class=\"table-wrap\"><table><thead><tr><th>Setting</th><th>What Default Tutorials Do</th><th>Why This Template Is Safer</th></tr></thead><tbody><tr><td><code>127.0.0.1:8080:8080</code></td><td><code>8080:8080</code> (binds to <code>0.0.0.0</code>, bypassing UFW)</td><td>Only localhost / reverse proxy can connect; no accidental LAN or WAN exposure</td></tr><tr><td>Pinned tag (<code>:1.4</code>)</td><td><code>:latest</code></td><td>Prevents surprise major-version breaking migrations</td></tr><tr><td><code>no-new-privileges:true</code></td><td>Omitted</td><td>Stops processes inside the container from escalating privileges via setuid binaries</td></tr><tr><td><code>./data:/app/data</code></td><td>Anonymous Docker volumes</td><td>Predictable folder you can inspect and back up in one command</td></tr><tr><td><code>logging.max-size</code></td><td>Unlimited JSON logs</td><td>Stops chatty containers from silently filling your root SSD</td></tr></tbody></table></div>\n<h2 id=\"keep-secrets-in-env-never-inline\">Keep Secrets in <code>.env</code>, Never Inline</h2>\n<p>Store database passwords, API keys, and encryption secrets in a companion <code>.env</code> file locked down with <code>chmod 600 .env</code> rather than hardcoding them into <code>compose.yaml</code>. Reference them cleanly inside your YAML with <code>${DB_PASSWORD:?Set DB_PASSWORD in .env}</code> so Compose refuses to start if a secret is missing.</p>\n<h2 id=\"essential-day-to-day-compose-commands\">Essential Day-to-Day Compose Commands</h2>\n<div class=\"code-block\"><div class=\"code-block__header\"><span class=\"code-block__title\">Docker Compose Lifecycle</span><button class=\"code-block__copy\" type=\"button\">Copy</button></div><pre><code class=\"language-bash\"># Validate syntax and merged .env values first\ndocker compose config\n\n# Start or recreate changed containers in the background\ndocker compose up -d\n\n# Inspect live logs for one service\ndocker compose logs -f --tail 100 app\n\n# Update safely after checking release notes\ndocker compose pull && docker compose up -d</code></pre></div>\n<h2 id=\"conclusion\">Conclusion</h2>\n<p>Using one consistent <code>compose.yaml</code> template—loopback-bound ports, bounded logs, pinned versions, and local <code>./data</code> folders—turns chaotic container experimentation into predictable, easily backed-up infrastructure.</p>\n<h2 id=\"frequently-asked-questions\">Frequently Asked Questions</h2>\n<h3 id=\"why-is-docker-compose-better-than-docker-run-commands\">Why is Docker Compose better than docker run commands?</h3>\n<p>Compose saves every port, volume, environment variable, and network flag in a readable compose.yaml file so you can inspect, back up, edit, and recreate containers identically months later.</p>\n<h3 id=\"should-i-use-latest-image-tags-in-production\">Should I use :latest image tags in production?</h3>\n<p>Pinning a major or minor version tag (like :1 or :v2.4) prevents surprise breaking changes during automatic pulls while still letting you apply deliberate upgrades.</p>\n<h3 id=\"where-should-i-store-compose-files-and-app-data-on-linux\">Where should I store Compose files and app data on Linux?</h3>\n<p>A clean convention is one folder per stack under /opt/stacks/&lt;app&gt;/ or ~/stacks/&lt;app&gt;/, with compose.yaml, .env, and a local ./data subfolder so backing up the entire folder backs up the app.</p>",
-    "toc": [
-      {
-        "id": "a-safe-annotated-compose-yaml-template",
-        "title": "A Safe, Annotated compose.yaml Template",
-        "level": 2
-      },
-      {
-        "id": "why-each-guardrail-matters",
-        "title": "Why Each Guardrail Matters",
-        "level": 2
-      },
-      {
-        "id": "keep-secrets-in-env-never-inline",
-        "title": "Keep Secrets in .env , Never Inline",
-        "level": 2
-      },
-      {
-        "id": "essential-day-to-day-compose-commands",
-        "title": "Essential Day-to-Day Compose Commands",
-        "level": 2
-      },
-      {
-        "id": "conclusion",
-        "title": "Conclusion",
-        "level": 2
-      },
-      {
-        "id": "frequently-asked-questions",
-        "title": "Frequently Asked Questions",
-        "level": 2
-      },
-      {
-        "id": "why-is-docker-compose-better-than-docker-run-commands",
-        "title": "Why is Docker Compose better than docker run commands?",
-        "level": 3
-      },
-      {
-        "id": "should-i-use-latest-image-tags-in-production",
-        "title": "Should I use :latest image tags in production?",
-        "level": 3
-      },
-      {
-        "id": "where-should-i-store-compose-files-and-app-data-on-linux",
-        "title": "Where should I store Compose files and app data on Linux?",
-        "level": 3
-      }
-    ],
-    "wordCount": 477,
-    "readingTime": "3 min read"
-  },
-  {
-    "id": "art-29",
-    "slug": "how-to-secure-docker-ports-home-server",
-    "title": "How to Secure Docker Ports on a Home Server",
-    "subtitle": "Why published Docker ports ignore UFW, how to bind containers to localhost or private VPN interfaces, and how to audit exposed ports safely.",
-    "excerpt": "Publishing port 8080:80 in Docker opens that port on every network interface—even if UFW says it is blocked. Learn how Docker port binding actually works on Linux and three reliable ways to lock down every container on your home server.",
-    "description": "How to secure Docker ports on a home server: avoid UFW bypass, bind to 127.0.0.1 or Tailscale IPs, use internal Docker networks, and audit open sockets.",
-    "keyword": "how to secure docker ports on a home server",
-    "category": "cybersecurity",
-    "categoryLabel": "Cybersecurity",
-    "author": {
-      "name": "Think Tech Editorial",
-      "role": "Security & Systems Desk",
-      "bio": "Practical Linux networking, container hardening, and zero-trust infrastructure playbooks."
-    },
-    "date": "2026-12-06",
-    "displayDate": "Dec 6, 2026",
-    "image": "https://www.bing.com/th?id=OIP.9oyTul6SweJt2D7Evj1W9AAAAA&w=1200&h=675&c=7&rs=1",
-    "imageAlt": "UFW firewall rules and Linux Docker container port isolation architecture",
-    "tags": [
-      "Docker",
-      "Firewall",
-      "Security"
-    ],
-    "faqs": [
-      {
-        "question": "Why does Docker bypass UFW on Ubuntu and Debian?",
-        "answer": "Docker writes NAT and FORWARD rules directly into iptables/nftables, forwarding traffic to containers before UFW's INPUT chain rules apply."
-      },
-      {
-        "question": "Should I set iptables: false in /etc/docker/daemon.json?",
-        "answer": "No, unless you are prepared to manually manage NAT and inter-container routing rules. Binding published ports to 127.0.0.1 or using internal Docker networks is cleaner and does not break container networking."
-      },
-      {
-        "question": "How do I check which Docker ports are exposed right now?",
-        "answer": "Run docker ps --format 'table {{.Names}}\\t{{.Ports}}' and sudo ss -lntup to see whether ports are listening on 0.0.0.0 (all interfaces) or 127.0.0.1 (local only)."
-      }
-    ],
-    "contentHtml": "<p class=\"article-lead\">One of the most common surprises for new home server owners is discovering that a container port is reachable across the network—or even the internet—despite running <code>sudo ufw deny 8080</code>. Securing Docker ports takes only a few habits, starting with how you declare <code>ports:</code> in Compose.</p>\n<h2 id=\"why-docker-ignores-standard-ufw-rules\">Why Docker Ignores Standard UFW Rules</h2>\n<p>When you write <code>\"8080:80\"</code> in Docker Compose, Docker interprets that as <code>\"0.0.0.0:8080:80\"</code> (and often IPv6 <code>[::]:8080</code>). It inserts destination-NAT rules into the Linux kernel’s <code>FORWARD</code> path, routing incoming packets straight to the container bridge before UFW’s normal <code>INPUT</code> rules ever inspect them.</p>\n<h2 id=\"three-clean-ways-to-lock-down-docker-ports\">Three Clean Ways to Lock Down Docker Ports</h2>\n<div class=\"table-wrap\"><table><thead><tr><th>Method</th><th>Compose Example</th><th>When to Use It</th></tr></thead><tbody><tr><td>Bind to Loopback</td><td><code>\"127.0.0.1:8080:80\"</code></td><td>Apps sitting behind Caddy, Nginx Proxy Manager, or Cloudflare Tunnel on the same host</td></tr><tr><td>Bind to Private/VPN IP</td><td><code>\"100.x.y.z:8080:80\"</code> or LAN IP</td><td>Services reachable only over Tailscale/WireGuard or your trusted home subnet</td></tr><tr><td>Remove <code>ports:</code> Entirely</td><td>Use <code>expose: [\"80\"]</code> + shared proxy network</td><td>Databases (Postgres, Redis) and web apps proxied inside a shared Docker bridge network</td></tr></tbody></table></div>\n<h2 id=\"step-by-step-audit-your-existing-containers\">Step-by-Step: Audit Your Existing Containers</h2>\n<p>Run this quick audit on your home server to catch any wildcard bindings:</p>\n<div class=\"code-block\"><div class=\"code-block__header\"><span class=\"code-block__title\">Check Exposed Container Ports</span><button class=\"code-block__copy\" type=\"button\">Copy</button></div><pre><code class=\"language-bash\"># 1. Look for 0.0.0.0 or ::: bindings\ndocker ps --format 'table {{.Names}}\t{{.Ports}}'\n\n# 2. Verify host listening sockets\nsudo ss -lntup | grep -E 'docker-proxy|0\\.0\\.0\\.0|:::'</code></pre></div>\n<p>Every database (PostgreSQL, MariaDB, Redis) should have <strong>zero</strong> published host ports unless an external host genuinely needs to query it. Put the app and its database on a private Docker network so they talk container-to-container without touching the host network.</p>\n<h2 id=\"defense-in-depth-with-docker-user-or-ufw-docker\">Defense in Depth With <code>DOCKER-USER</code></h2>\n<p>If your home server also sits on a VPS with a public IP, or on an untrusted guest VLAN, add a cloud firewall in front of the server or configure rules in the <code>DOCKER-USER</code> iptables chain (or an audited tool like <code>ufw-docker</code>) so forwarded traffic cannot bypass your perimeter policy.</p>\n<h2 id=\"conclusion\">Conclusion</h2>\n<p>Never rely on UFW alone to hide a wildcard Docker port. Audit your <code>docker ps</code> output, remove unnecessary <code>ports:</code> from databases, bind proxied apps to <code>127.0.0.1</code>, and verify exposure from a separate device before assuming a service is private.</p>\n<h2 id=\"frequently-asked-questions\">Frequently Asked Questions</h2>\n<h3 id=\"why-does-docker-bypass-ufw-on-ubuntu-and-debian\">Why does Docker bypass UFW on Ubuntu and Debian?</h3>\n<p>Docker writes NAT and FORWARD rules directly into iptables/nftables, forwarding traffic to containers before UFW's INPUT chain rules apply.</p>\n<h3 id=\"should-i-set-iptables-false-in-etc-docker-daemon-json\">Should I set iptables: false in /etc/docker/daemon.json?</h3>\n<p>No, unless you are prepared to manually manage NAT and inter-container routing rules. Binding published ports to 127.0.0.1 or using internal Docker networks is cleaner and does not break container networking.</p>\n<h3 id=\"how-do-i-check-which-docker-ports-are-exposed-right-now\">How do I check which Docker ports are exposed right now?</h3>\n<p>Run docker ps --format 'table {{.Names}}\t{{.Ports}}' and sudo ss -lntup to see whether ports are listening on 0.0.0.0 (all interfaces) or 127.0.0.1 (local only).</p>",
-    "toc": [
-      {
-        "id": "why-docker-ignores-standard-ufw-rules",
-        "title": "Why Docker Ignores Standard UFW Rules",
-        "level": 2
-      },
-      {
-        "id": "three-clean-ways-to-lock-down-docker-ports",
-        "title": "Three Clean Ways to Lock Down Docker Ports",
-        "level": 2
-      },
-      {
-        "id": "step-by-step-audit-your-existing-containers",
-        "title": "Step-by-Step: Audit Your Existing Containers",
-        "level": 2
-      },
-      {
-        "id": "defense-in-depth-with-docker-user-or-ufw-docker",
-        "title": "Defense in Depth With DOCKER-USER",
-        "level": 2
-      },
-      {
-        "id": "conclusion",
-        "title": "Conclusion",
-        "level": 2
-      },
-      {
-        "id": "frequently-asked-questions",
-        "title": "Frequently Asked Questions",
-        "level": 2
-      },
-      {
-        "id": "why-does-docker-bypass-ufw-on-ubuntu-and-debian",
-        "title": "Why does Docker bypass UFW on Ubuntu and Debian?",
-        "level": 3
-      },
-      {
-        "id": "should-i-set-iptables-false-in-etc-docker-daemon-json",
-        "title": "Should I set iptables: false in /etc/docker/daemon.json?",
-        "level": 3
-      },
-      {
-        "id": "how-do-i-check-which-docker-ports-are-exposed-right-now",
-        "title": "How do I check which Docker ports are exposed right now?",
-        "level": 3
-      }
-    ],
-    "wordCount": 509,
-    "readingTime": "3 min read"
-  },
-  {
-    "id": "art-30",
-    "slug": "self-hosted-apps-worth-running-2026",
-    "title": "Self-Hosted Apps Worth Running in 2026",
-    "subtitle": "A curated, battle-tested list of open-source self-hosted apps that actually replace paid subscriptions—without turning your weekends into unpaid IT support.",
-    "excerpt": "Thousands of self-hosted projects exist on GitHub, but only a handful deliver genuine everyday value with minimal maintenance. Here are the best self-hosted apps worth running in 2026 across photos, media, passwords, documents, and home networking.",
-    "description": "Self-hosted apps worth running in 2026: Immich, Vaultwarden, Jellyfin, Paperless-ngx, AdGuard Home, Nextcloud, Uptime Kuma, and Stirling-PDF.",
-    "keyword": "self-hosted apps worth running in 2026",
-    "category": "software",
-    "categoryLabel": "Software & Applications",
-    "author": {
-      "name": "Think Tech Editorial",
-      "role": "Everyday Self-Hosting Desk",
-      "bio": "Practical guides on running reliable home servers, private cloud apps, and resilient self-hosted infrastructure."
-    },
-    "date": "2026-12-06",
-    "displayDate": "Dec 6, 2026",
-    "image": "https://www.bing.com/th?id=OIP.WqT2BhYyggU1UtuuVPC-uAHaDm&w=1200&h=675&c=7&rs=1",
-    "imageAlt": "Self-hosted homelab dashboard showing organized open-source web applications",
-    "tags": [
-      "Self-Hosting",
-      "Open Source",
-      "Homelab"
-    ],
-    "faqs": [
-      {
-        "question": "Which self-hosted app gives the biggest immediate return for beginners?",
-        "answer": "Immich (replacing paid cloud photo storage) and AdGuard Home / Pi-hole (network-wide ad and tracker blocking) deliver immediate daily value for the whole household."
-      },
-      {
-        "question": "How many apps can a single 16 GB mini PC run smoothly?",
-        "answer": "A single Intel N100 mini PC with 16 GB RAM comfortably runs 15 to 25 lightweight and medium services simultaneously, as long as you keep heavy AI inference or multiple 4K video transcodes bounded."
-      },
-      {
-        "question": "What app should I avoid installing until my backups are working?",
-        "answer": "Hold off on Vaultwarden (passwords) and Paperless-ngx (tax and legal PDFs) until you have automated, tested backups—because losing those datasets hurts."
-      }
-    ],
-    "contentHtml": "<p class=\"article-lead\">The biggest trap in self-hosting is spinning up forty novelty containers you open once and forget to update. The best self-hosted apps in 2026 solve real household problems, replace expensive subscriptions, and quietly stay out of your way.</p>\n<h2 id=\"everyday-apps-that-replace-paid-subscriptions\">Everyday Apps That Replace Paid Subscriptions</h2>\n<div class=\"table-wrap\"><table><thead><tr><th>App</th><th>Replaces</th><th>Why It Is Worth Running</th><th>Resource Footprint</th></tr></thead><tbody><tr><td><strong>Immich</strong></td><td>Google Photos / iCloud Photos</td><td>Fast timeline, mobile auto-upload, on-device/local ML face &amp; semantic search</td><td>Medium (2–4 GB RAM)</td></tr><tr><td><strong>Jellyfin</strong></td><td>Plex Pass / Streaming Subscriptions</td><td>100% free hardware transcoding, no account telemetry, great TV/mobile apps</td><td>Low–Medium (RAM + iGPU)</td></tr><tr><td><strong>Vaultwarden</strong></td><td>1Password / Bitwarden Paid</td><td>Tiny Rust server compatible with official Bitwarden browser &amp; mobile apps</td><td>Tiny (~50 MB RAM)</td></tr><tr><td><strong>Paperless-ngx</strong></td><td>Evernote / Document SaaS</td><td>OCR scans PDFs and receipts into an instant full-text archive</td><td>Medium (1–2 GB RAM)</td></tr><tr><td><strong>Nextcloud</strong></td><td>Dropbox / Google Drive</td><td>File sync, calendars, contacts, and shared folders on your own disk</td><td>Medium (1–3 GB RAM)</td></tr></tbody></table></div>\n<h2 id=\"utility-and-infrastructure-gems\">Utility and Infrastructure Gems</h2>\n<ul><li><strong>AdGuard Home or Pi-hole:</strong> Blocks tracking domains and ads across every phone, smart TV, and tablet on your Wi-Fi without browser extensions.</li><li><strong>Stirling-PDF:</strong> Local browser tool to merge, split, compress, and sign sensitive PDFs without uploading tax forms or contracts to random websites.</li><li><strong>Homepage or Glance:</strong> A clean unified start page displaying live status, storage usage, and one-click bookmarks for all your services.</li><li><strong>Uptime Kuma:</strong> Simple monitoring with instant ntfy, Discord, or Telegram alerts if a service or SSL certificate stops responding.</li><li><strong>Home Assistant:</strong> Unifies smart plugs, Zigbee sensors, climate schedules, and local automations without cloud latency or vendor shutdowns.</li></ul>\n<h2 id=\"build-in-waves-not-all-at-once\">Build in Waves, Not All at Once</h2>\n<ol><li><strong>Wave 1 (Low risk):</strong> Homepage, Uptime Kuma, Stirling-PDF, Jellyfin.</li><li><strong>Wave 2 (Network &amp; convenience):</strong> AdGuard Home, Tailscale, Caddy or Nginx Proxy Manager.</li><li><strong>Wave 3 (High-value personal data):</strong> Immich, Paperless-ngx, Vaultwarden—only after 3-2-1 backups are automated and tested.</li></ol>\n<h2 id=\"conclusion\">Conclusion</h2>\n<p>Focus on five to eight high-impact tools you actually use every week. Fewer, well-backed-up services beat an overgrown homelab every single time.</p>\n<h2 id=\"frequently-asked-questions\">Frequently Asked Questions</h2>\n<h3 id=\"which-self-hosted-app-gives-the-biggest-immediate-return-for-beginners\">Which self-hosted app gives the biggest immediate return for beginners?</h3>\n<p>Immich (replacing paid cloud photo storage) and AdGuard Home / Pi-hole (network-wide ad and tracker blocking) deliver immediate daily value for the whole household.</p>\n<h3 id=\"how-many-apps-can-a-single-16-gb-mini-pc-run-smoothly\">How many apps can a single 16 GB mini PC run smoothly?</h3>\n<p>A single Intel N100 mini PC with 16 GB RAM comfortably runs 15 to 25 lightweight and medium services simultaneously, as long as you keep heavy AI inference or multiple 4K video transcodes bounded.</p>\n<h3 id=\"what-app-should-i-avoid-installing-until-my-backups-are-working\">What app should I avoid installing until my backups are working?</h3>\n<p>Hold off on Vaultwarden (passwords) and Paperless-ngx (tax and legal PDFs) until you have automated, tested backups—because losing those datasets hurts.</p>",
-    "toc": [
-      {
-        "id": "everyday-apps-that-replace-paid-subscriptions",
-        "title": "Everyday Apps That Replace Paid Subscriptions",
-        "level": 2
-      },
-      {
-        "id": "utility-and-infrastructure-gems",
-        "title": "Utility and Infrastructure Gems",
-        "level": 2
-      },
-      {
-        "id": "build-in-waves-not-all-at-once",
-        "title": "Build in Waves, Not All at Once",
-        "level": 2
-      },
-      {
-        "id": "conclusion",
-        "title": "Conclusion",
-        "level": 2
-      },
-      {
-        "id": "frequently-asked-questions",
-        "title": "Frequently Asked Questions",
-        "level": 2
-      },
-      {
-        "id": "which-self-hosted-app-gives-the-biggest-immediate-return-for-beginners",
-        "title": "Which self-hosted app gives the biggest immediate return for beginners?",
-        "level": 3
-      },
-      {
-        "id": "how-many-apps-can-a-single-16-gb-mini-pc-run-smoothly",
-        "title": "How many apps can a single 16 GB mini PC run smoothly?",
-        "level": 3
-      },
-      {
-        "id": "what-app-should-i-avoid-installing-until-my-backups-are-working",
-        "title": "What app should I avoid installing until my backups are working?",
-        "level": 3
-      }
-    ],
-    "wordCount": 458,
-    "readingTime": "3 min read"
-  },
-  {
-    "id": "art-31",
-    "slug": "nextcloud-vs-synology-drive-self-host",
-    "title": "Nextcloud vs Synology Drive: Which Should You Self-Host?",
-    "subtitle": "Compare flexibility, mobile sync reliability, office collaboration, hardware lock-in, and maintenance effort between Nextcloud and Synology Drive.",
-    "excerpt": "Nextcloud gives you an extensible open-source cloud suite on any Linux server, while Synology Drive offers effortless desktop and mobile sync tightly integrated into DSM. Here is how to pick the right private file-sync platform.",
-    "description": "Nextcloud vs Synology Drive comparison: file sync speed, setup effort, hardware lock-in, collaborative docs, and mobile apps.",
-    "keyword": "nextcloud vs synology drive",
-    "category": "software",
-    "categoryLabel": "Software & Applications",
-    "author": {
-      "name": "Think Tech Editorial",
-      "role": "Private Cloud Desk",
-      "bio": "Practical guides on private cloud sync, Nextcloud Docker deployments, and open-source productivity suites."
-    },
-    "date": "2026-12-06",
-    "displayDate": "Dec 6, 2026",
-    "image": "https://www.bing.com/th?id=OIP.odjDLM7Tg3pIxaRPGh4FtQHaDt&w=1200&h=675&c=7&rs=1",
-    "imageAlt": "Nextcloud private cloud storage running alongside Synology NAS hardware",
-    "tags": [
-      "Nextcloud",
-      "Synology",
-      "Private Cloud"
-    ],
-    "faqs": [
-      {
-        "question": "Which is faster and easier to maintain for simple file syncing?",
-        "answer": "Synology Drive is significantly simpler to maintain if you already own a Synology NAS—it installs in two clicks and handles desktop sync reliably without tuning PHP or Redis."
-      },
-      {
-        "question": "Why do many self-hosters still prefer Nextcloud?",
-        "answer": "Nextcloud runs on any hardware, has zero vendor lock-in, and includes CalDAV/CardDAV calendars, Collabora/OnlyOffice document editing, public link drops, and hundreds of community plugins."
-      },
-      {
-        "question": "Can I migrate away from Synology Drive later if needed?",
-        "answer": "Yes—because Synology Drive syncs plain folders stored on your NAS filesystem, your underlying files remain standard directories you can copy anywhere."
-      }
-    ],
-    "contentHtml": "<p class=\"article-lead\">If your goal is replacing Dropbox or Google Drive, the two most common self-hosted contenders are <strong>Nextcloud</strong> and <strong>Synology Drive</strong>. Both keep your files under your roof, yet they represent opposite philosophies: open-source modularity vs. appliance simplicity.</p>\n<h2 id=\"head-to-head-comparison\">Head-to-Head Comparison</h2>\n<div class=\"table-wrap\"><table><thead><tr><th>Feature</th><th>Nextcloud</th><th>Synology Drive</th></tr></thead><tbody><tr><td>Hardware Requirement</td><td>Any Linux server, mini PC, VPS, or NAS</td><td>Requires Synology DiskStation hardware (DSM)</td></tr><tr><td>Setup &amp; Tuning</td><td>Docker Compose + DB + Redis + Cron + Reverse Proxy</td><td>2-click install from Synology Package Center</td></tr><tr><td>Desktop &amp; Mobile Sync</td><td>Solid, occasional tuning needed for huge file trees</td><td>Very fast, seamless Windows/macOS virtual files</td></tr><tr><td>Extras Beyond Files</td><td>Calendar, Contacts, Notes, Deck, Talk, Collabora Office</td><td>Focused on files, Synology Office, and team folders</td></tr><tr><td>Remote Access</td><td>Your own domain + Reverse Proxy or VPN</td><td>QuickConnect out of the box or custom domain</td></tr></tbody></table></div>\n<h2 id=\"when-synology-drive-is-the-better-choice\">When Synology Drive Is the Better Choice</h2>\n<ul><li><strong>You already own a Synology NAS:</strong> Turning on Drive takes five minutes, integrates directly with DSM permissions and Snapshot Replication, and requires almost zero ongoing tinkering.</li><li><strong>You only want reliable folder sync:</strong> If you do not need webmail, Kanban boards, or calendar hosting inside the same app, Synology Drive stays leaner and feels snappy on large directories.</li></ul>\n<h2 id=\"when-nextcloud-wins\">When Nextcloud Wins</h2>\n<ul><li><strong>Zero hardware lock-in:</strong> Move your Nextcloud instance from an old laptop to a mini PC or cloud VPS anytime without buying proprietary NAS hardware.</li><li><strong>Full Google Workspace replacement:</strong> Combine files with CalDAV calendars, CardDAV contacts, and real-time Collabora/OnlyOffice document editing.</li><li><strong>Rich sharing &amp; ecosystem:</strong> Fine-grained password-protected upload drops, expiring share links, and direct integration with external S3 or SMB shares.</li></ul>\n<h2 id=\"conclusion\">Conclusion</h2>\n<p>Choose <strong>Synology Drive</strong> if you own a Synology NAS and want fast, low-maintenance Dropbox-style folder sync. Choose <strong>Nextcloud</strong> if you want full hardware freedom, open-source transparency, and a broader productivity suite.</p>\n<h2 id=\"frequently-asked-questions\">Frequently Asked Questions</h2>\n<h3 id=\"which-is-faster-and-easier-to-maintain-for-simple-file-syncing\">Which is faster and easier to maintain for simple file syncing?</h3>\n<p>Synology Drive is significantly simpler to maintain if you already own a Synology NAS—it installs in two clicks and handles desktop sync reliably without tuning PHP or Redis.</p>\n<h3 id=\"why-do-many-self-hosters-still-prefer-nextcloud\">Why do many self-hosters still prefer Nextcloud?</h3>\n<p>Nextcloud runs on any hardware, has zero vendor lock-in, and includes CalDAV/CardDAV calendars, Collabora/OnlyOffice document editing, public link drops, and hundreds of community plugins.</p>\n<h3 id=\"can-i-migrate-away-from-synology-drive-later-if-needed\">Can I migrate away from Synology Drive later if needed?</h3>\n<p>Yes—because Synology Drive syncs plain folders stored on your NAS filesystem, your underlying files remain standard directories you can copy anywhere.</p>",
-    "toc": [
-      {
-        "id": "head-to-head-comparison",
-        "title": "Head-to-Head Comparison",
-        "level": 2
-      },
-      {
-        "id": "when-synology-drive-is-the-better-choice",
-        "title": "When Synology Drive Is the Better Choice",
-        "level": 2
-      },
-      {
-        "id": "when-nextcloud-wins",
-        "title": "When Nextcloud Wins",
-        "level": 2
-      },
-      {
-        "id": "conclusion",
-        "title": "Conclusion",
-        "level": 2
-      },
-      {
-        "id": "frequently-asked-questions",
-        "title": "Frequently Asked Questions",
-        "level": 2
-      },
-      {
-        "id": "which-is-faster-and-easier-to-maintain-for-simple-file-syncing",
-        "title": "Which is faster and easier to maintain for simple file syncing?",
-        "level": 3
-      },
-      {
-        "id": "why-do-many-self-hosters-still-prefer-nextcloud",
-        "title": "Why do many self-hosters still prefer Nextcloud?",
-        "level": 3
-      },
-      {
-        "id": "can-i-migrate-away-from-synology-drive-later-if-needed",
-        "title": "Can I migrate away from Synology Drive later if needed?",
-        "level": 3
-      }
-    ],
-    "wordCount": 407,
-    "readingTime": "3 min read"
-  },
-  {
-    "id": "art-32",
-    "slug": "how-to-install-nextcloud-safely-docker",
-    "title": "How to Install Nextcloud Safely with Docker",
-    "subtitle": "Deploy Nextcloud with MariaDB/PostgreSQL, Redis caching, background cron jobs, pinned versions, and proper trusted-proxy headers—without SQLite bottlenecks.",
-    "excerpt": "Most quick Nextcloud Docker guides leave you on slow SQLite, skip Redis file locking, and expose ports directly. Follow this clean Docker Compose architecture to install Nextcloud safely with fast caching and reliable background tasks.",
-    "description": "How to install Nextcloud safely with Docker Compose: PostgreSQL/MariaDB, Redis caching, cron container, trusted proxies, and backup paths.",
-    "keyword": "how to install nextcloud safely with docker",
-    "category": "software",
-    "categoryLabel": "Software & Applications",
-    "author": {
-      "name": "Think Tech Editorial",
-      "role": "Private Cloud Desk",
-      "bio": "Practical guides on private cloud sync, Nextcloud Docker deployments, and open-source productivity suites."
-    },
-    "date": "2026-12-06",
-    "displayDate": "Dec 6, 2026",
-    "image": "https://www.bing.com/th?id=OIP.UXy2RgEkSzhRINtvaPoz8gHaD_&w=1200&h=675&c=7&rs=1",
-    "imageAlt": "Nextcloud Docker stack deployment architecture with database and cache containers",
-    "tags": [
-      "Nextcloud",
-      "Docker",
-      "Self-Hosting"
-    ],
-    "faqs": [
-      {
-        "question": "Should I use Nextcloud All-in-One (AIO) or standard Nextcloud Docker Compose?",
-        "answer": "Nextcloud AIO is great if you want an official all-in-one installer with BorgBackup built in. Standard Compose is better if you already run Caddy or Nginx Proxy Manager and want full control over every container."
-      },
-      {
-        "question": "Why do I need Redis with Nextcloud?",
-        "answer": "Redis handles transactional file locking and memory caching, preventing sync conflicts and making the Nextcloud web interface noticeably faster."
-      },
-      {
-        "question": "Why should Nextcloud use a dedicated cron container?",
-        "answer": "Nextcloud's default AJAX background jobs only trigger when someone loads a web page. Running a separate cron container keeps previews, cleanup, and notifications on schedule."
-      }
-    ],
-    "contentHtml": "<p class=\"article-lead\">Running Nextcloud in Docker is straightforward—as long as you avoid the single-container SQLite trap. A safe, responsive installation separates the web app, a real database, Redis for file locking, and a dedicated background cron container behind a reverse proxy.</p>\n<h2 id=\"architecture-before-you-deploy\">Architecture Before You Deploy</h2>\n<ul><li><strong>Nextcloud app container (pinned version):</strong> Handles web requests and WebDAV sync, bound only to <code>127.0.0.1</code> for your reverse proxy.</li><li><strong>PostgreSQL or MariaDB:</strong> Real concurrent database with zero host ports exposed.</li><li><strong>Redis:</strong> Eliminates database lock errors during heavy mobile or desktop syncs.</li><li><strong>Cron container:</strong> Reuses the exact same image and volumes to run <code>/cron.sh</code> every 5 minutes.</li></ul>\n<h2 id=\"safe-docker-compose-stack\">Safe Docker Compose Stack</h2>\n<p>Create a <code>.env</code> file with strong random passwords for <code>POSTGRES_PASSWORD</code> and <code>REDIS_PASSWORD</code> (<code>chmod 600 .env</code>), then use this <code>compose.yaml</code>:</p>\n<div class=\"code-block\"><div class=\"code-block__header\"><span class=\"code-block__title\">compose.yaml</span><button class=\"code-block__copy\" type=\"button\">Copy</button></div><pre><code class=\"language-yaml\">services:\n  db:\n    image: postgres:16-alpine\n    restart: unless-stopped\n    environment:\n      POSTGRES_DB: nextcloud\n      POSTGRES_USER: nextcloud\n      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?missing}\n    volumes:\n      - ./db:/var/lib/postgresql/data\n    networks:\n      - nc_net\n\n  redis:\n    image: redis:7-alpine\n    restart: unless-stopped\n    command: redis-server --requirepass ${REDIS_PASSWORD:?missing}\n    networks:\n      - nc_net\n\n  app:\n    image: nextcloud:30-apache\n    restart: unless-stopped\n    depends_on:\n      - db\n      - redis\n    ports:\n      - \"127.0.0.1:8080:80\"\n    environment:\n      POSTGRES_HOST: db\n      POSTGRES_DB: nextcloud\n      POSTGRES_USER: nextcloud\n      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}\n      REDIS_HOST: redis\n      REDIS_HOST_PASSWORD: ${REDIS_PASSWORD}\n      OVERWRITEPROTOCOL: https\n      TRUSTED_PROXIES: 127.0.0.1 172.16.0.0/12\n    volumes:\n      - ./html:/var/www/html\n      - ./data:/var/www/html/data\n    networks:\n      - nc_net\n\n  cron:\n    image: nextcloud:30-apache\n    restart: unless-stopped\n    depends_on:\n      - db\n      - redis\n    entrypoint: /cron.sh\n    volumes:\n      - ./html:/var/www/html\n      - ./data:/var/www/html/data\n    networks:\n      - nc_net\n\nnetworks:\n  nc_net:</code></pre></div>\n<h2 id=\"post-install-hardening-checks\">Post-Install Hardening Checks</h2>\n<ol><li><strong>Put Nextcloud behind HTTPS:</strong> Point Caddy or Nginx Proxy Manager at <code>127.0.0.1:8080</code> with a real TLS certificate before creating accounts.</li><li><strong>Switch Background Jobs to Cron:</strong> Inside Admin Settings &rarr; Basic Settings, verify <em>Cron</em> is selected rather than AJAX.</li><li><strong>Enable 2FA (TOTP) on all admin accounts:</strong> Especially important if Nextcloud is reachable outside your home VPN.</li><li><strong>Fix security warnings:</strong> Visit Admin &rarr; Overview and resolve any missing <code>default_phone_region</code> or header notices immediately.</li></ol>\n<h2 id=\"conclusion\">Conclusion</h2>\n<p>Combining PostgreSQL, Redis, a cron sidecar, and loopback port binding keeps Nextcloud fast, resilient, and insulated from accidental public exposure—while keeping your entire installation neatly inside one backup-friendly directory.</p>\n<h2 id=\"frequently-asked-questions\">Frequently Asked Questions</h2>\n<h3 id=\"should-i-use-nextcloud-all-in-one-aio-or-standard-nextcloud-docker-compose\">Should I use Nextcloud All-in-One (AIO) or standard Nextcloud Docker Compose?</h3>\n<p>Nextcloud AIO is great if you want an official all-in-one installer with BorgBackup built in. Standard Compose is better if you already run Caddy or Nginx Proxy Manager and want full control over every container.</p>\n<h3 id=\"why-do-i-need-redis-with-nextcloud\">Why do I need Redis with Nextcloud?</h3>\n<p>Redis handles transactional file locking and memory caching, preventing sync conflicts and making the Nextcloud web interface noticeably faster.</p>\n<h3 id=\"why-should-nextcloud-use-a-dedicated-cron-container\">Why should Nextcloud use a dedicated cron container?</h3>\n<p>Nextcloud's default AJAX background jobs only trigger when someone loads a web page. Running a separate cron container keeps previews, cleanup, and notifications on schedule.</p>",
-    "toc": [
-      {
-        "id": "architecture-before-you-deploy",
-        "title": "Architecture Before You Deploy",
-        "level": 2
-      },
-      {
-        "id": "safe-docker-compose-stack",
-        "title": "Safe Docker Compose Stack",
-        "level": 2
-      },
-      {
-        "id": "post-install-hardening-checks",
-        "title": "Post-Install Hardening Checks",
-        "level": 2
-      },
-      {
-        "id": "conclusion",
-        "title": "Conclusion",
-        "level": 2
-      },
-      {
-        "id": "frequently-asked-questions",
-        "title": "Frequently Asked Questions",
-        "level": 2
-      },
-      {
-        "id": "should-i-use-nextcloud-all-in-one-aio-or-standard-nextcloud-docker-compose",
-        "title": "Should I use Nextcloud All-in-One (AIO) or standard Nextcloud Docker Compose?",
-        "level": 3
-      },
-      {
-        "id": "why-do-i-need-redis-with-nextcloud",
-        "title": "Why do I need Redis with Nextcloud?",
-        "level": 3
-      },
-      {
-        "id": "why-should-nextcloud-use-a-dedicated-cron-container",
-        "title": "Why should Nextcloud use a dedicated cron container?",
-        "level": 3
-      }
-    ],
-    "wordCount": 478,
-    "readingTime": "3 min read"
-  },
-  {
-    "id": "art-33",
-    "slug": "best-self-hosted-photo-backup-options",
-    "title": "Best Self-Hosted Photo Backup Options",
-    "subtitle": "Compare Immich, Ente Photos, PhotoPrism, Nextcloud Memories, and Synology Photos for mobile auto-upload, AI search, and long-term folder structure.",
-    "excerpt": "Moving away from Google Photos or iCloud is one of the top reasons people build a home server—but choosing the wrong photo app can trap you in awkward imports or sluggish mobile uploads. Here are the best self-hosted photo backup options compared.",
-    "description": "Best self-hosted photo backup options: Immich vs Ente Photos vs PhotoPrism vs Nextcloud Memories vs Synology Photos compared.",
-    "keyword": "best self-hosted photo backup options",
-    "category": "software",
-    "categoryLabel": "Software & Applications",
-    "author": {
-      "name": "Think Tech Editorial",
-      "role": "Media & Storage Desk",
-      "bio": "Hands-on guides for private photo archives, home media servers, and long-term storage workflows."
-    },
-    "date": "2026-12-06",
-    "displayDate": "Dec 6, 2026",
-    "image": "https://www.bing.com/th?id=OIP.XnL5p4ThSSeisW_kMF4UbgHaDj&w=1200&h=675&c=7&rs=1",
-    "imageAlt": "Self-hosted photo gallery timeline and backup server interface",
-    "tags": [
-      "Photo Backup",
-      "Immich",
-      "Self-Hosting"
-    ],
-    "faqs": [
-      {
-        "question": "Which self-hosted photo app feels closest to Google Photos?",
-        "answer": "Immich comes closest in speed, timeline scrubbing, mobile background backup, facial recognition, and natural-language image search."
-      },
-      {
-        "question": "Which option offers end-to-end encryption?",
-        "answer": "Ente Photos is fully open-source and end-to-end encrypted, making it ideal if you host on a rented VPS or want zero-knowledge encryption even on your own server."
-      },
-      {
-        "question": "Should I delete photos from my phone immediately after setting up a self-hosted backup?",
-        "answer": "Wait at least a few weeks until you verify that your server's 3-2-1 backup is copying your photo library to a second physical drive and an off-site location."
-      }
-    ],
-    "contentHtml": "<p class=\"article-lead\">Replacing Google Photos or iCloud Photos is the gateway project for thousands of home server owners. The good news: self-hosted photo tools in 2026 are fast, mobile-friendly, and rich with smart search—provided you match the tool to your hardware and threat model.</p>\n<h2 id=\"top-self-hosted-photo-backup-platforms-compared\">Top Self-Hosted Photo Backup Platforms Compared</h2>\n<div class=\"table-wrap\"><table><thead><tr><th>Option</th><th>Strengths</th><th>Trade-Offs</th><th>Best For</th></tr></thead><tbody><tr><td><strong>Immich</strong></td><td>Blazing fast timeline, iOS/Android auto-upload, CLIP semantic &amp; face search, live photos</td><td>Needs PostgreSQL + Redis + 2–4 GB RAM for ML jobs</td><td>Most home server owners wanting a Google Photos replacement</td></tr><tr><td><strong>Ente Photos</strong></td><td>True end-to-end encryption, family sharing, clean apps</td><td>Heavier S3/object-storage style setup</td><td>Privacy maximalists or VPS-hosted photo vaults</td></tr><tr><td><strong>PhotoPrism</strong></td><td>Mature folder indexing, RAW photo support, low drama</td><td>No official mobile backup app (relies on PhotoSync)</td><td>Photographers organizing existing folder trees on a NAS</td></tr><tr><td><strong>Nextcloud + Memories</strong></td><td>Reuses existing Nextcloud files, fast map &amp; timeline</td><td>Depends on Nextcloud maintenance &amp; tuning</td><td>Households already running Nextcloud</td></tr><tr><td><strong>Synology Photos</strong></td><td>Zero setup on DSM, reliable mobile app</td><td>Tied to Synology NAS hardware</td><td>Synology owners wanting zero maintenance</td></tr></tbody></table></div>\n<h2 id=\"what-matters-most-in-daily-use\">What Matters Most in Daily Use</h2>\n<ol><li><strong>Background mobile upload reliability:</strong> iOS and Android aggressively pause background tasks. Test uploading 50 photos while locked overnight before trusting an app for family phones.</li><li><strong>Storage templates &amp; plain files:</strong> Check whether the app lets you store originals in clean <code>YYYY/MM/</code> folders so your photos stay readable even if the app disappears years later.</li><li><strong>External libraries vs. managed uploads:</strong> If you already have 10 years of DSLR folders on a NAS, tools like Immich external libraries or PhotoPrism let you index them in place without duplicating terabytes.</li></ol>\n<h2 id=\"do-not-forget-your-photo-backup-pipeline\">Do Not Forget Your Photo Backup Pipeline</h2>\n<p>Copying photos from your phone to <em>one</em> server is sync, not a full backup. Pair your photo app with automated nightly snapshots to an external drive and encrypted off-site storage so a single SSD failure never wipes out family memories.</p>\n<h2 id=\"conclusion\">Conclusion</h2>\n<p><strong>Immich</strong> is the clear default for most self-hosters thanks to its polished mobile apps and fast search. Choose <strong>Ente</strong> if end-to-end encryption is non-negotiable, <strong>PhotoPrism</strong> for existing NAS photography folders, or <strong>Synology Photos</strong> if you already run DSM and want zero upkeep.</p>\n<h2 id=\"frequently-asked-questions\">Frequently Asked Questions</h2>\n<h3 id=\"which-self-hosted-photo-app-feels-closest-to-google-photos\">Which self-hosted photo app feels closest to Google Photos?</h3>\n<p>Immich comes closest in speed, timeline scrubbing, mobile background backup, facial recognition, and natural-language image search.</p>\n<h3 id=\"which-option-offers-end-to-end-encryption\">Which option offers end-to-end encryption?</h3>\n<p>Ente Photos is fully open-source and end-to-end encrypted, making it ideal if you host on a rented VPS or want zero-knowledge encryption even on your own server.</p>\n<h3 id=\"should-i-delete-photos-from-my-phone-immediately-after-setting-up-a-self-hosted-backup\">Should I delete photos from my phone immediately after setting up a self-hosted backup?</h3>\n<p>Wait at least a few weeks until you verify that your server's 3-2-1 backup is copying your photo library to a second physical drive and an off-site location.</p>",
-    "toc": [
-      {
-        "id": "top-self-hosted-photo-backup-platforms-compared",
-        "title": "Top Self-Hosted Photo Backup Platforms Compared",
-        "level": 2
-      },
-      {
-        "id": "what-matters-most-in-daily-use",
-        "title": "What Matters Most in Daily Use",
-        "level": 2
-      },
-      {
-        "id": "do-not-forget-your-photo-backup-pipeline",
-        "title": "Do Not Forget Your Photo Backup Pipeline",
-        "level": 2
-      },
-      {
-        "id": "conclusion",
-        "title": "Conclusion",
-        "level": 2
-      },
-      {
-        "id": "frequently-asked-questions",
-        "title": "Frequently Asked Questions",
-        "level": 2
-      },
-      {
-        "id": "which-self-hosted-photo-app-feels-closest-to-google-photos",
-        "title": "Which self-hosted photo app feels closest to Google Photos?",
-        "level": 3
-      },
-      {
-        "id": "which-option-offers-end-to-end-encryption",
-        "title": "Which option offers end-to-end encryption?",
-        "level": 3
-      },
-      {
-        "id": "should-i-delete-photos-from-my-phone-immediately-after-setting-up-a-self-hosted-backup",
-        "title": "Should I delete photos from my phone immediately after setting up a self-hosted backup?",
-        "level": 3
-      }
-    ],
-    "wordCount": 480,
-    "readingTime": "3 min read"
-  },
-  {
-    "id": "art-34",
-    "slug": "immich-setup-guide-photos-backup-remote-access",
-    "title": "Immich Setup Guide: Photos, Backup, and Remote Access",
-    "subtitle": "Deploy Immich with Docker Compose, configure storage templates, back up PostgreSQL properly, and upload photos from your phone away from home safely.",
-    "excerpt": "Immich gives you a fast, private Google Photos experience at home. This practical setup guide walks through deploying the official Compose stack, enabling readable folder templates, backing up the database, and configuring safe remote access.",
-    "description": "Immich setup guide: Docker Compose installation, readable Storage Templates, PostgreSQL dumps, and remote mobile photo backup via Tailscale or reverse proxy.",
-    "keyword": "immich setup guide",
-    "category": "software",
-    "categoryLabel": "Software & Applications",
-    "author": {
-      "name": "Think Tech Editorial",
-      "role": "Media & Storage Desk",
-      "bio": "Hands-on guides for private photo archives, home media servers, and long-term storage workflows."
-    },
-    "date": "2026-12-06",
-    "displayDate": "Dec 6, 2026",
-    "image": "https://www.bing.com/th?id=OIP.56IBFgRc-H-qwCVGVsLhsQHaEx&w=1200&h=675&c=7&rs=1",
-    "imageAlt": "Immich dark mode web interface displaying organized self-hosted photo timeline",
-    "tags": [
-      "Immich",
-      "Docker",
-      "Photo Backup"
-    ],
-    "faqs": [
-      {
-        "question": "How much RAM does Immich need?",
-        "answer": "Immich runs comfortably on 4 GB RAM for basic usage, though 8 GB+ available on the host is ideal when machine-learning face detection and CLIP search run during large initial imports."
-      },
-      {
-        "question": "Can Immich back up photos automatically when I am away from home?",
-        "answer": "Yes. Either keep Tailscale running on your phone using your server's Tailscale URL, or expose Immich over HTTPS with a reverse proxy and set local/remote dual endpoints in the mobile app."
-      },
-      {
-        "question": "Is backing up UPLOAD_LOCATION enough to restore Immich?",
-        "answer": "Your original photos live in UPLOAD_LOCATION, which protects the raw files—but albums, users, and face tags live in PostgreSQL. Always back up both the library directory and the database dump."
-      }
-    ],
-    "contentHtml": "<p class=\"article-lead\">Immich has rapidly become the gold standard for self-hosted photo and video management. Setting it up cleanly from day one takes about 15 minutes and ensures your original photos stay organized in human-readable folders while your database stays easy to back up.</p>\n<h2 id=\"step-1-prepare-your-immich-directory-and-env\">Step 1: Prepare Your Immich Directory and <code>.env</code></h2>\n<p>Always pull the official <code>docker-compose.yml</code> and <code>example.env</code> directly from the Immich release repository rather than random blog snippets, because Immich pins specific PostgreSQL vector extensions (<code>pgvecto.rs</code> / <code>VectorChord</code>).</p>\n<div class=\"code-block\"><div class=\"code-block__header\"><span class=\"code-block__title\">Prepare Immich Stack</span><button class=\"code-block__copy\" type=\"button\">Copy</button></div><pre><code class=\"language-bash\">mkdir -p /opt/stacks/immich && cd /opt/stacks/immich\nwget -O compose.yaml https://github.com/immich-app/immich/releases/latest/download/docker-compose.yml\nwget -O .env https://github.com/immich-app/immich/releases/latest/download/example.env</code></pre></div>\n<p>Edit <code>.env</code> to point <code>UPLOAD_LOCATION</code> to your bulk photo drive (for example <code>/mnt/storage/immich-library</code>), keep <code>DB_DATA_LOCATION</code> on a fast local SSD (never over an SMB network mount), and set a strong random <code>DB_PASSWORD</code>.</p>\n<h2 id=\"step-2-enable-storage-templates-and-backup-habits\">Step 2: Enable Storage Templates and Backup Habits</h2>\n<ul><li><strong>Enable Storage Templates immediately:</strong> Under Administration &rarr; Settings &rarr; Storage Template, turn on clean date folders such as <code>{{y}}/{{MM}}/{{filename}}</code> so every photo lands in a tidy year/month directory on disk.</li><li><strong>Keep automatic database dumps safe:</strong> Immich creates automated PostgreSQL dumps in <code>UPLOAD_LOCATION/backups/</code>—include that directory in your off-site Restic or Borg backup.</li><li><strong>Test hardware acceleration (optional):</strong> If your mini PC has Intel Quick Sync, enable QSV transcoding so mobile video playback does not peg your CPU.</li></ul>\n<h2 id=\"step-3-set-up-safe-remote-access\">Step 3: Set Up Safe Remote Access</h2>\n<div class=\"table-wrap\"><table><thead><tr><th>Remote Access Pattern</th><th>Security Profile</th><th>Experience</th></tr></thead><tbody><tr><td>Tailscale / WireGuard + Dual Endpoint</td><td>Private only; zero public ports</td><td>Fast LAN uploads at home, seamless VPN uploads away</td></tr><tr><td>Reverse Proxy (Caddy / NPM) + Domain</td><td>Public HTTPS endpoint; enable strong passwords &amp; rate limits</td><td>Easy family sharing links and zero VPN needed for relatives</td></tr><tr><td>Cloudflare Tunnel</td><td>No router ports, Zero Trust option</td><td>Note: Cloudflare free tier enforces 100 MB per-request upload limits, which breaks large 4K videos unless chunked</td></tr></tbody></table></div>\n<h2 id=\"conclusion\">Conclusion</h2>\n<p>Keep Immich’s database on fast local SSD storage, point <code>UPLOAD_LOCATION</code> to your main storage drive with Storage Templates enabled, and connect remotely through Tailscale or an HTTPS reverse proxy rather than raw IP port forwarding.</p>\n<h2 id=\"frequently-asked-questions\">Frequently Asked Questions</h2>\n<h3 id=\"how-much-ram-does-immich-need\">How much RAM does Immich need?</h3>\n<p>Immich runs comfortably on 4 GB RAM for basic usage, though 8 GB+ available on the host is ideal when machine-learning face detection and CLIP search run during large initial imports.</p>\n<h3 id=\"can-immich-back-up-photos-automatically-when-i-am-away-from-home\">Can Immich back up photos automatically when I am away from home?</h3>\n<p>Yes. Either keep Tailscale running on your phone using your server's Tailscale URL, or expose Immich over HTTPS with a reverse proxy and set local/remote dual endpoints in the mobile app.</p>\n<h3 id=\"is-backing-up-upload-location-enough-to-restore-immich\">Is backing up UPLOAD_LOCATION enough to restore Immich?</h3>\n<p>Your original photos live in UPLOAD_LOCATION, which protects the raw files—but albums, users, and face tags live in PostgreSQL. Always back up both the library directory and the database dump.</p>",
-    "toc": [
-      {
-        "id": "step-1-prepare-your-immich-directory-and-env",
-        "title": "Step 1: Prepare Your Immich Directory and .env",
-        "level": 2
-      },
-      {
-        "id": "step-2-enable-storage-templates-and-backup-habits",
-        "title": "Step 2: Enable Storage Templates and Backup Habits",
-        "level": 2
-      },
-      {
-        "id": "step-3-set-up-safe-remote-access",
-        "title": "Step 3: Set Up Safe Remote Access",
-        "level": 2
-      },
-      {
-        "id": "conclusion",
-        "title": "Conclusion",
-        "level": 2
-      },
-      {
-        "id": "frequently-asked-questions",
-        "title": "Frequently Asked Questions",
-        "level": 2
-      },
-      {
-        "id": "how-much-ram-does-immich-need",
-        "title": "How much RAM does Immich need?",
-        "level": 3
-      },
-      {
-        "id": "can-immich-back-up-photos-automatically-when-i-am-away-from-home",
-        "title": "Can Immich back up photos automatically when I am away from home?",
-        "level": 3
-      },
-      {
-        "id": "is-backing-up-upload-location-enough-to-restore-immich",
-        "title": "Is backing up UPLOAD_LOCATION enough to restore Immich?",
-        "level": 3
-      }
-    ],
-    "wordCount": 490,
-    "readingTime": "3 min read"
-  },
-  {
-    "id": "art-35",
-    "slug": "jellyfin-vs-plex-media-server",
-    "title": "Jellyfin vs Plex: Which Media Server Should You Choose?",
-    "subtitle": "Compare privacy, hardware transcoding fees, smart TV app support, offline downloads, and local authentication between Jellyfin and Plex.",
-    "excerpt": "Plex makes remote sharing and smart TV setup effortless, while Jellyfin gives you 100% open-source control with free hardware transcoding and zero central login servers. Here is how to choose the right media server for your home.",
-    "description": "Jellyfin vs Plex comparison: Plex Pass cost vs free Jellyfin transcoding, TV client support, offline privacy, and remote streaming.",
-    "keyword": "jellyfin vs plex",
-    "category": "software",
-    "categoryLabel": "Software & Applications",
-    "author": {
-      "name": "Think Tech Editorial",
-      "role": "Media & Storage Desk",
-      "bio": "Hands-on guides for private photo archives, home media servers, and long-term storage workflows."
-    },
-    "date": "2026-12-06",
-    "displayDate": "Dec 6, 2026",
-    "image": "https://www.bing.com/th?id=OIP.YXQQbYLQRdrcYsKYvEm45QHaE8&w=1200&h=675&c=7&rs=1",
-    "imageAlt": "Jellyfin vs Plex home media server comparison for NAS and mini PCs",
-    "tags": [
-      "Jellyfin",
-      "Plex",
-      "Media Server"
-    ],
-    "faqs": [
-      {
-        "question": "Is Jellyfin completely free with no paid pass?",
-        "answer": "Yes. Hardware-accelerated transcoding, mobile apps, Live TV/DVR, and multi-user profiles are all 100% free and open source in Jellyfin."
-      },
-      {
-        "question": "Why do some people still pay for Plex?",
-        "answer": "Plex has broader native app availability on older smart TVs and game consoles, smoother relay/remote access for non-technical friends, and polished Plexamp music features."
-      },
-      {
-        "question": "Can I run both Jellyfin and Plex on the same media folder?",
-        "answer": "Yes. Both can mount the exact same read-only Movies and TV Shows directories simultaneously so you can test them side by side."
-      }
-    ],
-    "contentHtml": "<p class=\"article-lead\">Choosing between <strong>Jellyfin</strong> and <strong>Plex</strong> is one of the easiest forks in the self-hosting road—and you can even test both against the exact same media library before committing. Each excels in a different household scenario.</p>\n<h2 id=\"feature-and-philosophy-comparison\">Feature and Philosophy Comparison</h2>\n<div class=\"table-wrap\"><table><thead><tr><th>Category</th><th>Jellyfin</th><th>Plex</th></tr></thead><tbody><tr><td>License &amp; Cost</td><td>100% open-source &amp; free (all features unlocked)</td><td>Freemium; hardware transcoding &amp; some remote features require Plex Pass</td></tr><tr><td>Authentication</td><td>100% local on your server (works completely offline)</td><td>Relies on central Plex.tv accounts by default</td></tr><tr><td>Privacy &amp; Bloat</td><td>Zero ads, zero FAST channels, zero telemetry</td><td>Includes ad-supported streaming tabs unless manually hidden</td></tr><tr><td>Client App Ecosystem</td><td>Strong on Android TV, Apple TV (Swiftfin/Infuse), Roku, Web, iOS/Android</td><td>Available on virtually every Smart TV, PlayStation, Xbox, and streaming stick</td></tr><tr><td>Remote Streaming</td><td>Reverse proxy + domain or Tailscale VPN</td><td>Built-in NAT traversal &amp; friend invites via Plex account</td></tr></tbody></table></div>\n<h2 id=\"choose-jellyfin-if\">Choose Jellyfin If</h2>\n<ul><li><strong>You want true self-hosting:</strong> No central cloud dependency—if your internet goes down, your living room TV still plays movies without asking a remote auth server.</li><li><strong>You refuse to pay for hardware transcoding:</strong> Intel Quick Sync, VA-API, and NVIDIA NVENC work out of the box for free.</li><li><strong>You use modern streaming boxes:</strong> Google TV / Android TV, Apple TV, Fire TV, and web browsers all have smooth Jellyfin clients.</li></ul>\n<h2 id=\"choose-plex-if\">Choose Plex If</h2>\n<ul><li><strong>You share libraries with non-technical relatives:</strong> Sending a Plex invite to someone’s Samsung or LG TV without explaining reverse proxies or VPNs is tough to beat.</li><li><strong>You rely on legacy TV or console apps:</strong> Older proprietary TV app stores often carry Plex even where Jellyfin is absent.</li></ul>\n<h2 id=\"conclusion\">Conclusion</h2>\n<p>Start with <strong>Jellyfin</strong> if you value privacy, offline resilience, and free hardware transcoding on your own hardware. Pick <strong>Plex</strong> only when effortless sharing to diverse smart TVs and non-technical family members outweighs central-account reliance.</p>\n<h2 id=\"frequently-asked-questions\">Frequently Asked Questions</h2>\n<h3 id=\"is-jellyfin-completely-free-with-no-paid-pass\">Is Jellyfin completely free with no paid pass?</h3>\n<p>Yes. Hardware-accelerated transcoding, mobile apps, Live TV/DVR, and multi-user profiles are all 100% free and open source in Jellyfin.</p>\n<h3 id=\"why-do-some-people-still-pay-for-plex\">Why do some people still pay for Plex?</h3>\n<p>Plex has broader native app availability on older smart TVs and game consoles, smoother relay/remote access for non-technical friends, and polished Plexamp music features.</p>\n<h3 id=\"can-i-run-both-jellyfin-and-plex-on-the-same-media-folder\">Can I run both Jellyfin and Plex on the same media folder?</h3>\n<p>Yes. Both can mount the exact same read-only Movies and TV Shows directories simultaneously so you can test them side by side.</p>",
-    "toc": [
-      {
-        "id": "feature-and-philosophy-comparison",
-        "title": "Feature and Philosophy Comparison",
-        "level": 2
-      },
-      {
-        "id": "choose-jellyfin-if",
-        "title": "Choose Jellyfin If",
-        "level": 2
-      },
-      {
-        "id": "choose-plex-if",
-        "title": "Choose Plex If",
-        "level": 2
-      },
-      {
-        "id": "conclusion",
-        "title": "Conclusion",
-        "level": 2
-      },
-      {
-        "id": "frequently-asked-questions",
-        "title": "Frequently Asked Questions",
-        "level": 2
-      },
-      {
-        "id": "is-jellyfin-completely-free-with-no-paid-pass",
-        "title": "Is Jellyfin completely free with no paid pass?",
-        "level": 3
-      },
-      {
-        "id": "why-do-some-people-still-pay-for-plex",
-        "title": "Why do some people still pay for Plex?",
-        "level": 3
-      },
-      {
-        "id": "can-i-run-both-jellyfin-and-plex-on-the-same-media-folder",
-        "title": "Can I run both Jellyfin and Plex on the same media folder?",
-        "level": 3
-      }
-    ],
-    "wordCount": 403,
-    "readingTime": "3 min read"
-  },
-  {
-    "id": "art-36",
-    "slug": "how-to-set-up-jellyfin-home-server",
-    "title": "How to Set Up Jellyfin on a Home Server",
-    "subtitle": "Install Jellyfin in Docker, organize movie and TV folders cleanly, pass through Intel Quick Sync for 4K transcoding, and lock down permissions.",
-    "excerpt": "Setting up Jellyfin takes ten minutes with Docker Compose, but getting media folder naming, file permissions, and Intel Quick Sync hardware transcoding right from the start saves hours of troubleshooting later.",
-    "description": "How to set up Jellyfin on a home server with Docker Compose, Intel Quick Sync /dev/dri passthrough, clean media folder structure, and read-only mounts.",
-    "keyword": "how to set up jellyfin on a home server",
-    "category": "software",
-    "categoryLabel": "Software & Applications",
-    "author": {
-      "name": "Think Tech Editorial",
-      "role": "Media & Storage Desk",
-      "bio": "Hands-on guides for private photo archives, home media servers, and long-term storage workflows."
-    },
-    "date": "2026-12-06",
-    "displayDate": "Dec 6, 2026",
-    "image": "https://www.bing.com/th?id=OIP.VgyMVxT3NCzrpbOjiWScZwHaFQ&w=1200&h=675&c=7&rs=1",
-    "imageAlt": "Jellyfin media server dashboard showing movies and TV series libraries",
-    "tags": [
-      "Jellyfin",
-      "Docker",
-      "Home Server"
-    ],
-    "faqs": [
-      {
-        "question": "How should I name movie and TV show folders for Jellyfin?",
-        "answer": "Use clean folders such as /media/movies/Movie Name (2023)/Movie Name (2023).mkv and /media/shows/Show Name (2022)/Season 01/Show Name S01E01.mkv so metadata scraping matches accurately."
-      },
-      {
-        "question": "Why should I mount media directories as :ro (read-only) in Docker?",
-        "answer": "Mounting media read-only prevents accidental file deletion from inside the media server interface while keeping metadata cache safely in the separate /config volume."
-      },
-      {
-        "question": "How do I enable Intel Quick Sync hardware transcoding in Jellyfin?",
-        "answer": "Pass /dev/dri:/dev/dri into the container, add your host render group ID if needed, and select Intel QuickSync (QSV) or VA-API under Jellyfin Dashboard -> Playback -> Transcoding."
-      }
-    ],
-    "contentHtml": "<p class=\"article-lead\">A clean Jellyfin deployment comes down to three details: mounting your media folders read-only, passing your mini PC’s integrated GPU into the container for effortless hardware transcoding, and naming files so Jellyfin’s metadata scraper gets every title right on the first scan.</p>\n<h2 id=\"clean-media-folder-layout\">Clean Media Folder Layout</h2>\n<p>Keep Movies and TV Shows in separate top-level directories so Jellyfin never confuses a miniseries with a feature film:</p>\n<div class=\"code-block\"><div class=\"code-block__header\"><span class=\"code-block__title\">Recommended Media Tree</span><button class=\"code-block__copy\" type=\"button\">Copy</button></div><pre><code class=\"language-text\">/mnt/storage/media/\n├── movies/\n│   └── Arrival (2016)/\n│       └── Arrival (2016).mkv\n└── shows/\n    └── Severance (2022)/\n        └── Season 01/\n            └── Severance S01E01.mkv</code></pre></div>\n<h2 id=\"docker-compose-with-intel-quick-sync\">Docker Compose With Intel Quick Sync</h2>\n<p>Before starting, check the numeric GID of your host’s <code>render</code> group with <code>getent group render</code> so the container can access <code>/dev/dri</code> without running as root.</p>\n<div class=\"code-block\"><div class=\"code-block__header\"><span class=\"code-block__title\">compose.yaml</span><button class=\"code-block__copy\" type=\"button\">Copy</button></div><pre><code class=\"language-yaml\">services:\n  jellyfin:\n    image: jellyfin/jellyfin:10.10\n    container_name: jellyfin\n    restart: unless-stopped\n    ports:\n      - \"8096:8096\"\n    group_add:\n      - \"109\" # replace with your host `render` group ID\n    devices:\n      - /dev/dri:/dev/dri\n    volumes:\n      - ./config:/config\n      - ./cache:/cache\n      - /mnt/storage/media/movies:/media/movies:ro\n      - /mnt/storage/media/shows:/media/shows:ro</code></pre></div>\n<p>Note: If you only watch inside your home LAN, binding <code>192.168.1.50:8096:8096</code> or sitting behind a reverse proxy keeps it off untrusted interfaces while letting Smart TVs on the LAN discover it.</p>\n<h2 id=\"enable-hardware-transcoding-in-the-dashboard\">Enable Hardware Transcoding in the Dashboard</h2>\n<ol><li>Open <code>http://SERVER_IP:8096</code> and finish the quick first-run wizard.</li><li>Go to <strong>Dashboard &rarr; Playback &rarr; Transcoding</strong>.</li><li>Set Hardware Acceleration to <strong>Intel QuickSync (QSV)</strong> or <strong>VA-API</strong> (<code>/dev/dri/renderD128</code>), enable tone-mapping if you stream 4K HDR to non-HDR screens, and save.</li><li>Play a high-bitrate video in a browser at reduced quality and verify with <code>intel_gpu_top</code> or low CPU usage that hardware transcoding is active.</li></ol>\n<h2 id=\"conclusion\">Conclusion</h2>\n<p>With clean folder names, read-only media mounts, and <code>/dev/dri</code> hardware transcoding enabled, Jellyfin turns even a modest N100 mini PC into a silent, zero-subscription living room media server.</p>\n<h2 id=\"frequently-asked-questions\">Frequently Asked Questions</h2>\n<h3 id=\"how-should-i-name-movie-and-tv-show-folders-for-jellyfin\">How should I name movie and TV show folders for Jellyfin?</h3>\n<p>Use clean folders such as /media/movies/Movie Name (2023)/Movie Name (2023).mkv and /media/shows/Show Name (2022)/Season 01/Show Name S01E01.mkv so metadata scraping matches accurately.</p>\n<h3 id=\"why-should-i-mount-media-directories-as-ro-read-only-in-docker\">Why should I mount media directories as :ro (read-only) in Docker?</h3>\n<p>Mounting media read-only prevents accidental file deletion from inside the media server interface while keeping metadata cache safely in the separate /config volume.</p>\n<h3 id=\"how-do-i-enable-intel-quick-sync-hardware-transcoding-in-jellyfin\">How do I enable Intel Quick Sync hardware transcoding in Jellyfin?</h3>\n<p>Pass /dev/dri:/dev/dri into the container, add your host render group ID if needed, and select Intel QuickSync (QSV) or VA-API under Jellyfin Dashboard -&gt; Playback -&gt; Transcoding.</p>",
-    "toc": [
-      {
-        "id": "clean-media-folder-layout",
-        "title": "Clean Media Folder Layout",
-        "level": 2
-      },
-      {
-        "id": "docker-compose-with-intel-quick-sync",
-        "title": "Docker Compose With Intel Quick Sync",
-        "level": 2
-      },
-      {
-        "id": "enable-hardware-transcoding-in-the-dashboard",
-        "title": "Enable Hardware Transcoding in the Dashboard",
-        "level": 2
-      },
-      {
-        "id": "conclusion",
-        "title": "Conclusion",
-        "level": 2
-      },
-      {
-        "id": "frequently-asked-questions",
-        "title": "Frequently Asked Questions",
-        "level": 2
-      },
-      {
-        "id": "how-should-i-name-movie-and-tv-show-folders-for-jellyfin",
-        "title": "How should I name movie and TV show folders for Jellyfin?",
-        "level": 3
-      },
-      {
-        "id": "why-should-i-mount-media-directories-as-ro-read-only-in-docker",
-        "title": "Why should I mount media directories as :ro (read-only) in Docker?",
-        "level": 3
-      },
-      {
-        "id": "how-do-i-enable-intel-quick-sync-hardware-transcoding-in-jellyfin",
-        "title": "How do I enable Intel Quick Sync hardware transcoding in Jellyfin?",
-        "level": 3
-      }
-    ],
-    "wordCount": 436,
-    "readingTime": "3 min read"
-  },
-  {
-    "id": "art-37",
-    "slug": "vaultwarden-vs-bitwarden-password-manager-guide",
-    "title": "Vaultwarden vs Bitwarden: Self-Hosted Password Manager Guide",
-    "subtitle": "Compare official Bitwarden self-hosting vs lightweight Vaultwarden, HTTPS requirements, disabling public signups, and backing up your password vault safely.",
-    "excerpt": "Vaultwarden implements the Bitwarden API in a tiny 50 MB Rust container, giving home server owners full family sharing and TOTP generation for free. But self-hosting your password manager carries real responsibility—here is how to decide and deploy safely.",
-    "description": "Vaultwarden vs Bitwarden self-hosted guide: RAM footprint, SIGNUPS_ALLOWED=false, HTTPS requirement, Tailscale-only access, and encrypted vault backups.",
-    "keyword": "vaultwarden vs bitwarden",
-    "category": "cybersecurity",
-    "categoryLabel": "Cybersecurity",
-    "author": {
-      "name": "Think Tech Editorial",
-      "role": "Security & Systems Desk",
-      "bio": "Practical Linux networking, container hardening, and zero-trust infrastructure playbooks."
-    },
-    "date": "2026-12-06",
-    "displayDate": "Dec 6, 2026",
-    "image": "https://www.bing.com/th?id=OIP.tjlEYQzo7A2UxjqqzIw6UgHaEK&w=1200&h=675&c=7&rs=1",
-    "imageAlt": "Vaultwarden self-hosted password manager interface compatible with Bitwarden clients",
-    "tags": [
-      "Vaultwarden",
-      "Bitwarden",
-      "Cybersecurity"
-    ],
-    "faqs": [
-      {
-        "question": "Do official Bitwarden browser extensions and mobile apps work with Vaultwarden?",
-        "answer": "Yes. Simply change the server URL on the official Bitwarden login screen to your private Vaultwarden URL before signing in."
-      },
-      {
-        "question": "Why does Vaultwarden require HTTPS?",
-        "answer": "Modern browsers block the Web Crypto API on plain HTTP origins (except localhost). Without a valid HTTPS certificate—via Caddy, Nginx Proxy Manager, or Tailscale HTTPS—you cannot log in or decrypt your vault."
-      },
-      {
-        "question": "Is it safe to expose Vaultwarden to the open internet?",
-        "answer": "While Vaultwarden encrypts vaults client-side, keeping it accessible only over Tailscale or WireGuard shrinks your attack surface drastically while local client caches still work offline."
-      }
-    ],
-    "contentHtml": "<p class=\"article-lead\">For most home servers, running the full official Bitwarden stack (which requires MSSQL or heavy multi-container orchestration) is overkill. <strong>Vaultwarden</strong> is an independent, community-maintained Rust implementation of the Bitwarden server API that runs happily on under 50 MB of RAM—and works with every official Bitwarden client.</p>\n<h2 id=\"vaultwarden-vs-official-bitwarden-self-hosted\">Vaultwarden vs. Official Bitwarden Self-Hosted</h2>\n<div class=\"table-wrap\"><table><thead><tr><th>Factor</th><th>Vaultwarden</th><th>Official Bitwarden (Self-Hosted)</th></tr></thead><tbody><tr><td>Footprint</td><td>Single container, ~30–60 MB RAM (SQLite/Postgres)</td><td>Heavier multi-container or Unified beta stack (~1–2+ GB RAM)</td></tr><tr><td>Paid Features</td><td>TOTP, emergency access, org sharing unlocked locally</td><td>Requires paid license key for premium &amp; org features</td></tr><tr><td>Maintenance</td><td>Unofficial re-implementation; check release notes before updates</td><td>Official Bitwarden codebase with formal security audits</td></tr><tr><td>Client Compatibility</td><td>Uses official Bitwarden web, desktop, browser &amp; mobile apps</td><td>Uses official Bitwarden apps</td></tr></tbody></table></div>\n<h2 id=\"five-non-negotiable-safety-rules-for-vaultwarden\">Five Non-Negotiable Safety Rules for Vaultwarden</h2>\n<ol><li><strong>Serve strictly over HTTPS:</strong> Web Crypto requires TLS. Use Caddy, Nginx Proxy Manager, or Tailscale Serve for automatic certificates.</li><li><strong>Disable open signups immediately:</strong> After creating your accounts, set <code>SIGNUPS_ALLOWED=false</code> in <code>compose.yaml</code> and restart the container so strangers cannot register accounts on your instance.</li><li><strong>Enable 2FA and disable the admin panel (or protect it):</strong> Leave <code>ADMIN_TOKEN</code> unset unless actively configuring SMTP or user management, or restrict <code>/admin</code> to your local VPN only.</li><li><strong>Prefer VPN-only access when possible:</strong> Bitwarden clients cache an encrypted local copy on your phone and laptop, so keeping the server behind Tailscale rarely disrupts daily autofill.</li><li><strong>Back up and export regularly:</strong> Back up <code>./vw-data/</code> (and SQLite via <code>sqlite3 .backup</code>) off-site AND keep an encrypted JSON vault export on an offline USB drive—including the credentials needed to access your server and backups!</li></ol>\n<div class=\"code-block\"><div class=\"code-block__header\"><span class=\"code-block__title\">Minimal Vaultwarden Compose</span><button class=\"code-block__copy\" type=\"button\">Copy</button></div><pre><code class=\"language-yaml\">services:\n  vaultwarden:\n    image: vaultwarden/server:1.32-alpine\n    container_name: vaultwarden\n    restart: unless-stopped\n    environment:\n      DOMAIN: \"https://vault.home.arpa\"\n      SIGNUPS_ALLOWED: \"false\"\n      WEBSOCKET_ENABLED: \"true\"\n    ports:\n      - \"127.0.0.1:8222:80\"\n    volumes:\n      - ./vw-data:/data</code></pre></div>\n<h2 id=\"conclusion\">Conclusion</h2>\n<p>Vaultwarden is one of the highest-utility containers you can run on a home server, provided you respect the stakes: enforce HTTPS, close signups, isolate access over a VPN when practical, and keep an offline recovery path so a dead server never locks you out of your own backups.</p>\n<h2 id=\"frequently-asked-questions\">Frequently Asked Questions</h2>\n<h3 id=\"do-official-bitwarden-browser-extensions-and-mobile-apps-work-with-vaultwarden\">Do official Bitwarden browser extensions and mobile apps work with Vaultwarden?</h3>\n<p>Yes. Simply change the server URL on the official Bitwarden login screen to your private Vaultwarden URL before signing in.</p>\n<h3 id=\"why-does-vaultwarden-require-https\">Why does Vaultwarden require HTTPS?</h3>\n<p>Modern browsers block the Web Crypto API on plain HTTP origins (except localhost). Without a valid HTTPS certificate—via Caddy, Nginx Proxy Manager, or Tailscale HTTPS—you cannot log in or decrypt your vault.</p>\n<h3 id=\"is-it-safe-to-expose-vaultwarden-to-the-open-internet\">Is it safe to expose Vaultwarden to the open internet?</h3>\n<p>While Vaultwarden encrypts vaults client-side, keeping it accessible only over Tailscale or WireGuard shrinks your attack surface drastically while local client caches still work offline.</p>",
-    "toc": [
-      {
-        "id": "vaultwarden-vs-official-bitwarden-self-hosted",
-        "title": "Vaultwarden vs. Official Bitwarden Self-Hosted",
-        "level": 2
-      },
-      {
-        "id": "five-non-negotiable-safety-rules-for-vaultwarden",
-        "title": "Five Non-Negotiable Safety Rules for Vaultwarden",
-        "level": 2
-      },
-      {
-        "id": "conclusion",
-        "title": "Conclusion",
-        "level": 2
-      },
-      {
-        "id": "frequently-asked-questions",
-        "title": "Frequently Asked Questions",
-        "level": 2
-      },
-      {
-        "id": "do-official-bitwarden-browser-extensions-and-mobile-apps-work-with-vaultwarden",
-        "title": "Do official Bitwarden browser extensions and mobile apps work with Vaultwarden?",
-        "level": 3
-      },
-      {
-        "id": "why-does-vaultwarden-require-https",
-        "title": "Why does Vaultwarden require HTTPS?",
-        "level": 3
-      },
-      {
-        "id": "is-it-safe-to-expose-vaultwarden-to-the-open-internet",
-        "title": "Is it safe to expose Vaultwarden to the open internet?",
-        "level": 3
-      }
-    ],
-    "wordCount": 471,
-    "readingTime": "3 min read"
-  },
-  {
-    "id": "art-38",
-    "slug": "how-to-back-up-self-hosted-server-properly",
-    "title": "How to Back Up a Self-Hosted Server Properly",
-    "subtitle": "Why copying live Docker database folders corrupts backups, how to use Restic or Borg for encrypted deduplicated snapshots, and how to test restores.",
-    "excerpt": "Backing up a self-hosted server is not just running cp -r on a live folder. Live PostgreSQL and SQLite files corrupt if copied mid-write. Learn a rock-solid workflow using pre-backup database dumps, Restic encryption, and scheduled restore drills.",
-    "description": "How to back up a self-hosted server properly: consistent DB dumps, Restic/Borg encrypted incremental backups, off-site targets, and restore testing.",
-    "keyword": "how to back up a self-hosted server properly",
-    "category": "software",
-    "categoryLabel": "Software & Applications",
-    "author": {
-      "name": "Think Tech Editorial",
-      "role": "Resilience & Storage Desk",
-      "bio": "Engineering guides on automated Linux backups, disaster recovery drills, and data integrity."
-    },
-    "date": "2026-12-06",
-    "displayDate": "Dec 6, 2026",
-    "image": "https://www.bing.com/th?id=OIP.v0qfMLLvls2jppy-4wpi0wHaEm&w=1200&h=675&c=7&rs=1",
-    "imageAlt": "Server backup architecture showing local NAS, external drives, and remote encrypted storage",
-    "tags": [
-      "Backups",
-      "Restic",
-      "Self-Hosting"
-    ],
-    "faqs": [
-      {
-        "question": "Why can't I just rsync a running Docker volume?",
-        "answer": "Databases like PostgreSQL, MariaDB, and SQLite keep active writes in memory and WAL files. Copying them while running can capture a torn, unbootable database state. Dump databases cleanly or stop containers briefly first."
-      },
-      {
-        "question": "What is the best backup tool for a Linux home server?",
-        "answer": "Restic and BorgBackup are both fast, encrypted, and deduplicated. Restic shines if you back up to S3/Backblaze B2 or Hetzner Storage Box; Borg shines for SSH-to-SSH NAS backups."
-      },
-      {
-        "question": "How often should I test restoring my backups?",
-        "answer": "Verify automated integrity checks weekly and run an actual restore drill of at least one Compose stack (plus your database dump) every quarter."
-      }
-    ],
-    "contentHtml": "<p class=\"article-lead\">Most self-hosters learn the hard way that an untested backup script—or a naive file copy over a running database—is not a backup at all. Backing up a home server properly means capturing consistent database state, encrypting every snapshot before it leaves your machine, and proving you can restore onto clean hardware.</p>\n<h2 id=\"the-four-parts-of-a-clean-server-backup\">The Four Parts of a Clean Server Backup</h2>\n<ol><li><strong>Stack definitions (<code>compose.yaml</code> &amp; <code>.env</code>):</strong> Small text files that rebuild every container in seconds.</li><li><strong>Consistent database dumps:</strong> Exported with <code>pg_dump</code>, <code>mariadb-dump</code>, or <code>sqlite3 .backup</code> rather than copying raw live database directories.</li><li><strong>Application data &amp; uploads:</strong> User files, photos, documents, and configs under <code>/opt/stacks/</code> or <code>/mnt/storage/</code>.</li><li><strong>Encryption &amp; off-site sync:</strong> Client-side encrypted snapshots pushed via <strong>Restic</strong> or <strong>Borg</strong> to an external drive and remote storage.</li></ol>\n<h2 id=\"a-practical-nightly-restic-backup-script\">A Practical Nightly Restic Backup Script</h2>\n<div class=\"code-block\"><div class=\"code-block__header\"><span class=\"code-block__title\">backup.sh</span><button class=\"code-block__copy\" type=\"button\">Copy</button></div><pre><code class=\"language-bash\">#!/usr/bin/env bash\nset -euo pipefail\n\nexport RESTIC_REPOSITORY=\"s3:s3.us-west-004.backblazeb2.com/my-homelab-backups\"\nexport RESTIC_PASSWORD_FILE=\"/root/.restic-pass\"\n\n# 1. Dump live databases cleanly before snapshotting\ndocker exec nextcloud-db pg_dump -U nextcloud nextcloud > /opt/stacks/backups/nextcloud.sql\nsqlite3 /opt/stacks/vaultwarden/vw-data/db.sqlite3 \".backup '/opt/stacks/backups/vaultwarden.sqlite3'\"\n\n# 2. Push deduplicated, encrypted snapshot\nrestic backup /opt/stacks --exclude=\"**/cache/**\"\n\n# 3. Prune old snapshots cleanly\nrestic forget --keep-daily 7 --keep-weekly 4 --keep-monthly 6 --prune</code></pre></div>\n<h2 id=\"remember-the-chicken-and-egg-recovery-rule\">Remember the Chicken-and-Egg Recovery Rule</h2>\n<p>If your server burns down or your SSD dies completely, where are your Restic encryption password, B2 API keys, and SSH keys stored? If the only copy lived inside Vaultwarden on that same dead server, you are locked out of your own backups. Keep your backup encryption key and recovery credentials printed or stored on an encrypted offline USB stick in a safe place.</p>\n<h2 id=\"conclusion\">Conclusion</h2>\n<p>Dump databases cleanly before backing up, let Restic or Borg deduplicate and encrypt your snapshots automatically, prune old snapshots with a retention policy, and test a real restore onto a scratch directory before an emergency forces you to.</p>\n<h2 id=\"frequently-asked-questions\">Frequently Asked Questions</h2>\n<h3 id=\"why-cant-i-just-rsync-a-running-docker-volume\">Why can't I just rsync a running Docker volume?</h3>\n<p>Databases like PostgreSQL, MariaDB, and SQLite keep active writes in memory and WAL files. Copying them while running can capture a torn, unbootable database state. Dump databases cleanly or stop containers briefly first.</p>\n<h3 id=\"what-is-the-best-backup-tool-for-a-linux-home-server\">What is the best backup tool for a Linux home server?</h3>\n<p>Restic and BorgBackup are both fast, encrypted, and deduplicated. Restic shines if you back up to S3/Backblaze B2 or Hetzner Storage Box; Borg shines for SSH-to-SSH NAS backups.</p>\n<h3 id=\"how-often-should-i-test-restoring-my-backups\">How often should I test restoring my backups?</h3>\n<p>Verify automated integrity checks weekly and run an actual restore drill of at least one Compose stack (plus your database dump) every quarter.</p>",
-    "toc": [
-      {
-        "id": "the-four-parts-of-a-clean-server-backup",
-        "title": "The Four Parts of a Clean Server Backup",
-        "level": 2
-      },
-      {
-        "id": "a-practical-nightly-restic-backup-script",
-        "title": "A Practical Nightly Restic Backup Script",
-        "level": 2
-      },
-      {
-        "id": "remember-the-chicken-and-egg-recovery-rule",
-        "title": "Remember the Chicken-and-Egg Recovery Rule",
-        "level": 2
-      },
-      {
-        "id": "conclusion",
-        "title": "Conclusion",
-        "level": 2
-      },
-      {
-        "id": "frequently-asked-questions",
-        "title": "Frequently Asked Questions",
-        "level": 2
-      },
-      {
-        "id": "why-cant-i-just-rsync-a-running-docker-volume",
-        "title": "Why can't I just rsync a running Docker volume?",
-        "level": 3
-      },
-      {
-        "id": "what-is-the-best-backup-tool-for-a-linux-home-server",
-        "title": "What is the best backup tool for a Linux home server?",
-        "level": 3
-      },
-      {
-        "id": "how-often-should-i-test-restoring-my-backups",
-        "title": "How often should I test restoring my backups?",
-        "level": 3
-      }
-    ],
-    "wordCount": 453,
-    "readingTime": "3 min read"
-  },
-  {
-    "id": "art-39",
-    "slug": "3-2-1-backup-strategy-home-server",
-    "title": "3-2-1 Backup Strategy for a Home Server",
-    "subtitle": "How to implement 3 copies, 2 media types, and 1 off-site backup affordably on a homelab budget—plus when to add an immutable copy.",
-    "excerpt": "A single external USB hard drive sitting next to your mini PC does not protect against theft, fire, or a power surge. Here is how to apply the classic 3-2-1 backup strategy to a home server cleanly and affordably.",
-    "description": "3-2-1 backup strategy for a home server: local snapshots, external USB or NAS secondary copy, encrypted cloud off-site storage, and cost breakdown.",
-    "keyword": "3-2-1 backup strategy for a home server",
-    "category": "software",
-    "categoryLabel": "Software & Applications",
-    "author": {
-      "name": "Think Tech Editorial",
-      "role": "Resilience & Storage Desk",
-      "bio": "Engineering guides on automated Linux backups, disaster recovery drills, and data integrity."
-    },
-    "date": "2026-12-06",
-    "displayDate": "Dec 6, 2026",
-    "image": "https://www.bing.com/th?id=OIP.gnpMBJiq3hUaagQKCBXdsgHaD6&w=1200&h=675&c=7&rs=1",
-    "imageAlt": "3-2-1 backup strategy diagram illustrating primary data, local backup, and off-site copy",
-    "tags": [
-      "3-2-1 Backup",
-      "Home Server",
-      "Data Protection"
-    ],
-    "faqs": [
-      {
-        "question": "Does RAID 1 or RAID 5 count as one of my 3 copies?",
-        "answer": "No. RAID mirrors or stripes drives inside the same machine—if ransomware encrypts files or you delete a folder, RAID propagates that deletion across every drive instantly."
-      },
-      {
-        "question": "What is the cheapest off-site backup for 1–5 TB of home server data?",
-        "answer": "Hetzner Storage Box (~€3.81/TB/month), Backblaze B2 (~$6/TB/month), or a second mini NAS parked at a relative's house over Tailscale are the most popular budget-friendly options."
-      },
-      {
-        "question": "Do I need to back up replaceable movies and Linux ISOs off-site?",
-        "answer": "Usually not. Apply strict 3-2-1 to irreplaceable family photos, documents, Vaultwarden, and server configs—while backing up only a list of your large replaceable media files."
-      }
-    ],
-    "contentHtml": "<p class=\"article-lead\">The <strong>3-2-1 backup rule</strong> has survived decades of technology shifts because it protects against every realistic failure mode at once: hardware death, human mistakes, ransomware, and physical home disasters.</p>\n<h2 id=\"what-3-2-1-actually-means-in-practice\">What 3-2-1 Actually Means in Practice</h2>\n<ul><li><strong>3 total copies of your data:</strong> Your live working copy on the server plus two independent backups.</li><li><strong>2 different storage media/devices:</strong> For instance, your server’s internal NVMe/NAS pool plus a separate external USB drive or second backup NAS.</li><li><strong>1 copy stored off-site:</strong> Encrypted in cloud object storage (Backblaze B2, Cloudflare R2, Hetzner Storage Box) or synced to a trusted family member’s house.</li></ul>\n<h2 id=\"a-realistic-homelab-3-2-1-blueprint\">A Realistic Homelab 3-2-1 Blueprint</h2>\n<div class=\"table-wrap\"><table><thead><tr><th>Layer</th><th>Hardware / Service</th><th>Update Cadence</th><th>What It Protects Against</th></tr></thead><tbody><tr><td>Copy 1 (Primary)</td><td>Home Server NVMe / NAS ZFS Pool</td><td>Live + hourly local ZFS/Btrfs snapshots</td><td>Quick accidental deletion undo</td></tr><tr><td>Copy 2 (Local Backup)</td><td>Dedicated External HDD or Secondary NAS</td><td>Nightly Restic / Borg backup</td><td>Primary SSD/pool failure or bad OS upgrade</td></tr><tr><td>Copy 3 (Off-Site)</td><td>Backblaze B2 / Hetzner Storage Box / Remote NAS</td><td>Nightly encrypted sync</td><td>Fire, flood, theft, electrical surge</td></tr></tbody></table></div>\n<h2 id=\"prioritize-irreplaceable-data-to-keep-costs-low\">Prioritize Irreplaceable Data to Keep Costs Low</h2>\n<p>You do not need to pay cloud storage fees for 15 TB of easily re-ripped movies. Split your data into two tiers:</p>\n<ol><li><strong>Tier 1 (Full 3-2-1):</strong> Family photos (Immich), tax/legal documents (Paperless-ngx), passwords (Vaultwarden), notes, and all <code>compose.yaml</code> + <code>.env</code> configurations. Typically 50 GB–1 TB, costing just a few dollars per month off-site.</li><li><strong>Tier 2 (Local backup or inventory only):</strong> Large media libraries or scratch downloads.</li></ol>\n<h2 id=\"adding-the-modern-1-immutability\">Adding the Modern “+1”: Immutability</h2>\n<p>Today, many engineers expand 3-2-1 to <strong>3-2-1-1-0</strong>—adding <strong>1 offline or immutable copy</strong> (such as Backblaze B2 Object Lock or an unplugged USB drive rotated monthly) and <strong>0 errors</strong> verified by automated restore tests. If malware ever compromises your server, it cannot erase an immutable cloud bucket.</p>\n<h2 id=\"conclusion\">Conclusion</h2>\n<p>Combine fast local snapshots with a separate physical drive and one encrypted off-site destination for everything you cannot replace. Keep your media tiers separate so your off-site bill stays tiny while your memories stay bulletproof.</p>\n<h2 id=\"frequently-asked-questions\">Frequently Asked Questions</h2>\n<h3 id=\"does-raid-1-or-raid-5-count-as-one-of-my-3-copies\">Does RAID 1 or RAID 5 count as one of my 3 copies?</h3>\n<p>No. RAID mirrors or stripes drives inside the same machine—if ransomware encrypts files or you delete a folder, RAID propagates that deletion across every drive instantly.</p>\n<h3 id=\"what-is-the-cheapest-off-site-backup-for-1-5-tb-of-home-server-data\">What is the cheapest off-site backup for 1–5 TB of home server data?</h3>\n<p>Hetzner Storage Box (~€3.81/TB/month), Backblaze B2 (~$6/TB/month), or a second mini NAS parked at a relative's house over Tailscale are the most popular budget-friendly options.</p>\n<h3 id=\"do-i-need-to-back-up-replaceable-movies-and-linux-isos-off-site\">Do I need to back up replaceable movies and Linux ISOs off-site?</h3>\n<p>Usually not. Apply strict 3-2-1 to irreplaceable family photos, documents, Vaultwarden, and server configs—while backing up only a list of your large replaceable media files.</p>",
-    "toc": [
-      {
-        "id": "what-3-2-1-actually-means-in-practice",
-        "title": "What 3-2-1 Actually Means in Practice",
-        "level": 2
-      },
-      {
-        "id": "a-realistic-homelab-3-2-1-blueprint",
-        "title": "A Realistic Homelab 3-2-1 Blueprint",
-        "level": 2
-      },
-      {
-        "id": "prioritize-irreplaceable-data-to-keep-costs-low",
-        "title": "Prioritize Irreplaceable Data to Keep Costs Low",
-        "level": 2
-      },
-      {
-        "id": "adding-the-modern-1-immutability",
-        "title": "Adding the Modern “+1”: Immutability",
-        "level": 2
-      },
-      {
-        "id": "conclusion",
-        "title": "Conclusion",
-        "level": 2
-      },
-      {
-        "id": "frequently-asked-questions",
-        "title": "Frequently Asked Questions",
-        "level": 2
-      },
-      {
-        "id": "does-raid-1-or-raid-5-count-as-one-of-my-3-copies",
-        "title": "Does RAID 1 or RAID 5 count as one of my 3 copies?",
-        "level": 3
-      },
-      {
-        "id": "what-is-the-cheapest-off-site-backup-for-1-5-tb-of-home-server-data",
-        "title": "What is the cheapest off-site backup for 1–5 TB of home server data?",
-        "level": 3
-      },
-      {
-        "id": "do-i-need-to-back-up-replaceable-movies-and-linux-isos-off-site",
-        "title": "Do I need to back up replaceable movies and Linux ISOs off-site?",
-        "level": 3
-      }
-    ],
-    "wordCount": 489,
-    "readingTime": "3 min read"
-  },
-  {
-    "id": "art-40",
-    "slug": "tailscale-vs-wireguard-home-server-access",
-    "title": "Tailscale vs WireGuard for Home Server Access",
-    "subtitle": "Compare zero-config NAT traversal, CGNAT compatibility, raw throughput, and self-reliance between Tailscale and vanilla WireGuard.",
-    "excerpt": "Both Tailscale and WireGuard encrypt traffic using the same fast WireGuard protocol—but they solve remote access very differently. Here is when to pick effortless Tailscale mesh networking vs. raw self-hosted WireGuard.",
-    "description": "Tailscale vs WireGuard for home server access: CGNAT traversal, MagicDNS, Headscale option, throughput, and router port forwarding.",
-    "keyword": "tailscale vs wireguard",
-    "category": "cybersecurity",
-    "categoryLabel": "Cybersecurity",
-    "author": {
-      "name": "Think Tech Editorial",
-      "role": "Networking & VPN Desk",
-      "bio": "Practical Linux networking, container hardening, and zero-trust infrastructure playbooks."
-    },
-    "date": "2026-12-06",
-    "displayDate": "Dec 6, 2026",
-    "image": "https://www.bing.com/th?id=OIP.WW5EqTcnuMLZb58Zumj-QgHaE8&w=1200&h=675&c=7&rs=1",
-    "imageAlt": "Tailscale mesh VPN compared with raw point-to-point WireGuard server access",
-    "tags": [
-      "Tailscale",
-      "WireGuard",
-      "VPN"
-    ],
-    "faqs": [
-      {
-        "question": "Does Tailscale actually use WireGuard under the hood?",
-        "answer": "Yes. Tailscale builds its encrypted peer-to-peer tunnels using WireGuard and adds automatic key exchange, NAT traversal, MagicDNS, and access control lists."
-      },
-      {
-        "question": "Which works better if my ISP uses CGNAT (no public IPv4)?",
-        "answer": "Tailscale. Because standard WireGuard requires forwarding a UDP port on your router, CGNAT blocks inbound WireGuard connections unless you bounce through a VPS—whereas Tailscale punches through CGNAT automatically."
-      },
-      {
-        "question": "Can Tailscale see my private server traffic?",
-        "answer": "No. Tailscale's coordination servers only exchange public keys and peer IPs; your actual data is end-to-end encrypted between your devices. If you also want to self-host the coordination plane, Headscale lets you do that."
-      }
-    ],
-    "contentHtml": "<p class=\"article-lead\">If you want remote access to Immich, Home Assistant, or SSH without exposing services to the public internet, your two best options are <strong>Tailscale</strong> and vanilla <strong>WireGuard</strong>. Under the hood, both encrypt packets with WireGuard’s modern cryptography—the real difference lies in key management and NAT traversal.</p>\n<h2 id=\"key-differences-at-a-glance\">Key Differences at a Glance</h2>\n<div class=\"table-wrap\"><table><thead><tr><th>Dimension</th><th>Tailscale</th><th>Vanilla WireGuard (e.g. wg-easy)</th></tr></thead><tbody><tr><td>Router Port Forwarding</td><td><strong>Not required</strong> (NAT traversal + DERP fallback)</td><td>Required (must open UDP port on router, breaks behind CGNAT)</td></tr><tr><td>Setup Time</td><td>Under 5 minutes across server and phone</td><td>15–30 minutes (DDNS + router port forward + peer QR codes)</td></tr><tr><td>Control Plane</td><td>Managed by Tailscale (or self-hosted via Headscale)</td><td>100% local and self-contained on your hardware</td></tr><tr><td>Throughput</td><td>Near-wire speed on direct connections; slower if relayed</td><td>Maximum kernel WireGuard throughput</td></tr><tr><td>Extra Features</td><td>MagicDNS, Tailscale Serve HTTPS, ACLs, Subnet Routers</td><td>Pure L3 VPN tunnel (simple and minimal)</td></tr></tbody></table></div>\n<h2 id=\"when-tailscale-is-the-clear-winner\">When Tailscale Is the Clear Winner</h2>\n<ul><li><strong>Your ISP uses CGNAT, Starlink, or 5G home internet:</strong> Without a reachable public IPv4 address, standard WireGuard cannot accept incoming handshakes at home. Tailscale handles CGNAT seamlessly.</li><li><strong>You want internal HTTPS and easy hostnames:</strong> Tailscale’s <em>MagicDNS</em> and <code>tailscale serve</code> give apps like Vaultwarden valid HTTPS certificates inside your private tailnet with zero router changes.</li><li><strong>You manage multiple family devices:</strong> Adding a new phone or laptop takes a quick login instead of generating static key pairs and managing IP collisions.</li></ul>\n<h2 id=\"when-vanilla-wireguard-is-better\">When Vanilla WireGuard Is Better</h2>\n<ul><li><strong>You want zero external control plane:</strong> If you already have a static IP or clean DDNS domain and want zero reliance on any third-party coordination service, running WireGuard (or <code>wg-easy</code>) keeps 100% of authentication on your own router or server.</li><li><strong>Maximum battery &amp; kernel simplicity:</strong> Kernel-space WireGuard has virtually zero daemon overhead on mobile devices when connected continuously.</li></ul>\n<h2 id=\"conclusion\">Conclusion</h2>\n<p>For 90% of home server owners—especially beginners or anyone behind CGNAT—<strong>Tailscale</strong> is the fastest, safest path to private remote access. Choose vanilla <strong>WireGuard</strong> when you have a public IPv4 address and want a zero-dependency tunnel managed entirely on your own hardware.</p>\n<h2 id=\"frequently-asked-questions\">Frequently Asked Questions</h2>\n<h3 id=\"does-tailscale-actually-use-wireguard-under-the-hood\">Does Tailscale actually use WireGuard under the hood?</h3>\n<p>Yes. Tailscale builds its encrypted peer-to-peer tunnels using WireGuard and adds automatic key exchange, NAT traversal, MagicDNS, and access control lists.</p>\n<h3 id=\"which-works-better-if-my-isp-uses-cgnat-no-public-ipv4\">Which works better if my ISP uses CGNAT (no public IPv4)?</h3>\n<p>Tailscale. Because standard WireGuard requires forwarding a UDP port on your router, CGNAT blocks inbound WireGuard connections unless you bounce through a VPS—whereas Tailscale punches through CGNAT automatically.</p>\n<h3 id=\"can-tailscale-see-my-private-server-traffic\">Can Tailscale see my private server traffic?</h3>\n<p>No. Tailscale's coordination servers only exchange public keys and peer IPs; your actual data is end-to-end encrypted between your devices. If you also want to self-host the coordination plane, Headscale lets you do that.</p>",
-    "toc": [
-      {
-        "id": "key-differences-at-a-glance",
-        "title": "Key Differences at a Glance",
-        "level": 2
-      },
-      {
-        "id": "when-tailscale-is-the-clear-winner",
-        "title": "When Tailscale Is the Clear Winner",
-        "level": 2
-      },
-      {
-        "id": "when-vanilla-wireguard-is-better",
-        "title": "When Vanilla WireGuard Is Better",
-        "level": 2
-      },
-      {
-        "id": "conclusion",
-        "title": "Conclusion",
-        "level": 2
-      },
-      {
-        "id": "frequently-asked-questions",
-        "title": "Frequently Asked Questions",
-        "level": 2
-      },
-      {
-        "id": "does-tailscale-actually-use-wireguard-under-the-hood",
-        "title": "Does Tailscale actually use WireGuard under the hood?",
-        "level": 3
-      },
-      {
-        "id": "which-works-better-if-my-isp-uses-cgnat-no-public-ipv4",
-        "title": "Which works better if my ISP uses CGNAT (no public IPv4)?",
-        "level": 3
-      },
-      {
-        "id": "can-tailscale-see-my-private-server-traffic",
-        "title": "Can Tailscale see my private server traffic?",
-        "level": 3
-      }
-    ],
-    "wordCount": 462,
-    "readingTime": "3 min read"
-  },
-  {
-    "id": "art-41",
-    "slug": "cloudflare-tunnel-self-hosted-apps-setup-limits",
-    "title": "Cloudflare Tunnel for Self-Hosted Apps: Setup and Limits",
-    "subtitle": "Expose web apps on a custom domain without opening router ports, protect admin dashboards with Zero Trust Access, and understand upload and streaming limits.",
-    "excerpt": "Cloudflare Tunnel lets you publish self-hosted web apps over HTTPS without port forwarding or revealing your home IP address. Learn how to deploy cloudflared with Docker, add Zero Trust authentication, and avoid its Terms of Service and 100 MB upload traps.",
-    "description": "Cloudflare Tunnel for self-hosted apps: Docker cloudflared setup, Zero Trust Access policies, 100 MB upload limit, and video streaming restrictions.",
-    "keyword": "cloudflare tunnel for self-hosted apps",
-    "category": "web-development",
-    "categoryLabel": "Web Development",
-    "author": {
-      "name": "Think Tech Editorial",
-      "role": "Networking & Edge Desk",
-      "bio": "Deep dives into reverse proxies, Cloudflare Tunnels, TLS automation, and edge network debugging."
-    },
-    "date": "2026-12-06",
-    "displayDate": "Dec 6, 2026",
-    "image": "https://www.bing.com/th?id=OIP.XJHueOH-6-oXIbyrGBaPYwHaEj&w=1200&h=675&c=7&rs=1",
-    "imageAlt": "Cloudflare Tunnel zero trust architecture connecting private containers without open firewall ports",
-    "tags": [
-      "Cloudflare Tunnel",
-      "Zero Trust",
-      "Self-Hosting"
-    ],
-    "faqs": [
-      {
-        "question": "Can I stream Jellyfin or Plex movies through Cloudflare Tunnel?",
-        "answer": "You should not. Streaming bulk non-HTML media over Cloudflare's free CDN proxy violates Cloudflare's Terms of Service (Section 2.8) and can trigger throttling or account suspension. Use Tailscale or a direct reverse proxy for media streaming."
-      },
-      {
-        "question": "Why do large file uploads fail with HTTP 413 behind Cloudflare Tunnel?",
-        "answer": "Cloudflare's free and Pro plans enforce a 100 MB maximum HTTP request body limit per request. Uploading large videos to Immich or Nextcloud fails unless the client chunks uploads under 100 MB."
-      },
-      {
-        "question": "Can Cloudflare read traffic passing through my Cloudflare Tunnel?",
-        "answer": "Yes—because Cloudflare terminates TLS at its edge to apply WAF rules, Access login checks, and caching before re-encrypting through the tunnel. For private tools where zero intermediary inspection is required, use Tailscale or WireGuard instead."
-      }
-    ],
-    "contentHtml": "<p class=\"article-lead\"><strong>Cloudflare Tunnel</strong> (<code>cloudflared</code>) solves a classic home server headache: how to share a web app on your custom domain over HTTPS without opening ports 80/443 on your router or exposing your home IP address—even behind CGNAT. Just as important, however, are knowing its hard limits before routing everything through it.</p>\n<h2 id=\"how-cloudflare-tunnel-works\">How Cloudflare Tunnel Works</h2>\n<p>Instead of your router accepting unsolicited inbound connections from the internet, a lightweight <code>cloudflared</code> container inside your home network opens an <strong>outbound-only encrypted connection</strong> to Cloudflare’s edge. When a visitor hits <code>app.yourdomain.com</code>, Cloudflare terminates TLS, optionally checks your Zero Trust Access login policy, and forwards the request down that outbound tunnel to your local container.</p>\n<h2 id=\"deploy-cloudflared-cleanly-with-docker-compose\">Deploy <code>cloudflared</code> Cleanly With Docker Compose</h2>\n<div class=\"code-block\"><div class=\"code-block__header\"><span class=\"code-block__title\">compose.yaml</span><button class=\"code-block__copy\" type=\"button\">Copy</button></div><pre><code class=\"language-yaml\">services:\n  cloudflared:\n    image: cloudflare/cloudflared:latest\n    container_name: cloudflared\n    restart: unless-stopped\n    command: tunnel --no-autoupdate run\n    environment:\n      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:?missing}\n    networks:\n      - proxy_net\n\nnetworks:\n  proxy_net:\n    external: true</code></pre></div>\n<p>In the Cloudflare Zero Trust dashboard, point each public hostname (for example <code>status.yourdomain.com</code>) to the internal Docker service name (<code>http://uptime-kuma:3001</code>). Never publish the target app’s port directly on the host’s public interface.</p>\n<h2 id=\"critical-limits-every-self-hoster-must-know\">Critical Limits Every Self-Hoster Must Know</h2>\n<div class=\"table-wrap\"><table><thead><tr><th>Constraint</th><th>Exact Behavior</th><th>Impact on Self-Hosted Apps</th></tr></thead><tbody><tr><td>100 MB Upload Ceiling</td><td>Free/Pro proxied HTTP requests reject bodies &gt;100 MB (HTTP 413)</td><td>Breaks big video uploads in Immich or unchunked uploads in Nextcloud</td></tr><tr><td>Media Streaming Terms</td><td>Bulk video streaming on CDN proxy conflicts with ToS</td><td>Do <strong>not</strong> route Jellyfin or Plex through Cloudflare Tunnel</td></tr><tr><td>100-Second Edge Timeout</td><td>HTTP requests taking &gt;100s return Error 524</td><td>Long synchronous n8n webhooks must return 202 early or run async</td></tr><tr><td>Edge TLS Termination</td><td>Cloudflare inspects/proxies HTTP payloads at the edge</td><td>Put sensitive internal admin panels behind Cloudflare Access MFA—or keep them on Tailscale</td></tr></tbody></table></div>\n<h2 id=\"add-cloudflare-access-for-sensitive-dashboards\">Add Cloudflare Access for Sensitive Dashboards</h2>\n<p>Never rely solely on an app’s built-in login page if you expose it publicly. Put a <strong>Cloudflare Access application policy</strong> (one-time email PIN, Google/GitHub SSO, or hardware key) in front of dashboards like Portainer, Homarr, or n8n so unauthenticated traffic never even reaches your home server.</p>\n<h2 id=\"conclusion\">Conclusion</h2>\n<p>Cloudflare Tunnel is unbeatable for publishing personal websites, webhooks, and lightweight web apps safely behind Zero Trust authentication with zero open router ports. Keep bulk media streaming (Jellyfin) and huge photo/video backups on Tailscale or a direct reverse proxy to stay clear of 100 MB limits and streaming restrictions.</p>\n<h2 id=\"frequently-asked-questions\">Frequently Asked Questions</h2>\n<h3 id=\"can-i-stream-jellyfin-or-plex-movies-through-cloudflare-tunnel\">Can I stream Jellyfin or Plex movies through Cloudflare Tunnel?</h3>\n<p>You should not. Streaming bulk non-HTML media over Cloudflare's free CDN proxy violates Cloudflare's Terms of Service (Section 2.8) and can trigger throttling or account suspension. Use Tailscale or a direct reverse proxy for media streaming.</p>\n<h3 id=\"why-do-large-file-uploads-fail-with-http-413-behind-cloudflare-tunnel\">Why do large file uploads fail with HTTP 413 behind Cloudflare Tunnel?</h3>\n<p>Cloudflare's free and Pro plans enforce a 100 MB maximum HTTP request body limit per request. Uploading large videos to Immich or Nextcloud fails unless the client chunks uploads under 100 MB.</p>\n<h3 id=\"can-cloudflare-read-traffic-passing-through-my-cloudflare-tunnel\">Can Cloudflare read traffic passing through my Cloudflare Tunnel?</h3>\n<p>Yes—because Cloudflare terminates TLS at its edge to apply WAF rules, Access login checks, and caching before re-encrypting through the tunnel. For private tools where zero intermediary inspection is required, use Tailscale or WireGuard instead.</p>",
-    "toc": [
-      {
-        "id": "how-cloudflare-tunnel-works",
-        "title": "How Cloudflare Tunnel Works",
-        "level": 2
-      },
-      {
-        "id": "deploy-cloudflared-cleanly-with-docker-compose",
-        "title": "Deploy cloudflared Cleanly With Docker Compose",
-        "level": 2
-      },
-      {
-        "id": "critical-limits-every-self-hoster-must-know",
-        "title": "Critical Limits Every Self-Hoster Must Know",
-        "level": 2
-      },
-      {
-        "id": "add-cloudflare-access-for-sensitive-dashboards",
-        "title": "Add Cloudflare Access for Sensitive Dashboards",
-        "level": 2
-      },
-      {
-        "id": "conclusion",
-        "title": "Conclusion",
-        "level": 2
-      },
-      {
-        "id": "frequently-asked-questions",
-        "title": "Frequently Asked Questions",
-        "level": 2
-      },
-      {
-        "id": "can-i-stream-jellyfin-or-plex-movies-through-cloudflare-tunnel",
-        "title": "Can I stream Jellyfin or Plex movies through Cloudflare Tunnel?",
-        "level": 3
-      },
-      {
-        "id": "why-do-large-file-uploads-fail-with-http-413-behind-cloudflare-tunnel",
-        "title": "Why do large file uploads fail with HTTP 413 behind Cloudflare Tunnel?",
-        "level": 3
-      },
-      {
-        "id": "can-cloudflare-read-traffic-passing-through-my-cloudflare-tunnel",
-        "title": "Can Cloudflare read traffic passing through my Cloudflare Tunnel?",
-        "level": 3
-      }
-    ],
-    "wordCount": 549,
-    "readingTime": "3 min read"
-  },
-  {
-    "id": "art-42",
-    "slug": "nginx-proxy-manager-vs-caddy-beginners",
-    "title": "Nginx Proxy Manager vs Caddy for Beginners",
-    "subtitle": "Web GUI clicks vs a 4-line Caddyfile: compare automatic HTTPS certificates, DNS-01 wildcards, security, and maintainability for home servers.",
-    "excerpt": "Once you run more than two self-hosted apps, memorizing port numbers like :8096 and :2283 gets old fast. Both Nginx Proxy Manager and Caddy give every app a clean HTTPS subdomain—here is which reverse proxy fits beginners best.",
-    "description": "Nginx Proxy Manager vs Caddy for beginners: GUI setup vs minimal Caddyfile, automatic Let's Encrypt HTTPS, DNS-01 wildcards, and security notes.",
-    "keyword": "nginx proxy manager vs caddy",
-    "category": "web-development",
-    "categoryLabel": "Web Development",
-    "author": {
-      "name": "Think Tech Editorial",
-      "role": "Networking & Edge Desk",
-      "bio": "Deep dives into reverse proxies, Cloudflare Tunnels, TLS automation, and edge network debugging."
-    },
-    "date": "2026-12-06",
-    "displayDate": "Dec 6, 2026",
-    "image": "https://www.bing.com/th?id=OIP.HK52IztRAA-geKFsmDrw9QHaD4&w=1200&h=675&c=7&rs=1",
-    "imageAlt": "Comparison of Caddy and Nginx Proxy Manager reverse proxy routing for self-hosted apps",
-    "tags": [
-      "Caddy",
-      "Nginx Proxy Manager",
-      "Reverse Proxy"
-    ],
-    "faqs": [
-      {
-        "question": "Can I use Nginx Proxy Manager or Caddy for local-only HTTPS without exposing ports to the internet?",
-        "answer": "Yes. Both support Let's Encrypt DNS-01 challenges (for example with Cloudflare DNS API tokens) so you get real trusted HTTPS certificates on a private LAN or Tailscale IP with zero open router ports."
-      },
-      {
-        "question": "Which one uses fewer resources and breaks less on updates?",
-        "answer": "Caddy is a single static Go binary with a tiny footprint and rock-solid automatic TLS renewal. Nginx Proxy Manager wraps Nginx plus a Node/SQLite web UI, which is slightly heavier."
-      },
-      {
-        "question": "Should I pick Nginx Proxy Manager if I hate editing config files?",
-        "answer": "Yes—if a visual web dashboard makes you confident creating proxy hosts and access lists, Nginx Proxy Manager is an easy starting point. Just remember not to expose its port 81 admin UI publicly."
-      }
-    ],
-    "contentHtml": "<p class=\"article-lead\">A reverse proxy sits in front of your containers so you can type <code>https://photos.home.example.com</code> instead of remembering <code>http://192.168.1.50:2283</code>—and get automatic green-lock HTTPS everywhere. For beginners, the decision usually comes down to <strong>Nginx Proxy Manager (NPM)</strong> vs. <strong>Caddy</strong>.</p>\n<h2 id=\"visual-gui-vs-minimal-text-config\">Visual GUI vs. Minimal Text Config</h2>\n<div class=\"table-wrap\"><table><thead><tr><th>Comparison Point</th><th>Nginx Proxy Manager (NPM)</th><th>Caddy</th></tr></thead><tbody><tr><td>Configuration Style</td><td>Point-and-click web dashboard (port 81)</td><td>Human-readable <code>Caddyfile</code> (3–4 lines per app)</td></tr><tr><td>Automatic HTTPS</td><td>Built-in Let’s Encrypt GUI + DNS providers</td><td>Automatic HTTPS enabled by default</td></tr><tr><td>Backup &amp; Portability</td><td>Must back up SQLite/MariaDB database + certs</td><td>Back up one plain-text <code>Caddyfile</code> + data volume</td></tr><tr><td>WebSocket &amp; Headers</td><td>Toggle switch in UI (sometimes needs Custom Locations)</td><td>Automatic out of the box</td></tr><tr><td>Security Surface</td><td>Keep admin UI (port 81) strictly LAN/VPN-only</td><td>No web admin UI exposed at all</td></tr></tbody></table></div>\n<h2 id=\"how-simple-a-caddyfile-actually-is\">How Simple a <code>Caddyfile</code> Actually Is</h2>\n<p>Many beginners assume text configuration means writing 100 lines of arcane Nginx directives. In Caddy, publishing three apps with automatic HTTPS takes just twelve lines:</p>\n<div class=\"code-block\"><div class=\"code-block__header\"><span class=\"code-block__title\">Caddyfile</span><button class=\"code-block__copy\" type=\"button\">Copy</button></div><pre><code class=\"language-text\">photos.example.com {\n    reverse_proxy 127.0.0.1:2283\n}\n\nvault.example.com {\n    reverse_proxy 127.0.0.1:8222\n}\n\njellyfin.example.com {\n    reverse_proxy 127.0.0.1:8096\n}</code></pre></div>\n<p>Caddy automatically handles HTTP-to-HTTPS redirects, Let’s Encrypt certificate issuance and renewal, HTTP/2 &amp; HTTP/3, and WebSocket upgrades without extra toggles.</p>\n<h2 id=\"when-nginx-proxy-manager-makes-more-sense\">When Nginx Proxy Manager Makes More Sense</h2>\n<ul><li><strong>You strongly prefer a visual UI:</strong> Managing SSL certificates, custom error pages, and basic HTTP Access Lists in a browser feels intuitive on day one.</li><li><strong>Non-technical household members or teammates share management:</strong> Checking active routes in a table is easier than SSHing into a server to inspect a text file.</li></ul>\n<h2 id=\"pro-tip-local-only-https-via-dns-01\">Pro Tip: Local-Only HTTPS via DNS-01</h2>\n<p>You do <strong>not</strong> need to open port 80 or 443 on your home router to get valid Let’s Encrypt certificates. Buy a cheap domain, point your subdomains at your server’s private LAN or Tailscale IP (split-horizon DNS), and let Caddy or NPM verify ownership via your DNS provider’s API token (DNS-01 challenge). Your browser trusts every app with zero internet exposure.</p>\n<h2 id=\"conclusion\">Conclusion</h2>\n<p>Choose <strong>Nginx Proxy Manager</strong> if you want a friendly web GUI from day one—just lock port 81 to your LAN or VPN. Choose <strong>Caddy</strong> if you are comfortable editing a 4-line text file and want a lightweight, set-and-forget reverse proxy that backs up in seconds.</p>\n<h2 id=\"frequently-asked-questions\">Frequently Asked Questions</h2>\n<h3 id=\"can-i-use-nginx-proxy-manager-or-caddy-for-local-only-https-without-exposing-ports-to-the-internet\">Can I use Nginx Proxy Manager or Caddy for local-only HTTPS without exposing ports to the internet?</h3>\n<p>Yes. Both support Let's Encrypt DNS-01 challenges (for example with Cloudflare DNS API tokens) so you get real trusted HTTPS certificates on a private LAN or Tailscale IP with zero open router ports.</p>\n<h3 id=\"which-one-uses-fewer-resources-and-breaks-less-on-updates\">Which one uses fewer resources and breaks less on updates?</h3>\n<p>Caddy is a single static Go binary with a tiny footprint and rock-solid automatic TLS renewal. Nginx Proxy Manager wraps Nginx plus a Node/SQLite web UI, which is slightly heavier.</p>\n<h3 id=\"should-i-pick-nginx-proxy-manager-if-i-hate-editing-config-files\">Should I pick Nginx Proxy Manager if I hate editing config files?</h3>\n<p>Yes—if a visual web dashboard makes you confident creating proxy hosts and access lists, Nginx Proxy Manager is an easy starting point. Just remember not to expose its port 81 admin UI publicly.</p>",
-    "toc": [
-      {
-        "id": "visual-gui-vs-minimal-text-config",
-        "title": "Visual GUI vs. Minimal Text Config",
-        "level": 2
-      },
-      {
-        "id": "how-simple-a-caddyfile-actually-is",
-        "title": "How Simple a Caddyfile Actually Is",
-        "level": 2
-      },
-      {
-        "id": "when-nginx-proxy-manager-makes-more-sense",
-        "title": "When Nginx Proxy Manager Makes More Sense",
-        "level": 2
-      },
-      {
-        "id": "pro-tip-local-only-https-via-dns-01",
-        "title": "Pro Tip: Local-Only HTTPS via DNS-01",
-        "level": 2
-      },
-      {
-        "id": "conclusion",
-        "title": "Conclusion",
-        "level": 2
-      },
-      {
-        "id": "frequently-asked-questions",
-        "title": "Frequently Asked Questions",
-        "level": 2
-      },
-      {
-        "id": "can-i-use-nginx-proxy-manager-or-caddy-for-local-only-https-without-exposing-ports-to-the-internet",
-        "title": "Can I use Nginx Proxy Manager or Caddy for local-only HTTPS without exposing ports to the internet?",
-        "level": 3
-      },
-      {
-        "id": "which-one-uses-fewer-resources-and-breaks-less-on-updates",
-        "title": "Which one uses fewer resources and breaks less on updates?",
-        "level": 3
-      },
-      {
-        "id": "should-i-pick-nginx-proxy-manager-if-i-hate-editing-config-files",
-        "title": "Should I pick Nginx Proxy Manager if I hate editing config files?",
-        "level": 3
-      }
-    ],
-    "wordCount": 553,
-    "readingTime": "3 min read"
-  },
-  {
     "id": "art-01",
     "slug": "self-hosted-ai-on-consumer-hardware",
     "title": "Self-Hosted AI on Consumer Hardware: Practical Local Guide",
@@ -3995,6 +2275,1274 @@
       }
     ],
     "contentHtml": "<p class=\"article-lead\">A “Coolify server crash during build” usually means one of five failures. The build failed, a container stopped, Docker failed, the VPS rebooted, or the provider became unreachable. First save the logs and timestamps. Then check access, uptime, RAM, swap, disk space, inodes, CPU, and Docker. Apply only the smallest reversible fix that the evidence supports.</p>\n<h2 id=\"did-coolify-crash-or-did-only-the-build-fail\">Did Coolify crash, or did only the build fail?</h2>\n<p>First, check what you can still reach. A failed source build can leave SSH and Coolify available. A lost SSH connection or changed uptime points to a host, network, or provider problem. The word “crash” alone is too broad to choose a safe fix.</p>\n<p>Coolify can deploy a pre-built Docker image or build one from source. For a source deployment, Docker Engine builds the image on the server. That work can affect CPU and memory on the host. A pre-built image avoids this workload on the Coolify server.</p>\n<div class=\"table-wrap\"><table><thead><tr><th>What you observe</th><th>Likely fault area</th><th>First safe check</th></tr></thead><tbody><tr><td>Build fails but SSH and Coolify remain available</td><td>Application, dependency, or build-stage error</td><td>Read the complete build log</td></tr><tr><td>Build container stops while the host stays up</td><td>Resource limit or process failure</td><td>Check container and Docker events</td></tr><tr><td>Coolify UI fails but SSH works</td><td>Coolify service, reverse proxy, or network path</td><td>Check local service access</td></tr><tr><td>SSH and UI are lost, then return</td><td>VPS reboot, kernel failure, or provider event</td><td>Compare uptime with provider timestamps</td></tr><tr><td>VPS remains unreachable</td><td>Provider outage, network rule, or host failure</td><td>Use the provider console</td></tr><tr><td>Docker commands fail while Linux responds</td><td>Docker daemon or storage problem</td><td>Check Docker status and journal logs</td></tr></tbody></table></div>\n<p>A Docker exit code does not by itself show an out-of-memory kill. Kernel evidence, a reboot record, or a matching provider event is stronger.</p>\n<h2 id=\"before-you-start-preserve-evidence\">Before you start: preserve evidence</h2>\n<p>Save the build ID, deployment time, visible error, and last useful log lines before restarting Docker, Coolify, or the VPS. A restart can remove runtime context. Cleanup can also erase the image, layer, cache, or stopped container that explains the failure.</p>\n<p>If SSH still works, record the current state. These checks do not change the system. Paths and service names vary by Linux distribution and installation.</p>\n<ol><li>Record the current time, host identity, and uptime.</li></ol>\n<div class=\"code-block\"><div class=\"code-block__header\"><span class=\"code-block__title\">Linux shell</span><button class=\"code-block__copy\" type=\"button\">Copy</button></div><pre><code class=\"language-bash\">date -Is\nhostname\nuptime</code></pre></div>\n<ol start=\"2\"><li>Record memory, swap, disk space, and inode usage.</li></ol>\n<div class=\"code-block\"><div class=\"code-block__header\"><span class=\"code-block__title\">Linux shell</span><button class=\"code-block__copy\" type=\"button\">Copy</button></div><pre><code class=\"language-bash\">free -h\nswapon --show\ndf -h\ndf -ih</code></pre></div>\n<ol start=\"3\"><li>Save recent kernel and system messages. Use sudo if your account requires it.</li></ol>\n<div class=\"code-block\"><div class=\"code-block__header\"><span class=\"code-block__title\">Linux shell</span><button class=\"code-block__copy\" type=\"button\">Copy</button></div><pre><code class=\"language-bash\">sudo journalctl -k --since &quot;2 hours ago&quot; --no-pager\nsudo journalctl --since &quot;2 hours ago&quot; --no-pager</code></pre></div>\n<ol start=\"4\"><li>Capture Docker state and its recent journal. These commands do not change the system.</li></ol>\n<div class=\"code-block\"><div class=\"code-block__header\"><span class=\"code-block__title\">Linux shell</span><button class=\"code-block__copy\" type=\"button\">Copy</button></div><pre><code class=\"language-bash\">docker info\ndocker ps -a\ndocker system df\nsudo journalctl -u docker --since &quot;2 hours ago&quot; --no-pager</code></pre></div>\n<ol start=\"5\"><li>Copy the Coolify build log, deployment ID, build method, and timestamps. Also save the Dockerfile, build arguments, and recent source or dependency changes.</li></ol>\n<p>Match the build-log timestamp with the kernel, Docker, and system journals. Look for out-of-memory messages, Killed, filesystem write errors, inability to create temporary files, failed image pulls, registry authentication errors, and Docker daemon restarts. Exact wording varies across kernels, Docker Engine versions, and logging setups.</p>\n<p>If SSH is unavailable, use the provider’s web console or serial console when available. Save screenshots and event timestamps before choosing a reboot or recovery action. Check the provider’s current status page and event history. Console features differ by provider, so confirm them in its current documentation.</p>\n<h2 id=\"match-the-timeline-to-the-failure\">Match the timeline to the failure</h2>\n<p>Build a single timeline from the last successful build event, final build-log line, host uptime, and provider events. The build log can end before the kernel or Docker service records the failure.</p>\n<h3 id=\"memory-and-swap\">Memory and swap</h3>\n<p>Low available memory, little or no swap, and a kernel message naming an OOM kill support a memory-exhaustion diagnosis. A process killed during dependency installation or compilation fits this branch. The build log by itself does not establish the cause. Check whether the host recovered without rebooting.</p>\n<h3 id=\"disk-space-and-inodes\">Disk space and inodes</h3>\n<p>df -h reports available bytes. df -ih reports available inodes. Either limit can stop Docker from creating layers, temporary files, sockets, or logs. A full filesystem can also break unrelated Coolify and Docker operations. Check both before deleting anything.</p>\n<h3 id=\"cpu-pressure\">CPU pressure</h3>\n<p>High load, a stalled build, and an otherwise responsive host suggest CPU contention. top or htop can identify active processes. Interpret the load in the context of the machine’s CPU count and other workloads. CPU pressure does not by itself explain why a VPS became unreachable.</p>\n<h3 id=\"docker-daemon-failure\">Docker daemon failure</h3>\n<p>If Linux and SSH work but docker info fails, inspect the Docker journal. Look for daemon exits, storage-driver errors, failed mounts, or an inability to write its data directory. Coolify tells Docker Engine to perform source builds, so a Docker failure can appear in Coolify as a deployment failure.</p>\n<h3 id=\"dependency-or-application-failure\">Dependency or application failure</h3>\n<p>A bad Dockerfile command, missing package, unavailable private repository, registry authentication problem, or failed health check can stop a deployment without harming the host. Keep this branch focused on build and deployment logs until host evidence points elsewhere.</p>\n<h3 id=\"host-network-or-provider-failure\">Host, network, or provider failure</h3>\n<p>A changed uptime value shows that the host rebooted. Provider event records can help distinguish planned work, host maintenance, a network incident, and recovery. If uptime did not change but access is intermittent, inspect firewall and network evidence instead of blaming the build. Coolify’s connection troubleshooting identifies UFW, iptables, and related server rules as possible causes of unstable connections.</p>\n<h2 id=\"apply-the-smallest-reversible-fix\">Apply the smallest reversible fix</h2>\n<p>Choose one branch only after saving evidence and matching the timeline. If the server repeatedly reboots, the filesystem is read-only, or important data is at risk, stop retrying and escalate. Repeated builds can make recovery harder.</p>\n<h3 id=\"if-memory-is-exhausted\">If memory is exhausted</h3>\n<ol><li>Stop only competing workloads that you know are safe to stop. Prevent simultaneous builds.</li><li>If swap is not enabled, consider adding it according to your distribution and provider’s current documentation. Swap can reduce abrupt kills, but it is a mitigation. It does not show that the server has enough capacity. A swap-heavy build can become slow and unhealthy.</li><li>Run one controlled build while watching memory and swap. If the same evidence returns, use the provider’s current resize process to add RAM or move the build elsewhere. Coolify’s guidance recommends more server capacity or offloading builds for this problem.</li></ol>\n<h3 id=\"if-disk-space-or-inodes-are-exhausted\">If disk space or inodes are exhausted</h3>\n<ol><li>Identify large files, logs, images, and caches before deleting anything.</li><li>Confirm that each candidate is not active deployment data, a database file, mounted volume, backup, or useful evidence.</li></ol>\n<p>Do not run a broad Docker prune while investigating. Never delete Docker volumes until backups are verified and the volume is known to be disposable.</p>\n<ol start=\"3\"><li>Remove only identified disposable files through the normal process for the distribution. Then recheck df -h and df -ih.</li></ol>\n<p>If space or inodes return but Docker still fails, stop cleanup and inspect the Docker journal. Do not delete more data.</p>\n<h3 id=\"if-cpu-pressure-is-the-problem\">If CPU pressure is the problem</h3>\n<ol><li>Reduce build concurrency and stop an identified nonessential workload.</li><li>Retry once during a quieter period while watching the host.</li><li>If the build repeatedly monopolizes the machine, move it to a larger server or external builder. Do not mask the pressure with retries.</li></ol>\n<h3 id=\"if-docker-failed\">If Docker failed</h3>\n<ol><li>Preserve the Docker journal and confirm that Linux and the filesystem are stable.</li><li>Restart only the Docker service after considering its effect on running containers.</li><li>Check Docker status and run docker info immediately afterward.</li></ol>\n<p>If Docker does not return cleanly, stop retrying. Inspect storage, mounts, and daemon configuration. A VPS reboot is not a diagnosis.</p>\n<h3 id=\"if-the-source-build-is-too-heavy\">If the source build is too heavy</h3>\n<ol><li>Build the image outside the production VPS, using an external build server or GitHub Actions.</li><li>Push the resulting image to a container registry.</li><li>Configure Coolify to deploy the pre-built image. Verify the registry credentials and image tag before changing production settings.</li></ol>\n<p>Coolify documents external builders and GitHub Actions as ways to reduce build load on the server.</p>\n<h3 id=\"if-the-vps-is-unreachable-or-keeps-rebooting\">If the VPS is unreachable or keeps rebooting</h3>\n<p>Use the provider console or serial console, when available, to preserve logs and check the last uptime and resource evidence. Check the provider’s current event history and status page. If the console also fails, or the VPS reboots without a clear guest-side cause, stop rebuild attempts and escalate to the provider.</p>\n<h2 id=\"verify-the-deployment-and-the-host\">Verify the deployment and the host</h2>\n<p>A green Coolify message is not enough. Confirm that the deployment works. Then confirm that the host stays stable after the build workload ends.</p>\n<ol><li>Confirm that Coolify reports a completed build. Save the successful deployment ID and timestamp.</li><li>Confirm that Docker shows the expected container running. Inspect its logs and health status through Coolify or Docker. A running container can still serve a broken application.</li><li>Test the application through its normal domain or endpoint. Include the reverse proxy, TLS, background workers, and required dependencies.</li><li>Recheck uptime, free -h, swapon --show, df -h, and df -ih. Look for stable uptime, remaining disk and inode headroom, and no new kernel or Docker errors.</li><li>If the same evidence returns, stop changing variables. Record the new timestamps instead of starting another blind retry.</li></ol>\n<p>The fix worked only when the intended deployment responds and the host stays reachable and stable after the build.</p>\n<h2 id=\"prevent-another-build-crash\">Prevent another build crash</h2>\n<p>For recurring failures, reduce parallel builds and use a smaller build context with .dockerignore. Keep source builds off a production VPS when they repeatedly consume its resources. External CI or a dedicated builder can build the image before Coolify deploys it. Coolify documents external builds and larger server resources as ways to reduce build load.</p>\n<p>Monitor host reachability, memory, disk bytes, inodes, Docker service state, and reboot events. Treat swap activity as a warning signal, not proof of a healthy system. The host can stay up while performance degrades.</p>\n<p>When escalating, provide the deployment ID, exact timestamps and timezone, build method, relevant Coolify and Docker logs, kernel messages, uptime before and after, resource readings, and provider event details. Remove secrets and private tokens before sharing logs. Contact the hosting provider for unexplained reboots, console or storage failures, and matching provider incidents. Contact Coolify through its current support or community channels for deployment-specific issues.</p>\n<h2 id=\"conclusion\">Conclusion</h2>\n<p>Save the timeline first. Then make one reversible change that matches the evidence. If the VPS keeps rebooting, stays unreachable through the provider console, or shows storage or hardware errors, stop rebuilding and escalate with the collected logs and timestamps.</p>\n<h2 id=\"frequently-asked-questions\">Frequently Asked Questions</h2>\n<h3 id=\"should-i-reboot-the-vps-immediately-after-a-coolify-build-crash\">Should I reboot the VPS immediately after a Coolify build crash?</h3>\n<p>No. Save the evidence first. A reboot can restore access, but it may remove useful runtime context and does not identify the cause. Save Coolify, Docker, kernel, uptime, resource, and provider evidence. Reboot only when the host is unsafe or inaccessible and you have captured everything available through the provider console.</p>\n<h3 id=\"can-adding-swap-stop-a-coolify-server-crash-during-build\">Can adding swap stop a Coolify server crash during build?</h3>\n<p>Sometimes, when the evidence points to memory pressure. Swap is only a mitigation. It can make a build very slow and cannot fix disk exhaustion, CPU contention, Docker errors, or a provider outage. Confirm the memory evidence first. Then consider swap or more RAM and observe the next controlled build.</p>\n<h3 id=\"is-docker-prune-safe-after-a-failed-build\">Is Docker prune safe after a failed build?</h3>\n<p>Not automatically. Pruning can remove unused images, stopped containers, or build cache that may explain or help recover the failure. Deleting volumes can destroy application data. Preserve logs, confirm disk or inode exhaustion, and remove only items you have identified as disposable.</p>\n<h3 id=\"when-should-i-move-coolify-builds-to-github-actions-or-another-builder\">When should I move Coolify builds to GitHub Actions or another builder?</h3>\n<p>Move builds elsewhere when source builds repeatedly consume VPS resources, cause reboots, or compete with production services after the evidence confirms that pattern. Build the image externally, push it to a registry, and configure Coolify to deploy that image. Check the current Coolify and CI documentation for setup and authentication details.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul><li><a href=\"https://coolify.io/docs/troubleshoot/server/crash-during-build\" target=\"_blank\" rel=\"noopener noreferrer\">Server Crash During Build | Coolify Docs</a> (coolify.io)</li><li><a href=\"https://github.com/coollabsio/coolify/discussions/2754\" target=\"_blank\" rel=\"noopener noreferrer\">Deploy crashes VPS · coollabsio/coolify · Discussion #2754 · GitHub</a> (github.com)</li><li><a href=\"https://coolify.io/docs/troubleshoot/server/connection-issues\" target=\"_blank\" rel=\"noopener noreferrer\">Connection Unstable | Coolify Docs</a> (coolify.io)</li></ul>"
+  },
+  {
+    "id": "art-23",
+    "slug": "n8n-ollama-local-ai-workflow",
+    "title": "n8n Ollama Local AI: Verify Private Document Triage",
+    "subtitle": "Build an n8n Ollama local AI workflow for private document triage, with Docker networking, schema-checked JSON, visible failures, and security checks.",
+    "excerpt": "An n8n Ollama local AI workflow sends document text from an n8n trigger to a model that runs through Ollama. It checks the response, then routes the result. The document does not need to reach a hosted AI API. This guide covers private document triage, networking, output checks, failure handling, and privacy limits. “Local” means inference runs on infrastructure you control. It does not automatically protect n8n execution data, logs, backups, open ports, or connected services.",
+    "description": "Build an n8n Ollama local AI workflow for private document triage, with Docker networking, schema-checked JSON, visible failures, and security checks.",
+    "keyword": "n8n ollama local ai workflow",
+    "category": "artificial-intelligence",
+    "categoryLabel": "Artificial Intelligence",
+    "author": {
+      "name": "Think Tech Editorial",
+      "role": "AI & Local Compute Desk",
+      "bio": "Practical guides on running local language models, GPU sizing, and private AI workflows."
+    },
+    "date": "2026-12-06",
+    "displayDate": "Dec 6, 2026",
+    "readingTime": "9 min read",
+    "wordCount": 2068,
+    "image": "https://tse1.mm.bing.net/th?q=local%20AI%20workstation%20running%20n8n&w=948&h=548&c=7",
+    "imageAlt": "Local AI workstation running private document triage with n8n and Ollama",
+    "tags": [
+      "n8n",
+      "Docker"
+    ],
+    "toc": [
+      {
+        "id": "what-you-ll-build-and-when-it-helps",
+        "title": "What you’ll build—and when it helps",
+        "level": 2
+      },
+      {
+        "id": "prerequisites-runtime-hardware-model-and-n8n",
+        "title": "Prerequisites: runtime, hardware, model, and n8n",
+        "level": 2
+      },
+      {
+        "id": "choose-the-n8n-integration-for-the-job",
+        "title": "Choose the n8n integration for the job",
+        "level": 2
+      },
+      {
+        "id": "install-ollama-and-connect-it-to-n8n",
+        "title": "Install Ollama and connect it to n8n",
+        "level": 2
+      },
+      {
+        "id": "build-the-document-triage-workflow",
+        "title": "Build the document-triage workflow",
+        "level": 2
+      },
+      {
+        "id": "troubleshoot-the-first-failing-boundary",
+        "title": "Troubleshoot the first failing boundary",
+        "level": 2
+      },
+      {
+        "id": "conclusion",
+        "title": "Conclusion",
+        "level": 2
+      },
+      {
+        "id": "frequently-asked-questions",
+        "title": "Frequently Asked Questions",
+        "level": 2
+      },
+      {
+        "id": "can-i-use-ollama-with-n8n-when-n8n-runs-in-docker",
+        "title": "Can I use Ollama with n8n when n8n runs in Docker?",
+        "level": 3
+      },
+      {
+        "id": "does-a-local-n8n-ollama-workflow-guarantee-privacy",
+        "title": "Does a local n8n Ollama workflow guarantee privacy?",
+        "level": 3
+      },
+      {
+        "id": "should-i-use-an-ai-agent-or-a-basic-llm-chain-for-document-triage",
+        "title": "Should I use an AI Agent or a Basic LLM Chain for document triage?",
+        "level": 3
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can I use Ollama with n8n when n8n runs in Docker?",
+        "answer": "Yes. The address depends on where Ollama runs. For two Compose services, use the Ollama service name. For Ollama on the host, configure the Docker host gateway required by your operating system. Do not use localhost casually: inside the n8n container, it points back to n8n itself."
+      },
+      {
+        "question": "Does a local n8n Ollama workflow guarantee privacy?",
+        "answer": "No. It can keep inference on infrastructure you control, but execution history, logs, proxies, databases, OCR tools, notifications, backups, and open ports may still reveal data. Inspect those paths. Restrict unnecessary retention and network access."
+      },
+      {
+        "question": "Should I use an AI Agent or a Basic LLM Chain for document triage?",
+        "answer": "Start with a Basic LLM Chain or chat-model step for fixed classification. It is easier to validate and troubleshoot. Use an AI Agent only when the workflow needs tool selection or multi-step decisions. Check the agent’s output before taking side effects."
+      }
+    ],
+    "contentHtml": "<p class=\"article-lead\">An n8n Ollama local AI workflow sends document text from an n8n trigger to a model that runs through Ollama. It checks the response, then routes the result. The document does not need to reach a hosted AI API. This guide covers private document triage, networking, output checks, failure handling, and privacy limits. “Local” means inference runs on infrastructure you control. It does not automatically protect n8n execution data, logs, backups, open ports, or connected services.</p>\n<h2 id=\"what-you-ll-build-and-when-it-helps\">What you’ll build—and when it helps</h2>\n<p>You’ll build a workflow that extracts document text, prepares a prompt, calls Ollama, checks the result, and sends it to the right route. This works well for narrow tasks such as invoice, support-request, and contract-notice triage.</p>\n<p>The workflow follows this path:</p>\n<p>Trigger or document extractor → prompt preparation → Ollama chat or language-model node → structured-output parsing → field validation → success or review route → database, ticket, email, or queue.</p>\n<p>The model can return fields such as category, priority, summary, needs_human_review, and reason. n8n can then route the item from checked fields instead of interpreting free-form model text later.</p>\n<p>Use this setup when a local model can handle the task and the document should stay on a workstation, server, or private network. A smaller model can suit classification when privacy, offline operation, or local cost control matter more than maximum reasoning quality. Local inference does not equal a hosted model. Test the selected model with representative documents first.</p>\n<p>Privacy ends at the edges of your deployment. n8n may store prompts and outputs in execution history. OCR, email, proxy, database, notification, backup, and other connected services may also see the data. A successful local response proves only that inference worked.</p>\n<p>Protect both services. Bind or firewall Ollama so the public internet cannot reach it. Require authentication at any proxy, restrict n8n access, and choose an execution-data retention period. Keep credentials out of prompts. Send only a trimmed excerpt when that is enough.</p>\n<h2 id=\"prerequisites-runtime-hardware-model-and-n8n\">Prerequisites: runtime, hardware, model, and n8n</h2>\n<p>Before you build, confirm that your runtime, hardware, model, document source, and n8n permissions are ready. The model must fit the task and the available memory. Your network setup also depends on whether n8n and Ollama share a host, container network, or private machine.</p>\n<p>Check these items:</p>\n<ul><li>A supported operating system for n8n and Ollama, with current installation instructions from the official project documentation.</li><li>n8n permission to create credentials and workflows.</li><li>Ollama installed and running, with enough disk space and memory for the selected model.</li><li>A model whose license, context support, structured-output behavior, and hardware requirements fit the task. Check the current Ollama library and model documentation. Do not treat older model names or hardware claims as universal.</li><li>A document source, such as a webhook, email trigger, file trigger, or document-extraction step.</li><li>Docker and Docker Compose only if you plan to run n8n, Ollama, or both in containers.</li></ul>\n<p>GPU acceleration is optional. A CPU-only machine can run a small model, but inference may be slower. Plan shorter prompts, lower concurrency, and a timeout that fits the hardware. A larger model may need more memory and more time for its first response while its weights load.</p>\n<div class=\"table-wrap\"><table><thead><tr><th>Setup</th><th>Ollama address from n8n</th><th>Main trade-off</th></tr></thead><tbody><tr><td>n8n and Ollama on the host</td><td>http://127.0.0.1:11434</td><td>Simplest local test</td></tr><tr><td>n8n in Docker, Ollama on the host</td><td>A correctly configured host-gateway address</td><td>Requires host access configuration</td></tr><tr><td>Both in Docker Compose</td><td>The Ollama service name and port</td><td>Shared network is predictable</td></tr><tr><td>Separate machines</td><td>The Ollama machine’s private IP or protected DNS name</td><td>Firewall and authentication matter</td></tr></tbody></table></div>\n<p>A container’s localhost points to that container. Therefore, localhost inside n8n does not point to the host running Ollama. Docker Desktop may provide a host-gateway name. On Linux, Docker host-gateway configuration may be needed. The exact setting depends on the operating system and Compose setup, so check current Docker documentation.</p>\n<h2 id=\"choose-the-n8n-integration-for-the-job\">Choose the n8n integration for the job</h2>\n<p>Choose the integration that matches the job and your installed n8n version. Node names, credential options, and Ollama support can change. Check the current official n8n and Ollama documentation before production use.</p>\n<ul><li><strong>Chat:</strong> Use an Ollama chat-model connection for a conversational prompt and response.</li><li><strong>One controlled prompt:</strong> Use a Basic LLM Chain for fixed document classification.</li><li><strong>Structured output:</strong> Use a Structured Output Parser when the selected chain supports it. Then check types, required fields, and allowed values. Parsing does not remove the need for a failure route.</li><li><strong>Embeddings:</strong> Use embeddings for vector search and retrieval. They cannot replace classification by themselves.</li><li><strong>Agents:</strong> Use an AI Agent when the model needs to choose tools or make multi-step decisions. Agents add moving parts, so check their final output before side effects.</li></ul>\n<p>For fixed document triage, start with a chat-model step or Basic LLM Chain. It is easier to inspect than an agent. It also makes the input, output schema, and failure path clear.</p>\n<h2 id=\"install-ollama-and-connect-it-to-n8n\">Install Ollama and connect it to n8n</h2>\n<p>Install and verify Ollama before adding document parsing. This separates service and network problems from workflow problems. First confirm the API, model, direct inference, and n8n connection. Then build the document workflow.</p>\n<ol><li>Install Ollama using the current official instructions for your operating system. Confirm that its service is running.</li><li>Check that the local API responds.</li></ol>\n<div class=\"code-block\"><div class=\"code-block__header\"><span class=\"code-block__title\">Linux or macOS shell</span><button class=\"code-block__copy\" type=\"button\">Copy</button></div><pre><code class=\"language-bash\">curl http://127.0.0.1:11434/api/tags</code></pre></div>\n<p>A response listing models means the API answered. A refusal may mean Ollama is stopped, listening elsewhere, blocked by a firewall, or using the wrong URL. This is not yet a model-selection problem.</p>\n<ol start=\"3\"><li>Download a model that fits available memory and supports the task. Follow the model’s current Ollama instructions.</li></ol>\n<div class=\"code-block\"><div class=\"code-block__header\"><span class=\"code-block__title\">Shell</span><button class=\"code-block__copy\" type=\"button\">Copy</button></div><pre><code class=\"language-bash\">ollama pull &lt;model-name&gt;\nollama list</code></pre></div>\n<p>Replace &lt;model-name&gt; with the exact identifier you selected. Confirm that it appears in ollama list.</p>\n<ol start=\"4\"><li>Make one direct inference request.</li></ol>\n<div class=\"code-block\"><div class=\"code-block__header\"><span class=\"code-block__title\">Shell</span><button class=\"code-block__copy\" type=\"button\">Copy</button></div><pre><code class=\"language-bash\">ollama run &lt;model-name&gt;</code></pre></div>\n<p>Enter a short test sentence and confirm that a response arrives. The first request may take longer while the model loads. That differs from a missing-model error.</p>\n<ol start=\"5\"><li>Configure n8n to use the endpoint from its actual runtime. Use http://127.0.0.1:11434 when n8n runs directly on the same host. Use the Ollama Compose service name when both services share a Docker network. If n8n runs in Docker and Ollama runs on the host, configure the host gateway required by your operating system and Docker setup.</li><li>Create the current Ollama credential in n8n, if your version provides one. Otherwise, use an HTTP Request node with the Ollama base URL. Select the exact identifier shown by ollama list.</li><li>Run a minimal n8n test with one short prompt. A refused connection points to reachability. An unavailable-model error points to the model name or Ollama installation. Fix that distinction before adding extraction.</li></ol>\n<p>The checkpoint is a successful short response from n8n, not merely a green node. Inspect the output and confirm that the request reached the intended Ollama service.</p>\n<h2 id=\"build-the-document-triage-workflow\">Build the document-triage workflow</h2>\n<p>Build the workflow in checkpoints. First prove that one short item can reach Ollama and return valid data. Then add document extraction, routing, long-input handling, deliberate failures, and privacy checks.</p>\n<ol><li>Add a trigger and provide one test item with a text field. Keep the first document short enough to fit comfortably within the selected model’s context.</li><li>Add a Set or Edit Fields node that creates the prompt. Tell the model to classify only the supplied text, return no Markdown, and use the exact JSON keys you expect. List allowed category and priority values. State what to do when the text lacks enough evidence.</li><li>Add the Ollama chat-model or language-model node supported by your n8n version. Choose the exact model identifier from ollama list. Use low or zero temperature when repeatability matters. Set a timeout that fits the hardware.</li><li>Add a Structured Output Parser if the selected chain supports it. Otherwise, parse the returned text in a Code or validation step. Require fields such as category, priority, summary, needs_human_review, and reason. Check required fields, types, and allowed values. Reject malformed JSON and extra text before any later side-effecting node.</li><li>Add an IF or Switch node. Send valid records to a database, queue, or notification. Send parse failures, missing fields, model errors, and timeouts to a visible review branch. Record the original item, error details, and a safe status there.</li><li>Run the workflow with ordinary text. The expected result is a parsed object with the required fields, followed by the intended route. Inspect the object and execution path. Do not treat a green node as proof of correctness.</li><li>Run the workflow with a long document. If it approaches the context limit, trim, chunk, or summarize it before classification. Large prompts compete with context and local memory. Reducing the input may help more than changing an n8n setting.</li><li>Test failures deliberately: stop Ollama, use a wrong model name, force a short timeout, and provide text that does not support a confident category. Each case should reach an observable error or human-review branch. Avoid blind retries around database writes, notifications, or other actions that could create duplicates.</li><li>Inspect n8n execution data, container logs, Ollama logs, proxy access logs, outbound firewall rules, and OCR or notification nodes. Confirm that no fallback credential sends the document to a hosted model.</li></ol>\n<p>The workflow is complete when a normal item produces schema-checked JSON and reaches its destination. Unavailable-model, timeout, context, and malformed-output tests must reach controlled failure handling.</p>\n<h2 id=\"troubleshoot-the-first-failing-boundary\">Troubleshoot the first failing boundary</h2>\n<p>Test one boundary at a time. Start with the Ollama API, then test the same URL from the n8n runtime, the model identifier, and the response parser. This keeps network, model, and JSON problems separate.</p>\n<ul><li>A connection refusal or timeout usually points to the address, listener, firewall, container route, or service state. From Docker, localhost means the n8n container. Use the Ollama Compose service name on a shared network, or configure the correct host gateway for a host installation.</li><li>A missing-model error means the identifier in n8n does not match an installed model. Compare it with ollama list; similar tags are not automatically interchangeable.</li><li>A slow first request may reflect model loading. Use a realistic timeout and controlled failure or retry policy. Avoid retries around non-idempotent side effects.</li><li>A context error may mean that the document, prompt, output allowance, or model context setting is too large. Trim, chunk, or summarize the input. Check the model’s current context support.</li><li>JSON parsing failures can result from Markdown fences, commentary, truncated output, or invalid enum values. Tighten the prompt, use structured-output support where available, validate the raw response, and route failures for review. The exact message varies by n8n node and model.</li><li>Slow CPU inference on a VPS may be a capacity constraint, not an n8n defect. Reduce model size and concurrency, shorten inputs, or move inference to a suitable private machine.</li></ul>\n<p>When privacy or offline operation matters most, choose a smaller local model for a narrow task. Choose a hosted model when your hardware cannot provide the needed capabilities and your data policy allows external processing. A hybrid n8n workflow can keep the original document under your control, classify or redact it locally, and send only approved fields to a hosted model.</p>\n<p>Check current official n8n, Ollama, Docker, operating-system, and model documentation before changing production settings, prices, model availability, supported nodes, or security configuration.</p>\n<h2 id=\"conclusion\">Conclusion</h2>\n<p>Start with a direct Ollama API check. Then make n8n reach that endpoint from its actual runtime. After a short prompt works, add schema validation and a visible review route. Do this before connecting sensitive documents or irreversible actions. This order separates network, model, workflow, and privacy problems.</p>\n<h2 id=\"frequently-asked-questions\">Frequently Asked Questions</h2>\n<h3 id=\"can-i-use-ollama-with-n8n-when-n8n-runs-in-docker\">Can I use Ollama with n8n when n8n runs in Docker?</h3>\n<p>Yes. The address depends on where Ollama runs. For two Compose services, use the Ollama service name. For Ollama on the host, configure the Docker host gateway required by your operating system. Do not use <code>localhost</code> casually: inside the n8n container, it points back to n8n itself.</p>\n<h3 id=\"does-a-local-n8n-ollama-workflow-guarantee-privacy\">Does a local n8n Ollama workflow guarantee privacy?</h3>\n<p>No. It can keep inference on infrastructure you control, but execution history, logs, proxies, databases, OCR tools, notifications, backups, and open ports may still reveal data. Inspect those paths. Restrict unnecessary retention and network access.</p>\n<h3 id=\"should-i-use-an-ai-agent-or-a-basic-llm-chain-for-document-triage\">Should I use an AI Agent or a Basic LLM Chain for document triage?</h3>\n<p>Start with a Basic LLM Chain or chat-model step for fixed classification. It is easier to validate and troubleshoot. Use an AI Agent only when the workflow needs tool selection or multi-step decisions. Check the agent’s output before taking side effects.</p>"
+  },
+  {
+    "id": "art-24",
+    "slug": "n8n-pdf-invoice-extraction",
+    "title": "n8n PDF Invoice Extraction: Build Validated JSON Automation",
+    "subtitle": "Build n8n PDF invoice extraction with OCR, structured JSON, validation, duplicate checks, and human review before sending approved data to your systems.",
+    "excerpt": "To extract PDF invoice data in n8n, first receive and preserve the file. Then extract text or use OCR, map the result to a fixed JSON schema, validate it, check for duplicates, and send approved records to your business system. This method supports searchable PDFs, scans, rotated pages, tables, varied layouts, and human review. An AI response is not proof that an invoice is correct or unique.",
+    "description": "Build n8n PDF invoice extraction with OCR, structured JSON, validation, duplicate checks, and human review before sending approved data to your systems.",
+    "keyword": "n8n extract pdf invoice data automation",
+    "category": "artificial-intelligence",
+    "categoryLabel": "Artificial Intelligence",
+    "author": {
+      "name": "Think Tech Editorial",
+      "role": "AI & Local Compute Desk",
+      "bio": "Practical guides on running local language models, GPU sizing, and private AI workflows."
+    },
+    "date": "2026-12-05",
+    "displayDate": "Dec 5, 2026",
+    "readingTime": "9 min read",
+    "wordCount": 1962,
+    "image": "https://tse1.mm.bing.net/th?q=scanned%20invoice%20beside%20laptop&w=948&h=548&c=7",
+    "imageAlt": "Scanned PDF invoice beside laptop running validated JSON extraction automation",
+    "tags": [
+      "n8n"
+    ],
+    "toc": [
+      {
+        "id": "before-you-start",
+        "title": "Before you start",
+        "level": 2
+      },
+      {
+        "id": "what-the-workflow-should-trust-and-what-it-should-not",
+        "title": "What the workflow should trust—and what it should not",
+        "level": 2
+      },
+      {
+        "id": "choose-the-right-extraction-path",
+        "title": "Choose the right extraction path",
+        "level": 2
+      },
+      {
+        "id": "build-the-n8n-workflow-and-json-result",
+        "title": "Build the n8n workflow and JSON result",
+        "level": 2
+      },
+      {
+        "id": "validate-totals-duplicates-and-exceptions",
+        "title": "Validate totals, duplicates, and exceptions",
+        "level": 2
+      },
+      {
+        "id": "deliver-approved-records-and-verify-the-workflow",
+        "title": "Deliver approved records and verify the workflow",
+        "level": 2
+      },
+      {
+        "id": "conclusion",
+        "title": "Conclusion",
+        "level": 2
+      },
+      {
+        "id": "frequently-asked-questions",
+        "title": "Frequently Asked Questions",
+        "level": 2
+      },
+      {
+        "id": "can-n8n-extract-data-directly-from-a-scanned-pdf-invoice",
+        "title": "Can n8n extract data directly from a scanned PDF invoice?",
+        "level": 3
+      },
+      {
+        "id": "should-i-use-an-llm-or-ocr-for-invoice-extraction",
+        "title": "Should I use an LLM or OCR for invoice extraction?",
+        "level": 3
+      },
+      {
+        "id": "how-do-i-stop-n8n-retries-from-creating-duplicate-invoices",
+        "title": "How do I stop n8n retries from creating duplicate invoices?",
+        "level": 3
+      },
+      {
+        "id": "sources",
+        "title": "Sources",
+        "level": 2
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can n8n extract data directly from a scanned PDF invoice?",
+        "answer": "Yes. A native PDF text node may return little or no text from a scan. Detect that result, then send the binary PDF to an appropriate extraction service before structured extraction. Keep the original file and recovered text together so a reviewer can investigate errors."
+      },
+      {
+        "question": "Should I use an LLM or OCR for invoice extraction?",
+        "answer": "Use OCR to recover text from image-only pages. Use an LLM to map that recovered content into your JSON schema. For difficult tables and varied layouts, document AI may provide more useful structure. Validate required fields, totals, confidence, and duplicates before delivery."
+      },
+      {
+        "question": "How do I stop n8n retries from creating duplicate invoices?",
+        "answer": "Create an idempotency key from normalized supplier identity, invoice number, currency, and total. Enforce uniqueness in a database and keep a file hash as a second signal. On a repeated webhook or retry, update or skip the existing record instead of inserting another payable."
+      }
+    ],
+    "contentHtml": "<p class=\"article-lead\">To extract PDF invoice data in n8n, first receive and preserve the file. Then extract text or use OCR, map the result to a fixed JSON schema, validate it, check for duplicates, and send approved records to your business system. This method supports searchable PDFs, scans, rotated pages, tables, varied layouts, and human review. An AI response is not proof that an invoice is correct or unique.</p>\n<h2 id=\"before-you-start\">Before you start</h2>\n<p>Prepare access to the intake source, an OCR or document-AI provider if needed, and the destination system. Decide where to retain original PDFs and raw extraction results. Also decide who reviews exceptions and which fields accounting requires.</p>\n<p>A workflow can receive files from an Email Trigger, Webhook, Google Drive Trigger, Microsoft 365, or an S3-compatible storage event. Some n8n examples use Google Drive, Extract from File (PDF), Information Extractor, a Google Gemini chat model, batch processing, and Google Sheets. Another processes PDF attachments from incoming email and saves structured results to Google Sheets. Treat these as patterns. Before production, check each current node&#x27;s input format, binary behavior, limits, credentials, and privacy terms in its official documentation.</p>\n<p>Use n8n credentials instead of hard-coded tokens. Check the current retention, region, training-use, deletion, pricing, and API-limit terms for each external OCR or AI service. For self-hosted n8n, include the database and encryption key in your backup and recovery plan.</p>\n<h2 id=\"what-the-workflow-should-trust-and-what-it-should-not\">What the workflow should trust—and what it should not</h2>\n<p>Separate invoice reading from invoice approval. The PDF is the source document. Extracted text is evidence. Normalized JSON is a working record. Validation decides whether the record can continue.</p>\n<p>The simplest end-to-end flow is:</p>\n<ul><li>Receive the PDF and record its file name, source, received time, and a hash when your storage system supports one.</li><li>Preserve the original binary.</li><li>Check whether the PDF contains usable text. If not, route it to an appropriate extraction service.</li><li>Convert the extracted content into a predictable invoice JSON object.</li><li>Normalize dates, currency codes, decimal values, supplier names, and line items.</li><li>Validate required fields, arithmetic totals, confidence, and duplicate keys.</li><li>Send uncertain or invalid records to human review.</li><li>Write approved data to the destination system and archive the original PDF with its raw extraction.</li></ul>\n<p>Do not trust an LLM&#x27;s guess when an invoice number is missing. Pause the record or send it to review when that number is missing or has low confidence. Keep raw extraction beside the normalized fields. This lets a reviewer distinguish an unreadable PDF, an OCR error, and a mapping problem. Logging only the final JSON removes that evidence.</p>\n<h2 id=\"choose-the-right-extraction-path\">Choose the right extraction path</h2>\n<p>Use native PDF text extraction for digital invoices. Use OCR for image-only scans and document AI for difficult layouts. An LLM is mainly useful for mapping recovered content into your schema. A staged path is safer than sending every PDF directly to a model.</p>\n<div class=\"table-wrap\"><table><thead><tr><th>Method</th><th>Best fit</th><th>Main weakness</th><th>Typical role</th></tr></thead><tbody><tr><td>Native PDF text</td><td>Searchable, upright digital PDFs</td><td>Fails on image-only pages and may scramble columns</td><td>First extraction attempt</td></tr><tr><td>OCR</td><td>Scans, photos, rotated pages</td><td>Character and reading-order errors</td><td>Text recovery</td></tr><tr><td>Document AI</td><td>Tables, forms, varied layouts</td><td>Provider cost, setup, and retention concerns</td><td>Layout-aware extraction</td></tr><tr><td>LLM</td><td>Inconsistent wording and field mapping</td><td>Hallucinated or misread values</td><td>Structured interpretation</td></tr></tbody></table></div>\n<p>After native extraction, add an IF check. If the result is blank, unusually short, or missing expected invoice terms, branch to the appropriate extraction service instead of passing empty content downstream. For rotated pages, use orientation correction. For tables, prefer a service that returns cells, rows, or bounding boxes when line-item accuracy matters. Plain text can lose column boundaries.</p>\n<p>An LLM helps when labels vary, such as Invoice date, Bill date, and Date of issue. Give it a strict schema and tell it to return null rather than inventing a value. Document AI helps when you need table structure or coordinates across many supplier layouts. None of these methods proves that the invoice is valid, payable, or unique.</p>\n<figure class=\"article-inline-figure\"><img src=\"https://tse1.mm.bing.net/th?q=PDF%20invoice%20scanned%20document%20OCR&amp;w=624&amp;h=352&amp;c=7\" alt=\"A scanned PDF invoice is shown as a document prepared for optical character recognition.\" width=\"624\" height=\"352\" loading=\"lazy\" referrerpolicy=\"no-referrer\"><figcaption>A scanned PDF invoice is shown as a document prepared for optical character recognition.</figcaption></figure>\n<h2 id=\"build-the-n8n-workflow-and-json-result\">Build the n8n workflow and JSON result</h2>\n<p>Use one workflow item per PDF. For an email attachment, filter for MIME type application/pdf. For Google Drive or Microsoft 365, download the file before extraction. Keep the binary property named invoice_pdf. Do not convert it to base64 unless the next provider specifically requires it.</p>\n<ol><li>Add the intake trigger. Confirm that each item contains binary.invoice_pdf and file metadata. The expected result is one workflow item per PDF.</li><li>Add native PDF extraction or a suitable extraction node. Store returned text in raw_text while retaining the original binary.</li><li>Add an IF node that checks text quality. Route blank, very short, or failed results to a permitted retry or review.</li><li>Add an Information Extractor, structured-output model, or Code node. Map available evidence into the invoice schema.</li><li>Add a Code or Edit Fields node. Normalize values and attach source evidence.</li></ol>\n<p>Use one stable shape even when a value is unavailable:</p>\n<div class=\"code-block\"><div class=\"code-block__header\"><span class=\"code-block__title\">Invoice JSON</span><button class=\"code-block__copy\" type=\"button\">Copy</button></div><pre><code class=\"language-json\">{\n  &quot;supplier&quot;: {\n    &quot;name&quot;: &quot;Example Supplies Ltd&quot;,\n    &quot;tax_id&quot;: null,\n    &quot;address&quot;: null\n  },\n  &quot;invoice_number&quot;: &quot;INV-1042&quot;,\n  &quot;invoice_date&quot;: &quot;2026-11-30&quot;,\n  &quot;due_date&quot;: &quot;2026-12-30&quot;,\n  &quot;currency&quot;: &quot;USD&quot;,\n  &quot;subtotal&quot;: 1250.00,\n  &quot;tax&quot;: 250.00,\n  &quot;total&quot;: 1500.00,\n  &quot;line_items&quot;: [\n    {\n      &quot;description&quot;: &quot;Consulting service&quot;,\n      &quot;quantity&quot;: 10,\n      &quot;unit_price&quot;: 125.00,\n      &quot;tax_rate&quot;: 20,\n      &quot;line_total&quot;: 1250.00\n    }\n  ],\n  &quot;confidence&quot;: {\n    &quot;overall&quot;: 0.91,\n    &quot;invoice_number&quot;: 0.98,\n    &quot;total&quot;: 0.96\n  },\n  &quot;source_evidence&quot;: {\n    &quot;invoice_number&quot;: &quot;Invoice No: INV-1042&quot;,\n    &quot;total&quot;: &quot;Total USD 1,500.00&quot;\n  },\n  &quot;source_file&quot;: {\n    &quot;name&quot;: &quot;invoice-1042.pdf&quot;,\n    &quot;mime_type&quot;: &quot;application/pdf&quot;\n  },\n  &quot;raw_text&quot;: &quot;...&quot;\n}</code></pre></div>\n<p>Use YYYY-MM-DD dates, uppercase three-letter currency codes where the source supports them, and numeric values instead of formatted strings. Convert decimal commas carefully: 1.250,00 and 1,250.00 do not mean the same thing in every locale. Preserve the printed value in source_evidence when conversion could be ambiguous.</p>\n<p>Ask the extractor for null when a field is missing, an empty array when line items are absent, and no extra keys. Use deterministic cleanup in a Code node. Do not calculate a missing total from partial evidence unless your accounting rules explicitly allow it.</p>\n<h2 id=\"validate-totals-duplicates-and-exceptions\">Validate totals, duplicates, and exceptions</h2>\n<p>Validate records after extraction and before delivery. Check required fields, formats, arithmetic, duplicate keys, and confidence before writing to accounting or payment systems. A passing arithmetic check is a control, not proof that the invoice is correct.</p>\n<p>Useful checks include:</p>\n<ul><li>supplier.name, invoice_number, invoice_date, currency, and total are present.</li><li>Dates parse correctly and follow the chosen format.</li><li>Currency is allowed by your business process.</li><li>Monetary values are numeric and not negative unless credit notes are supported.</li><li>total is close enough to subtotal + tax under your documented rounding rule.</li><li>Each required line item has a description, quantity, unit price, and line total.</li><li>Required-field confidence meets your review threshold.</li></ul>\n<p>Do not assume that subtotal plus tax always equals total. Discounts, shipping, credits, withholding, multiple tax rates, and rounding can explain a difference. Store a validation_errors array instead of silently changing a value.</p>\n<p>For duplicate detection, calculate a stable key from normalized supplier identity, invoice number, currency, and total. A file hash helps too, but it will not catch the same invoice downloaded again with a different file name. Store the key in a database with a unique constraint, or query the destination before insertion. Make the final write idempotent. A repeated webhook or retry should update or skip the existing record, not create another payable.</p>\n<p>A PDF can contain several invoices. Detect page ranges or invoice-number changes before extraction, or use a service that returns multiple documents. Split the binary into one item per invoice when possible. If the pages cannot be separated reliably, send the whole file to review instead of attaching one total to several records.</p>\n<p>Use retries only for transient provider errors, such as timeouts or rate limits. Follow the provider&#x27;s current retry guidance. Do not retry validation failures. Route these cases to review:</p>\n<ul><li>missing invoice number or supplier;</li><li>unreadable or password-protected PDF;</li><li>conflicting totals or dates;</li><li>low confidence on a required field;</li><li>duplicate key found;</li><li>multiple invoices detected but not separated;</li><li>extraction or model failure after permitted retries.</li></ul>\n<p>The review branch can create an approval task, send a restricted email containing a review link, or write a row to a queue. Let the reviewer edit normalized fields while preserving the original extraction and recording who approved the change.</p>\n<figure class=\"article-inline-figure\"><img src=\"https://tse1.mm.bing.net/th?q=PDF%20invoice%20validation%20on%20laptop&amp;w=624&amp;h=352&amp;c=7\" alt=\"A PDF invoice is displayed on a laptop during data validation.\" width=\"624\" height=\"352\" loading=\"lazy\" referrerpolicy=\"no-referrer\"><figcaption>A PDF invoice is displayed on a laptop during data validation.</figcaption></figure>\n<h2 id=\"deliver-approved-records-and-verify-the-workflow\">Deliver approved records and verify the workflow</h2>\n<p>Connect the approved branch only after validation and duplicate checks. Google Sheets suits a queue or audit view. PostgreSQL or MySQL provides a stronger base for unique constraints, status changes, and idempotent upserts. Accounting connectors such as QuickBooks or Xero need provider-specific field mapping and current API permissions. Check their official documentation before enabling writes.</p>\n<ol><li>Store the original PDF in controlled Google Drive, S3-compatible storage, or Microsoft 365 storage. Save its object key instead of copying the document into every system.</li><li>Insert or upsert the validated JSON into a database with status approved or ready_for_posting.</li><li>Send only the fields required by the accounting system, including the stored source reference and duplicate key.</li><li>Record the destination response, n8n execution ID, and final status in an audit table.</li><li>Notify accounts payable or start an approval workflow when the amount, supplier, or policy requires human authorization.</li></ol>\n<p>Test with all of these: a searchable text PDF, a scanned invoice, a rotated scan, a two-page invoice with a table, a credit note, a missing-field invoice, a duplicate file, a password-protected PDF, and a document containing multiple invoices. Include a supplier layout that was not used while designing the prompt. Each test should produce a correct validated record or a clear review status. It should never produce a plausible record with hidden uncertainty.</p>\n<p>Monitor received, extracted, reviewed, approved, rejected, duplicated, and failed documents. Log provider, operation, duration, status, and error category. Keep full invoice text and personal data out of ordinary logs. Restrict access to raw files and extracted text. When a prompt, provider, or node version changes, rerun the test set. Stop the rollout if required fields, totals, or duplicate handling regress.</p>\n<p>For self-hosted n8n, back up the database and encryption key according to your deployment design. Verify that a restore works before changing versions or infrastructure. Keep failed executions available for diagnosis while applying retention rules to invoice content. Completion means the original PDF is preserved, structured JSON exists, validation errors are visible, duplicates are controlled, and only approved data reaches the destination.</p>\n<h2 id=\"conclusion\">Conclusion</h2>\n<p>Build the first version around deterministic controls. Preserve the PDF, detect empty extraction, select the right extraction path, normalize one schema, validate before delivery, and make writes idempotent. Use human review for uncertainty instead of hiding it behind an AI-generated value.</p>\n<h2 id=\"frequently-asked-questions\">Frequently Asked Questions</h2>\n<h3 id=\"can-n8n-extract-data-directly-from-a-scanned-pdf-invoice\">Can n8n extract data directly from a scanned PDF invoice?</h3>\n<p>Yes. A native PDF text node may return little or no text from a scan. Detect that result, then send the binary PDF to an appropriate extraction service before structured extraction. Keep the original file and recovered text together so a reviewer can investigate errors.</p>\n<h3 id=\"should-i-use-an-llm-or-ocr-for-invoice-extraction\">Should I use an LLM or OCR for invoice extraction?</h3>\n<p>Use OCR to recover text from image-only pages. Use an LLM to map that recovered content into your JSON schema. For difficult tables and varied layouts, document AI may provide more useful structure. Validate required fields, totals, confidence, and duplicates before delivery.</p>\n<h3 id=\"how-do-i-stop-n8n-retries-from-creating-duplicate-invoices\">How do I stop n8n retries from creating duplicate invoices?</h3>\n<p>Create an idempotency key from normalized supplier identity, invoice number, currency, and total. Enforce uniqueness in a database and keep a file hash as a second signal. On a repeated webhook or retry, update or skip the existing record instead of inserting another payable.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul><li><a href=\"https://n8n.io/workflows/8476-automate-invoice-processing-with-ai-data-extraction-google-drive-and-sheets\" target=\"_blank\" rel=\"noopener noreferrer\">Automate invoice processing with AI data extraction, Google Drive &amp; Sheets | n8n workflow template</a> (n8n.io)</li><li><a href=\"https://github.com/umur957/n8n-invoice-automation\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub - umur957/n8n-invoice-automation: End-to-end n8n workflow to parse PDF invoices from Gmail, extract data with AI (Mistral/Gemini), and save to Google She</a> (github.com)</li></ul>"
+  },
+  {
+    "id": "art-25",
+    "slug": "automate-client-onboarding-self-hosted",
+    "title": "Automate Client Onboarding Self-Hosted: Intake to Approval",
+    "subtitle": "Learn how to automate client onboarding self hosted—from intake to approval—with stack choices, human review gates, safeguards, testing, and failure handling.",
+    "excerpt": "To automate client onboarding on a self-hosted system, start with one narrow journey. Move from intake to document review, consent, approval, and handoff. Automate validation, record creation, document requests, reminders, and notifications. Keep document acceptance, consent exceptions, and final approval with a named human reviewer. A small-team stack may include self-hosted forms, PostgreSQL, a CRM, private file storage, e-signature software, SMTP email, and a workflow orchestrator such as n8n. Check each product’s current 2026 documentation before deployment.",
+    "description": "Learn how to automate client onboarding self hosted—from intake to approval—with stack choices, human review gates, safeguards, testing, and failure handling.",
+    "keyword": "automate client onboarding self hosted",
+    "category": "software",
+    "categoryLabel": "Software & Applications",
+    "author": {
+      "name": "Think Tech Editorial",
+      "role": "Business Workflow Desk",
+      "bio": "No-code operations, lead intake pipelines, and practical automation guardrails for small teams."
+    },
+    "date": "2026-12-04",
+    "displayDate": "Dec 4, 2026",
+    "readingTime": "10 min read",
+    "wordCount": 2300,
+    "image": "https://tse1.mm.bing.net/th?q=team%20reviewing%20client%20onboarding%20documents&w=948&h=548&c=7",
+    "imageAlt": "Team reviewing automated self-hosted client onboarding workflows",
+    "tags": [
+      "n8n",
+      "Webhooks"
+    ],
+    "toc": [
+      {
+        "id": "before-you-build-define-the-boundary-and-prerequisites",
+        "title": "Before you build: define the boundary and prerequisites",
+        "level": 2
+      },
+      {
+        "id": "choose-the-smallest-self-hosted-stack-that-meets-each-requirement",
+        "title": "Choose the smallest self-hosted stack that meets each requirement",
+        "level": 2
+      },
+      {
+        "id": "build-the-workflow-around-a-durable-client-record",
+        "title": "Build the workflow around a durable client record",
+        "level": 2
+      },
+      {
+        "id": "secure-it-then-test-the-failures-before-launch",
+        "title": "Secure it, then test the failures before launch",
+        "level": 2
+      },
+      {
+        "id": "run-the-system-after-handoff-and-decide-whether-self-hosting-still-fits",
+        "title": "Run the system after handoff and decide whether self-hosting still fits",
+        "level": 2
+      },
+      {
+        "id": "conclusion",
+        "title": "Conclusion",
+        "level": 2
+      },
+      {
+        "id": "frequently-asked-questions",
+        "title": "Frequently Asked Questions",
+        "level": 2
+      },
+      {
+        "id": "which-onboarding-steps-should-i-automate-first",
+        "title": "Which onboarding steps should I automate first?",
+        "level": 3
+      },
+      {
+        "id": "what-must-i-back-up-for-self-hosted-client-onboarding",
+        "title": "What must I back up for self-hosted client onboarding?",
+        "level": 3
+      },
+      {
+        "id": "is-n8n-enough-to-run-the-whole-onboarding-system",
+        "title": "Is n8n enough to run the whole onboarding system?",
+        "level": 3
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Which onboarding steps should I automate first?",
+        "answer": "Start with repeatable coordination. Automate field validation, record creation, document requests, reminders, status updates, and internal notifications. Keep document acceptance, consent exceptions, and final approval with a person. This saves coordination work while limiting the risk of a sensitive decision being made without enough context."
+      },
+      {
+        "question": "What must I back up for self-hosted client onboarding?",
+        "answer": "Back up the database, uploaded files, secrets or recovery material, and reverse-proxy configuration as one recoverable system. Restoring only PostgreSQL can leave records pointing to missing documents. Restoring only files can lose permissions and workflow state. Run an isolated restore test and verify login, file access, audit history, and pending jobs."
+      },
+      {
+        "question": "Is n8n enough to run the whole onboarding system?",
+        "answer": "No. n8n can coordinate events and integrations, but it should not be the only durable record of client history. Pair it with a database, controlled file storage, authentication, email delivery, audit logging, backups, and a clear approval model. Check current n8n documentation for the deployment and retry features you plan to use."
+      }
+    ],
+    "contentHtml": "<p class=\"article-lead\">To automate client onboarding on a self-hosted system, start with one narrow journey. Move from intake to document review, consent, approval, and handoff. Automate validation, record creation, document requests, reminders, and notifications. Keep document acceptance, consent exceptions, and final approval with a named human reviewer. A small-team stack may include self-hosted forms, PostgreSQL, a CRM, private file storage, e-signature software, SMTP email, and a workflow orchestrator such as n8n. Check each product’s current 2026 documentation before deployment.</p>\n<h2 id=\"before-you-build-define-the-boundary-and-prerequisites\">Before you build: define the boundary and prerequisites</h2>\n<p>Start with one service and one client journey. Before using production data, assign ownership, confirm access, define data storage, and prepare testing and retention rules.</p>\n<p>Make sure you have:</p>\n<ul><li>A named owner for workflow design, security, updates, backups, and incident response.</li><li>Access to the accounts, servers, domains, email service, and repositories the system will use.</li><li>A decision about where client data, uploaded files, logs, backups, and secrets will be stored.</li><li>A reviewer who can make human decisions and a documented escalation path for exceptions.</li><li>A retention policy for intake data, documents, consent evidence, signatures, logs, and backups.</li><li>Synthetic client data for testing.</li></ul>\n<p>Record the result of each stage, its owner, and the condition that stops the workflow. This keeps a form submission from quietly becoming an approved client or client-facing deliverable.</p>\n<p>Automate work that follows clear rules:</p>\n<ul><li>Validate required fields and email format.</li><li>Match or flag possible duplicate clients.</li><li>Create a client record and private document workspace.</li><li>Send a document checklist and reminders.</li><li>Record uploads, revisions, signatures, and status changes.</li><li>Notify an internal reviewer when evidence is ready.</li><li>Create an approved handoff only after the reviewer acts.</li></ul>\n<p>Keep these decisions with a person:</p>\n<ul><li>Whether the submitted information is sufficient.</li><li>Whether a document is genuine, current, and acceptable.</li><li>Whether consent is clear for the service and intended data use.</li><li>Whether an exception can be accepted.</li><li>Whether the client should be approved and given access.</li></ul>\n<p>Show this boundary in the data model. Useful statuses include intake_received, needs_information, under_review, changes_requested, ready_for_approval, approved, and rejected. Do not let a worker move a record from evidence received to approved without a named reviewer and timestamp.</p>\n<p>The pilot is ready to design when you can identify the first service and its required fields. You must also know the approval point, the data owner for each record type, and the system operator.</p>\n<h2 id=\"choose-the-smallest-self-hosted-stack-that-meets-each-requirement\">Choose the smallest self-hosted stack that meets each requirement</h2>\n<p>Choose only the components needed for durable records, private files, reliable communication, and accountable approval. Confirm every product’s current features before deployment.</p>\n<div class=\"table-wrap\"><table><thead><tr><th>Requirement</th><th>Small starting choice</th><th>Decision to verify</th></tr></thead><tbody><tr><td>Intake forms</td><td>Self-hosted form application</td><td>Required fields, spam controls, exports, webhook behavior</td></tr><tr><td>Client records</td><td>PostgreSQL plus a small CRM such as Twenty CRM</td><td>API support, permissions, custom fields, backups</td></tr><tr><td>Files</td><td>S3-compatible private storage or Paperless-ngx for document handling</td><td>Versioning, access links, retention, encryption</td></tr><tr><td>Signatures</td><td>DocuSeal or another self-hosted e-signature tool</td><td>Signature evidence, templates, legal fit in your jurisdiction</td></tr><tr><td>Workflow</td><td>n8n, self-hosted with a queue or worker design if needed</td><td>Retry behavior, credential storage, webhook security</td></tr><tr><td>Email</td><td>SMTP provider or mail server you operate knowingly</td><td>SPF, DKIM, DMARC, bounces, rate limits, privacy</td></tr><tr><td>Authentication</td><td>Application accounts with MFA, or an identity provider supporting OAuth or OIDC</td><td>MFA, group mapping, session controls, recovery</td></tr><tr><td>Public access</td><td>Caddy or another maintained reverse proxy</td><td>TLS renewal, headers, access logs, network exposure</td></tr><tr><td>Monitoring</td><td>Host metrics, application logs, uptime checks, and alerting</td><td>Failed jobs, storage, certificates, database health</td></tr></tbody></table></div>\n<p>The product names above are starting points. They do not assure current features, availability, security, pricing, or legal suitability. Check each product’s official 2026 documentation, your planned versions, and your email provider’s current requirements.</p>\n<p>Docker Compose can make a pilot repeatable. It does not secure the deployment by itself. Keep PostgreSQL and file storage off the public network. Expose only services that need a browser or webhook endpoint, and put them behind the reverse proxy.</p>\n<p>Give each data type one source of truth. The database should own workflow state and stable IDs. The CRM can hold the working client profile. File storage should hold files. The database should hold file metadata, checksums, ownership, and review state. The workflow tool should coordinate actions, not hold the only copy of client history.</p>\n<p>The stack is sufficiently defined when each data type has one owner. Each public endpoint must have a reason to exist. You must also know how to retry an action without creating a duplicate.</p>\n<figure class=\"article-inline-figure\"><img src=\"https://tse1.mm.bing.net/th?q=client%20onboarding%20documents%20beside%20home%20server&amp;w=624&amp;h=352&amp;c=7\" alt=\"Client onboarding documents are arranged beside a compact self-hosted server.\" width=\"624\" height=\"352\" loading=\"lazy\" referrerpolicy=\"no-referrer\"><figcaption>Client onboarding documents are arranged beside a compact self-hosted server.</figcaption></figure>\n<h2 id=\"build-the-workflow-around-a-durable-client-record\">Build the workflow around a durable client record</h2>\n<p>Build the pilot as a sequence of ten steps. Each step must leave a durable record of what happened and what happens next.</p>\n<ol><li>Define the intake contract.</li></ol>\n<p>Collect only what the first service needs. Mark each field as required, optional, sensitive, or internal. Include a clear consent action with the consent text version and timestamp. Do not store a secret in a form field unless the design specifically protects it.</p>\n<ol start=\"2\"><li>Generate a stable client identifier.</li></ol>\n<p>Create an opaque client_id when the first valid intake arrives. Use it in CRM records, storage paths, signature requests, and workflow logs. Do not use an email address as the only identity key. Addresses can change or use different capitalization and spacing.</p>\n<ol start=\"3\"><li>Check for duplicates before creating related records.</li></ol>\n<p>Normalize the email for comparison. Then search by a combination of approved identifiers. If the match is uncertain, create a review task instead of guessing. Enforce unique constraints where appropriate. Make the create operation safe to repeat.</p>\n<ol start=\"4\"><li>Save the intake and open the document request.</li></ol>\n<p>Store the original submission, schema version, and received time. Create a private workspace such as clients/{client_id}/documents. Then issue short-lived or authenticated upload access. Record each requested document by type and status, rather than relying on a filename.</p>\n<ol start=\"5\"><li>Make uploads and webhooks idempotent.</li></ol>\n<p>An idempotent action has the same result when repeated. Give every event an event_id, every document an upload ID, and every signature request an external request ID. Before processing a webhook, check whether the event was already handled. Before sending email, record a key such as client_id + reminder_type + document_version.</p>\n<ol start=\"6\"><li>Route missing, rejected, and revised documents.</li></ol>\n<p>If required information is absent, set needs_information. Send a private message with a link to the secure portal. If a reviewer rejects a file, store the reason internally, retain the prior version under the retention policy, and create a new revision request. A replacement must not erase the audit trail.</p>\n<ol start=\"7\"><li>Record consent and signatures as separate events.</li></ol>\n<p>Consent to process information, acceptance of terms, and an e-signature are different events. Store the text or template version, actor, timestamp, IP data if your policy permits it, and resulting evidence. Confirm your jurisdiction’s current legal requirements before relying on a signature method.</p>\n<ol start=\"8\"><li>Add the human approval gate.</li></ol>\n<p>When all required evidence is present, notify the assigned reviewer. The reviewer should see the record, document versions, consent evidence, and exception notes. Only explicit approval changes the status to approved and starts the handoff.</p>\n<ol start=\"9\"><li>Send private, retry-safe notifications.</li></ol>\n<p>Do not put sensitive documents or detailed client data in email. Send a minimal notice with an authenticated portal link. Treat sent as a queued outcome, not proof of delivery. Verify SPF, DKIM, DMARC, bounce handling, rate limits, and inbox behavior with the chosen SMTP service. Failed email jobs should retry with a limit. Then create an internal alert instead of sending duplicates indefinitely.</p>\n<ol start=\"10\"><li>Create the handoff once.</li></ol>\n<p>Use the approval event and its idempotency key to create the project space, internal task, and welcome message. If a worker crashes after creating the project but before recording success, the retry must find the existing external ID and continue safely. The step is complete when the approved record shows linked CRM, storage, signature, and handoff IDs. Add an audit entry for each transition.</p>\n<h2 id=\"secure-it-then-test-the-failures-before-launch\">Secure it, then test the failures before launch</h2>\n<p>Secure the system through access limits, audit records, backups, and recovery tests. Before inviting real clients, use synthetic data and test every listed failure path.</p>\n<p>Security starts with access boundaries and recovery, not with a container image. Give clients access only to their own portal records and files. Give reviewers the least access needed for their work. Keep administration separate from routine review.</p>\n<p>Use MFA for administrators and reviewers. Store API keys and SMTP credentials in a secrets mechanism or protected environment configuration, not in workflow notes or source control. Rotate them when staff change or a provider reports exposure. Encrypt traffic with current TLS, encrypt storage where supported, and restrict database access to the application network.</p>\n<p>Keep an audit trail for logins, record creation, status changes, downloads, consent, signature events, approvals, rejected files, and administrative changes. Logs should not dump document contents or access tokens. Define retention before launch: what you keep, why you keep it, who can delete it, and how legal or contractual holds change that process.</p>\n<p>Back up PostgreSQL, uploaded files, encryption or secret-recovery material, and reverse-proxy configuration. A backup badge proves little. Restore the database, files, secrets, and proxy configuration together in an isolated environment. Then verify that links, permissions, and workflow credentials still work.</p>\n<p>Use synthetic client data during testing. Before inviting real clients, run these checks:</p>\n<ul><li>Submit missing required fields and confirm the form blocks or clearly flags them.</li><li>Submit the same event twice and confirm that only one client, folder, and confirmation exists.</li><li>Upload an invalid file, then a corrected revision, and confirm that history and status are correct.</li><li>Reject a document and confirm that the client receives a safe request without internal notes.</li><li>Deliver a duplicate webhook and confirm that it creates no repeated signature request or message.</li><li>Stop the email dependency and confirm that the workflow records a failure and alerts staff.</li><li>Stop a worker after an external create action, restart it, and confirm retry safety.</li><li>Expire an upload link and confirm that access is denied without damaging the record.</li><li>Remove a reviewer temporarily and confirm that work is queued rather than lost.</li><li>Restore the full backup set and verify a test login, file download, audit entry, and pending job.</li></ul>\n<p>Stop the pilot if you cannot explain where a failed action resumes, who is alerted, or how an accidental duplicate is removed. Fix that path before production data enters the system.</p>\n<p>The test phase is complete when the synthetic journey reaches approval and handoff. Each listed failure must have a visible recovery path. The isolated restore must open a file, show the audit trail, and resume pending work.</p>\n<h2 id=\"run-the-system-after-handoff-and-decide-whether-self-hosting-still-fits\">Run the system after handoff and decide whether self-hosting still fits</h2>\n<p>Self-hosting remains safe only when someone owns the system after launch. Assign duties, monitor health, test updates, and repeat restore drills. If your team cannot operate these controls, reconsider whether self-hosting fits.</p>\n<p>Assign responsibility for patch review, dependency updates, certificate renewal, storage capacity, failed jobs, user access, backup checks, and incident response. Record these duties in a short runbook instead of leaving them in the builder’s memory.</p>\n<p>Monitor client progress and system health. Track new intake events, stuck statuses, failed workflow executions, repeated retries, queue age, database and storage capacity, certificate expiry, SMTP bounces, and unexpected administrator activity. Alerts should identify a person and a recovery action.</p>\n<p>Update in a maintenance window after reviewing release notes and confirming a recent backup. Test the update in a copy of the stack when it affects authentication, files, the database, or workflow execution. Keep a rollback plan. Do not delete the previous database or file backup until the new version passes its checks.</p>\n<p>Repeat restore drills. Restore the system into an isolated environment. Log in with a test account, open an uploaded file, inspect the audit trail, and resume a pending workflow. Document the result and any missing configuration.</p>\n<p>Self-hosting may be a poor fit if nobody owns patching, recovery, security review, and email troubleshooting. It may also fail when your team cannot provide timely client support during an outage. Regulatory or contractual duties may require controls you cannot operate confidently. A managed onboarding platform can reduce that operational load. You still need to check its data location, subprocessors, export path, retention controls, audit features, and contract terms.</p>\n<p>The system is ready for routine use when ownership is documented, alerts reach a responsible person, updates have a rollback path, and a recent restore drill has succeeded. Start with the thin pilot. Expand only after intake, document review, approval, handoff, failure alerts, and restore have worked with safe test data.</p>\n<h2 id=\"conclusion\">Conclusion</h2>\n<p>The right self-hosted design is a controlled workflow, not a pile of containers. Keep the client record durable, make every external action retry-safe, protect private data, and leave judgment with a named reviewer. If your team cannot maintain and restore the system, managed software is a sound operational decision rather than a failure of technical ambition.</p>\n<h2 id=\"frequently-asked-questions\">Frequently Asked Questions</h2>\n<h3 id=\"which-onboarding-steps-should-i-automate-first\">Which onboarding steps should I automate first?</h3>\n<p>Start with repeatable coordination. Automate field validation, record creation, document requests, reminders, status updates, and internal notifications. Keep document acceptance, consent exceptions, and final approval with a person. This saves coordination work while limiting the risk of a sensitive decision being made without enough context.</p>\n<h3 id=\"what-must-i-back-up-for-self-hosted-client-onboarding\">What must I back up for self-hosted client onboarding?</h3>\n<p>Back up the database, uploaded files, secrets or recovery material, and reverse-proxy configuration as one recoverable system. Restoring only PostgreSQL can leave records pointing to missing documents. Restoring only files can lose permissions and workflow state. Run an isolated restore test and verify login, file access, audit history, and pending jobs.</p>\n<h3 id=\"is-n8n-enough-to-run-the-whole-onboarding-system\">Is n8n enough to run the whole onboarding system?</h3>\n<p>No. n8n can coordinate events and integrations, but it should not be the only durable record of client history. Pair it with a database, controlled file storage, authentication, email delivery, audit logging, backups, and a clear approval model. Check current n8n documentation for the deployment and retry features you plan to use.</p>"
+  },
+  {
+    "id": "art-26",
+    "slug": "self-hosted-n8n-backup-s3",
+    "title": "Back Up Self-Hosted n8n to S3 Without Losing Your Instance",
+    "subtitle": "Learn how to back up self-hosted n8n workflows to S3, protect keys and databases, verify copies, and restore one workflow or the full instance safely.",
+    "excerpt": "Yes. A self-hosted n8n workflow can export workflow JSON and upload it to Amazon S3 or compatible object storage. A disaster-recovery backup needs more than workflow JSON. Include the database, `N8N_ENCRYPTION_KEY`, credentials or a safe recreation plan, needed execution data, and deployment settings. Then prove you can restore the objects in an isolated n8n instance.",
+    "description": "Learn how to back up self-hosted n8n workflows to S3, protect keys and databases, verify copies, and restore one workflow or the full instance safely.",
+    "keyword": "backup self hosted n8n workflows s3",
+    "category": "software",
+    "categoryLabel": "Software & Applications",
+    "author": {
+      "name": "Think Tech Editorial",
+      "role": "Automation & Infrastructure Desk",
+      "bio": "Engineering guides focused on reliable self-hosted workflows, reverse proxies, and production diagnostics."
+    },
+    "date": "2026-12-03",
+    "displayDate": "Dec 3, 2026",
+    "readingTime": "9 min read",
+    "wordCount": 1933,
+    "image": "https://tse1.mm.bing.net/th?q=S3%20cloud%20backup%20server%20terminal&w=948&h=548&c=7",
+    "imageAlt": "Self-hosted n8n database and encryption key backup to S3 storage",
+    "tags": [
+      "n8n",
+      "Docker"
+    ],
+    "toc": [
+      {
+        "id": "the-short-answer-export-workflows-but-do-not-stop-there",
+        "title": "The short answer: export workflows, but do not stop there",
+        "level": 2
+      },
+      {
+        "id": "decide-what-your-n8n-backup-must-contain",
+        "title": "Decide what your n8n backup must contain",
+        "level": 2
+      },
+      {
+        "id": "build-an-s3-backup-that-cannot-quietly-expose-secrets",
+        "title": "Build an S3 backup that cannot quietly expose secrets",
+        "level": 2
+      },
+      {
+        "id": "verify-the-object-and-rehearse-a-real-restore",
+        "title": "Verify the object and rehearse a real restore",
+        "level": 2
+      },
+      {
+        "id": "use-this-failure-checklist-before-you-trust-the-backup",
+        "title": "Use this failure checklist before you trust the backup",
+        "level": 2
+      },
+      {
+        "id": "conclusion",
+        "title": "Conclusion",
+        "level": 2
+      },
+      {
+        "id": "frequently-asked-questions",
+        "title": "Frequently Asked Questions",
+        "level": 2
+      },
+      {
+        "id": "can-an-n8n-workflow-back-itself-up-to-s3",
+        "title": "Can an n8n workflow back itself up to S3?",
+        "level": 3
+      },
+      {
+        "id": "are-credentials-included-in-an-n8n-workflow-export",
+        "title": "Are credentials included in an n8n workflow export?",
+        "level": 3
+      },
+      {
+        "id": "should-i-use-the-n8n-cli-api-or-a-database-dump",
+        "title": "Should I use the n8n CLI, API, or a database dump?",
+        "level": 3
+      },
+      {
+        "id": "sources",
+        "title": "Sources",
+        "level": 2
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can an n8n workflow back itself up to S3?",
+        "answer": "Yes. An n8n workflow can use the API or export steps with an S3 node to save workflow JSON. Published templates also describe workflow and credential backups for self-hosted installations. It cannot be the only backup. The workflow stops being available if n8n, its database, credentials, or encryption key is unavailable. Use an external scheduled job for the database and full-instance backup."
+      },
+      {
+        "question": "Are credentials included in an n8n workflow export?",
+        "answer": "Not necessarily, and you should not treat them as safely included. Workflow JSON may reference credentials without containing usable secret values. Encrypted credential data needs the matching N8N_ENCRYPTION_KEY. Check your n8n version's export behavior, protect any credential export, and test a disposable restore before calling the backup complete."
+      },
+      {
+        "question": "Should I use the n8n CLI, API, or a database dump?",
+        "answer": "Use the CLI or API for portable workflow definitions. Use a database dump for full-instance recovery. The CLI supports scheduled exports, the API works from a separate backup service, and the database preserves application state that workflow JSON cannot. Docker volume copies alone are insufficient when PostgreSQL, Redis, or mounted data lives elsewhere."
+      }
+    ],
+    "contentHtml": "<p class=\"article-lead\">Yes. A self-hosted n8n workflow can export workflow JSON and upload it to Amazon S3 or compatible object storage. A disaster-recovery backup needs more than workflow JSON. Include the database, <code>N8N_ENCRYPTION_KEY</code>, credentials or a safe recreation plan, needed execution data, and deployment settings. Then prove you can restore the objects in an isolated n8n instance.</p>\n<h2 id=\"the-short-answer-export-workflows-but-do-not-stop-there\">The short answer: export workflows, but do not stop there</h2>\n<p>Workflow JSON can recreate nodes, connections, names, and settings. It cannot recreate the database, encrypted credentials, users, execution history, encryption key, or Docker configuration.</p>\n<p>A practical backup set contains:</p>\n<ul><li>Workflow definitions from the n8n CLI, API, or a controlled filesystem process.</li><li>The database, usually SQLite or PostgreSQL. Include records for users, credentials, workflow state, and retained execution data.</li><li>The exact N8N_ENCRYPTION_KEY, stored separately from ordinary application settings and protected by recovery controls.</li><li>Docker Compose files, image references, reverse-proxy settings, mounted paths, environment-variable names, and deployment scripts.</li><li>External queue-mode services, such as PostgreSQL and Redis, with their connection settings.</li><li>Execution data needed for recovery, auditing, or investigation. Large execution histories can use a separate retention policy.</li></ul>\n<p>The n8n template research describes exporting workflows and credentials to S3-compatible storage. Credential export needs a self-hosted installation with filesystem access. Confirm its behavior for the n8n release you run. An ordinary workflow export may not contain usable credential secrets. Encrypted credential data also needs the matching encryption key.</p>\n<p>Treat workflow export as one layer. Independent backups of the database, configuration, key, and dependencies support full-instance recovery.</p>\n<figure class=\"article-inline-figure\"><img src=\"https://tse1.mm.bing.net/th?q=n8n%20server%20with%20database%20backup%20files&amp;w=624&amp;h=352&amp;c=7\" alt=\"A self-hosted n8n server is shown with database backup files for preserving the instance.\" width=\"624\" height=\"352\" loading=\"lazy\" referrerpolicy=\"no-referrer\"><figcaption>A self-hosted n8n server is shown with database backup files for preserving the instance.</figcaption></figure>\n<h2 id=\"decide-what-your-n8n-backup-must-contain\">Decide what your n8n backup must contain</h2>\n<p>First, choose the recovery result you need. The source and restore method differ for Docker with SQLite, Docker with PostgreSQL, and queue mode.</p>\n<div class=\"table-wrap\"><table><thead><tr><th>Recovery outcome</th><th>Data to preserve</th><th>Suitable source</th></tr></thead><tbody><tr><td>Recover one workflow</td><td>That workflow&#x27;s JSON and referenced credential names</td><td>CLI or API export</td></tr><tr><td>Rebuild workflows on a clean instance</td><td>All workflow JSON, deployment settings, and safely recreated credentials</td><td>CLI or API plus secret management</td></tr><tr><td>Recover the n8n application</td><td>Database, encryption key, configuration, and application version</td><td>Database dump plus configuration backup</td></tr><tr><td>Recover queue mode</td><td>PostgreSQL, Redis configuration, workers, main process, and deployment files</td><td>Database and infrastructure backup</td></tr><tr><td>Investigate past runs</td><td>Execution data and files referenced by those runs</td><td>Database and separate file backup</td></tr></tbody></table></div>\n<p>With Docker, copying a volume is not automatically a full backup. It can miss an external PostgreSQL database, Redis, mounted binary-data directories, or the Compose and environment files needed to start the same layout. Queue mode expands the recovery boundary. Back up the database and queue dependency, then record worker and main-process settings.</p>\n<p>For workflow exports, follow the current CLI instructions for your n8n version. This commonly used command exports all workflows, but flags and credential-export behavior can change:</p>\n<div class=\"code-block\"><div class=\"code-block__header\"><span class=\"code-block__title\">n8n CLI</span><button class=\"code-block__copy\" type=\"button\">Copy</button></div><pre><code class=\"language-bash\">n8n export:workflow --all --output=/backup/workflows.json</code></pre></div>\n<p>Read the official n8n CLI documentation before using this command in production. The API helps when a separate backup host can authenticate to n8n. Filesystem and database backups are the relevant layers for full-instance recovery.</p>\n<p>Keep N8N_ENCRYPTION_KEY, database passwords, API tokens, and exported credential material out of ordinary workflow JSON and public repositories. Store them in a restricted secret store or encrypted backup archive. If you use an n8n credential-export procedure, confirm its filesystem requirements and behavior for your installed release before you rely on it.</p>\n<h2 id=\"build-an-s3-backup-that-cannot-quietly-expose-secrets\">Build an S3 backup that cannot quietly expose secrets</h2>\n<p>Use a separate disaster-recovery job, even if an n8n workflow also exports workflow JSON. A workflow inside n8n cannot help if n8n, its database, or its credential encryption key is unavailable. The n8n template approach offers a secondary export. It retrieves workflows through the API, stores them under structured S3 paths, and can export credentials for self-hosted installations with filesystem access.</p>\n<p>Create a dedicated S3 bucket or backup prefix. Give each job a separate IAM identity with only the actions it needs. A write job may create objects under a backup prefix. A restore operator needs read access, while retention cleanup needs delete access. Do not give the n8n runtime broad administrator rights. Confirm IAM action names and policy conditions in current AWS documentation, especially with KMS or an S3-compatible provider.</p>\n<p>Enable bucket encryption and object versioning where supported. Customer-managed KMS encryption also needs the required key permissions for the backup identity. Add retention through bucket lifecycle controls or the backup system. Confirm that it cannot delete the only known-good restore point. For immutable protection, check whether the provider supports object lock or equivalent retention control, and configure it before use.</p>\n<p>Use predictable, non-secret object names. For example:</p>\n<div class=\"code-block\"><div class=\"code-block__header\"><span class=\"code-block__title\">S3 object names</span><button class=\"code-block__copy\" type=\"button\">Copy</button></div><pre><code class=\"language-text\">n8n-backups/instance-a/2026-12-06T020000Z/workflows.json\nn8n-backups/instance-a/2026-12-06T020000Z/postgres.sql.gz\nn8n-backups/instance-a/2026-12-06T020000Z/manifest.json</code></pre></div>\n<p>The manifest should record the backup timestamp, source instance, n8n version, database type, export counts, archive names, and checksums. It must not contain passwords or encryption keys. Keep key material in a separately protected object or secret store. Give access only to the recovery process.</p>\n<p>A separate host, scheduled job, or backup service should collect the database dump and configuration before uploading them. For PostgreSQL, use a version-appropriate pg_dump process and test its output. For SQLite, follow current n8n guidance on stopping or quiescing n8n before copying the database. An online file copy can be inconsistent. Apply the same care to binary data and mounted directories.</p>\n<p>An n8n schedule can upload workflow JSON through the API and an S3 node. One published template uses paths such as workflows/{workflowId}/{date}.json and includes retention handling. Keep this as a secondary export, not the only copy. Run the independent job outside n8n. It should not depend on the same server, database, credentials, or network path it protects.</p>\n<p>Before automating deletion, upload a new backup and verify it. Confirm that at least one older restore point remains. Use the AWS CLI or an equivalent client only from a protected machine. Supply credentials through its supported mechanism, not shell history or source files.</p>\n<h2 id=\"verify-the-object-and-rehearse-a-real-restore\">Verify the object and rehearse a real restore</h2>\n<p>A successful S3 upload proves only that an object was accepted. It does not prove that the file is complete, readable, decryptable, or usable by n8n. A real restore test must check the files, credentials, workflows, database, and deployment.</p>\n<ol><li>Record the expected inventory before export. Count workflows, identify the database dump, and note the n8n version and backup timestamp.</li><li>Export the workflows and create database and configuration backups. Stop the job if a required source is missing or a dump command returns an error.</li><li>Upload each object to its dated S3 prefix. Write the manifest only after every required upload finishes.</li><li>Download the objects into a temporary directory with a separate read-capable identity. Compare downloaded checksums with the manifest. Confirm that archive sizes are plausible for this instance.</li><li>Parse the workflow export as JSON. Compare its workflow count with the source count. Check expected workflow IDs and names without printing credential values.</li><li>Inspect S3 metadata, version IDs where enabled, timestamps, and encryption status. Confirm that the object remains readable after the upload process ends.</li><li>Restore one workflow into a disposable n8n instance. Use the matching encryption key when encrypted credentials are part of the test. Otherwise, deliberately recreate credentials if the export excludes their secret values.</li><li>Run a safe test execution with external side effects disabled or replaced. Confirm that nodes load, credentials resolve as intended, expressions work, and the workflow can be activated without contacting production systems.</li><li>Restore the full instance into an isolated environment. Recreate Docker or Compose settings, restore the database, place the encryption key in the expected environment setting, restore required mounted files, and start the main process before workers.</li><li>If you use queue mode, restore PostgreSQL and the queue dependency. Start the matching worker configuration. Check that jobs are claimed, executions are recorded, and no test event can reach production.</li></ol>\n<p>The restore is complete when the disposable instance starts, expected workflows and credentials work, a controlled execution completes, and restored data matches the manifest. If any condition fails, mark the backup untrusted and stop the drill. Do not change production.</p>\n<h2 id=\"use-this-failure-checklist-before-you-trust-the-backup\">Use this failure checklist before you trust the backup</h2>\n<p>Run these checks after every backup change and on a schedule that fits your recovery needs. Confirm current n8n export behavior, CLI flags, credential handling, and AWS or S3-compatible storage policies in the official documentation for your versions and provider.</p>\n<ul><li><strong>Credential leakage:</strong> Search manifests, logs, temporary files, and workflow exports for tokens, passwords, private keys, and credential values. Remove temporary files according to your operating system and secret-management policy.</li><li><strong>Missing encryption key:</strong> Confirm that the key uses a separately protected backup path. Test that a disposable restore can decrypt the restored credential records.</li><li><strong>Database omission:</strong> Confirm that the backup includes n8n&#x27;s real database. A Docker volume copy is misleading if production uses external PostgreSQL.</li><li><strong>Expired S3 credentials:</strong> Alert on authentication failures. Test the backup identity before its key-rotation deadline. Prefer short-lived or role-based access where supported.</li><li><strong>Partial uploads:</strong> Require every expected object and a completed manifest. A zero-length or truncated workflow file must fail the job.</li><li><strong>Wrong permissions:</strong> Test write, read, version-listing, and retention operations with separate identities. Least privilege means deciding these permissions separately, not granting one identity full bucket control.</li><li><strong>Circular scheduling:</strong> Keep the disaster-recovery copy outside n8n. An internal schedule is a convenience export, not an independent backup.</li><li><strong>Silent workflow changes:</strong> Compare export counts and IDs with the previous manifest. A sudden empty export should alert instead of replacing the last known-good copy.</li><li><strong>Retention mistakes:</strong> Check lifecycle and versioning behavior in the provider console or API. Confirm that cleanup cannot remove every restorable version.</li><li><strong>Untested restore:</strong> Record the date and result of the last disposable restore. An upload is not a recovery test until n8n can read the data and perform a controlled execution.</li></ul>\n<p>Configure alerts for failed jobs, missing manifests, unexpected count changes, checksum mismatches, permission errors, and restore-test failures. Keep the runbook with the backup location, but not with unprotected secrets.</p>\n<h2 id=\"conclusion\">Conclusion</h2>\n<p>A sound self-hosted n8n backup has two layers. The first is a portable workflow export for quick recovery. The second is an independent disaster-recovery set with the database, encryption key, credential strategy, deployment configuration, and queue or file dependencies. Store both in protected, versioned S3 storage. Verify downloads and checksums, then rehearse a disposable restore. That turns an S3 object into a recovery plan.</p>\n<h2 id=\"frequently-asked-questions\">Frequently Asked Questions</h2>\n<h3 id=\"can-an-n8n-workflow-back-itself-up-to-s3\">Can an n8n workflow back itself up to S3?</h3>\n<p>Yes. An n8n workflow can use the API or export steps with an S3 node to save workflow JSON. Published templates also describe workflow and credential backups for self-hosted installations. It cannot be the only backup. The workflow stops being available if n8n, its database, credentials, or encryption key is unavailable. Use an external scheduled job for the database and full-instance backup.</p>\n<h3 id=\"are-credentials-included-in-an-n8n-workflow-export\">Are credentials included in an n8n workflow export?</h3>\n<p>Not necessarily, and you should not treat them as safely included. Workflow JSON may reference credentials without containing usable secret values. Encrypted credential data needs the matching <code>N8N_ENCRYPTION_KEY</code>. Check your n8n version&#x27;s export behavior, protect any credential export, and test a disposable restore before calling the backup complete.</p>\n<h3 id=\"should-i-use-the-n8n-cli-api-or-a-database-dump\">Should I use the n8n CLI, API, or a database dump?</h3>\n<p>Use the CLI or API for portable workflow definitions. Use a database dump for full-instance recovery. The CLI supports scheduled exports, the API works from a separate backup service, and the database preserves application state that workflow JSON cannot. Docker volume copies alone are insufficient when PostgreSQL, Redis, or mounted data lives elsewhere.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul><li><a href=\"https://n8n.io/workflows/6436-automate-workflow-and-credentials-backup-to-s3-with-retention-management\" target=\"_blank\" rel=\"noopener noreferrer\">Automate workflow &amp; credentials backup to S3 with retention management | n8n workflow template</a> (n8n.io)</li><li><a href=\"https://n8nworkflows.xyz/workflows/automate-workflow-credentials-backup-to-s3-with-retention-management-6436\" target=\"_blank\" rel=\"noopener noreferrer\">Automate Workflow &amp; Credentials Backup to S3 with Retention Management | N8N Workflows</a> (n8nworkflows.xyz)</li></ul>"
+  },
+  {
+    "id": "art-27",
+    "slug": "coolify-4-2-security-update-checklist",
+    "title": "Coolify 4.2 Security Update: Checklist and Verification",
+    "subtitle": "Use this Coolify 4.2 security update checklist to confirm the release, protect backups and secrets, verify services, and preserve a tested rollback path.",
+    "excerpt": "For a Coolify 4.2 security update, first confirm the supported target and upgrade path. Use the release notes, security advisory, and upgrade guide available for the change. Prepare a tested recovery set next. Then update the control plane for your installation. Verify the dashboard, API, proxy, applications, certificates, jobs, webhooks, credentials, backups, and restoration path.",
+    "description": "Use this Coolify 4.2 security update checklist to confirm the release, protect backups and secrets, verify services, and preserve a tested rollback path.",
+    "keyword": "coolify 4.2 security update checklist",
+    "category": "cybersecurity",
+    "categoryLabel": "Cybersecurity",
+    "author": {
+      "name": "Think Tech Editorial",
+      "role": "Security & Systems Desk",
+      "bio": "Practical Linux networking, container hardening, and zero-trust infrastructure playbooks."
+    },
+    "date": "2026-12-02",
+    "displayDate": "Dec 2, 2026",
+    "readingTime": "10 min read",
+    "wordCount": 2075,
+    "image": "https://tse1.mm.bing.net/th?q=Coolify%20server%20security%20update%20dashboard&w=948&h=548&c=7",
+    "imageAlt": "Coolify 4.2 security update verification dashboard and host checklist",
+    "tags": [
+      "Coolify",
+      "Backups"
+    ],
+    "toc": [
+      {
+        "id": "confirm-the-target-installation-and-compatibility",
+        "title": "Confirm the target, installation, and compatibility",
+        "level": 2
+      },
+      {
+        "id": "prepare-access-backups-and-recovery-materials",
+        "title": "Prepare access, backups, and recovery materials",
+        "level": 2
+      },
+      {
+        "id": "apply-the-update-using-the-documented-path",
+        "title": "Apply the update using the documented path",
+        "level": 2
+      },
+      {
+        "id": "verify-the-control-plane-services-and-security-controls",
+        "title": "Verify the control plane, services, and security controls",
+        "level": 2
+      },
+      {
+        "id": "stop-recover-and-close-the-change",
+        "title": "Stop, recover, and close the change",
+        "level": 2
+      },
+      {
+        "id": "conclusion",
+        "title": "Conclusion",
+        "level": 2
+      },
+      {
+        "id": "frequently-asked-questions",
+        "title": "Frequently Asked Questions",
+        "level": 2
+      },
+      {
+        "id": "should-i-update-to-coolify-4-2-0-or-4-2-1",
+        "title": "Should I update to Coolify 4.2.0 or 4.2.1?",
+        "level": 3
+      },
+      {
+        "id": "does-a-provider-snapshot-replace-a-coolify-backup",
+        "title": "Does a provider snapshot replace a Coolify backup?",
+        "level": 3
+      },
+      {
+        "id": "what-if-the-dashboard-loads-but-applications-fail",
+        "title": "What if the dashboard loads but applications fail?",
+        "level": 3
+      },
+      {
+        "id": "sources",
+        "title": "Sources",
+        "level": 2
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Should I update to Coolify 4.2.0 or 4.2.1?",
+        "answer": "Check the security advisory and release notes before changing production. The supplied advisory identifies 4.2.1 as the first patched release for the 4.2.x line. Another report discusses 4.2.0 for a different set of fixes. Use the supported stable release that covers your exposure and installation."
+      },
+      {
+        "question": "Does a provider snapshot replace a Coolify backup?",
+        "answer": "No. A provider snapshot can help recover the server, but it does not prove that Coolify's database, encryption key, persistent volumes, deployment credentials, and object-store access form a usable recovery set. Perform an isolated restoration check. Keep the snapshot with the application-aware backups."
+      },
+      {
+        "question": "What if the dashboard loads but applications fail?",
+        "answer": "Treat that as a partial failure. Test the real hostname, then inspect proxy routing, DNS, firewall ports, certificates, application health, and logs. Preserve evidence before changing anything. After identifying whether the fault is in Coolify, the host, proxy, DNS, or application, choose the least destructive documented recovery path."
+      }
+    ],
+    "contentHtml": "<p class=\"article-lead\">For a Coolify 4.2 security update, first confirm the supported target and upgrade path. Use the release notes, security advisory, and upgrade guide available for the change. Prepare a tested recovery set next. Then update the control plane for your installation. Verify the dashboard, API, proxy, applications, certificates, jobs, webhooks, credentials, backups, and restoration path.</p>\n<h2 id=\"confirm-the-target-installation-and-compatibility\">Confirm the target, installation, and compatibility</h2>\n<p>Start by confirming what you will update and whether the documented path fits your installation. Record the installed version, approved target, installation method, host, and affected workloads. Check the release information, security advisories, and upgrade guide on the day of the change.</p>\n<p>The supplied advisory lists v4.2.1 as the first patched release for the 4.2.x line. It also says to use the current stable release for later fixes. A separate report describes Coolify 4.2.0 as fixing four severe cross-tenant flaws. These references cover different release points. Do not assume either version is the final target. Confirm whether you need the 4.2 security release or a newer supported stable release.</p>\n<p>Make sure the procedure matches your installation. This may be the supported installer or an existing Docker deployment. The supplied advisory requires a running, stable Coolify release. It does not support beta, release-candidate, or nightly builds. Check the requirements for your exact version before proceeding.</p>\n<p>Record these details in the change ticket:</p>\n<ul><li>Current and approved target Coolify versions.</li><li>Installation method, host operating system, Docker version, storage location, proxy, DNS provider, and external backup store.</li><li>Applications, databases, queues, scheduled jobs, webhooks, and certificates affected by the window.</li><li>Change owner, rollback approver, and the person who can access the hosting-provider console.</li><li>Start time, maintenance message, expected service impact, and stop time.</li></ul>\n<p>Set stop conditions before you begin. Stop for an unverified target or installation path. Also stop for an untested backup, no working SSH or console path, low disk space, unexpected Docker state, or a failed post-update health check. Keep one SSH session open. Confirm an out-of-band provider-console path.</p>\n<h2 id=\"prepare-access-backups-and-recovery-materials\">Prepare access, backups, and recovery materials</h2>\n<p>Prepare access and recovery materials before changing Coolify. Back up every input needed for restoration, not just the application data. A successful backup message is insufficient if it omits the encryption key, database, volumes, credentials, or object-store access. Test the recovery set before the change.</p>\n<ol><li>Confirm administrative access to the Coolify dashboard, host over SSH, hosting-provider console, DNS provider, proxy or load balancer, and backup destination. At least one tested administrator must authenticate without a token you plan to rotate. Stop if an essential path depends on an unverified credential.</li><li>Check the host with read-only commands suited to its operating system and provider. Review free disk space, memory pressure, CPU load, Docker daemon health, running containers, recent host errors, and provider-snapshot status. Save the output in the evidence bundle.</li><li>Record the installed Coolify version, container status, recent Coolify logs, Docker version, host kernel or operating-system version, exposed ports, firewall rules, reverse-proxy configuration, DNS records, and certificate expiry information. Review UFW only when UFW is the firewall in use. Do not disable the firewall or TLS to make the update pass.</li><li>In Coolify, review Settings, Servers, Teams, Users, API tokens, SSH keys, webhooks, environment variables, and deployment credentials. Remove unused access. Investigate any unexpected account, key, token, server, webhook, or destination. Confirm each managed server uses the intended SSH port, key, user, and host.</li><li>Create and label a recovery set. Include the Coolify database, encryption key, environment variables, deployment credentials, SSH keys or other connection material, persistent application data, proxy configuration, and backup-store credentials. Add the exact Coolify version and host details needed to interpret the files.</li><li>Restore the recovery set in an isolated or otherwise approved recovery environment. Confirm that the database opens, encrypted values can be decrypted with the saved key, persistent volumes are readable, and the object store is accessible. A provider snapshot helps, but it does not replace an application-aware backup and restoration check.</li><li>Test a representative application through its real public hostname. Record its HTTP response, a safe health check, logs, dependent database or queue check, webhook test, and expected next scheduled-job run. Stop before the update if the workload is already unhealthy or the recovery set cannot be restored.</li></ol>\n<p>The result should be a dated evidence bundle, a known-good application response, and a recovery point another operator can find. Do not rotate credentials or keys needed for rollback until the replacement access path has been tested.</p>\n<h2 id=\"apply-the-update-using-the-documented-path\">Apply the update using the documented path</h2>\n<p>Apply the update only through the documented path for your installation and approved target. Do not copy a command from another Coolify minor version or an unofficial post. Record what happens during the update, and stop when the observed state differs from the expected state.</p>\n<ol><li>Announce the maintenance window and pause changes from other operators. Record the current deployment state. Take a final snapshot of the evidence bundle.</li><li>Follow the current upgrade guide for the recorded installation method. For the dashboard procedure in the supplied advisory, open Settings → Update, select Check now, and then Update. Confirm that the displayed target matches the approved change.</li><li>If the instructions require an SSH patch script, connect to the server running Coolify. Copy the complete command from the current documentation. The supplied advisory shows the prefix curl -fsSL | sudo bash, but its URL is absent from the evidence. Do not run the incomplete form. Verify the host and target before executing the complete command.</li><li>If recovery instructions require a version-pinned command, use the exact syntax and target in the current documentation. The supplied material shows curl -fsSL | sudo bash -s 4.0.1 for a specific beta or older-release recovery case. It is not a general 4.2 update command. Do not substitute 4.0.1 for the approved 4.2 target.</li><li>Watch the update from SSH and the provider console. Record the command or UI location, timestamp, displayed version, container-recreation messages, warnings, and host status. Stop if the dashboard session drops unexpectedly, the Coolify container is unhealthy, data or containers are unexpectedly removed, or the host reports an error. Preserve the first logs and status output before trying another fix.</li><li>Wait for a healthy control plane before changing application deployments. The supplied advisory says its security update recreates only the Coolify container while leaving deployed application containers running. Confirm that behavior for the exact release and installation. Do not restart or redeploy every workload reflexively.</li><li>Save the new version output, container status, logs, and changed configuration. The expected result is a healthy control plane on the approved target with the original evidence intact.</li></ol>\n<h2 id=\"verify-the-control-plane-services-and-security-controls\">Verify the control plane, services, and security controls</h2>\n<p>A loaded dashboard proves only that one control-plane path responds. Verify the control plane, services, and security controls separately. Attach evidence for every check before declaring success. Use real hostnames and safe requests where the procedure calls for them.</p>\n<ol><li>Sign in to the dashboard with the normal administrator account. Confirm the displayed Coolify version matches the approved target. Check that the expected teams and servers are present. Confirm that no unplanned user or token appeared.</li><li>Send a permitted, non-destructive API request with an approved token. Confirm a successful response. Check that the token scope and expiration still match policy. Do not put token values in the change record.</li><li>Check the Coolify server connection and SSH key status. Confirm that the configured host, port, user, key, and permissions still work without weakening SSH verification. If the SSH port changed, update the firewall and Coolify server settings together. Changing the daemon first can lock you out.</li><li>Test the reverse proxy and a representative application through its real DNS name. Confirm the expected HTTP status, redirect behavior, application health, logs, and dependent database or queue connection. Check internal and public entry points when the architecture uses both.</li><li>Inspect TLS certificates and renewal configuration. For Traefik and Let&#x27;s Encrypt, confirm that the hostname presents the correct certificate. Review renewal logs instead of assuming renewal is healthy. The supplied hardening material says Let&#x27;s Encrypt certificates are valid for 90 days and Traefik renews them before expiry. Monitor for renewal failures.</li><li>Use a safe staging application or controlled deployment. Test image retrieval, build or release steps, environment-variable injection, health checks, proxy routing, and rollback behavior. Stop if a deployment exposes secrets, targets the wrong server, or remains unhealthy.</li><li>Test one webhook end to end. Confirm that the receiving system records the event. Verify scheduled jobs, queues, database backups, and log collection. Account for delayed webhooks and jobs caused by the maintenance window.</li><li>Run a backup after the update. Verify its report, destination, object-store access, and retention behavior. Repeat a small restoration check if storage, encryption, or database behavior changed.</li></ol>\n<p>Mark every check pass or fail with its timestamp, hostname, version, safe request result, relevant log reference, and operator. Success requires a healthy control plane plus working routing, applications, certificates, automation, backups, and recovery.</p>\n<h2 id=\"stop-recover-and-close-the-change\">Stop, recover, and close the change</h2>\n<p>Use the least destructive recovery action that restores service. Preserve evidence before changing the failed state. Then follow the official recovery procedure for the exact installed release. Do not treat a control-plane rollback as a fix for every proxy, DNS, application, or data problem.</p>\n<ul><li>If the update fails before changing the control plane, keep the old evidence, inspect the error, and stop. Do not delete containers or volumes while the failure is unexplained.</li><li>If the dashboard is unavailable but the host is reachable, use SSH or the provider console to collect container status and logs. Then follow the current Coolify recovery instructions.</li><li>If the proxy fails while Coolify is healthy, check proxy logs, configuration, DNS, firewall ports, and certificates. Restore the last known-good proxy configuration only after confirming the target file and preserving the current copy.</li><li>If applications are unreachable while their containers are running, compare DNS, proxy routing, ports, health checks, certificates, and application logs. A control-plane rollback may not repair an application or DNS fault.</li><li>If data or encrypted settings appear missing, stop writes where practical. Restore the database, encryption key, volumes, and credentials as a matched recovery set. Never restore an encrypted database without its corresponding key.</li><li>If the new control plane is unhealthy and the official guide documents a version-pinned recovery path, use it for the exact installed release. The supplied advisory describes a beta or older-release route. It first installs a specified security release and then continues through the dashboard. It is not a universal rollback recipe.</li></ul>\n<p>After recovery, repeat the dashboard, API, proxy, representative application, certificate, webhook, scheduled-job, backup, and restoration checks. Close the change only after recording the approved target, before-and-after versions, owners, timestamps, commands or UI locations, failures, remediation, final approval, and usable recovery evidence.</p>\n<p>If the update exposed unexpected environment-variable names or suspicious access, preserve the database and logs for review. The supplied advisory recommends auditing application environment-variable keys against a strict uppercase-and-underscore naming pattern. That pattern is an investigation aid, not proof that a value is malicious.</p>\n<h2 id=\"conclusion\">Conclusion</h2>\n<p>The update is complete when the approved Coolify target is recorded and the recovery set can be restored. The control plane must be healthy, real application traffic must work, and certificates and automation must remain intact. Backups must succeed, and the rollback path must still work. Recheck the current security and upgrade guidance before the next change.</p>\n<h2 id=\"frequently-asked-questions\">Frequently Asked Questions</h2>\n<h3 id=\"should-i-update-to-coolify-4-2-0-or-4-2-1\">Should I update to Coolify 4.2.0 or 4.2.1?</h3>\n<p>Check the security advisory and release notes before changing production. The supplied advisory identifies 4.2.1 as the first patched release for the 4.2.x line. Another report discusses 4.2.0 for a different set of fixes. Use the supported stable release that covers your exposure and installation.</p>\n<h3 id=\"does-a-provider-snapshot-replace-a-coolify-backup\">Does a provider snapshot replace a Coolify backup?</h3>\n<p>No. A provider snapshot can help recover the server, but it does not prove that Coolify&#x27;s database, encryption key, persistent volumes, deployment credentials, and object-store access form a usable recovery set. Perform an isolated restoration check. Keep the snapshot with the application-aware backups.</p>\n<h3 id=\"what-if-the-dashboard-loads-but-applications-fail\">What if the dashboard loads but applications fail?</h3>\n<p>Treat that as a partial failure. Test the real hostname, then inspect proxy routing, DNS, firewall ports, certificates, application health, and logs. Preserve evidence before changing anything. After identifying whether the fault is in Coolify, the host, proxy, DNS, or application, choose the least destructive documented recovery path.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul><li><a href=\"https://github.com/coollabsio/coolify-docs/blob/main/content/docs/knowledge-base/php-security-advisory-2026.mdx\" target=\"_blank\" rel=\"noopener noreferrer\">coolify-docs/content/docs/knowledge-base/php-security-advisory-2026.mdx at main · coollabsio/coolify-docs · GitHub</a> (github.com)</li><li><a href=\"https://securityonline.info/coolify-cross-tenant-vulnerabilities-cve-2026-48739\" target=\"_blank\" rel=\"noopener noreferrer\">Coolify 4.2.0 Fixes 4 Flaws, CVE-2026-48739 Rated CVSS 9.9</a> (securityonline.info)</li><li><a href=\"https://www.massivegrid.com/blog/coolify-security-hardening\" target=\"_blank\" rel=\"noopener noreferrer\">Security Hardening Your Coolify Server: A Production-Ready Checklist | MassiveGRID</a> (massivegrid.com)</li><li><a href=\"https://www.sentinelone.com/vulnerability-database/cve-2026-84694\" target=\"_blank\" rel=\"noopener noreferrer\">CVE-2026-84694: Coolify RCE Vulnerability via SSH Commands</a> (sentinelone.com)</li></ul>"
+  },
+  {
+    "id": "art-28",
+    "slug": "dokploy-0-31-build-secrets-leak-fix",
+    "title": "Dokploy 0.31 build secrets leak: fix, verify clean rebuild",
+    "subtitle": "Fix a Dokploy 0.31 build-secret leak with an incident runbook for rotation, cache and registry cleanup, BuildKit mounts, and clean-build verification.",
+    "excerpt": "Fix a Dokploy 0.31 build-secret leak by treating the credential as compromised. Preserve redacted evidence, rotate the credential, replace `ARG` or `ENV` use with a BuildKit secret mount when the active build path supports it, and rebuild from a clean boundary. A successful redeploy proves nothing by itself. Check logs, arguments, image history, metadata, layers, cache, registry artifacts, and running containers.",
+    "description": "Fix a Dokploy 0.31 build-secret leak with an incident runbook for rotation, cache and registry cleanup, BuildKit mounts, and clean-build verification.",
+    "keyword": "dokploy 0.31 build secrets leak fix",
+    "category": "cybersecurity",
+    "categoryLabel": "Cybersecurity",
+    "author": {
+      "name": "Think Tech Editorial",
+      "role": "Security & Systems Desk",
+      "bio": "Practical Linux networking, container hardening, and zero-trust infrastructure playbooks."
+    },
+    "date": "2026-12-01",
+    "displayDate": "Dec 1, 2026",
+    "readingTime": "9 min read",
+    "wordCount": 1924,
+    "image": "https://tse1.mm.bing.net/th?q=Docker%20deployment%20security%20terminal&w=948&h=548&c=7",
+    "imageAlt": "Dokploy Docker deployment security check verifying clean build secrets handling",
+    "tags": [
+      "Docker"
+    ],
+    "toc": [
+      {
+        "id": "treat-the-secret-as-compromised-before-investigating",
+        "title": "Treat the secret as compromised before investigating",
+        "level": 2
+      },
+      {
+        "id": "trace-every-possible-exposure-point",
+        "title": "Trace every possible exposure point",
+        "level": 2
+      },
+      {
+        "id": "replace-unsafe-build-inputs-with-a-secret-mount",
+        "title": "Replace unsafe build inputs with a secret mount",
+        "level": 2
+      },
+      {
+        "id": "contain-contaminated-cache-images-and-containers",
+        "title": "Contain contaminated cache, images, and containers",
+        "level": 2
+      },
+      {
+        "id": "verify-the-repair-with-a-disposable-canary",
+        "title": "Verify the repair with a disposable canary",
+        "level": 2
+      },
+      {
+        "id": "conclusion",
+        "title": "Conclusion",
+        "level": 2
+      },
+      {
+        "id": "frequently-asked-questions",
+        "title": "Frequently Asked Questions",
+        "level": 2
+      },
+      {
+        "id": "should-i-upgrade-dokploy-before-rotating-the-secret",
+        "title": "Should I upgrade Dokploy before rotating the secret?",
+        "level": 3
+      },
+      {
+        "id": "are-docker-build-arguments-safe-if-i-delete-them-later",
+        "title": "Are Docker build arguments safe if I delete them later?",
+        "level": 3
+      },
+      {
+        "id": "what-if-the-secret-appeared-only-in-a-failed-build-log",
+        "title": "What if the secret appeared only in a failed build log?",
+        "level": 3
+      },
+      {
+        "id": "sources",
+        "title": "Sources",
+        "level": 2
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Should I upgrade Dokploy before rotating the secret?",
+        "answer": "Rotate or revoke the exposed credential before relying on an upgrade. A reported advisory names 0.31.1 as the patched version for its described issue, but an upgrade cannot erase secrets already copied into logs, caches, registries, or containers. Confirm that the advisory matches the incident. Check current Dokploy release guidance before changing production."
+      },
+      {
+        "question": "Are Docker build arguments safe if I delete them later?",
+        "answer": "No. An ARG or ENV value can enter image history, metadata, logs, or cache before you remove it. Use a BuildKit secret mount for the build step. Then inspect the resulting image and builder records. If the value was already used, rotate it before rebuilding."
+      },
+      {
+        "question": "What if the secret appeared only in a failed build log?",
+        "answer": "Treat it as compromised. A failed build can still send logs through Dokploy notifications, CI systems, email, chat, or shared log storage. Preserve the build identifier and access path without copying the value. Rotate the credential. Restrict or remove the affected log according to current Dokploy and log-provider controls."
+      }
+    ],
+    "contentHtml": "<p class=\"article-lead\">Fix a Dokploy 0.31 build-secret leak by treating the credential as compromised. Preserve redacted evidence, rotate the credential, replace <code>ARG</code> or <code>ENV</code> use with a BuildKit secret mount when the active build path supports it, and rebuild from a clean boundary. A successful redeploy proves nothing by itself. Check logs, arguments, image history, metadata, layers, cache, registry artifacts, and running containers.</p>\n<h2 id=\"treat-the-secret-as-compromised-before-investigating\">Treat the secret as compromised before investigating</h2>\n<p>Treat the secret as compromised first. A token may appear in build output, a failed-build notification, a Dockerfile ARG or ENV, image history, or a deployed image that still works after removal. If it appeared in a build log, assume anyone who could read that log may have obtained it. Later masking does not revoke the credential.</p>\n<p>Preserve enough evidence to identify the affected build, but never copy the value. Record the application, Dokploy version, build ID, commit or image digest, timestamps, builder, registry repository, deployment target, and exposure location. Keep the record access-controlled and redacted.</p>\n<ol><li>Pause automatic builds, webhooks, scheduled deployments, and registry pushes for the affected application. If the build system is shared and cannot isolate it, pause the shared job.</li><li>Record the locations and audiences of the logs without copying secret-bearing lines. Include Dokploy logs, email, chat, CI output, and incident systems.</li><li>List every credential the build could read. Include package-registry tokens, cloud keys, SSH keys, signing keys, database passwords, and API tokens.</li><li>Store and test a controlled replacement in the intended runtime or deployment path.</li><li>Revoke or rotate the old credential through its issuing system. Start with the credential that has the broadest access or greatest impact. Do not rebuild with the old value just to diagnose the incident.</li></ol>\n<p>If the secret was committed to Git, treat clones, forks, pull requests, CI workspaces, and repository caches as potentially exposed. Remove it from future revisions. Follow the repository provider’s current procedure for rewriting history and purging cached views. Rewriting history does not rotate the credential.</p>\n<p>If build-error or backup notifications were enabled and a build or backup failed, rotate the secrets for the affected application or database.</p>\n<h2 id=\"trace-every-possible-exposure-point\">Trace every possible exposure point</h2>\n<p>Check every place where the credential may remain. Dokploy 0.31 can use Dockerfile, Compose, Railpack, or a remote builder paths. Confirm the active path in your installation. Compare its controls with current Dokploy and Docker documentation. Do not assume a control or UI field from another release exists in 0.31.</p>\n<div class=\"table-wrap\"><table><thead><tr><th>Exposure point</th><th>Safe check</th><th>What the result proves</th></tr></thead><tbody><tr><td>Logs or notifications</td><td>Search access-controlled logs for a short fingerprint or label, not the value; review email and chat delivery</td><td>Readers of that output may have obtained the credential</td></tr><tr><td>Dockerfile inputs</td><td>Review the Dockerfile and build configuration for ARG and ENV</td><td>The value was supplied in a form that can persist in configuration or metadata</td></tr><tr><td>Image history</td><td>Inspect docker history --no-trunc IMAGE without copying sensitive output</td><td>A command or argument may contain the value</td></tr><tr><td>Image configuration</td><td>Inspect Config.Env and labels with sensitive fields redacted</td><td>The final image metadata may contain the value</td></tr><tr><td>Image layers</td><td>Export a disposable image and search extracted files without printing matches</td><td>A file may remain in an intermediate or final layer</td></tr><tr><td>Build cache</td><td>Review the active builder and cache configuration without exporting secret-bearing content</td><td>A cache record may preserve an unsafe result</td></tr><tr><td>Registry</td><td>Review tags, manifests, digests, attestations, retention copies, and access logs</td><td>Pushed artifacts may remain after a deployment is deleted</td></tr><tr><td>Running container</td><td>Inspect variable names, mounted files, process configuration, and writable application directories with values redacted</td><td>The old credential may still exist at runtime</td></tr></tbody></table></div>\n<p>Run local metadata checks only in a protected environment. Do not paste their output into a ticket or chat.</p>\n<div class=\"code-block\"><div class=\"code-block__header\"><span class=\"code-block__title\">Linux shell</span><button class=\"code-block__copy\" type=\"button\">Copy</button></div><pre><code class=\"language-bash\">docker history --no-trunc IMAGE\ndocker image inspect IMAGE\ndocker buildx ls</code></pre></div>\n<p>Search for a fingerprint or marker, and report only counts and filenames. A positive result shows where the value existed. It does not show every reader. A negative local result does not clear a remote builder, registry, notification system, or running container.</p>\n<p>Dokploy’s exact build-secret fields, cache controls, and builder behavior for 0.31 require confirmation against current Dokploy documentation and release information. Available Dokploy material recommends build-time secrets instead of build arguments and environment variables because those inputs can persist in the image or build history.</p>\n<h2 id=\"replace-unsafe-build-inputs-with-a-secret-mount\">Replace unsafe build inputs with a secret mount</h2>\n<p>Use a BuildKit secret mount for sensitive build input. It makes the secret available to one build step without deliberately placing it in the resulting image or image history. Build arguments and environment variables can appear in metadata, logs, or cached records. Deleting a secret file later does not remove an earlier layer that contained it.</p>\n<p>Use a placeholder identifier. Make the package tool read the mounted file:</p>\n<div class=\"code-block\"><div class=\"code-block__header\"><span class=\"code-block__title\">Dockerfile</span><button class=\"code-block__copy\" type=\"button\">Copy</button></div><pre><code class=\"language-dockerfile\"># syntax=docker/dockerfile:1\nFROM your-builder-image AS build\nWORKDIR /src\nCOPY . .\nRUN --mount=type=secret,id=PACKAGE_TOKEN \\\n    your-package-command --token-file /run/secrets/PACKAGE_TOKEN\n\nFROM your-runtime-image\nCOPY --from=build /src/output /app</code></pre></div>\n<p>The package command must support file-based input. Do not put the secret in a command line, write it into a configuration copied to the next stage, or print the mounted file.</p>\n<ol><li>Remove sensitive ARG and ENV declarations from the Dockerfile and Dokploy build variables. Keep ordinary build settings separate.</li><li>Confirm that the active builder uses BuildKit. Confirm that the Dokploy 0.31 path can pass a named secret mount. Check current Dokploy 0.31 documentation, release notes, and Docker builder documentation for the exact setting name and syntax.</li><li>If Dokploy exposes the required control, map a secret source to the Dockerfile id. Do not place its value in a command, repository file, ordinary build argument, or Dockerfile.</li><li>If the Dokploy 0.31 path cannot provide a verifiable secret mount, stop using that path for the credential. Use a separately controlled BuildKit builder or an external CI process that documents secret-mount support. Then have Dokploy deploy the resulting image.</li><li>Run a disposable canary build before changing production. If the canary cannot read the secret through the mount, stop. Do not fall back to ARG or ENV.</li></ol>\n<p>A reported Dokploy advisory names version 0.31.1 as the patched version for its described issue. It also recommends rotating anything that may have leaked. Confirm that the advisory’s scope matches this incident before treating an upgrade as the complete fix. The same advisory says an upgrade stops new leaks but does not remove secrets already present in emails, chat channels, or container logs.</p>\n<h2 id=\"contain-contaminated-cache-images-and-containers\">Contain contaminated cache, images, and containers</h2>\n<p>Contain every affected copy before cleanup. Keep the redacted incident record and a known-good rollback image. Deleting a Dokploy deployment does not prove that registry layers, remote cache records, notification copies, or files in an existing container are gone.</p>\n<ol><li>Mark affected image digests and tags as unsafe. Prevent their promotion or deployment. Use a rollback image only after checking that it was built without the exposed credential.</li><li>Stop reusing the affected local builder cache. For the repaired build, use the documented no-cache option or a new builder context when the unsafe instruction or its output could be cached.</li><li>Record the relevant local builder and cache state. Then clear only the records you identified. Broad pruning can remove unrelated rollback images and cache data.</li><li>Review remote BuildKit caches, shared runner caches, and registry-backed caches separately. Docker Engine cleanup does not automatically clean a remote builder.</li><li>Remove registry tags and manifests that point to contaminated images. Then review immutable digests, retention copies, vulnerability-scan archives, attestations, and audit logs. Registry deletion and retention behavior varies, so check the current rules for the registry in use.</li><li>Rebuild from clean source and push the result under a new digest. Record the old digest before removing or quarantining old artifacts.</li><li>Redeploy from the new digest. Replace old containers. Inspect their environment, mounted files, process arguments, and writable application directories for the old credential.</li><li>If any copy is found after the first rotation, revoke the credential again. Continue treating the affected image or cache as contaminated.</li></ol>\n<p>A no-cache build does not delete remote cache records or registry artifacts. If you cannot establish those cleanup boundaries, keep the credential revoked and do not promote the affected image.</p>\n<h2 id=\"verify-the-repair-with-a-disposable-canary\">Verify the repair with a disposable canary</h2>\n<p>Verify the repair with a disposable canary before production. Use a narrowly scoped canary credential or unique marker, not a production secret. The expected result is zero matches in logs, image metadata, layers, relevant cache records, registry artifacts, and the deployed canary container.</p>\n<ol><li>Create a canary credential with only the permission required by the build step. Record a fingerprint or unique marker separately, never the credential value.</li><li>Run the repaired Dockerfile through the exact Dokploy 0.31 path intended for production. Use a disposable application, image repository, and runtime target. Disable or isolate the old cache for this test.</li><li>Review build output with a non-printing search. Confirm that neither the credential nor command-line material that could reconstruct it appears.</li><li>Inspect docker history --no-trunc IMAGE and docker image inspect IMAGE, with sensitive fields redacted. The marker should be absent from commands, environment entries, labels, and other metadata.</li><li>Inspect the final image and, where the test process permits, its extracted layers. Report only match counts and path names. The expected match count is zero.</li><li>Review relevant local and remote cache records without exporting secret-bearing content. Confirm that the unsafe build was not reused and that the repaired build contains no marker.</li><li>Push the canary image to its disposable registry location. Check tags, manifests, digests, registry logs, attestations, and retention views without copying matched content. Remove the canary artifacts after recording the result.</li><li>Deploy the canary container. Inspect variable names, mounted files, process arguments, and application logs with values redacted. The secret should be available only during the required build step unless the application separately needs a rotated runtime credential.</li><li>Revoke the canary credential. After the canary passes, repeat the checks for the production rebuild. Promote only the new image digest.</li></ol>\n<p>If any check finds the marker, stop promotion. Revoke the canary credential, identify the retaining layer or system, and rebuild after fixing that path. If Dokploy 0.31 cannot provide a verifiable BuildKit secret mount, keep the sensitive build outside Dokploy. Give Dokploy only the clean image.</p>\n<h2 id=\"conclusion\">Conclusion</h2>\n<p>Document the affected build IDs, old and new image digests, rotated credentials, cache and registry actions, and canary results. Keep contaminated artifacts quarantined until your retention and incident policies allow removal. Then monitor the repaired path for secret-bearing output.</p>\n<h2 id=\"frequently-asked-questions\">Frequently Asked Questions</h2>\n<h3 id=\"should-i-upgrade-dokploy-before-rotating-the-secret\">Should I upgrade Dokploy before rotating the secret?</h3>\n<p>Rotate or revoke the exposed credential before relying on an upgrade. A reported advisory names 0.31.1 as the patched version for its described issue, but an upgrade cannot erase secrets already copied into logs, caches, registries, or containers. Confirm that the advisory matches the incident. Check current Dokploy release guidance before changing production.</p>\n<h3 id=\"are-docker-build-arguments-safe-if-i-delete-them-later\">Are Docker build arguments safe if I delete them later?</h3>\n<p>No. An <code>ARG</code> or <code>ENV</code> value can enter image history, metadata, logs, or cache before you remove it. Use a BuildKit secret mount for the build step. Then inspect the resulting image and builder records. If the value was already used, rotate it before rebuilding.</p>\n<h3 id=\"what-if-the-secret-appeared-only-in-a-failed-build-log\">What if the secret appeared only in a failed build log?</h3>\n<p>Treat it as compromised. A failed build can still send logs through Dokploy notifications, CI systems, email, chat, or shared log storage. Preserve the build identifier and access path without copying the value. Rotate the credential. Restrict or remove the affected log according to current Dokploy and log-provider controls.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul><li><a href=\"https://charlesjones.dev/blog/how-to-report-security-vulnerability-open-source\" target=\"_blank\" rel=\"noopener noreferrer\">A Failed Build Leaked My Secrets. Here&#x27;s How I Reported It as a CVE. | Charles Jones</a> (charlesjones.dev)</li><li><a href=\"https://docs.dokploy.com/docs/core/applications/build-type\" target=\"_blank\" rel=\"noopener noreferrer\">Build Type | Dokploy</a> (docs.dokploy.com)</li></ul>"
+  },
+  {
+    "id": "art-29",
+    "slug": "deploy-n8n-hetzner-coolify",
+    "title": "Deploy n8n on Hetzner with Coolify, Recoverably",
+    "subtitle": "Deploy n8n on Hetzner with Coolify, then verify HTTPS, persistence, backups, upgrades, webhooks, and recovery before relying on it in production.",
+    "excerpt": "To deploy n8n on Hetzner with Coolify, start with one n8n container. Give it a persistent `/home/node/.n8n` volume, HTTPS, a fixed `N8N_ENCRYPTION_KEY`, and a backup you have restored successfully. Choose PostgreSQL when the installation is business-critical or likely to grow. Add queue mode when separate workers fit the workload. This guide covers deployment, testing, upgrades, and recovery.",
+    "description": "Deploy n8n on Hetzner with Coolify, then verify HTTPS, persistence, backups, upgrades, webhooks, and recovery before relying on it in production.",
+    "keyword": "deploy n8n on hetzner with coolify",
+    "category": "software",
+    "categoryLabel": "Software & Applications",
+    "author": {
+      "name": "Think Tech Editorial",
+      "role": "Automation & Infrastructure Desk",
+      "bio": "Engineering guides focused on reliable self-hosted workflows, reverse proxies, and production diagnostics."
+    },
+    "date": "2026-11-29",
+    "displayDate": "Nov 29, 2026",
+    "readingTime": "9 min read",
+    "wordCount": 1911,
+    "image": "https://tse1.mm.bing.net/th?q=Hetzner%20cloud%20server%20Coolify%20deployment&w=948&h=548&c=7",
+    "imageAlt": "Hetzner cloud server deploying recoverable self-hosted n8n with Coolify",
+    "tags": [
+      "n8n",
+      "Coolify"
+    ],
+    "toc": [
+      {
+        "id": "choose-the-n8n-setup-before-opening-coolify",
+        "title": "Choose the n8n setup before opening Coolify",
+        "level": 2
+      },
+      {
+        "id": "prepare-hetzner-dns-access-and-coolify",
+        "title": "Prepare Hetzner, DNS, access, and Coolify",
+        "level": 2
+      },
+      {
+        "id": "deploy-n8n-with-durable-storage-https-and-correct-urls",
+        "title": "Deploy n8n with durable storage, HTTPS, and correct URLs",
+        "level": 2
+      },
+      {
+        "id": "prove-the-deployment-works-before-calling-it-production-ready",
+        "title": "Prove the deployment works before calling it production-ready",
+        "level": 2
+      },
+      {
+        "id": "back-up-restore-upgrade-and-troubleshoot-by-layer",
+        "title": "Back up, restore, upgrade, and troubleshoot by layer",
+        "level": 2
+      },
+      {
+        "id": "conclusion",
+        "title": "Conclusion",
+        "level": 2
+      },
+      {
+        "id": "frequently-asked-questions",
+        "title": "Frequently Asked Questions",
+        "level": 2
+      },
+      {
+        "id": "can-i-run-n8n-on-hetzner-with-one-container",
+        "title": "Can I run n8n on Hetzner with one container?",
+        "level": 3
+      },
+      {
+        "id": "why-does-n8n-show-the-wrong-webhook-url",
+        "title": "Why does n8n show the wrong webhook URL?",
+        "level": 3
+      },
+      {
+        "id": "will-a-coolify-redeploy-delete-my-n8n-workflows",
+        "title": "Will a Coolify redeploy delete my n8n workflows?",
+        "level": 3
+      },
+      {
+        "id": "sources",
+        "title": "Sources",
+        "level": 2
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can I run n8n on Hetzner with one container?",
+        "answer": "Yes. One container is a reasonable starting point for low-volume work. Its data directory must be persistent, the encryption key must stay fixed, HTTPS must be configured, and backups must be tested. Move to PostgreSQL when the instance is business-critical or the database needs a stronger growth path. Use queue mode when separate workers address a demonstrated workload or availability need."
+      },
+      {
+        "question": "Why does n8n show the wrong webhook URL?",
+        "answer": "Check DNS, the reverse-proxy scheme, forwarded headers, WEBHOOK_URL, N8N_PROTOCOL, N8N_HOST, and N8N_EDITOR_BASE_URL. Test the production URL from an external network. Correct DNS alone does not prove that n8n can construct the right callback URL."
+      },
+      {
+        "question": "Will a Coolify redeploy delete my n8n workflows?",
+        "answer": "It should not when the n8n data directory and, if used, PostgreSQL storage are attached to durable resources. A redeploy can still start an empty instance if the mount path or volume name changed. Verify the mounts before deployment. Then test a restart and redeploy without deleting persistent resources."
+      }
+    ],
+    "contentHtml": "<p class=\"article-lead\">To deploy n8n on Hetzner with Coolify, start with one n8n container. Give it a persistent <code>/home/node/.n8n</code> volume, HTTPS, a fixed <code>N8N_ENCRYPTION_KEY</code>, and a backup you have restored successfully. Choose PostgreSQL when the installation is business-critical or likely to grow. Add queue mode when separate workers fit the workload. This guide covers deployment, testing, upgrades, and recovery.</p>\n<h2 id=\"choose-the-n8n-setup-before-opening-coolify\">Choose the n8n setup before opening Coolify</h2>\n<p>Start with the smallest design that meets your workload and availability needs. A single container is easiest to operate, but it still needs durable storage and backups. PostgreSQL provides a separate database foundation. Queue mode separates the editor from workers, but it also needs Redis, PostgreSQL, shared settings, and more monitoring.</p>\n<div class=\"table-wrap\"><table><thead><tr><th>Setup</th><th>Use it when</th><th>You need to manage</th></tr></thead><tbody><tr><td>Single n8n container</td><td>Personal automations and low volume</td><td>Persistent n8n data, encryption key, backups</td></tr><tr><td>n8n with PostgreSQL</td><td>Business workflows or a larger database workload</td><td>PostgreSQL storage, credentials, backups, compatibility</td></tr><tr><td>Queue mode</td><td>Heavy or bursty executions or separate workers</td><td>Redis, workers, PostgreSQL, shared configuration, monitoring</td></tr></tbody></table></div>\n<p>For a first deployment, use one n8n container unless the workflows already justify PostgreSQL. SQLite can work for a small installation. However, it keeps more of the system inside the application container. Queue mode changes the architecture. It does not improve every installation automatically.</p>\n<p>Before creating credentials, generate a strong N8N_ENCRYPTION_KEY. Store it in a password manager or protected secret store. Keep the same key through restarts, redeployments, restores, and upgrades. n8n uses it to protect stored credentials. A database can survive while those credentials become unusable if the key changes.</p>\n<h2 id=\"prepare-hetzner-dns-access-and-coolify\">Prepare Hetzner, DNS, access, and Coolify</h2>\n<p>Before installation, prepare your Hetzner account, SSH key, domain, and hostname. Choose a current server size that can run Coolify, n8n, the selected database, and other services. Product prices, locations, resource sizes, images, and Coolify requirements can change. Check the current Hetzner product pages and Coolify documentation. Use a Linux release currently supported by Coolify.</p>\n<ol><li>Create the Hetzner server with an SSH key. Keep a separate administrative key for recovery. Record the server&#x27;s public IP.</li><li>Point a DNS A record, such as n8n.example.com, to the server&#x27;s public IPv4 address. Add an AAAA record only if IPv6 is configured and reachable through the whole path. Wait for the record to resolve before requesting HTTPS.</li><li>Restrict the host firewall to the ports you need. Allow SSH for administration and HTTP and HTTPS for certificates and web traffic. Keep PostgreSQL and Redis private. Review Hetzner&#x27;s network firewall, Docker&#x27;s published ports, and Coolify&#x27;s proxy rules together. Do not open every port by habit.</li><li>Connect over SSH and apply the operating-system updates recommended for the chosen distribution. Do not change Docker networking or disable SSH protections unless you understand the effect on Coolify and its proxy.</li><li>Install Coolify using the current procedure in its official documentation. When installation finishes, it displays the dashboard URL. Open it, create the administrator account, and attach the server. Installation commands and screen names can change, so do not reuse an old blog command. The retrieved Coolify walkthrough also tells the operator to use the displayed URL and create the admin account.</li><li>Confirm that Coolify can reach the server and that its proxy is running. A healthy Coolify deployment does not prove that the public application route works.</li></ol>\n<h2 id=\"deploy-n8n-with-durable-storage-https-and-correct-urls\">Deploy n8n with durable storage, HTTPS, and correct URLs</h2>\n<p>Deploy n8n through Coolify with durable storage and the public HTTPS settings in place. Create a Coolify project, then add n8n as a service or Docker Compose application. Before deployment, set the encryption key, public webhook URL, image version, volume, and domain. These settings determine whether the instance survives redeployments and creates usable callback URLs.</p>\n<ol><li>Create a Coolify project for this installation. Add n8n as a service or Compose application. Give it a clear name so its logs and backups are easy to identify.</li><li>Attach a persistent volume to n8n&#x27;s data directory, normally /home/node/.n8n for the official image. Match the mount path in the current Coolify template. This directory holds file-based n8n data, including workflows, credentials, execution data, and local instance configuration. A redeploy without an attached volume can start an apparently healthy but empty instance.</li><li>Add these stable environment values in Coolify before the first launch. Use the hostname and HTTPS scheme you will publish:</li></ol>\n<ul><li>N8N_HOST=n8n.example.com</li><li>N8N_PROTOCOL=https</li><li>N8N_PORT=5678</li><li>WEBHOOK_URL=https://n8n.example.com/</li><li>N8N_EDITOR_BASE_URL=https://n8n.example.com/</li><li>N8N_ENCRYPTION_KEY=&lt;your-generated-secret&gt;</li><li>GENERIC_TIMEZONE=&lt;your-IANA-timezone&gt;</li></ul>\n<p>Variables and their behavior can change between versions. Check the current n8n environment-variable reference and the values supplied by the Coolify template. Do not put the encryption key in a public Compose file. Do not change it after credentials are in use.</p>\n<ol start=\"4\"><li>Configure the Coolify domain for the service. Enable HTTPS through its proxy. Request the certificate only after DNS points to the server and the required ports are reachable. The proxy can be Traefik, Caddy, or another supported component, depending on the Coolify installation. Use the settings exposed by that installation.</li><li>If you chose PostgreSQL, create it as a separate durable resource or define it in the same Compose stack. Configure n8n with the database type, host, port, database name, user, and password specified by the current n8n documentation. Mount PostgreSQL storage separately from n8n storage. Keep the database on a private network. Back up both the database and n8n&#x27;s data directory. With PostgreSQL, workflows, credentials, and execution records are held in the configured database. The n8n directory and encryption key still matter operationally.</li><li>If you chose queue mode, add Redis, PostgreSQL, and at least one worker according to the current n8n deployment documentation. Give the editor and workers compatible settings, including the same encryption key. Keep their data services private. Plan for worker logs, Redis, database backups, and failure recovery before switching modes.</li><li>Deploy and inspect the n8n, proxy, and database logs. Open the public HTTPS address in a private browser window. You should see the n8n login page at the intended hostname, without a certificate warning or redirect to an internal address.</li></ol>\n<h2 id=\"prove-the-deployment-works-before-calling-it-production-ready\">Prove the deployment works before calling it production-ready</h2>\n<p>Test the deployment from outside the server&#x27;s network where possible. These checks show whether the application works, rather than merely whether its container runs. Test the public URL, login, workflows, webhooks, credentials, persistence, and any queue components before calling the deployment production-ready.</p>\n<ol><li>Open the HTTPS URL. Confirm the certificate hostname, redirect behavior, and editor URL.</li><li>Log in and create a small test workflow. Run it manually and confirm that the execution appears in n8n. With PostgreSQL, check the database logs for a successful connection. Do not assume the application used the intended database.</li><li>Create a webhook workflow and call its production webhook URL from an external network. Confirm that the expected workflow receives the request. Use the production URL shown by n8n, not only the browser domain. If the URL is wrong, compare DNS, WEBHOOK_URL, N8N_PROTOCOL, forwarded headers, and the proxy route.</li><li>Run a test outbound action. This checks the required egress connection and whether the stored credential decrypts correctly.</li><li>Restart the n8n container through Coolify. Log in, open the workflow, inspect its credentials, and run it again. This checks the current volume and encryption key. It is not a backup test.</li><li>Redeploy without deleting persistent resources. Confirm that workflows, credentials, execution history, and public URLs remain intact. If the editor is empty, stop. Identify the detached or newly named volume or database before recreating anything.</li><li>If queue mode is enabled, check Redis connectivity, worker registration, worker logs, execution pickup, and failure behavior separately. An available editor does not prove that workers process jobs.</li></ol>\n<h2 id=\"back-up-restore-upgrade-and-troubleshoot-by-layer\">Back up, restore, upgrade, and troubleshoot by layer</h2>\n<p>Protect the storage used by the deployment and test recovery separately. For a file-based installation, back up the persistent n8n directory. For PostgreSQL, create consistent database backups and protect the n8n volume too. Keep copies away from the Hetzner server, such as on S3-compatible storage. Store the encryption key in disaster-recovery records with protection separate from ordinary application files.</p>\n<p>A successful backup job proves only that data was copied. Restore it to a separate Coolify project or isolated server. Confirm that workflows open, credentials decrypt with the original key, executions behave normally, and a webhook runs. Do not perform the first restore test during an outage.</p>\n<p>For an upgrade, first record the current n8n image version. Then confirm a recent backup and read the current n8n release notes. If the workflows matter, test the new version separately. Upgrade one component at a time when possible. Keep the previous image version available. Do not remove volumes during the change.</p>\n<p>If a migration fails or credentials cannot decrypt, stop the rollout. Preserve logs and the current data before attempting recovery.</p>\n<p>Restore the database and n8n storage to an isolated target before deciding whether to roll back. Treat rollback as a tested recovery procedure. Do not use it as a reason to delete the current deployment.</p>\n<p>Troubleshoot from the outside in:</p>\n<ul><li><strong>DNS:</strong> Check the record from an external network. Confirm that it reaches the intended server. Check that stale proxy or IPv6 records are not sending traffic elsewhere.</li><li><strong>TLS and proxy:</strong> Check the certificate hostname, port reachability, proxy route, and Coolify proxy logs. A green Coolify state does not guarantee a working public route.</li><li><strong>Application:</strong> Read the n8n container logs. Compare the effective environment values with the public hostname. Check protocol, port, URL settings, timezone, and encryption key.</li><li><strong>Storage:</strong> Inspect the mounted path and volume name. An empty editor after redeployment usually indicates a missing, newly named, or incorrectly mounted volume.</li><li><strong>Database:</strong> Check hostnames, credentials, network membership, migrations, and PostgreSQL logs. Keep the database unexposed while testing.</li><li><strong>Webhooks:</strong> Test from an external network. Inspect the production URL and verify that the workflow is active. Loading the editor does not test inbound webhook delivery.</li><li><strong>Queue mode:</strong> Check Redis, worker registration, shared encryption settings, and worker logs. The editor and workers need compatible settings.</li></ul>\n<p>When the failing layer is unclear, do not change several settings at once. Capture the current configuration, logs, and backup state. Then isolate one connection at a time.</p>\n<h2 id=\"conclusion\">Conclusion</h2>\n<p>The practical baseline is a pinned n8n container, a durable data volume, a documented encryption key, correct HTTPS URL settings, and backups that passed a separate restore. Add PostgreSQL or queue mode when the workload or availability requirement justifies the extra services. Before calling the deployment ready, verify the public webhook, restart persistence, credential decryption, database behavior, and recovery procedure. Do not rely only on Coolify&#x27;s green status.</p>\n<h2 id=\"frequently-asked-questions\">Frequently Asked Questions</h2>\n<h3 id=\"can-i-run-n8n-on-hetzner-with-one-container\">Can I run n8n on Hetzner with one container?</h3>\n<p>Yes. One container is a reasonable starting point for low-volume work. Its data directory must be persistent, the encryption key must stay fixed, HTTPS must be configured, and backups must be tested. Move to PostgreSQL when the instance is business-critical or the database needs a stronger growth path. Use queue mode when separate workers address a demonstrated workload or availability need.</p>\n<h3 id=\"why-does-n8n-show-the-wrong-webhook-url\">Why does n8n show the wrong webhook URL?</h3>\n<p>Check DNS, the reverse-proxy scheme, forwarded headers, <code>WEBHOOK_URL</code>, <code>N8N_PROTOCOL</code>, <code>N8N_HOST</code>, and <code>N8N_EDITOR_BASE_URL</code>. Test the production URL from an external network. Correct DNS alone does not prove that n8n can construct the right callback URL.</p>\n<h3 id=\"will-a-coolify-redeploy-delete-my-n8n-workflows\">Will a Coolify redeploy delete my n8n workflows?</h3>\n<p>It should not when the n8n data directory and, if used, PostgreSQL storage are attached to durable resources. A redeploy can still start an empty instance if the mount path or volume name changed. Verify the mounts before deployment. Then test a restart and redeploy without deleting persistent resources.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul><li><a href=\"https://ranksquire.com/2026/02/22/n8n-self-hosted-tutorial-coolify-docker\" target=\"_blank\" rel=\"noopener noreferrer\">N8n Self-Hosted Tutorial On Coolify 2026: Step-by-Step</a> (ranksquire.com)</li></ul>"
+  },
+  {
+    "id": "art-30",
+    "slug": "how-many-docker-apps-4gb-ram-vps",
+    "title": "How Many Docker Apps on a 4GB RAM VPS?",
+    "subtitle": "How many Docker apps can a 4GB RAM VPS run reliably? Use workload ranges, memory budgets, live measurements, and safe tests before adding services.",
+    "excerpt": "A 4 GB RAM VPS can often run about 4–8 lightweight Docker containers, 2–4 ordinary web or API services, or 1–2 memory-heavy workloads. These are workload-based planning heuristics, not promises: the safe number depends on peak RAM, CPU, disk use, traffic, backups, and recovery headroom.",
+    "description": "How many Docker apps can a 4GB RAM VPS run reliably? Use workload ranges, memory budgets, live measurements, and safe tests before adding services.",
+    "keyword": "how many docker apps on 4gb ram vps",
+    "category": "gadgets",
+    "categoryLabel": "Gadgets & Technology",
+    "author": {
+      "name": "Think Tech Editorial",
+      "role": "Hardware & Homelab Desk",
+      "bio": "Mini-PC sizing, virtualization architecture, and reliable homelab storage planning."
+    },
+    "date": "2026-11-28",
+    "displayDate": "Nov 28, 2026",
+    "readingTime": "6 min read",
+    "wordCount": 1359,
+    "image": "https://tse1.mm.bing.net/th?q=Docker%20containers%20on%20VPS%20server%20photo&w=948&h=548&c=7",
+    "imageAlt": "Docker containers running on a 4GB RAM VPS server",
+    "tags": [
+      "Docker"
+    ],
+    "toc": [
+      {
+        "id": "so-how-many-docker-apps-fit-on-a-4-gb-vps",
+        "title": "So, how many Docker apps fit on a 4 GB VPS?",
+        "level": 2
+      },
+      {
+        "id": "turn-4-gb-into-a-usable-capacity-budget",
+        "title": "Turn 4 GB into a usable capacity budget",
+        "level": 2
+      },
+      {
+        "id": "classify-the-apps-before-you-count-them",
+        "title": "Classify the apps before you count them",
+        "level": 2
+      },
+      {
+        "id": "measure-the-running-stack-and-add-one-service-safely",
+        "title": "Measure the running stack and add one service safely",
+        "level": 2
+      },
+      {
+        "id": "know-when-the-vps-is-overloaded-not-merely-busy",
+        "title": "Know when the VPS is overloaded, not merely busy",
+        "level": 2
+      },
+      {
+        "id": "conclusion",
+        "title": "Conclusion",
+        "level": 2
+      },
+      {
+        "id": "frequently-asked-questions",
+        "title": "Frequently Asked Questions",
+        "level": 2
+      },
+      {
+        "id": "does-swap-make-it-safe-to-run-more-docker-apps",
+        "title": "Does swap make it safe to run more Docker apps?",
+        "level": 3
+      },
+      {
+        "id": "should-postgresql-and-redis-count-as-docker-apps",
+        "title": "Should PostgreSQL and Redis count as Docker apps?",
+        "level": 3
+      },
+      {
+        "id": "sources",
+        "title": "Sources",
+        "level": 2
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Does swap make it safe to run more Docker apps?",
+        "answer": "No. Swap does not make it safe to run more Docker apps. It may prevent an immediate crash during a short memory burst, but sustained use is much slower than RAM. It can cause timeouts, high load, and database trouble. Monitor realistic workloads, then upgrade or remove services when the host relies on swap regularly."
+      },
+      {
+        "question": "Should PostgreSQL and Redis count as Docker apps?",
+        "answer": "Yes. Count PostgreSQL and Redis as Docker apps. Also count reverse proxies, monitoring, and every other container against the same 4 GB host budget. These services may support several visible apps, but they still consume memory, CPU, disk, and recovery space. Three web apps plus PostgreSQL is not equivalent to four idle web containers."
+      }
+    ],
+    "contentHtml": "<p class=\"article-lead\">A 4 GB RAM VPS can often run about 4–8 lightweight Docker containers, 2–4 ordinary web or API services, or 1–2 memory-heavy workloads. These are workload-based planning heuristics, not promises: the safe number depends on peak RAM, CPU, disk use, traffic, backups, and recovery headroom.</p>\n<h2 id=\"so-how-many-docker-apps-fit-on-a-4-gb-vps\">So, how many Docker apps fit on a 4 GB VPS?</h2>\n<p>A 4 GB VPS has no fixed Docker app count. You can often start with 4–8 lightweight containers, 2–4 ordinary services, or 1–2 heavy workloads. The right number depends on peak memory, CPU, disk use, traffic, backups, and recovery space. Measure your own stack before treating any range as safe.</p>\n<p>An idle reverse proxy and PostgreSQL can use resources in very different ways. A quiet service may still spike during startup, imports, indexing, uploads, or image processing.</p>\n<div class=\"table-wrap\"><table><thead><tr><th>Workload</th><th>Cautious starting point</th></tr></thead><tbody><tr><td>Lightweight web services or small APIs</td><td>4–8 containers</td></tr><tr><td>Typical production apps with shared services</td><td>2–4 apps</td></tr><tr><td>Databases, search, queues, or media processing</td><td>1–2 major workloads</td></tr></tbody></table></div>\n<p>Use these figures to plan a first deployment, not to promise uptime. One published example reports running eight Docker containers on 4 GB. That is an individual workload report, not a transferable limit. Another VPS guide treats 4 GB as a starting size for multiple services with monitoring. It recommends 8 GB for more headroom. Your own peak measurements are the better decision rule.</p>\n<figure class=\"article-inline-figure\"><img src=\"https://tse1.mm.bing.net/th?q=VPS%20server%20running%20Docker%20containers&amp;w=624&amp;h=352&amp;c=7\" alt=\"A VPS server viewed on a desk with Docker containers running on it.\" width=\"624\" height=\"352\" loading=\"lazy\" referrerpolicy=\"no-referrer\"><figcaption>A VPS server viewed on a desk with Docker containers running on it.</figcaption></figure>\n<h2 id=\"turn-4-gb-into-a-usable-capacity-budget\">Turn 4 GB into a usable capacity budget</h2>\n<p>Your containers cannot use all 4 GB. Linux, system services, Docker Engine, filesystem cache, monitoring, logging, and traffic bursts also need room. As a planning heuristic, leave about 1–1.5 GiB uncommitted. Treat roughly 2.5–3 GiB as the initial container budget, including temporary peaks. The exact split depends on the image, kernel, provider, and monitoring stack.</p>\n<p>A VPS guide uses about 512 MB for the operating system on a 2 GB plan. That figure is a reference point, not a universal 4 GB allocation.</p>\n<p>Say you run Caddy or Nginx, PostgreSQL, Redis, Prometheus, Grafana, and three small web apps. PostgreSQL and Redis are shared dependencies, not free infrastructure. Prometheus and Grafana also consume resources, and the reverse proxy still counts. Every container draws from the same host budget, whether or not you think of it as a user-facing app.</p>\n<p>Keep space for image pulls, rebuilds, migrations, backups, and log growth. Those jobs can compete with live traffic. A quiet dashboard does not show whether the VPS can recover from a short spike. Check the current Docker Engine and Compose documentation for the resource-limit syntax supported by your installed versions. Defaults and provider-specific limits can change.</p>\n<h2 id=\"classify-the-apps-before-you-count-them\">Classify the apps before you count them</h2>\n<p>Start by classifying each app by its resource pattern. Lightweight stateless services are usually the easiest fit. Small APIs, webhooks, dashboards, and reverse proxies may stay idle much of the time, especially with modest traffic. Heavy databases, search tools, queues, and processing jobs need a smaller count.</p>\n<p>Docker itself does not make an application’s workload smaller. It packages and isolates the process, while the VPS still supplies the same finite RAM, CPU, and disk.</p>\n<p>The estimate becomes less reliable when a service keeps a large working set in memory or creates bursts. PostgreSQL can need memory for caches and queries. Redis keeps data in RAM by design, and search tools can use substantial heap while indexing. Queues can grow as messages accumulate. Media conversion, image processing, compilation, and database imports can consume CPU, RAM, and disk at the same time.</p>\n<p>Storage can become the first limit. A full disk can block writes, updates, logs, or database recovery even when RAM looks acceptable. CPU matters too. A service can fit in memory while making every other app slow on a small VPS. A restart loop may indicate a configuration or dependency problem rather than too many apps.</p>\n<figure class=\"article-inline-figure\"><img src=\"https://tse1.mm.bing.net/th?q=Docker%20containers%20with%20PostgreSQL%20Redis%20server&amp;w=624&amp;h=352&amp;c=7\" alt=\"A server workspace showing Docker containers alongside PostgreSQL and Redis services.\" width=\"624\" height=\"352\" loading=\"lazy\" referrerpolicy=\"no-referrer\"><figcaption>A server workspace showing Docker containers alongside PostgreSQL and Redis services.</figcaption></figure>\n<h2 id=\"measure-the-running-stack-and-add-one-service-safely\">Measure the running stack and add one service safely</h2>\n<p>Measure your current stack before adding another service. Check it during normal traffic and during the task most likely to create a spike. Compare the new service with that baseline, then keep enough host capacity for recovery. This process helps you add one container without mistaking a quiet period for safe capacity.</p>\n<p>Docker’s docker stats reports container usage, and docker system df shows Docker disk consumption. Pair those commands with host-level checks:</p>\n<div class=\"code-block\"><div class=\"code-block__header\"><span class=\"code-block__title\">Linux shell</span><button class=\"code-block__copy\" type=\"button\">Copy</button></div><pre><code class=\"language-bash\">docker stats --no-stream\nfree -h\nuptime\ndf -h\ndocker system df\nswapon --show</code></pre></div>\n<p>Check restarts and recent logs as well:</p>\n<div class=\"code-block\"><div class=\"code-block__header\"><span class=\"code-block__title\">Linux shell</span><button class=\"code-block__copy\" type=\"button\">Copy</button></div><pre><code class=\"language-bash\">docker ps --format &#x27;table {{.Names}}\\t{{.Status}}&#x27;\ndocker compose ps\ndocker compose logs --tail=100</code></pre></div>\n<p>Use this sequence when testing a new service:</p>\n<ol><li>Confirm current backups, available disk space, and a rollback path.</li><li>Record the existing containers’ RAM, CPU, disk, swap, restarts, and host pressure during normal traffic.</li><li>Start only the new container with a tested Compose configuration and an appropriate memory limit.</li><li>Exercise its real workload, such as imports, indexing, uploads, builds, or representative requests.</li><li>Compare the results with the baseline. Remove the new service if host memory stays near exhaustion, swap activity remains high, latency rises, or existing containers restart.</li></ol>\n<p>Compose resource settings can limit a container, but a limit cannot create RAM that the VPS lacks. Use the syntax documented for your installed Compose version. Leave room below the host limit so Linux can handle a spike and recover. A cap set too low can also make the application fail. Check the application’s behavior instead of treating any limit as automatically safe.</p>\n<h2 id=\"know-when-the-vps-is-overloaded-not-merely-busy\">Know when the VPS is overloaded, not merely busy</h2>\n<p>The VPS is overloaded when pressure repeats or affects service health. Warning signs include an OOM kill, unexplained container restart, rising request latency, sustained swap activity, high load, or a disk nearing capacity. Check logs, compare container peaks with host memory and CPU, and separate one brief spike from an ongoing capacity problem.</p>\n<p>Check kernel and service logs for OOM-killer messages. Then compare container peaks with host memory and CPU. One brief spike may be tolerable; repeated pressure is a capacity problem.</p>\n<p>Swap can soften a short burst, but it cannot turn insufficient RAM into safe capacity. Sustained swapping is much slower than RAM. It may cause timeouts, especially for databases. Treat swap as emergency breathing room, not application RAM.</p>\n<p>If the stack is too large, work through these options:</p>\n<ul><li>Find the highest-peak container and reduce unnecessary workers, caches, or retention.</li><li>Apply sensible container memory and CPU limits after checking the application’s behavior.</li><li>Move builds, backups, indexing, or media jobs away from busy periods.</li><li>Remove an optional service if pressure continues.</li><li>Upgrade the VPS when normal peaks leave little recovery headroom or tuning harms performance.</li></ul>\n<p>If a test causes restarts, OOM kills, or persistent swap pressure, remove the new service instead of waiting for the host to settle. Save configuration and confirm backups before changing production services.</p>\n<h2 id=\"conclusion\">Conclusion</h2>\n<p>Start with 4–8 lightweight containers as a cautious planning range, or less for databases, search, media processing, and other burst-heavy workloads. Then replace the estimate with measurements from your actual Compose stack, shared services, peak jobs, and recovery tasks. Upgrade when pressure repeats; tuning should reduce risk, not hide it.</p>\n<h2 id=\"frequently-asked-questions\">Frequently Asked Questions</h2>\n<h3 id=\"does-swap-make-it-safe-to-run-more-docker-apps\">Does swap make it safe to run more Docker apps?</h3>\n<p>No. Swap does not make it safe to run more Docker apps. It may prevent an immediate crash during a short memory burst, but sustained use is much slower than RAM. It can cause timeouts, high load, and database trouble. Monitor realistic workloads, then upgrade or remove services when the host relies on swap regularly.</p>\n<h3 id=\"should-postgresql-and-redis-count-as-docker-apps\">Should PostgreSQL and Redis count as Docker apps?</h3>\n<p>Yes. Count PostgreSQL and Redis as Docker apps. Also count reverse proxies, monitoring, and every other container against the same 4 GB host budget. These services may support several visible apps, but they still consume memory, CPU, disk, and recovery space. Three web apps plus PostgreSQL is not equivalent to four idle web containers.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul><li><a href=\"https://www.xda-developers.com/run-docker-containers-on-4-gb-ram-at-high-performance\" target=\"_blank\" rel=\"noopener noreferrer\">I run 8 Docker containers on 4GB of RAM, and performance is flawless</a> (xda-developers.com)</li><li><a href=\"https://www.ramnode.com/guides/series/docker-kubernetes/docker-fundamentals\" target=\"_blank\" rel=\"noopener noreferrer\">Docker Fundamentals on a VPS | Docker &amp; Kubernetes Series Part 1</a> (ramnode.com)</li></ul>"
+  },
+  {
+    "id": "art-31",
+    "slug": "install-coolify-hostinger-vps",
+    "title": "Install Coolify on a Hostinger VPS: Verify It’s Ready",
+    "subtitle": "Install Coolify on a Hostinger VPS, then verify Docker, ports, DNS, HTTPS, storage, and recovery checks before deploying, with clear troubleshooting steps.",
+    "excerpt": "To install Coolify on a Hostinger VPS, use a currently supported Linux image with root-capable SSH access, prepare the Hostinger and VPS firewalls without closing SSH, and run the installer published in Coolify’s current official documentation. Then verify Docker, Coolify services, dashboard access, DNS, HTTPS, and persistent storage before deploying an application. This guide assumes a fresh VPS rather than a server already carrying production workloads.",
+    "description": "Install Coolify on a Hostinger VPS, then verify Docker, ports, DNS, HTTPS, storage, and recovery checks before deploying, with clear troubleshooting steps.",
+    "keyword": "install coolify hostinger vps",
+    "category": "software",
+    "categoryLabel": "Software & Applications",
+    "author": {
+      "name": "Think Tech Editorial",
+      "role": "Cloud & Routing Desk",
+      "bio": "Troubleshooting guides for reverse proxies, TLS routing, and self-hosted PaaS deployments."
+    },
+    "date": "2026-11-27",
+    "displayDate": "Nov 27, 2026",
+    "readingTime": "9 min read",
+    "wordCount": 1885,
+    "image": "https://tse1.mm.bing.net/th?q=Coolify%20dashboard%20on%20Hostinger%20VPS&w=948&h=548&c=7",
+    "imageAlt": "Coolify control panel installed and verified on a Hostinger VPS",
+    "tags": [
+      "Coolify",
+      "Docker"
+    ],
+    "toc": [
+      {
+        "id": "what-you-need-before-starting",
+        "title": "What you need before starting",
+        "level": 2
+      },
+      {
+        "id": "prepare-the-hostinger-vps-and-install-coolify",
+        "title": "Prepare the Hostinger VPS and install Coolify",
+        "level": 2
+      },
+      {
+        "id": "verify-the-dashboard-server-registration-and-storage",
+        "title": "Verify the dashboard, server registration, and storage",
+        "level": 2
+      },
+      {
+        "id": "connect-the-domain-dns-and-https",
+        "title": "Connect the domain, DNS, and HTTPS",
+        "level": 2
+      },
+      {
+        "id": "troubleshoot-by-layer",
+        "title": "Troubleshoot by layer",
+        "level": 2
+      },
+      {
+        "id": "prove-the-vps-is-ready-for-its-first-deployment",
+        "title": "Prove the VPS is ready for its first deployment",
+        "level": 2
+      },
+      {
+        "id": "conclusion",
+        "title": "Conclusion",
+        "level": 2
+      },
+      {
+        "id": "frequently-asked-questions",
+        "title": "Frequently Asked Questions",
+        "level": 2
+      },
+      {
+        "id": "can-i-install-coolify-on-any-hostinger-vps-image",
+        "title": "Can I install Coolify on any Hostinger VPS image?",
+        "level": 3
+      },
+      {
+        "id": "why-does-the-coolify-dashboard-open-by-ip-but-not-by-domain",
+        "title": "Why does the Coolify dashboard open by IP but not by domain?",
+        "level": 3
+      },
+      {
+        "id": "what-should-i-do-if-coolify-says-no-server-is-available",
+        "title": "What should I do if Coolify says no server is available?",
+        "level": 3
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can I install Coolify on any Hostinger VPS image?",
+        "answer": "No. Use an operating system and server size supported by the current Coolify documentation, then confirm that the Hostinger image is clean and provides the required administrative access. Leave room for Docker builds, applications, databases, logs, and persistent storage; Hostinger plan names and available images can change."
+      },
+      {
+        "question": "Why does the Coolify dashboard open by IP but not by domain?",
+        "answer": "That usually separates the installation from the DNS path. Check that the domain’s A record points to the VPS, remove an incorrect AAAA record, and confirm that both Hostinger and VPS firewalls allow the required web traffic. Test DNS before changing Coolify settings or requesting a TLS certificate."
+      },
+      {
+        "question": "What should I do if Coolify says no server is available?",
+        "answer": "Check the server entry in the dashboard, then verify Docker access and running Coolify containers on the VPS. Inspect firewall rules, outbound connectivity, system time, and the required agent or API path next. A visible dashboard proves only that the web interface responds; it does not prove that the registered server, Docker daemon, or deployment path is healthy."
+      }
+    ],
+    "contentHtml": "<p class=\"article-lead\">To install Coolify on a Hostinger VPS, use a currently supported Linux image with root-capable SSH access, prepare the Hostinger and VPS firewalls without closing SSH, and run the installer published in Coolify’s current official documentation. Then verify Docker, Coolify services, dashboard access, DNS, HTTPS, and persistent storage before deploying an application. This guide assumes a fresh VPS rather than a server already carrying production workloads.</p>\n<h2 id=\"what-you-need-before-starting\">What you need before starting</h2>\n<p>Use a Hostinger VPS plan that meets Coolify’s current system requirements and leaves capacity for applications, builds, databases, logs, Docker images, and persistent volumes. Plan names, prices, included resources, available images, and promotional terms can change, so check the current Hostinger plan page and Coolify’s official requirements before creating the server.</p>\n<p>Confirm these prerequisites in the Hostinger panel:</p>\n<ul><li>A public IPv4 address. Record any IPv6 address separately.</li><li>An operating system currently supported by Coolify. Ubuntu is commonly used, but the supported release can change.</li><li>Root access, or another account with the administrative privileges required by the current installer.</li><li>An attached SSH public key, the initial username, and the SSH port.</li><li>Enough disk space for images, build caches, logs, application data, and backups.</li><li>The location of Hostinger’s network firewall, if it is available for your VPS plan.</li><li>A recovery route, such as the Hostinger console, before you change firewall or hostname settings.</li></ul>\n<p>Choose a hostname such as coolify.example.com, but keep the VPS IP as your first recovery address. Plan an A record pointing the hostname to the VPS IPv4 address. Add an AAAA record only when IPv6 is configured and reachable end to end; an incorrect IPv6 record can make some visitors fail even when IPv4 works.</p>\n<p>Before running anything, open Coolify’s current official installation page. Check the supported operating systems, prerequisites, required ports, installer source, and release information on the day of installation. The installer command and service layout can change, so do not copy a one-line command from an older guide.</p>\n<h2 id=\"prepare-the-hostinger-vps-and-install-coolify\">Prepare the Hostinger VPS and install Coolify</h2>\n<p>Make one change at a time and verify it before moving on. Keep the current SSH session open while changing firewall or hostname settings. A second SSH session, the Hostinger console, or another documented recovery path gives you a way back if the first connection is blocked.</p>\n<ol><li>Open the VPS details in Hostinger and confirm the public IP, operating-system image, root access, attached SSH key, SSH port, and firewall settings. Allow SSH from your own source address if Hostinger supports source restrictions. Leave the provider console or recovery option available.</li><li>Connect over SSH using the original IP or hostname. Confirm that the account has the administrative access required for the installation.</li></ol>\n<div class=\"code-block\"><div class=\"code-block__header\"><span class=\"code-block__title\">Linux shell</span><button class=\"code-block__copy\" type=\"button\">Copy</button></div><pre><code class=\"language-bash\">ssh root@YOUR_VPS_IP\nwhoami\nhostname\nsudo -v</code></pre></div>\n<p>The connection should complete without a timeout. whoami should show the expected account, and sudo -v should finish without an authentication or permission error. If the account or privileges are wrong, stop here and correct access before changing the server.</p>\n<ol start=\"3\"><li>Update the operating system with the package commands appropriate to the selected distribution. Do not use Ubuntu commands on another image. After updating, open a second SSH session and confirm that access still works before closing the first one.</li><li>Set the hostname using the method documented for the selected operating system. Reconnect through the recorded IP or hostname and check that the new name works. Stop if the change affects SSH, sudo, or name resolution.</li><li>Configure both firewall layers conservatively: the Hostinger firewall and the firewall inside the VPS, if one is enabled. Keep SSH open and permit only the web traffic and other ports listed in Coolify’s current documentation for this installation. Do not expose database, Docker, or internal application ports unless a specific application requires it. Do not disable a firewall as a first troubleshooting step.</li><li>Return to Coolify’s official installation page and inspect the installer source, supported release, command, and prerequisites. Copy the currently published command exactly from that page and run it as the required administrative account. Watch the output for errors; a returned shell prompt alone does not prove that installation completed.</li><li>Check Docker and the running containers after the installer finishes.</li></ol>\n<div class=\"code-block\"><div class=\"code-block__header\"><span class=\"code-block__title\">Linux shell</span><button class=\"code-block__copy\" type=\"button\">Copy</button></div><pre><code class=\"language-bash\">docker version\ndocker ps --format &#x27;table {{.Names}}\\t{{.Status}}\\t{{.Ports}}&#x27;\nss -lntup</code></pre></div>\n<p>Docker should respond, Coolify-related containers should show running statuses, and the listening sockets should match the access path documented for the installed release. Container names and service layouts can change, so use the names and ports shown by this installation rather than expecting permanent defaults.</p>\n<figure class=\"article-inline-figure\"><img src=\"https://tse1.mm.bing.net/th?q=Coolify%20installer%20terminal%20on%20Hostinger%20VPS&amp;w=624&amp;h=352&amp;c=7\" alt=\"A terminal on a Hostinger VPS displays the Coolify installation command and server output.\" width=\"624\" height=\"352\" loading=\"lazy\" referrerpolicy=\"no-referrer\"><figcaption>A terminal on a Hostinger VPS displays the Coolify installation command and server output.</figcaption></figure>\n<h2 id=\"verify-the-dashboard-server-registration-and-storage\">Verify the dashboard, server registration, and storage</h2>\n<ol start=\"8\"><li>Open the dashboard at the address shown by the installer or in the current Coolify documentation. Test the VPS IP first. If the IP works but the hostname does not, treat that as a DNS problem rather than proof that Coolify is broken. Complete the initial account setup with a unique password stored in a password manager.</li><li>Open the dashboard’s Servers or Resources view. The local VPS should appear connected or available, with Docker access and resource information. A working login page proves only that the web interface responds; it does not prove that the registered server or Docker daemon is healthy.</li><li>Inspect the dashboard and Docker status for repeated restart loops, permission errors, failed health checks, and port-binding conflicts. Save relevant output before making another change.</li><li>Create a small test resource only if you can remove it safely. Attach a named persistent volume, write a test file or application state, restart the resource, and confirm that the data remains. This checks persistence rather than just container startup.</li></ol>\n<h2 id=\"connect-the-domain-dns-and-https\">Connect the domain, DNS, and HTTPS</h2>\n<ol start=\"12\"><li>After the dashboard works by IP, create the DNS record for the chosen hostname. An A record such as coolify.example.com should point to the VPS IPv4 address. Add an AAAA record only if IPv6 is correctly configured and reachable.</li><li>Check DNS from your computer and from the VPS with a DNS lookup tool. If the hostname returns the wrong address, fix the record before changing Coolify or firewall settings. If you use Cloudflare or another DNS proxy, start with a direct DNS record while troubleshooting so the origin path is easier to isolate.</li><li>Add the domain through Coolify’s current dashboard workflow and enable HTTPS. Coolify commonly uses a reverse proxy and Let’s Encrypt for certificates, but the exact screens and prerequisites can change. The domain must resolve to this VPS, and the documented HTTP and HTTPS traffic must reach the reverse proxy for certificate issuance.</li><li>Check the complete path in a browser. Confirm that the intended hostname opens, the certificate matches that hostname without a browser warning, and HTTP behaves according to the configuration you chose. Test the VPS IP separately from the hostname; they exercise different paths.</li></ol>\n<p>Open only the ports required by the current Coolify release and the application you intend to run. Add a port only when a service needs it, and restrict its source where practical. The Hostinger firewall and VPS firewall are separate layers, so both must allow the same required traffic.</p>\n<h2 id=\"troubleshoot-by-layer\">Troubleshoot by layer</h2>\n<p>Work from the outside in. Test one layer, record the result, and change only the layer that failed.</p>\n<ul><li><strong>SSH times out:</strong> Check the VPS power state, public IP, Hostinger firewall, VPS firewall, SSH port, and console access. Keep the working session open while correcting rules. If the hostname changed, retry with the original IP.</li><li><strong>The installer fails:</strong> Read the final error, check the supported operating system and available disk, confirm administrative privileges, and verify outbound network access. The exact message varies by installer release. Do not repeatedly rerun a changing installer without checking its current documentation and the partial Docker state it left behind.</li><li><strong>Docker is unavailable:</strong> Run docker version and inspect docker ps. A missing daemon, permission error, or container restart loop points to Docker or the host rather than DNS.</li><li><strong>The dashboard does not open by IP:</strong> Check Coolify containers, listening sockets, the Hostinger firewall, the VPS firewall, and the documented dashboard access path. A timeout usually points to routing or filtering; a refusal usually means that nothing is listening on the tested port.</li><li><strong>The IP works but the domain fails:</strong> Query DNS and compare the result with the VPS IP. Correct stale records or an incorrect AAAA record before changing Coolify settings.</li><li><strong>The certificate fails:</strong> Confirm that DNS points to this VPS, required web traffic reaches the reverse proxy, and no other service owns the needed port. Check the certificate and reverse-proxy logs in Coolify.</li><li><strong>The server appears offline:</strong> Check the dashboard server details, Docker access, container status, system clock, outbound connectivity, and firewall rules affecting the required agent or API path. Re-registering should come after these checks, not before them.</li></ul>\n<h2 id=\"prove-the-vps-is-ready-for-its-first-deployment\">Prove the VPS is ready for its first deployment</h2>\n<p>Before deploying a real application, record the VPS IP, Hostinger console path, SSH key location, administrative access method, Coolify administrator recovery details, domain records, firewall changes, backup destination, and last known working configuration.</p>\n<p>Confirm this evidence:</p>\n<ul><li>SSH works through the recorded recovery path.</li><li>The supported operating-system image and required resources were checked against the current official documentation.</li><li>Docker responds, and Coolify containers remain running rather than repeatedly restarting.</li><li>Coolify lists the local VPS as connected or available and shows Docker and resource information.</li><li>The dashboard is reachable through the intended IP or hostname path.</li><li>DNS resolves the application hostname to the VPS, and HTTPS presents a valid certificate.</li><li>A test resource starts, receives traffic when configured, and retains data in its persistent volume after a restart.</li><li>Backups cover persistent volumes and databases, not only application source code.</li><li>The backup destination exists, credentials are stored safely, and a restore procedure is written down and tested.</li></ul>\n<p>If you cannot restore the first test volume or database, fix the backup and recovery process before adding workloads.</p>\n<h2 id=\"conclusion\">Conclusion</h2>\n<p>The Hostinger VPS is ready for a first Coolify deployment when SSH recovery still works, Docker and Coolify remain healthy, the dashboard shows an available server, the domain reaches the reverse proxy over HTTPS, and test data survives a restart. Keep the verification record with the server documentation so the next firewall, DNS, or application change can be reversed without guesswork.</p>\n<h2 id=\"frequently-asked-questions\">Frequently Asked Questions</h2>\n<h3 id=\"can-i-install-coolify-on-any-hostinger-vps-image\">Can I install Coolify on any Hostinger VPS image?</h3>\n<p>No. Use an operating system and server size supported by the current Coolify documentation, then confirm that the Hostinger image is clean and provides the required administrative access. Leave room for Docker builds, applications, databases, logs, and persistent storage; Hostinger plan names and available images can change.</p>\n<h3 id=\"why-does-the-coolify-dashboard-open-by-ip-but-not-by-domain\">Why does the Coolify dashboard open by IP but not by domain?</h3>\n<p>That usually separates the installation from the DNS path. Check that the domain’s <code>A</code> record points to the VPS, remove an incorrect <code>AAAA</code> record, and confirm that both Hostinger and VPS firewalls allow the required web traffic. Test DNS before changing Coolify settings or requesting a TLS certificate.</p>\n<h3 id=\"what-should-i-do-if-coolify-says-no-server-is-available\">What should I do if Coolify says no server is available?</h3>\n<p>Check the server entry in the dashboard, then verify Docker access and running Coolify containers on the VPS. Inspect firewall rules, outbound connectivity, system time, and the required agent or API path next. A visible dashboard proves only that the web interface responds; it does not prove that the registered server, Docker daemon, or deployment path is healthy.</p>"
+  },
+  {
+    "id": "art-32",
+    "slug": "install-dokploy-hetzner-ubuntu",
+    "title": "Install Dokploy Hetzner Ubuntu: A Verified Setup Runbook",
+    "subtitle": "Install Dokploy on a Hetzner Ubuntu VPS with ordered preflight checks, secure access, DNS, verification steps, and recovery advice for common failures.",
+    "excerpt": "To install Dokploy on a fresh Hetzner Ubuntu VPS, provision a supported x86 server. Verify SSH and firewall access. Then use the supported Dokploy installation method and test Docker, Dokploy services, DNS, the proxy, and the dashboard. Use Ubuntu 24.04 LTS, 2 GB RAM, 30 GB storage, root or sudo access, SSH keys, and a domain or subdomain. Check Hetzner and Dokploy documentation before provisioning because versions, availability, installer behavior, and server choices can change.",
+    "description": "Install Dokploy on a Hetzner Ubuntu VPS with ordered preflight checks, secure access, DNS, verification steps, and recovery advice for common failures.",
+    "keyword": "install dokploy hetzner ubuntu",
+    "category": "software",
+    "categoryLabel": "Software & Applications",
+    "author": {
+      "name": "Think Tech Editorial",
+      "role": "Cloud & Routing Desk",
+      "bio": "Troubleshooting guides for reverse proxies, TLS routing, and self-hosted PaaS deployments."
+    },
+    "date": "2026-11-25",
+    "displayDate": "Nov 25, 2026",
+    "readingTime": "9 min read",
+    "wordCount": 1990,
+    "image": "https://tse1.mm.bing.net/th?q=Ubuntu%20server%20Dokploy%20deployment%20dashboard&w=948&h=548&c=7",
+    "imageAlt": "Dokploy self-hosted PaaS dashboard running on Hetzner Ubuntu",
+    "tags": [
+      "Docker"
+    ],
+    "toc": [
+      {
+        "id": "the-shortest-safe-path-to-a-working-dokploy-dashboard",
+        "title": "The shortest safe path to a working Dokploy dashboard",
+        "level": 2
+      },
+      {
+        "id": "prepare-the-hetzner-server-and-fresh-ubuntu-host",
+        "title": "Prepare the Hetzner server and fresh Ubuntu host",
+        "level": 2
+      },
+      {
+        "id": "install-dokploy-using-the-supported-method",
+        "title": "Install Dokploy using the supported method",
+        "level": 2
+      },
+      {
+        "id": "verify-dokploy-connect-dns-and-secure-the-dashboard",
+        "title": "Verify Dokploy, connect DNS, and secure the dashboard",
+        "level": 2
+      },
+      {
+        "id": "when-installation-or-first-access-fails",
+        "title": "When installation or first access fails",
+        "level": 2
+      },
+      {
+        "id": "conclusion",
+        "title": "Conclusion",
+        "level": 2
+      },
+      {
+        "id": "frequently-asked-questions",
+        "title": "Frequently Asked Questions",
+        "level": 2
+      },
+      {
+        "id": "can-i-install-dokploy-on-an-existing-ubuntu-server",
+        "title": "Can I install Dokploy on an existing Ubuntu server?",
+        "level": 3
+      },
+      {
+        "id": "why-does-the-server-ip-work-but-my-dokploy-domain-does-not",
+        "title": "Why does the server IP work but my Dokploy domain does not?",
+        "level": 3
+      },
+      {
+        "id": "what-should-i-do-if-ufw-locks-me-out",
+        "title": "What should I do if UFW locks me out?",
+        "level": 3
+      },
+      {
+        "id": "sources",
+        "title": "Sources",
+        "level": 2
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can I install Dokploy on an existing Ubuntu server?",
+        "answer": "A fresh host is safer because old Docker packages, reverse proxies, firewall rules, and occupied ports can interfere with installation. If the server already runs workloads, back them up, inventory services and ports, and confirm the Dokploy requirements before changing anything. Treat a partial installation as a problem to investigate, not a harmless state."
+      },
+      {
+        "question": "Why does the server IP work but my Dokploy domain does not?",
+        "answer": "Separate DNS from the dashboard first. Run dig +short your-hostname or getent ahostsv4 your-hostname from outside the server. Compare the result with the VPS public IP. If they differ, correct the A record or wait for DNS caches to update. If they match, inspect the firewall, published port, proxy, and TLS status."
+      },
+      {
+        "question": "What should I do if UFW locks me out?",
+        "answer": "Keep an existing SSH session open while changing UFW. Test a second session before closing the first. If the second connection fails, use the original session to add the correct SSH rule or port. If every session is lost, use Hetzner console or recovery access to repair the firewall. Do not flush rules unless you have confirmed how remote access will be restored."
+      }
+    ],
+    "contentHtml": "<p class=\"article-lead\">To install Dokploy on a fresh Hetzner Ubuntu VPS, provision a supported x86 server. Verify SSH and firewall access. Then use the supported Dokploy installation method and test Docker, Dokploy services, DNS, the proxy, and the dashboard. Use Ubuntu 24.04 LTS, 2 GB RAM, 30 GB storage, root or sudo access, SSH keys, and a domain or subdomain. Check Hetzner and Dokploy documentation before provisioning because versions, availability, installer behavior, and server choices can change.</p>\n<h2 id=\"the-shortest-safe-path-to-a-working-dokploy-dashboard\">The shortest safe path to a working Dokploy dashboard</h2>\n<p>Use this checklist to confirm that Dokploy is ready. A successful installer does not prove that DNS, the proxy, TLS, or the first login works.</p>\n<div class=\"table-wrap\"><table><thead><tr><th>Gate</th><th>What must be true</th><th>Evidence</th></tr></thead><tbody><tr><td>Host</td><td>Fresh Hetzner x86 VPS, Ubuntu 24.04 LTS, enough RAM and storage</td><td>Hetzner Console and lsb_release -a</td></tr><tr><td>Access</td><td>SSH key works in a second terminal</td><td>A new SSH session opens</td></tr><tr><td>Firewall</td><td>SSH remains reachable and required web ports are allowed</td><td>Remote connection and port test succeed</td></tr><tr><td>Install</td><td>The supported Dokploy installer finishes without an error</td><td>Installer completion output</td></tr><tr><td>Services</td><td>Docker and Dokploy services are running or healthy</td><td>docker ps and service inspection</td></tr><tr><td>DNS</td><td>Your hostname resolves to the VPS public IP</td><td>dig +short or getent ahostsv4</td></tr><tr><td>Proxy</td><td>The dashboard responds through its HTTP or HTTPS entry point</td><td>Browser or curl response</td></tr><tr><td>Completion</td><td>First login works and recovery details are recorded</td><td>Dashboard opens and credentials are stored safely</td></tr></tbody></table></div>\n<p>A domain may not be needed for every local check. That depends on whether the installed Dokploy release exposes a dashboard by IP and port. A domain remains the practical route to a usable, secured dashboard.</p>\n<p>Port numbers, service names, and proxy behavior can change between releases. Use the installer output and supported Dokploy documentation instead of copying an old port list.</p>\n<h2 id=\"prepare-the-hetzner-server-and-fresh-ubuntu-host\">Prepare the Hetzner server and fresh Ubuntu host</h2>\n<p>Start with a genuinely fresh server. Existing Docker packages, reverse proxies, or old firewall rules can interfere with installation. They can also make diagnosis harder. The retrieved Hetzner guidance lists an x86 server, 2 GB RAM, 30 GB storage, Ubuntu 24.04 LTS, root access, a ready domain, and SSH access with key authentication strongly recommended. It gives CX23 and CPX22 as example instance types. Check current availability and specifications in the Hetzner Console.</p>\n<p>Before connecting, have these details ready:</p>\n<ul><li>The Hetzner server’s public IPv4 address.</li><li>An SSH key added during provisioning, or another confirmed administrator access method.</li><li>A domain or subdomain, such as dokploy.example.com.</li><li>Access to the DNS provider for that domain.</li><li>The server’s root or sudo credentials.</li></ul>\n<p>Do not install another Docker platform, Caddy, Traefik, Nginx, or Apache before Dokploy. Keep the first SSH session open while testing access and changing firewall rules.</p>\n<p>Connect from your computer:</p>\n<div class=\"code-block\"><div class=\"code-block__header\"><span class=\"code-block__title\">Linux or macOS shell</span><button class=\"code-block__copy\" type=\"button\">Copy</button></div><pre><code class=\"language-bash\">ssh root@SERVER_PUBLIC_IP</code></pre></div>\n<p>If you use a sudo-enabled account, connect with that account. Open a root shell only when needed:</p>\n<div class=\"code-block\"><div class=\"code-block__header\"><span class=\"code-block__title\">Linux or macOS shell</span><button class=\"code-block__copy\" type=\"button\">Copy</button></div><pre><code class=\"language-bash\">sudo -i</code></pre></div>\n<p>The Dokploy installation script requires root privileges.</p>\n<p>Check the operating system, architecture, memory, disk space, and listening ports:</p>\n<div class=\"code-block\"><div class=\"code-block__header\"><span class=\"code-block__title\">Ubuntu shell</span><button class=\"code-block__copy\" type=\"button\">Copy</button></div><pre><code class=\"language-bash\">lsb_release -a\nuname -m\nfree -h\ndf -h /\nss -tulpn</code></pre></div>\n<p>You should see Ubuntu 24.04 LTS and an x86 architecture such as x86_64. You should also see adequate free memory and disk space. No unexpected service should claim the web ports. The retrieved Hetzner guidance says Arm64 is untested and not recommended for this setup.</p>\n<p>Before enabling UFW, open a second terminal. Test a new SSH login there. If it fails, fix the SSH key, username, or server access first.</p>\n<p>If UFW is already active, inspect it instead of replacing its rules:</p>\n<div class=\"code-block\"><div class=\"code-block__header\"><span class=\"code-block__title\">Ubuntu shell</span><button class=\"code-block__copy\" type=\"button\">Copy</button></div><pre><code class=\"language-bash\">ufw status verbose</code></pre></div>\n<p>Do not enable UFW until SSH is allowed and a second terminal connects successfully. Keep the original session open until that test passes.</p>\n<p>If you use the standard SSH port, allow SSH and the web ports before enabling UFW:</p>\n<div class=\"code-block\"><div class=\"code-block__header\"><span class=\"code-block__title\">Ubuntu shell</span><button class=\"code-block__copy\" type=\"button\">Copy</button></div><pre><code class=\"language-bash\">ufw allow OpenSSH\nufw allow 80/tcp\nufw allow 443/tcp\nufw status numbered\nufw enable</code></pre></div>\n<p>If SSH uses another port, allow that port instead of OpenSSH. Also inspect any Hetzner Cloud firewall attached to the server. Either firewall layer can block traffic. Reconnect from the second terminal after enabling UFW. If it fails, use the original session to correct the rule.</p>\n<h2 id=\"install-dokploy-using-the-supported-method\">Install Dokploy using the supported method</h2>\n<p>Use the supported Dokploy installation method on a fresh Ubuntu host. The exact script URL and installer behavior are controlled by the release. Open Dokploy’s installation page immediately before running the installer. Stop if it shows a different command.</p>\n<ol><li>Confirm that you are root and that no unrelated service uses a required port.</li></ol>\n<div class=\"code-block\"><div class=\"code-block__header\"><span class=\"code-block__title\">Ubuntu shell</span><button class=\"code-block__copy\" type=\"button\">Copy</button></div><pre><code class=\"language-bash\">id\nss -tulpn</code></pre></div>\n<p>The first command should show uid=0(root). If a required port is occupied, identify the owning process before continuing.</p>\n<ol start=\"2\"><li>Run the installer shown on the Dokploy installation page.</li></ol>\n<div class=\"code-block\"><div class=\"code-block__header\"><span class=\"code-block__title\">Ubuntu shell</span><button class=\"code-block__copy\" type=\"button\">Copy</button></div><pre><code class=\"language-bash\">curl -sSL https://dokploy.com/install.sh | sh</code></pre></div>\n<p>The installer should report progress and finish with an access or completion message. Output, service names, and version numbers vary by release. Record the output instead of relying on an older example.</p>\n<p>Piping a remote script to sh gives that script root access. If the Dokploy page provides a download-and-review method, use it instead. Stop on a shell error, package error, failed Docker operation, or message that a service could not start.</p>\n<ol start=\"3\"><li>Check Docker and Dokploy services before opening the dashboard.</li></ol>\n<div class=\"code-block\"><div class=\"code-block__header\"><span class=\"code-block__title\">Ubuntu shell</span><button class=\"code-block__copy\" type=\"button\">Copy</button></div><pre><code class=\"language-bash\">docker version\ndocker ps --all\ndocker service ls</code></pre></div>\n<p>Docker should answer successfully. Dokploy-related containers or Swarm services should appear. A container in Exited state or a service with zero running replicas is a stop condition. Inspect logs before retrying the installer.</p>\n<ol start=\"4\"><li>If installation stops, preserve the output. Inspect the affected service instead of repeatedly rerunning the script.</li></ol>\n<div class=\"code-block\"><div class=\"code-block__header\"><span class=\"code-block__title\">Ubuntu shell</span><button class=\"code-block__copy\" type=\"button\">Copy</button></div><pre><code class=\"language-bash\">docker ps --all\ndocker service ls\ndocker service ps SERVICE_NAME\ndocker service logs SERVICE_NAME --tail 100</code></pre></div>\n<p>Replace SERVICE_NAME with a name shown by docker service ls. If the installed release specifies another inspection command, use that command.</p>\n<h2 id=\"verify-dokploy-connect-dns-and-secure-the-dashboard\">Verify Dokploy, connect DNS, and secure the dashboard</h2>\n<p>Verify each layer separately before using the dashboard. Check listening ports, firewall access, DNS resolution, proxy routing, TLS, and Dokploy service health. This order helps you identify the failing layer without changing several settings at once.</p>\n<ol><li>Identify the ports that Dokploy actually published.</li></ol>\n<div class=\"code-block\"><div class=\"code-block__header\"><span class=\"code-block__title\">Ubuntu shell</span><button class=\"code-block__copy\" type=\"button\">Copy</button></div><pre><code class=\"language-bash\">ss -tulpn\ndocker ps --format &#x27;table {{.Names}}\\t{{.Status}}\\t{{.Ports}}&#x27;</code></pre></div>\n<p>Do not assume that an older tutorial’s port is still correct. Use the installer output and supported Dokploy documentation to identify the dashboard and proxy ports. If a required port is occupied, identify its owner before stopping anything.</p>\n<div class=\"code-block\"><div class=\"code-block__header\"><span class=\"code-block__title\">Ubuntu shell</span><button class=\"code-block__copy\" type=\"button\">Copy</button></div><pre><code class=\"language-bash\">sudo ss -ltnp\nsudo lsof -iTCP -sTCP:LISTEN -n -P</code></pre></div>\n<ol start=\"2\"><li>Create an A record for the dashboard hostname. For example, dokploy.example.com should point to the VPS public IPv4 address. The retrieved Hetzner material describes either a root-domain A record or a subdomain A record. It gives automatic TTL or the provider’s normal value.</li><li>Test DNS from a machine outside the server.</li></ol>\n<div class=\"code-block\"><div class=\"code-block__header\"><span class=\"code-block__title\">Linux or macOS shell</span><button class=\"code-block__copy\" type=\"button\">Copy</button></div><pre><code class=\"language-bash\">dig +short dokploy.example.com\ngetent ahostsv4 dokploy.example.com</code></pre></div>\n<p>The returned address should match the VPS public IPv4 address. If it does not, correct the DNS record or wait for provider caches to update. Test the server IP separately so DNS problems are not mistaken for Dokploy failures.</p>\n<ol start=\"4\"><li>Open the dashboard at the address and port reported by the installer. If the proxy is configured for the hostname, use the hostname instead of the raw IP. Complete the first-login flow and set a strong administrator password.</li><li>Configure the custom domain and TLS through the Dokploy dashboard workflow for your release. Proxy components and configuration can vary. Follow version-matched Dokploy instructions instead of hard-coding a proxy configuration. Automatic certificate issuance also depends on correct DNS and inbound HTTP or HTTPS access.</li><li>Recheck service health after login.</li></ol>\n<div class=\"code-block\"><div class=\"code-block__header\"><span class=\"code-block__title\">Ubuntu shell</span><button class=\"code-block__copy\" type=\"button\">Copy</button></div><pre><code class=\"language-bash\">docker service ls\ndocker ps --all</code></pre></div>\n<p>Before deploying an application, record the Dokploy version shown in the dashboard, hostname, DNS provider, server IP, firewall rules, storage location, administrator recovery details, and the Docker volume or backup procedure documented for that release. Do not store passwords in shell history or the application repository.</p>\n<h2 id=\"when-installation-or-first-access-fails\">When installation or first access fails</h2>\n<p>Use the symptom to choose the next check. Change one layer at a time. Save logs and service details before attempting a reinstall or rollback.</p>\n<div class=\"table-wrap\"><table><thead><tr><th>Symptom</th><th>Check first</th><th>Safe next action</th></tr></thead><tbody><tr><td>Installer exits with an error</td><td>Final installer output, Docker status, disk space, and occupied ports</td><td>Save the error, inspect services and logs, then follow Dokploy recovery steps</td></tr><tr><td>A port is already in use</td><td>ss -tulpn and lsof</td><td>Stop or reconfigure only the identified unrelated service; do not kill an unknown process</td></tr><tr><td>SSH works but the dashboard does not</td><td>Listening ports, UFW, and any Hetzner Cloud firewall</td><td>Allow only the documented Dokploy web ports and test again</td></tr><tr><td>IP works but hostname fails</td><td>dig or getent ahostsv4 from an external machine</td><td>Correct the A record and wait for DNS caches to update</td></tr><tr><td>HTTP reaches the server but proxy routing fails</td><td>Dokploy service state and proxy logs</td><td>Check the hostname configured in Dokploy and inspect proxy service logs</td></tr><tr><td>HTTPS certificate fails</td><td>DNS, port 80 or 443 access, hostname spelling, and certificate status</td><td>Fix DNS and firewall access before retrying certificate issuance</td></tr><tr><td>A service is running but the dashboard is incomplete</td><td>Container status, service replicas, and recent logs</td><td>Treat the installation as partial and resolve the unhealthy component before deploying</td></tr></tbody></table></div>\n<p>For a service-specific investigation, first list the names and states:</p>\n<div class=\"code-block\"><div class=\"code-block__header\"><span class=\"code-block__title\">Ubuntu shell</span><button class=\"code-block__copy\" type=\"button\">Copy</button></div><pre><code class=\"language-bash\">docker service ls\ndocker ps --all</code></pre></div>\n<p>Then inspect the named service:</p>\n<div class=\"code-block\"><div class=\"code-block__header\"><span class=\"code-block__title\">Ubuntu shell</span><button class=\"code-block__copy\" type=\"button\">Copy</button></div><pre><code class=\"language-bash\">docker service ps SERVICE_NAME\ndocker service logs SERVICE_NAME --tail 100</code></pre></div>\n<p>If you need to roll back, do not delete Docker volumes or reinstall blindly. Capture the logs, service list, configuration, and generated credentials first. A reinstall can remove useful failure evidence and may affect deployed data.</p>\n<p>Keep a recovery note with the Hetzner server ID and IP, Ubuntu version, SSH key owner, firewall rules, Dokploy hostname, DNS provider, Dokploy version, proxy and service names, volume locations, administrator recovery method, and last known-good backup. Dokploy stores application data in Docker volumes. Identify how those volumes and database data will be backed up before the first production deployment.</p>\n<h2 id=\"conclusion\">Conclusion</h2>\n<p>The installation is ready for a first application only after every access layer passes. SSH must still work, and Docker and Dokploy services must be healthy. Required ports must be reachable, the hostname must resolve to the VPS, the proxy must respond, TLS must be configured as intended, and dashboard login must succeed. Record the configuration and backup procedure before deploying data-bearing workloads.</p>\n<h2 id=\"frequently-asked-questions\">Frequently Asked Questions</h2>\n<h3 id=\"can-i-install-dokploy-on-an-existing-ubuntu-server\">Can I install Dokploy on an existing Ubuntu server?</h3>\n<p>A fresh host is safer because old Docker packages, reverse proxies, firewall rules, and occupied ports can interfere with installation. If the server already runs workloads, back them up, inventory services and ports, and confirm the Dokploy requirements before changing anything. Treat a partial installation as a problem to investigate, not a harmless state.</p>\n<h3 id=\"why-does-the-server-ip-work-but-my-dokploy-domain-does-not\">Why does the server IP work but my Dokploy domain does not?</h3>\n<p>Separate DNS from the dashboard first. Run <code>dig +short your-hostname</code> or <code>getent ahostsv4 your-hostname</code> from outside the server. Compare the result with the VPS public IP. If they differ, correct the A record or wait for DNS caches to update. If they match, inspect the firewall, published port, proxy, and TLS status.</p>\n<h3 id=\"what-should-i-do-if-ufw-locks-me-out\">What should I do if UFW locks me out?</h3>\n<p>Keep an existing SSH session open while changing UFW. Test a second session before closing the first. If the second connection fails, use the original session to add the correct SSH rule or port. If every session is lost, use Hetzner console or recovery access to repair the firewall. Do not flush rules unless you have confirmed how remote access will be restored.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul><li><a href=\"https://community.hetzner.com/tutorials/setup-dokploy-on-your-vps\" target=\"_blank\" rel=\"noopener noreferrer\">Setup Dokploy on your VPS | Hetzner Community</a> (community.hetzner.com)</li><li><a href=\"https://blog.radwebhosting.com/install-dokploy-on-ubuntu-vps?amp=\" target=\"_blank\" rel=\"noopener noreferrer\">How To Install Dokploy On Ubuntu VPS - Rad Web Hosting Blog</a> (blog.radwebhosting.com)</li><li><a href=\"https://community.hetzner.com/tutorials/setup-dokploy-on-your-vps#step-5---configure-custom-domain-for-dashboard\" target=\"_blank\" rel=\"noopener noreferrer\">Setup Dokploy on your VPS | Hetzner Community</a> (community.hetzner.com)</li><li><a href=\"https://www.mintlify.com/marton-harangi/Hetzner-Zero-Trust-VPS/setup/dokploy-installation\" target=\"_blank\" rel=\"noopener noreferrer\">Dokploy installation - Hetzner Zero Trust VPS</a> (mintlify.com)</li></ul>"
+  },
+  {
+    "id": "art-33",
+    "slug": "invoiceshelf-docker-compose",
+    "title": "InvoiceShelf Docker Compose: Start to Verified Backups",
+    "subtitle": "Self host InvoiceShelf with Docker Compose, then verify persistence, HTTPS, backups, restores, and upgrades against current official image and configuration guidance.",
+    "excerpt": "To self-host InvoiceShelf with Docker Compose, first verify the current official image, release tag, supported database, environment variables, ports, and Compose requirements. Then run the app with persistent storage. Keep the database private, put HTTPS in front of the app, and test backups and container recreation before using real invoices. InvoiceShelf documents Docker as a self-hosting route and provides an official image and preconfigured Compose files.",
+    "description": "Self host InvoiceShelf with Docker Compose, then verify persistence, HTTPS, backups, restores, and upgrades against current official image and configuration guidance.",
+    "keyword": "self host invoiceshelf docker compose",
+    "category": "software",
+    "categoryLabel": "Software & Applications",
+    "author": {
+      "name": "Think Tech Editorial",
+      "role": "Everyday Self-Hosting Desk",
+      "bio": "Clear, non-intimidating guides for households and teams adopting self-hosted software."
+    },
+    "date": "2026-11-23",
+    "displayDate": "Nov 23, 2026",
+    "readingTime": "9 min read",
+    "wordCount": 2057,
+    "image": "https://tse1.mm.bing.net/th?q=InvoiceShelf%20self-hosted%20server%20InvoiceShelf%20Docker%20Compose%3A%20Start%20self%20host%20invoiceshelf%20docker%20compose&w=948&h=548&c=7",
+    "imageAlt": "InvoiceShelf self-hosted billing stack deployed with Docker Compose",
+    "tags": [
+      "Docker"
+    ],
+    "toc": [
+      {
+        "id": "check-the-supported-invoiceshelf-deployment-first",
+        "title": "Check the supported InvoiceShelf deployment first",
+        "level": 2
+      },
+      {
+        "id": "prepare-the-host-and-create-a-copy-adapted-compose-project",
+        "title": "Prepare the host and create a copy-adapted Compose project",
+        "level": 2
+      },
+      {
+        "id": "start-the-services-and-verify-persistence",
+        "title": "Start the services and verify persistence",
+        "level": 2
+      },
+      {
+        "id": "put-invoiceshelf-behind-https-and-configure-email",
+        "title": "Put InvoiceShelf behind HTTPS and configure email",
+        "level": 2
+      },
+      {
+        "id": "back-up-the-database-and-files-then-rehearse-a-restore",
+        "title": "Back up the database and files, then rehearse a restore",
+        "level": 2
+      },
+      {
+        "id": "upgrade-in-stages-and-troubleshoot-the-failing-layer",
+        "title": "Upgrade in stages and troubleshoot the failing layer",
+        "level": 2
+      },
+      {
+        "id": "conclusion",
+        "title": "Conclusion",
+        "level": 2
+      },
+      {
+        "id": "frequently-asked-questions",
+        "title": "Frequently Asked Questions",
+        "level": 2
+      },
+      {
+        "id": "can-i-run-invoiceshelf-with-sqlite",
+        "title": "Can I run InvoiceShelf with SQLite?",
+        "level": 3
+      },
+      {
+        "id": "should-i-expose-the-invoiceshelf-database-port",
+        "title": "Should I expose the InvoiceShelf database port?",
+        "level": 3
+      },
+      {
+        "id": "what-must-an-invoiceshelf-backup-contain",
+        "title": "What must an InvoiceShelf backup contain?",
+        "level": 3
+      },
+      {
+        "id": "sources",
+        "title": "Sources",
+        "level": 2
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can I run InvoiceShelf with SQLite?",
+        "answer": "Yes. The official Docker quick start documents a minimal SQLite setup with persistent InvoiceShelf storage. Confirm that the selected current release still uses that layout. Back up the SQLite data consistently with attachments and other application files."
+      },
+      {
+        "question": "Should I expose the InvoiceShelf database port?",
+        "answer": "No. Keep the database on an internal Compose network. Publish only the application through a reverse proxy or local host binding. For administrative access, use a controlled tunnel or temporary firewall rule instead of leaving the database exposed."
+      },
+      {
+        "question": "What must an InvoiceShelf backup contain?",
+        "answer": "Back up the database dump and every persistent application directory containing invoices, attachments, generated documents, or configuration. Restore both on an isolated stack. Test login, invoices, attachments, document generation, and email configuration."
+      }
+    ],
+    "contentHtml": "<p class=\"article-lead\">To self-host InvoiceShelf with Docker Compose, first verify the current official image, release tag, supported database, environment variables, ports, and Compose requirements. Then run the app with persistent storage. Keep the database private, put HTTPS in front of the app, and test backups and container recreation before using real invoices. InvoiceShelf documents Docker as a self-hosting route and provides an official image and preconfigured Compose files.</p>\n<h2 id=\"check-the-supported-invoiceshelf-deployment-first\">Check the supported InvoiceShelf deployment first</h2>\n<p>Use the current InvoiceShelf download page and project repository as the authority for the deployment you plan to run. InvoiceShelf lists stable and insider release channels. Use the stable channel for business data unless you deliberately want preview software. The official site also provides an image and preconfigured Docker Compose files.</p>\n<p>The documented minimal path uses SQLite. It publishes the web service on host port 8080, sets APP_URL, selects DB_CONNECTION=sqlite, and persists /var/www/html/storage. A separate database can help with independent dumps or different growth and recovery plans. However, the supplied material does not confirm that every current release supports MariaDB or PostgreSQL with the same variables. Confirm the release before adapting the example.</p>\n<p>Check these values in the official files before writing compose.yml:</p>\n<ul><li>The official image name and an exact stable tag. The official quick start shows invoiceshelf/invoiceshelf, but available tags can change.</li><li>The supported database engines and required database version.</li><li>The exact database variables: driver, host, port, database name, username, and password.</li><li>The application URL variable and any trusted-host or reverse-proxy settings.</li><li>The internal web port and any required queue, PDF, or mail services.</li><li>The Docker Engine and Compose requirements for the selected release.</li></ul>\n<p>If the official files support only SQLite for your release, use that documented layout and persist the exact storage path. Do not infer production database support from a development Compose file or third-party listing.</p>\n<h2 id=\"prepare-the-host-and-create-a-copy-adapted-compose-project\">Prepare the host and create a copy-adapted Compose project</h2>\n<p>Before starting, prepare a Linux host with Docker Engine and the Docker Compose plugin. You also need permission to manage containers, enough disk space for invoices and backups, and a domain name if you plan to publish InvoiceShelf through HTTPS. Keep the project directory private because it contains database credentials.</p>\n<p>Create the directories and a private environment file:</p>\n<div class=\"code-block\"><div class=\"code-block__header\"><span class=\"code-block__title\">Linux shell</span><button class=\"code-block__copy\" type=\"button\">Copy</button></div><pre><code class=\"language-bash\">sudo mkdir -p /opt/invoiceshelf/{app-data,attachments,db-data,backups}\nsudo chown -R &quot;$USER&quot;:&quot;$USER&quot; /opt/invoiceshelf\ncd /opt/invoiceshelf\ntouch .env\nchmod 600 .env</code></pre></div>\n<p>The exact environment-variable names and values depend on the release. Copy them from the current official example. The following shows intended values, not a guaranteed schema:</p>\n<div class=\"code-block\"><div class=\"code-block__header\"><span class=\"code-block__title\">/opt/invoiceshelf/.env</span><button class=\"code-block__copy\" type=\"button\">Copy</button></div><pre><code class=\"language-dotenv\">INVOICESHELF_IMAGE=invoiceshelf/invoiceshelf:REPLACE_WITH_CURRENT_STABLE_TAG\nAPP_URL=https://billing.example.com\nDB_CONNECTION=REPLACE_WITH_SUPPORTED_DRIVER\nDB_HOST=db\nDB_PORT=REPLACE_WITH_SUPPORTED_PORT\nDB_DATABASE=invoiceshelf\nDB_USERNAME=invoiceshelf\nDB_PASSWORD=REPLACE_WITH_LONG_RANDOM_SECRET\nDB_ROOT_PASSWORD=REPLACE_WITH_DIFFERENT_LONG_RANDOM_SECRET</code></pre></div>\n<p>Replace every marked value before starting. If the current official release uses other variable names, copy those names instead of forcing this example to fit.</p>\n<p>Create compose.yml from the official service definition for the release you selected. This skeleton shows the required boundaries. The app and database share a private network. Only the app has a host-facing port. Persistent host directories hold application and database data.</p>\n<div class=\"code-block\"><div class=\"code-block__header\"><span class=\"code-block__title\">compose.yml</span><button class=\"code-block__copy\" type=\"button\">Copy</button></div><pre><code class=\"language-yaml\">services:\n  app:\n    image: ${INVOICESHELF_IMAGE}\n    restart: unless-stopped\n    env_file:\n      - .env\n    depends_on:\n      db:\n        condition: service_healthy\n    networks:\n      - frontend\n      - backend\n    volumes:\n      - ./app-data:/var/www/html/storage\n      - ./attachments:/var/www/html/storage/app/public\n    ports:\n      - &quot;127.0.0.1:8080:80&quot;\n\n  db:\n    image: REPLACE_WITH_OFFICIAL_DATABASE_IMAGE_AND_PINNED_TAG\n    restart: unless-stopped\n    environment:\n      MYSQL_DATABASE: ${DB_DATABASE}\n      MYSQL_USER: ${DB_USERNAME}\n      MYSQL_PASSWORD: ${DB_PASSWORD}\n      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}\n    volumes:\n      - ./db-data:/var/lib/mysql\n    networks:\n      - backend\n    healthcheck:\n      test: [&quot;CMD&quot;, &quot;healthcheck-command-from-the-official-database-image&quot;]\n      interval: 10s\n      timeout: 5s\n      retries: 12\n\nnetworks:\n  frontend:\n  backend:\n    internal: true</code></pre></div>\n<p>The database image, health-check command, database environment keys, and application mount paths are placeholders. The retrieved material does not verify a current production MariaDB or PostgreSQL schema. Copy these details from the official Compose file for the release you chose. Do not use overlapping mounts until the image documentation confirms them. A wrong mount can hide files already inside the container.</p>\n<p>For the documented SQLite route, remove the database service. Persist the exact official storage path instead of using the database skeleton. Validate the rendered Compose configuration before pulling images:</p>\n<div class=\"code-block\"><div class=\"code-block__header\"><span class=\"code-block__title\">Linux shell</span><button class=\"code-block__copy\" type=\"button\">Copy</button></div><pre><code class=\"language-bash\">docker compose config</code></pre></div>\n<p>Check that the output contains pinned image tags, non-empty secrets, persistent host paths, and no published database port such as 3306:3306. Do not commit .env or backup files to a public repository.</p>\n<h2 id=\"start-the-services-and-verify-persistence\">Start the services and verify persistence</h2>\n<p>Start the database first when using a separate database service. This reveals database readiness problems before application errors obscure them.</p>\n<ol><li>Pull and start the database service.</li></ol>\n<div class=\"code-block\"><div class=\"code-block__header\"><span class=\"code-block__title\">Linux shell</span><button class=\"code-block__copy\" type=\"button\">Copy</button></div><pre><code class=\"language-bash\">cd /opt/invoiceshelf\ndocker compose pull db\ndocker compose up -d db\ndocker compose ps\ndocker compose logs --tail=100 db</code></pre></div>\n<p>The database should become ready without a restart loop. If it does not, fix the image, credentials, permissions, disk space, or health check before starting the app.</p>\n<ol start=\"2\"><li>Pull and start the application after the database is ready.</li></ol>\n<div class=\"code-block\"><div class=\"code-block__header\"><span class=\"code-block__title\">Linux shell</span><button class=\"code-block__copy\" type=\"button\">Copy</button></div><pre><code class=\"language-bash\">docker compose pull app\ndocker compose up -d app\ndocker compose ps\ndocker compose logs --tail=200 app</code></pre></div>\n<p>Look for normal startup or completed migrations. Log wording varies by release. Connection errors usually indicate database readiness or mismatched host, port, or credentials. An unknown-variable error usually indicates a Compose file from another release.</p>\n<ol start=\"3\"><li>Test the local application endpoint.</li></ol>\n<div class=\"code-block\"><div class=\"code-block__header\"><span class=\"code-block__title\">Linux shell</span><button class=\"code-block__copy\" type=\"button\">Copy</button></div><pre><code class=\"language-bash\">curl -I http://127.0.0.1:8080</code></pre></div>\n<p>You should receive an HTTP response from InvoiceShelf, even if it redirects to a setup page. If the local endpoint works but the public URL later fails, check the reverse proxy, DNS, firewall, or certificate. Do not restart the app blindly.</p>\n<ol start=\"4\"><li>Open the local address or temporary hostname and complete first-run setup. Create a separate administrator account with a unique password. Store its recovery details in a password manager. Set APP_URL to the final HTTPS address before creating customer-facing links.</li><li>Create a clearly identifiable test customer or invoice and, if applicable, upload an attachment. Refresh the page and record the test record&#x27;s identifier.</li></ol>\n<p>Do not run docker compose down -v during the persistence test. Removing volumes is destructive.</p>\n<ol start=\"6\"><li>Recreate the containers without deleting persistent data.</li></ol>\n<div class=\"code-block\"><div class=\"code-block__header\"><span class=\"code-block__title\">Linux shell</span><button class=\"code-block__copy\" type=\"button\">Copy</button></div><pre><code class=\"language-bash\">docker compose down\ndocker compose up -d\ndocker compose ps</code></pre></div>\n<p>Sign in again and confirm that the test record and attachment remain. docker compose down removes containers and the Compose network, but it does not remove bind-mounted host directories. The test passes when InvoiceShelf is reachable, login works, and the same data remains after recreation.</p>\n<h2 id=\"put-invoiceshelf-behind-https-and-configure-email\">Put InvoiceShelf behind HTTPS and configure email</h2>\n<p>Use a reverse proxy such as Caddy, Nginx Proxy Manager, or Traefik in front of InvoiceShelf. Point the billing hostname to the proxy. Obtain a certificate through its supported certificate flow. Then forward requests to the app&#x27;s local host binding or a shared proxy network. Keep the database on the internal Compose network and publish no database port.</p>\n<p>Set APP_URL to the HTTPS address. Apply any trusted-proxy, trusted-host, or forwarded-header settings required by the current release. The exact names must come from that release&#x27;s documentation. Test the public HTTPS URL and the direct local endpoint. If the local endpoint works but the public request fails, check DNS, firewall rules, certificate issuance, and the proxy upstream in that order.</p>\n<p>Configure email only after the web application works. Use the release&#x27;s exact SMTP settings for server, port, encryption, username, password, sender address, and sender name. Send a test message to an address you control. Compare the result with the application mail log and the SMTP provider&#x27;s delivery log. If it fails, check DNS resolution and outbound firewall policy from the app&#x27;s network. Then check SMTP authentication and TLS mode.</p>\n<h2 id=\"back-up-the-database-and-files-then-rehearse-a-restore\">Back up the database and files, then rehearse a restore</h2>\n<p>Back up structured database records and every persistent application directory. Include attachments, generated documents, configuration, and other application state. A database-only backup can omit files. A file-only backup can omit records.</p>\n<p>Schedule a consistent database dump and copy the application files in the same maintenance window. For a MariaDB-style deployment, use the database client&#x27;s documented dump command. Write the dump outside the live database directory. The exact command depends on the official database image:</p>\n<div class=\"code-block\"><div class=\"code-block__header\"><span class=\"code-block__title\">Linux shell</span><button class=\"code-block__copy\" type=\"button\">Copy</button></div><pre><code class=\"language-bash\">mkdir -p /opt/invoiceshelf/backups\nsudo docker compose exec -T db sh -c &#x27;database-dump-command-using-the-official-client&#x27; &gt; /opt/invoiceshelf/backups/invoiceshelf.sql\nsudo tar -C /opt/invoiceshelf -czf /opt/invoiceshelf/backups/invoiceshelf-files.tar.gz app-data attachments</code></pre></div>\n<p>Do not use a raw copy of a live database directory as your only backup. Restrict backup-file permissions, encrypt backups, and copy them to storage separate from the server. Keep at least one copy that a compromised host cannot overwrite.</p>\n<p>Restore the dump and files on an isolated host or separate Compose project. Use a test APP_URL. Do not expose the restored stack publicly, and leave production untouched. Verify login, existing invoices, attachments, PDF generation, and email configuration. Record the restore commands and the date of the last successful rehearsal. A backup is operationally useful only after this test succeeds.</p>\n<figure class=\"article-inline-figure\"><img src=\"https://tse1.mm.bing.net/th?q=InvoiceShelf%20backup%20drive%20and%20server&amp;w=624&amp;h=352&amp;c=7\" alt=\"An external drive and server are arranged for backing up InvoiceShelf data.\" width=\"624\" height=\"352\" loading=\"lazy\" referrerpolicy=\"no-referrer\"><figcaption>An external drive and server are arranged for backing up InvoiceShelf data.</figcaption></figure>\n<h2 id=\"upgrade-in-stages-and-troubleshoot-the-failing-layer\">Upgrade in stages and troubleshoot the failing layer</h2>\n<p>Before upgrading, record the current image tags. Save a verified database dump and file backup. Read the selected release&#x27;s migration notes. Confirm the target image and database combination against the current official files. Keep the old image tag available until validation is complete.</p>\n<ol><li>Save the current Compose files and .env in a private location.</li><li>Pull the target images without deleting data.</li><li>Pause public traffic if the release notes require a maintenance window.</li><li>Start the database at its approved version. Then start InvoiceShelf and watch the migration logs.</li><li>Check login, existing invoices, attachments, PDFs, SMTP, and the public HTTPS URL.</li><li>Keep the release only after those checks pass.</li></ol>\n<div class=\"code-block\"><div class=\"code-block__header\"><span class=\"code-block__title\">Linux shell</span><button class=\"code-block__copy\" type=\"button\">Copy</button></div><pre><code class=\"language-bash\">docker compose config\ndocker compose pull\ndocker compose up -d db\ndocker compose logs --tail=200 db\ndocker compose up -d app\ndocker compose logs --tail=300 app\ndocker compose ps</code></pre></div>\n<p>If migrations fail or data is missing, stop the cutover instead of repeatedly restarting. Roll back only when the release notes support it. Restore the previous image and configuration. If the migration changed the schema, restore the database and files from the pre-upgrade backup. A database downgrade is not automatically safe.</p>\n<p>Troubleshoot from the first failing layer:</p>\n<ul><li><strong>The app exits:</strong> Inspect docker compose logs app, the image tag, required variables, file ownership, mounted paths, and available disk space. A missing or renamed variable often indicates a release mismatch.</li><li><strong>The database connection fails:</strong> Inspect docker compose logs db. Compare the app&#x27;s database host, port, name, username, and password with the database service. Confirm readiness and use the Compose service name rather than localhost.</li><li><strong>Login loops or redirects:</strong> Check APP_URL, HTTPS forwarding headers, cookies, trusted-host settings, and the browser hostname. Do not erase application data as a first response.</li><li><strong>Email fails:</strong> Test the SMTP hostname and port from the app&#x27;s network. Then check encryption, credentials, sender policy, provider logs, and application mail logs.</li><li><strong>Invoices or attachments disappear:</strong> Inspect the host directories and mounts with docker inspect. Check container-user permissions and look for a second mount hiding the expected directory. Restore a test backup before changing paths.</li><li><strong>The proxy returns a gateway error:</strong> Request the local app endpoint and inspect application logs. Then inspect proxy upstream and certificate logs. A valid certificate does not prove that the upstream container is healthy.</li></ul>\n<p>Docker Compose is a poor fit if you cannot patch the host, protect secrets, monitor disk usage, or rehearse restores. The operator remains responsible for the server, firewall, Docker updates, DNS, TLS, SMTP credentials, access control, backups, and applicable business record-retention obligations.</p>\n<h2 id=\"conclusion\">Conclusion</h2>\n<p>The deployment is ready when the official image and configuration are verified. The app must survive container recreation with its data intact. The database must have no public port. HTTPS and SMTP must work, and a separate restore rehearsal must succeed. Keep the Compose files, image tags, backups, and restore notes together so the next upgrade is controlled rather than guesswork.</p>\n<h2 id=\"frequently-asked-questions\">Frequently Asked Questions</h2>\n<h3 id=\"can-i-run-invoiceshelf-with-sqlite\">Can I run InvoiceShelf with SQLite?</h3>\n<p>Yes. The official Docker quick start documents a minimal SQLite setup with persistent InvoiceShelf storage. Confirm that the selected current release still uses that layout. Back up the SQLite data consistently with attachments and other application files.</p>\n<h3 id=\"should-i-expose-the-invoiceshelf-database-port\">Should I expose the InvoiceShelf database port?</h3>\n<p>No. Keep the database on an internal Compose network. Publish only the application through a reverse proxy or local host binding. For administrative access, use a controlled tunnel or temporary firewall rule instead of leaving the database exposed.</p>\n<h3 id=\"what-must-an-invoiceshelf-backup-contain\">What must an InvoiceShelf backup contain?</h3>\n<p>Back up the database dump and every persistent application directory containing invoices, attachments, generated documents, or configuration. Restore both on an isolated stack. Test login, invoices, attachments, document generation, and email configuration.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul><li><a href=\"https://invoiceshelf.com/download\" target=\"_blank\" rel=\"noopener noreferrer\">InvoiceShelf</a> (invoiceshelf.com)</li></ul>"
+  },
+  {
+    "id": "art-34",
+    "slug": "migrate-vercel-to-coolify-nextjs",
+    "title": "Migrate Vercel to Coolify for Next.js: controlled cutover",
+    "subtitle": "Plan a controlled Vercel to Coolify migration for Next.js, with deployment settings, secrets, DNS cutover, feature gaps, verification, and rollback steps.",
+    "excerpt": "Yes—you can move a Next.js app from Vercel to Coolify. Coolify isn’t a drop-in replacement. Your application code may stay mostly portable, but you’ll manage deployment, caching, storage, cron, previews, monitoring, and integrations. The safest path is to classify dependencies, build staging, test production workflows, and switch DNS with rollback ready.",
+    "description": "Plan a controlled Vercel to Coolify migration for Next.js, with deployment settings, secrets, DNS cutover, feature gaps, verification, and rollback steps.",
+    "keyword": "migrate vercel to coolify nextjs",
+    "category": "web-development",
+    "categoryLabel": "Web Development",
+    "author": {
+      "name": "Think Tech Editorial",
+      "role": "Cloud & Routing Desk",
+      "bio": "Troubleshooting guides for reverse proxies, TLS routing, and self-hosted PaaS deployments."
+    },
+    "date": "2026-11-21",
+    "displayDate": "Nov 21, 2026",
+    "readingTime": "10 min read",
+    "wordCount": 2123,
+    "image": "https://tse1.mm.bing.net/th?q=Developer%20viewing%20Coolify%20Next.js%20deployment&w=948&h=548&c=7",
+    "imageAlt": "Developer reviewing Next.js deployment cutover from Vercel to Coolify",
+    "tags": [
+      "Coolify"
+    ],
+    "toc": [
+      {
+        "id": "1-decide-what-moves-before-you-migrate",
+        "title": "1. Decide what moves before you migrate",
+        "level": 2
+      },
+      {
+        "id": "2-build-and-deploy-a-staging-application-in-coolify",
+        "title": "2. Build and deploy a staging application in Coolify",
+        "level": 2
+      },
+      {
+        "id": "3-test-runtime-behavior-and-external-services",
+        "title": "3. Test runtime behavior and external services",
+        "level": 2
+      },
+      {
+        "id": "4-prepare-domains-dns-https-and-previews",
+        "title": "4. Prepare domains, DNS, HTTPS, and previews",
+        "level": 2
+      },
+      {
+        "id": "5-transfer-production-data-and-cut-over-traffic",
+        "title": "5. Transfer production data and cut over traffic",
+        "level": 2
+      },
+      {
+        "id": "6-roll-back-deliberately-and-operate-coolify-afterward",
+        "title": "6. Roll back deliberately and operate Coolify afterward",
+        "level": 2
+      },
+      {
+        "id": "conclusion",
+        "title": "Conclusion",
+        "level": 2
+      },
+      {
+        "id": "frequently-asked-questions",
+        "title": "Frequently Asked Questions",
+        "level": 2
+      },
+      {
+        "id": "can-every-next-js-app-on-vercel-move-to-coolify-unchanged",
+        "title": "Can every Next.js app on Vercel move to Coolify unchanged?",
+        "level": 3
+      },
+      {
+        "id": "should-i-use-standalone-output-for-a-next-js-deployment-on-coolify",
+        "title": "Should I use standalone output for a Next.js deployment on Coolify?",
+        "level": 3
+      },
+      {
+        "id": "what-is-the-safest-way-to-roll-back-after-changing-dns",
+        "title": "What is the safest way to roll back after changing DNS?",
+        "level": 3
+      },
+      {
+        "id": "sources",
+        "title": "Sources",
+        "level": 2
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can every Next.js app on Vercel move to Coolify unchanged?",
+        "answer": "No. The Next.js code may be portable, but Vercel-managed databases, storage, cron, queues, analytics, previews, and edge behavior need replacements or configuration changes. Apps with simple server rendering and external data services usually need less redesign than apps built around Vercel-only integrations."
+      },
+      {
+        "question": "Should I use standalone output for a Next.js deployment on Coolify?",
+        "answer": "Use standalone output when you want an explicit Docker runtime with only the files needed to run the server. It isn’t required for every deployment. If you choose it, copy the generated server, static files, and public files correctly, start the generated server, and test native dependencies. Check current Next.js documentation first."
+      },
+      {
+        "question": "What is the safest way to roll back after changing DNS?",
+        "answer": "Keep the working Vercel deployment, restore the previous DNS records, and account for DNS caching and database writes before reopening traffic. DNS rollback doesn’t undo migrations, orders, uploads, or account changes made on Coolify. Take a final backup and define how those writes will be reconciled before cutover."
+      }
+    ],
+    "contentHtml": "<p class=\"article-lead\">Yes—you can move a Next.js app from Vercel to Coolify. Coolify isn’t a drop-in replacement. Your application code may stay mostly portable, but you’ll manage deployment, caching, storage, cron, previews, monitoring, and integrations. The safest path is to classify dependencies, build staging, test production workflows, and switch DNS with rollback ready.</p>\n<h2 id=\"1-decide-what-moves-before-you-migrate\">1. Decide what moves before you migrate</h2>\n<p>Coolify can fit when you want control over the server, Docker deployment, networking, and hosting costs. It may fit less well if your app relies on Vercel-only services or your team doesn’t want to operate databases, storage, workers, monitoring, and updates. Vercel hides more infrastructure; Coolify gives you more control and responsibility.</p>\n<p>Classify each dependency before creating the target application:</p>\n<div class=\"table-wrap\"><table><thead><tr><th>Vercel or Next.js feature</th><th>Coolify result</th><th>What to do</th></tr></thead><tbody><tr><td>Server-rendered pages</td><td>Usually portable</td><td>Match Node.js and the start command</td></tr><tr><td>API routes and middleware</td><td>Usually portable</td><td>Test headers, cookies, rewrites, and timeouts</td></tr><tr><td>Server Actions</td><td>Usually portable</td><td>Test request size, authentication, and persistence</td></tr><tr><td>Next.js image optimization</td><td>Usually available</td><td>Test remote hosts and cache behavior</td></tr><tr><td>ISR and revalidation</td><td>Configuration-sensitive</td><td>Decide how cache persistence will work</td></tr><tr><td>Vercel Postgres or other managed data</td><td>Not transferred automatically</td><td>Dump, restore, and verify the database</td></tr><tr><td>Vercel Blob, KV, or managed queues</td><td>Needs a replacement</td><td>Choose another supported service</td></tr><tr><td>Vercel Cron</td><td>Needs a scheduler</td><td>Recreate the jobs in Coolify or externally</td></tr><tr><td>Vercel previews</td><td>Needs configuration</td><td>Create preview deployments or another review flow</td></tr><tr><td>Vercel Analytics and integrations</td><td>May need replacement</td><td>Reinstall an equivalent tool or remove the dependency</td></tr></tbody></table></div>\n<p>Before deployment, list the repository, package manager, lockfile, Node.js version, and all build-time and runtime variables. Also list the database, object storage, uploads, webhooks, email provider, queues, scheduled jobs, OAuth callbacks, DNS records, and third-party allowlists. Vercel variables and integrations may not appear fully in Git. Export or document them before the first target build. Keep separate development, preview, and production records.</p>\n<p>Never commit exported secrets. Don’t place them in a repository or Docker image. Build-time variables must exist during compilation. Server-only values should enter when the container runs. Browser-visible variables must follow the framework’s public-variable convention and contain no credentials.</p>\n<p>Don’t start production migration until you have a verified database backup, separate staging configuration, and documented rollback path.</p>\n<h2 id=\"2-build-and-deploy-a-staging-application-in-coolify\">2. Build and deploy a staging application in Coolify</h2>\n<p>Build staging before production. Use the same repository and production commit, but a separate Coolify application, hostname, and database or schema where possible. This lets you verify the build, runtime, environment variables, health checks, and external services without production traffic or credentials.</p>\n<ol><li>Connect the staging application to the repository.</li></ol>\n<p>Coolify should read the repository and deploy the selected commit without production traffic or credentials.</p>\n<ol start=\"2\"><li>Match the application’s Node.js version.</li></ol>\n<p>Read the version from package.json, .nvmrc, volta configuration, or the current Vercel project settings. Pin a supported LTS version so local and production environments don’t drift. Check current Coolify and Next.js documentation for supported versions as of 2026.</p>\n<ol start=\"3\"><li>Configure the package manager and build command.</li></ol>\n<p>Use the package manager shown by the lockfile. Typical installation commands are npm ci, pnpm install --frozen-lockfile, or yarn install --frozen-lockfile. Then run the existing build script, usually npm run build or its package-manager equivalent. Don’t change the build command only because the hosting provider changed.</p>\n<ol start=\"4\"><li>Choose the deployment output mode.</li></ol>\n<p>For a normal Node server, use the existing start script, such as npm run start. Make sure it listens on the container interface. For Next.js standalone output, set output: &#x27;standalone&#x27; in next.config.js. Copy the generated standalone files, public, and .next/static into the runtime image. Start the generated server.js. Standalone output can make the runtime image smaller, but it may expose missing files or native dependencies that Vercel previously supplied.</p>\n<ol start=\"5\"><li>Configure the application port and host.</li></ol>\n<p>Expose the container port, commonly 3000, and set Coolify’s application port to the same value. The process must listen on 0.0.0.0, not only localhost. A successful build doesn’t prove that the container can receive requests.</p>\n<ol start=\"6\"><li>Add staging environment variables.</li></ol>\n<p>Enter them through Coolify’s environment or secret settings. Provide build-time variables during the build when required. Keep server-only values private. Use staging credentials for the database, email, OAuth, webhooks, and storage. Never paste production secrets into build logs or commit exported Vercel files.</p>\n<ol start=\"7\"><li>Add a health endpoint and deploy staging.</li></ol>\n<p>Use a small endpoint such as /api/health. It should confirm that the process answers requests without destructive work. If a Docker health check uses curl, include curl in the image. Coolify’s UI health check can override the Dockerfile check, so verify which one is active.</p>\n<p>The staging gate is simple: the container starts, the health endpoint responds, static assets load, and logs show no missing environment variables.</p>\n<h2 id=\"3-test-runtime-behavior-and-external-services\">3. Test runtime behavior and external services</h2>\n<p>A staging home page isn’t enough. Test the routes and integrations that Vercel previously managed. Confirm rendering, authentication, data writes, uploads, caching, webhooks, email, queues, scheduled work, and failure paths before you consider the deployment ready.</p>\n<ol><li>Test rendering and routing.</li></ol>\n<p>Open static, server-rendered, dynamic, and error pages. Check middleware, rewrites, redirects, cookies, authentication, request headers, and host-based routing. Test both the apex and www hosts when both are configured.</p>\n<ol start=\"2\"><li>Test API routes and Server Actions.</li></ol>\n<p>Submit forms, upload representative files, validate authentication, and exercise error paths. Compare request-size and execution-time limits with the server and reverse-proxy settings. Confirm that actions reach the intended database and don’t rely on a Vercel-only variable.</p>\n<ol start=\"3\"><li>Test image optimization and cache headers.</li></ol>\n<p>Load local and remote images through the Next.js image component. Confirm that each remote hostname is allowed and transformed images return the expected content type. Inspect cache headers instead of assuming Vercel’s behavior continues.</p>\n<ol start=\"4\"><li>Test ISR and revalidation.</li></ol>\n<p>Generate a page, change its source data, trigger revalidation, and confirm updated content appears. A self-hosted container may keep ISR data in .next/cache. If deployment replaces that filesystem, the cache can start empty and rebuild on the first request. Decide whether this is acceptable, whether persistent storage is appropriate, or whether you need a shared cache. With multiple instances, one instance’s cache isn’t automatically shared.</p>\n<ol start=\"5\"><li>Test persistence and background work.</li></ol>\n<p>Write an upload to staging storage, redeploy, and read it back. Don’t use the container filesystem for user uploads. Confirm database connections, migrations, transactions, webhooks, email delivery, queue consumers, and scheduled jobs. Recreate Vercel Cron jobs in Coolify or with an external scheduler. Make scheduled work idempotent where the application requires it.</p>\n<ol start=\"6\"><li>Record failures and stop at the gate.</li></ol>\n<p>For each failure, record whether the fix involves application code, a replacement service, a proxy setting, or an accepted behavior difference. Don’t proceed while authentication, payments, uploads, webhooks, or data writes remain unverified. A green build isn’t a green runtime.</p>\n<h2 id=\"4-prepare-domains-dns-https-and-previews\">4. Prepare domains, DNS, HTTPS, and previews</h2>\n<p>Prepare domains and previews before production. Record the current DNS and Vercel settings, then verify the Coolify hostname, certificate, redirects, and application behavior. Keep Vercel attached until those checks pass, so the old deployment remains available during the change.</p>\n<p>Before the production switch, record A, AAAA, CNAME, TXT, MX, verification, redirect, and domain records. Also record every OAuth callback and webhook endpoint. Lower the relevant DNS TTL ahead of the change when the DNS provider permits it. Resolvers can still retain answers beyond the requested TTL.</p>\n<p>Add the production hostname to Coolify. Set the application port and use Coolify’s supported certificate flow, commonly Let’s Encrypt. Check current Coolify and DNS-provider documentation for certificate prerequisites and proxy behavior. Keep the Vercel domain attached until verification passes.</p>\n<p>Preview deployments don’t transfer automatically. Decide whether Coolify will deploy preview branches or whether pull requests will use another review environment. Preview credentials must not reach production databases, storage, queues, or email.</p>\n<p>Before cutover, verify the Coolify hostname over HTTPS, the certificate, HTTP-to-HTTPS redirect, canonical host, redirects, robots behavior, sitemap, static assets, and image transformations. The application should answer on the intended host without relying on Vercel.</p>\n<h2 id=\"5-transfer-production-data-and-cut-over-traffic\">5. Transfer production data and cut over traffic</h2>\n<p>Cut over only after staging passes and production data has a tested backup. Move application data and object storage separately, prepare the production hostname, change DNS, and watch the verification window. Keep Vercel available until critical paths and callbacks work through Coolify.</p>\n<ol><li>Prepare the production configuration.</li></ol>\n<p>Copy reviewed production variables into Coolify’s secret settings. Restore the database from a verified dump or connect to the existing managed database. For PostgreSQL, preserve roles, extensions, ownership, and connection permissions. Move object storage separately. Verify object keys, public URLs, and access policies.</p>\n<ol start=\"2\"><li>Plan the write transition.</li></ol>\n<p>Database migrations and new writes complicate rollback. Take a final backup and apply compatible schema changes. Choose a write-free or dual-write window when the data model requires it. Failing a deployment is safer than starting new code against an old schema. Redeploying the old Vercel build won’t reverse data written by Coolify.</p>\n<ol start=\"3\"><li>Configure the production hostname in Coolify.</li></ol>\n<p>Confirm the application port, HTTPS certificate, environment variables, health check, database connection, storage credentials, and external callbacks before changing DNS.</p>\n<ol start=\"4\"><li>Change the DNS record.</li></ol>\n<p>Update the required record while keeping the Vercel deployment available. Check the domain from more than one network and allow for DNS caching.</p>\n<ol start=\"5\"><li>Verify critical production paths.</li></ol>\n<p>Check the certificate, HTTP-to-HTTPS redirect, canonical host, login, forms, redirects, static assets, image transformations, webhooks, email, and one critical transaction. Confirm that new requests reach Coolify and important callbacks no longer point to Vercel.</p>\n<ol start=\"6\"><li>Watch the verification window.</li></ol>\n<p>Inspect Coolify and application logs, reverse-proxy errors, CPU and memory use, disk space, database connections, queue depth, and scheduled-job history. Keep Vercel serving or ready to serve until this gate passes. Don’t delete the old project during the first verification period.</p>\n<h2 id=\"6-roll-back-deliberately-and-operate-coolify-afterward\">6. Roll back deliberately and operate Coolify afterward</h2>\n<p>A rollback restores traffic while preserving data. It isn’t just an older image deployment. Before cutover, record the old DNS records, Vercel production deployment and branch, environment-variable source, database endpoint, migration state, and every external callback.</p>\n<p>If the new application has accepted writes, stop new writes or use controlled maintenance before switching back. DNS rollback doesn’t undo orders, accounts, uploads, migrations, or other data changes.</p>\n<p>If Coolify fails, restore the previous DNS record to Vercel. Keep the known-good Vercel deployment available. Verify the old domain and authentication flow. Check DNS propagation instead of expecting an instant change. Reconcile Coolify writes before reopening the old application.</p>\n<p>After cutover, maintain:</p>\n<ul><li>Automated database backups, with a restore test and retention policy.</li><li>Persistent or external storage for uploads and caches that must survive redeploys.</li><li>Application and proxy logs with retention that doesn’t expose secrets.</li><li>A health check that tests useful availability without changing data.</li><li>Error monitoring, resource alerts, disk-space alerts, and database connection monitoring.</li><li>Restricted SSH and Coolify access, strong authentication, least-privilege credentials, and documented recovery access.</li><li>A patch process for Coolify, Docker, the host operating system, Node.js, and dependencies.</li><li>Separate staging and production credentials, with previews blocked from production data.</li><li>A scheduled-job record with its owner, frequency, idempotency, and last successful run.</li></ul>\n<p>Review Vercel-specific limits after migration. Analytics, managed databases, blob storage, queues, cron, preview behavior, edge execution, and platform integrations may need separate services or redesign. The migration is complete when production traffic reaches Coolify, critical workflows pass, scheduled work runs, monitoring is active, and the rollback procedure has been checked.</p>\n<h2 id=\"conclusion\">Conclusion</h2>\n<p>Treat the move as an infrastructure change, not just a new deployment target. Inventory what Vercel supplied, reproduce the build in staging, test persistence and background work, and change DNS only after rollback is real. Check current Coolify, Next.js, Node.js, DNS, and certificate documentation before applying version-specific settings in 2026.</p>\n<h2 id=\"frequently-asked-questions\">Frequently Asked Questions</h2>\n<h3 id=\"can-every-next-js-app-on-vercel-move-to-coolify-unchanged\">Can every Next.js app on Vercel move to Coolify unchanged?</h3>\n<p>No. The Next.js code may be portable, but Vercel-managed databases, storage, cron, queues, analytics, previews, and edge behavior need replacements or configuration changes. Apps with simple server rendering and external data services usually need less redesign than apps built around Vercel-only integrations.</p>\n<h3 id=\"should-i-use-standalone-output-for-a-next-js-deployment-on-coolify\">Should I use standalone output for a Next.js deployment on Coolify?</h3>\n<p>Use standalone output when you want an explicit Docker runtime with only the files needed to run the server. It isn’t required for every deployment. If you choose it, copy the generated server, static files, and public files correctly, start the generated server, and test native dependencies. Check current Next.js documentation first.</p>\n<h3 id=\"what-is-the-safest-way-to-roll-back-after-changing-dns\">What is the safest way to roll back after changing DNS?</h3>\n<p>Keep the working Vercel deployment, restore the previous DNS records, and account for DNS caching and database writes before reopening traffic. DNS rollback doesn’t undo migrations, orders, uploads, or account changes made on Coolify. Take a final backup and define how those writes will be reconciled before cutover.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul><li><a href=\"https://fabwaseem.com/blog/coolify-vs-vercel\" target=\"_blank\" rel=\"noopener noreferrer\">Coolify vs Vercel for Next.js: Cost, Features, Trade-offs</a> (fabwaseem.com)</li><li><a href=\"https://wz-it.com/en/knowledge/paas-migration/migrate-vercel-to-coolify-hetzner\" target=\"_blank\" rel=\"noopener noreferrer\">Migrate Vercel to Coolify or Hetzner: Next.js Guide</a> (wz-it.com)</li><li><a href=\"https://www.prosamik.com/blogs/move-nextjs-from-vercel-to-coolify\" target=\"_blank\" rel=\"noopener noreferrer\">How to Move a Next.js App from Vercel to Coolify</a> (prosamik.com)</li><li><a href=\"https://wolf-tech.io/blog/deploying-nextjs-to-coolify-the-production-setup-guide\" target=\"_blank\" rel=\"noopener noreferrer\">Deploying Next.js to Coolify: The Production Setup Guide</a> (wolf-tech.io)</li></ul>"
+  },
+  {
+    "id": "art-35",
+    "slug": "n8n-dataforseo-nocodb-keyword-workflow",
+    "title": "n8n DataForSEO NocoDB Workflow for Rerun-Safe Keywords",
+    "subtitle": "Build an n8n DataForSEO NocoDB keyword research workflow with task polling, normalized metrics, deduplicated upserts, and safer reruns in 2026.",
+    "excerpt": "Use n8n to read keyword seeds from NocoDB. Submit each seed to the right DataForSEO keyword endpoint. Poll the asynchronous task, normalize its metrics, and upsert deduplicated records into NocoDB. Save each task before polling. Validate task-level responses, limit retries and spend, and use a natural key with the full search context. Endpoint names, payloads, fields, limits, authentication, pricing, and n8n behavior can change. Check the current official DataForSEO and n8n documentation before a 2026 production run.",
+    "description": "Build an n8n DataForSEO NocoDB keyword research workflow with task polling, normalized metrics, deduplicated upserts, and safer reruns in 2026.",
+    "keyword": "n8n dataforseo nocodb keyword research workflow",
+    "category": "web-development",
+    "categoryLabel": "Web Development",
+    "author": {
+      "name": "Think Tech Editorial",
+      "role": "Business Workflow Desk",
+      "bio": "No-code operations, lead intake pipelines, and practical automation guardrails for small teams."
+    },
+    "date": "2026-11-19",
+    "displayDate": "Nov 19, 2026",
+    "readingTime": "9 min read",
+    "wordCount": 1933,
+    "image": "https://tse1.mm.bing.net/th?q=NocoDB%20spreadsheet%20workflow%20automation%20laptop&w=948&h=548&c=7",
+    "imageAlt": "NocoDB database and n8n DataForSEO workflow automation on laptop",
+    "tags": [
+      "n8n"
+    ],
+    "toc": [
+      {
+        "id": "prerequisites-and-schema",
+        "title": "Prerequisites and schema",
+        "level": 2
+      },
+      {
+        "id": "build-the-seed-intake-and-task-creation-steps",
+        "title": "Build the seed intake and task-creation steps",
+        "level": 2
+      },
+      {
+        "id": "poll-validate-and-normalize-the-result",
+        "title": "Poll, validate, and normalize the result",
+        "level": 2
+      },
+      {
+        "id": "upsert-batch-and-control-spend",
+        "title": "Upsert, batch, and control spend",
+        "level": 2
+      },
+      {
+        "id": "test-and-monitor-the-completed-workflow",
+        "title": "Test and monitor the completed workflow",
+        "level": 2
+      },
+      {
+        "id": "conclusion",
+        "title": "Conclusion",
+        "level": 2
+      },
+      {
+        "id": "frequently-asked-questions",
+        "title": "Frequently Asked Questions",
+        "level": 2
+      },
+      {
+        "id": "should-task-creation-and-result-retrieval-be-separate-n8n-steps",
+        "title": "Should task creation and result retrieval be separate n8n steps?",
+        "level": 3
+      },
+      {
+        "id": "what-should-happen-when-dataforseo-returns-no-volume-or-cpc",
+        "title": "What should happen when DataForSEO returns no volume or CPC?",
+        "level": 3
+      },
+      {
+        "id": "can-the-keyword-alone-be-the-nocodb-unique-key",
+        "title": "Can the keyword alone be the NocoDB unique key?",
+        "level": 3
+      },
+      {
+        "id": "sources",
+        "title": "Sources",
+        "level": 2
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Should task creation and result retrieval be separate n8n steps?",
+        "answer": "Yes. Save the task ID first, wait, and then poll the documented result endpoint within a bounded retry path. Separate checkpoints make delayed results visible. They also prevent a second task after an uncertain network timeout. Keep the original task available for inspection before retrying paid work."
+      },
+      {
+        "question": "What should happen when DataForSEO returns no volume or CPC?",
+        "answer": "Store the metric as null, not zero, unless the provider explicitly returns zero. Zero and unavailable mean different things. Keep the raw response during development because availability can depend on the selected endpoint, location, language, or data source."
+      },
+      {
+        "question": "Can the keyword alone be the NocoDB unique key?",
+        "answer": "No. Use a key containing the source, location, language, search engine, device, and normalized keyword. The same phrase can produce different results in different contexts. The composite natural_key keeps reruns idempotent."
+      }
+    ],
+    "contentHtml": "<p class=\"article-lead\">Use n8n to read keyword seeds from NocoDB. Submit each seed to the right DataForSEO keyword endpoint. Poll the asynchronous task, normalize its metrics, and upsert deduplicated records into NocoDB. Save each task before polling. Validate task-level responses, limit retries and spend, and use a natural key with the full search context. Endpoint names, payloads, fields, limits, authentication, pricing, and n8n behavior can change. Check the current official DataForSEO and n8n documentation before a 2026 production run.</p>\n<h2 id=\"prerequisites-and-schema\">Prerequisites and schema</h2>\n<p>Before you build the workflow, prepare an n8n instance, a DataForSEO account with API access, and a NocoDB project. Its API token must read and write the required tables. Cloud and self-hosted n8n can differ in credential storage, networking, and execution settings. Check your installation&#x27;s behavior.</p>\n<p>Store DataForSEO and NocoDB credentials in n8n Credentials. Do not put them in Set nodes, seed records, URLs, or Code nodes. Use separate credentials for development and production. If you self-host n8n with Docker, protect the instance and its encryption configuration. Do not commit API secrets in shared workflow JSON.</p>\n<p>Create these tables before connecting production data:</p>\n<ul><li>Seeds: id, seed, normalized_seed, location_code, language_code, search_engine, device, status, and run_id.</li><li>Runs: started_at, finished_at, requested seed count, task count, result count, status, and error summary.</li><li>Tasks: DataForSEO task_id, the selected task type, seed relation, request payload, submitted time, last poll time, poll count, task status, and raw error text.</li><li>Keywords: keyword, normalized_keyword, natural_key, location, language, search engine, device, source, source task, metrics, intent, SERP data, timestamps, and run relation.</li></ul>\n<p>Add relations from Keywords to Seeds, Tasks, and Runs where they matter. Use this natural key for idempotent writes: source|location_code|language_code|search_engine|device|normalized_keyword. If NocoDB cannot enforce a composite unique index, store this value in one natural_key column and look it up before updating.</p>\n<p>Keep keyword metrics separate. Store search_volume, the endpoint&#x27;s supplied competition or difficulty field, competition_index when returned separately, and cpc in separate columns. Do not treat every field named competition as keyword difficulty. DataForSEO products can expose different metrics by endpoint and data source. Map only fields present in the selected response, and retain raw response data during development.</p>\n<h2 id=\"build-the-seed-intake-and-task-creation-steps\">Build the seed intake and task-creation steps</h2>\n<p>The complete path is seed intake, validation, task creation, task checkpoint, delayed polling, response validation, normalization, NocoDB upsert, and run monitoring. Build and test one seed through that path before adding batching.</p>\n<ol><li>Read one pending record from Seeds. Copy its context into stable n8n fields. Require seed, location_code, language_code, and the selected search-engine setting. Stop before the API call when a required value is missing.</li><li>Configure an n8n HTTP Request node for the selected DataForSEO keyword endpoint. Configure authentication according to the current DataForSEO instructions. Check the task type, asynchronous support, location and language format, accepted search engines and devices, and body structure. The body may require one task object or an array of objects.</li></ol>\n<p>Use this only as an illustrative field mapping. It is not a guaranteed 2026 schema:</p>\n<div class=\"code-block\"><div class=\"code-block__header\"><span class=\"code-block__title\">Illustrative task payload</span><button class=\"code-block__copy\" type=\"button\">Copy</button></div><pre><code class=\"language-json\">{\n  &quot;keyword&quot;: &quot;{{$json.seed}}&quot;,\n  &quot;location_code&quot;: &quot;{{$json.location_code}}&quot;,\n  &quot;language_code&quot;: &quot;{{$json.language_code}}&quot;,\n  &quot;device&quot;: &quot;{{$json.device}}&quot;,\n  &quot;search_engine&quot;: &quot;{{$json.search_engine}}&quot;\n}</code></pre></div>\n<p>Check the current official API reference before copying this body. The selected DataForSEO product documentation determines the endpoint, field names, authentication format, location and language identifiers, and synchronous or asynchronous behavior.</p>\n<ol start=\"3\"><li>Inspect the creation response in an IF or Code node. Confirm transport success, the expected task collection, and an identifier for every accepted task. An HTTP success can still contain task-level errors. Save the response and mark the task failed when an identifier is absent.</li><li>Insert the task identifier, seed relation, secret-free payload, selected task type, and submission time into Tasks. This checkpoint helps you diagnose or resume work after a later n8n execution fails.</li></ol>\n<p>The n8n template material describes a workflow that combines NocoDB input and storage with DataForSEO analytics and AI-generated keyword research. Use it as an architectural reference, not as proof that its endpoint or field settings match your request.</p>\n<h2 id=\"poll-validate-and-normalize-the-result\">Poll, validate, and normalize the result</h2>\n<p>Use a bounded polling path. Read the stored task identifier, wait, call the documented result endpoint, and stop after a maximum attempt count or elapsed-time limit. Validate status and task errors before normalizing any result.</p>\n<ol><li>Read the stored task identifier from Tasks. Wait for your chosen interval, then call the documented DataForSEO result endpoint. Poll only within a maximum attempt count or elapsed-time limit. When the limit is reached, mark the task timed out.</li><li>Treat uncertain network failures carefully. Do not create a replacement task while the original task&#x27;s existence is unknown. Check the original task first, or the same seed might create duplicate paid work. Retry transient request failures with increasing delays and a hard limit. Do not retry authentication errors, invalid payloads, unsupported locations, or task-level validation errors.</li><li>Inspect the result body before using Split Out. Check task status, task-level error fields, and the result collection. Send pending work back through the bounded wait path. Mark documented task errors as failed in Tasks. Keep an empty completed result distinct from a missing or malformed response.</li><li>In a Code node, create one predictable item for each returned keyword. Trim the keyword and create normalized_keyword. Build natural_key from source, location, language, search engine, device, and normalized keyword. Use null-safe access so a missing metric becomes null instead of breaking an n8n expression.</li></ol>\n<p>Map fields according to the selected endpoint&#x27;s response:</p>\n<div class=\"table-wrap\"><table><thead><tr><th>Returned data</th><th>NocoDB destination</th></tr></thead><tbody><tr><td>Keyword text</td><td>keyword, normalized_keyword</td></tr><tr><td>Search volume</td><td>search_volume</td></tr><tr><td>Competition or difficulty metric</td><td>The matching named column</td></tr><tr><td>Competition index, when separate</td><td>competition_index</td></tr><tr><td>Cost per click</td><td>cpc</td></tr><tr><td>Intent, when returned</td><td>intent</td></tr><tr><td>Nested SERP feature data</td><td>serp_features or a related table</td></tr><tr><td>Nested SERP result</td><td>Related SERP row with rank, URL, title, domain, and feature type</td></tr></tbody></table></div>\n<p>Preserve the provider&#x27;s original metric names in raw JSON while checking the mapping. Store unavailable metrics as null, not zero, unless the provider explicitly returns zero. If you need SERP data for querying, use a related SERP Results table. Do not flatten an unpredictable nested structure into one keyword row.</p>\n<p>The workflow description sourced for this article also describes storing DataForSEO analytics in NocoDB. Check its fields and endpoint settings against the current response for your chosen DataForSEO product.</p>\n<h2 id=\"upsert-batch-and-control-spend\">Upsert, batch, and control spend</h2>\n<p>Upsert each normalized item by natural_key. Process small batches, limit concurrent requests, and cap seeds, tasks, polls, result rows, and estimated spend. Keep partial work visible so failures remain diagnosable.</p>\n<ol><li>Search Keywords by natural_key before writing each normalized item. Update an existing row; otherwise create one. Keep last_seen_at separate from last_updated_at. A rerun can then show that a keyword appeared without treating every observation as a duplicate.</li><li>Advance pagination only after normalizing and storing the corresponding page. Apply this rule to NocoDB and DataForSEO pages or cursors: persist the current page or cursor, write the rows, and advance it after a successful write. Confirm the exact pagination method in the current API documentation.</li><li>Process a small seed batch through n8n&#x27;s Loop Over Items or Split in Batches. Limit concurrent HTTP requests instead of sending every seed at once. Cap the number of seeds, created tasks, polling attempts, result rows, and estimated spend for each run. Check current DataForSEO quotas, rate limits, billing behavior, and pricing in the official account and API documentation before choosing the caps.</li><li>Keep partial work visible. A failed NocoDB write must not mark the task or run complete. Record submitted, completed, failed, timed-out, normalized, inserted, and updated counts. Store the last poll time, attempt count, task status, and error text. An operator can then diagnose a delayed task without recreating it.</li></ol>\n<p>A practical failure matrix is:</p>\n<div class=\"table-wrap\"><table><thead><tr><th>Symptom</th><th>Checkpoint</th><th>Next action</th></tr></thead><tbody><tr><td>No task ID</td><td>Creation response</td><td>Save the body, mark the task failed, and inspect the payload</td></tr><tr><td>Task remains pending</td><td>Polling</td><td>Continue within the bound, then mark it timed out</td></tr><tr><td>Empty result</td><td>Task body</td><td>Check status, endpoint, seed, and result availability</td></tr><tr><td>Duplicate rows</td><td>Storage</td><td>Compare natural_key construction and lookup behavior</td></tr><tr><td>Missing CPC</td><td>Mapping</td><td>Store null and verify field availability for the endpoint</td></tr><tr><td>Rate-limit response</td><td>HTTP request</td><td>Delay, reduce concurrency, and check current limits</td></tr><tr><td>NocoDB rejection</td><td>Storage validation</td><td>Check types, null handling, relation IDs, and column names</td></tr></tbody></table></div>\n<p>During development, retain enough raw request and response data to replay a failed item. Redact credentials and avoid unnecessary sensitive data. A replay should inspect the existing task before submitting paid work again.</p>\n<h2 id=\"test-and-monitor-the-completed-workflow\">Test and monitor the completed workflow</h2>\n<p>Test one distinctive seed from intake through storage before scaling. Confirm the task checkpoint, bounded polling, normalized rows, idempotent reruns, validation failures, retry limits, and monitoring data.</p>\n<ol><li>Insert one distinctive test seed with one location, one language, one search engine, and status pending. Run the workflow manually. Expect a validated seed, stored DataForSEO task ID, bounded poll, normalized keyword items, and NocoDB rows linked to the task and run.</li><li>Confirm that Tasks contains the task ID, selected task type, submission time, polling details, and a secret-free payload. Confirm that creation, polling, and result validation distinguish transport success from task-level success.</li><li>Confirm that Keywords contains the expected natural_key, nullable metric fields, source task relation, and mapped SERP data. Run the same seed again. The row count should not increase; last_seen_at or changed metrics should update instead.</li><li>Insert a deliberately invalid test row separately. Confirm that validation stops it before task creation. If your environment supports mocked responses or a controlled temporary failure, verify that retries stop at their limit and leave the task diagnosable.</li><li>Add monitoring before scaling. Track submitted, completed, failed, timed-out, normalized, inserted, and updated counts. Alert on repeated task errors, rising timeouts, authentication failures, and runs that exceed task or spend caps. Keep failed executions available long enough to inspect the path from seed to DataForSEO task to NocoDB write.</li><li>Scale only after the one-seed rerun test passes. Increase batch size or concurrency gradually. Check current DataForSEO limits, quotas, pricing, and n8n execution behavior in the official documentation. If a larger run fails, return to the last verified batch and fix the checkpoint that exposed the problem.</li></ol>\n<p>The retrieved n8n material presents an existing workflow involving AI-generated keyword ideas, DataForSEO analytics, and NocoDB storage. It can help compare architecture, but it does not replace verification of current API and node details.</p>\n<h2 id=\"conclusion\">Conclusion</h2>\n<p>The workflow is working when one seed creates a stored task, a completed or explicitly failed polling record, normalized keyword rows, and one NocoDB row per natural key. A second run updates those rows instead of duplicating them. Invalid inputs, delayed tasks, provider errors, and NocoDB failures remain visible and bounded.</p>\n<h2 id=\"frequently-asked-questions\">Frequently Asked Questions</h2>\n<h3 id=\"should-task-creation-and-result-retrieval-be-separate-n8n-steps\">Should task creation and result retrieval be separate n8n steps?</h3>\n<p>Yes. Save the task ID first, wait, and then poll the documented result endpoint within a bounded retry path. Separate checkpoints make delayed results visible. They also prevent a second task after an uncertain network timeout.</p>\n<p>Keep the original task available for inspection before retrying paid work.</p>\n<h3 id=\"what-should-happen-when-dataforseo-returns-no-volume-or-cpc\">What should happen when DataForSEO returns no volume or CPC?</h3>\n<p>Store the metric as <code>null</code>, not zero, unless the provider explicitly returns zero. Zero and unavailable mean different things. Keep the raw response during development because availability can depend on the selected endpoint, location, language, or data source.</p>\n<h3 id=\"can-the-keyword-alone-be-the-nocodb-unique-key\">Can the keyword alone be the NocoDB unique key?</h3>\n<p>No. Use a key containing the source, location, language, search engine, device, and normalized keyword. The same phrase can produce different results in different contexts. The composite <code>natural_key</code> keeps reruns idempotent.</p>\n<h2 id=\"sources\">Sources</h2>\n<ul><li><a href=\"https://n8n.io/workflows/3908-comprehensive-seo-keyword-research-with-openai-and-dataforseo-analytics-to-nocodb\" target=\"_blank\" rel=\"noopener noreferrer\">Comprehensive SEO keyword research with OpenAI &amp; DataForSEO analytics to NocoDB | n8n workflow template</a> (n8n.io)</li><li><a href=\"https://n8n.io/workflows/3908\" target=\"_blank\" rel=\"noopener noreferrer\">Comprehensive SEO keyword research with OpenAI &amp; DataForSEO analytics to NocoDB | n8n workflow template</a> (n8n.io)</li><li><a href=\"https://n8nworkflows.xyz/workflows/comprehensive-seo-keyword-research-with-openai-dataforseo-analytics-to-nocodb-3908\" target=\"_blank\" rel=\"noopener noreferrer\">Comprehensive SEO Keyword Research with OpenAI &amp; DataForSEO Analytics to NocoDB | N8N Workflows</a> (n8nworkflows.xyz)</li></ul>"
   }
 ];
 

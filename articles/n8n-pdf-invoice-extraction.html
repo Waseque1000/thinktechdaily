@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>n8n PDF Invoice Extraction: Build Validated JSON Automation | Think Tech Daily</title>
+  <meta name="description" content="Build n8n PDF invoice extraction with OCR, structured JSON, validation, duplicate checks, and human review before sending approved data to your systems.">
+  <meta name="keywords" content="n8n extract pdf invoice data automation, n8n">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://thinktechdaily.com/articles/n8n-pdf-invoice-extraction.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Think Tech Daily">
+  <meta property="og:title" content="n8n PDF Invoice Extraction: Build Validated JSON Automation">
+  <meta property="og:description" content="Build n8n PDF invoice extraction with OCR, structured JSON, validation, duplicate checks, and human review before sending approved data to your systems.">
+  <meta property="og:url" content="https://thinktechdaily.com/articles/n8n-pdf-invoice-extraction.html">
+  <meta property="og:image" content="https://tse1.mm.bing.net/th?q=scanned%20invoice%20beside%20laptop&w=948&h=548&c=7">
+  <meta property="article:published_time" content="2026-12-05">
+  <meta property="article:section" content="Artificial Intelligence">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="n8n PDF Invoice Extraction: Build Validated JSON Automation">
+  <meta name="twitter:description" content="Build n8n PDF invoice extraction with OCR, structured JSON, validation, duplicate checks, and human review before sending approved data to your systems.">
+  <meta name="twitter:image" content="https://tse1.mm.bing.net/th?q=scanned%20invoice%20beside%20laptop&w=948&h=548&c=7">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "n8n PDF Invoice Extraction: Build Validated JSON Automation",
+  "description": "Build n8n PDF invoice extraction with OCR, structured JSON, validation, duplicate checks, and human review before sending approved data to your systems.",
+  "keywords": "n8n extract pdf invoice data automation, n8n",
+  "image": [
+    "https://tse1.mm.bing.net/th?q=scanned%20invoice%20beside%20laptop&w=948&h=548&c=7"
+  ],
+  "datePublished": "2026-12-05",
+  "dateModified": "2026-12-05",
+  "wordCount": 1962,
+  "articleSection": "Artificial Intelligence",
+  "author": {
+    "@type": "Organization",
+    "name": "Think Tech Editorial"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Think Tech Daily",
+    "url": "https://thinktechdaily.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://thinktechdaily.com/articles/n8n-pdf-invoice-extraction.html"
+  }
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://thinktechdaily.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Artificial Intelligence",
+      "item": "https://thinktechdaily.com/category.html?cat=artificial-intelligence"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "n8n PDF Invoice Extraction: Build Validated JSON Automation",
+      "item": "https://thinktechdaily.com/articles/n8n-pdf-invoice-extraction.html"
+    }
+  ]
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can n8n extract data directly from a scanned PDF invoice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. A native PDF text node may return little or no text from a scan. Detect that result, then send the binary PDF to an appropriate extraction service before structured extraction. Keep the original file and recovered text together so a reviewer can investigate errors."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I use an LLM or OCR for invoice extraction?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use OCR to recover text from image-only pages. Use an LLM to map that recovered content into your JSON schema. For difficult tables and varied layouts, document AI may provide more useful structure. Validate required fields, totals, confidence, and duplicates before delivery."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I stop n8n retries from creating duplicate invoices?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Create an idempotency key from normalized supplier identity, invoice number, currency, and total. Enforce uniqueness in a database and keep a file hash as a second signal. On a repeated webhook or retry, update or skip the existing record instead of inserting another payable."
+      }
+    }
+  ]
+}
+</script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/article.css">
+
+  <!-- Lucide Icons -->
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-static-article="true">
+  <a class="skip-link" href="#article-page-root">Skip to article</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../index.html" aria-label="Think Tech Daily Home">
+        <span class="brand-wordmark">
+          Think<span class="brand-wordmark__accent">Tech</span>
+          <span class="brand-wordmark__tag">Daily</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link is-active" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="nav-link" href="../category.html?cat=software">Software</a>
+        <a class="nav-link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="nav-link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="nav-link" href="../category.html?cat=tech-news">Tech News</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-search-open aria-label="Search articles">
+          <i data-lucide="search" aria-hidden="true"></i>
+          <span class="search-trigger__label">Search</span>
+          <span class="search-trigger__kbd" aria-hidden="true">/</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+      <div class="mobile-nav__list">
+        <a class="mobile-nav__link" href="../index.html">Home</a>
+        <a class="mobile-nav__link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="mobile-nav__link" href="../category.html?cat=software">Software</a>
+        <a class="mobile-nav__link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="mobile-nav__link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="mobile-nav__link" href="../category.html?cat=tech-news">Tech News</a>
+      </div>
+      <div class="mobile-nav__footer">
+        <a class="btn btn--secondary" style="flex: 1;" href="../about.html">About Us</a>
+        <a class="btn btn--primary" style="flex: 1;" href="../contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" id="reading-progress-bar"></div>
+  </div>
+
+  <main id="article-page-root">
+    <article id="article-reading-area">
+      <header class="article-header">
+        <div class="container">
+          <div class="article-header__inner">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              <a href="../index.html">Home</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <span aria-current="page">n8n PDF Invoice Extraction: Build Validated JSON Automation</span>
+            </nav>
+
+            <a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+            <h1 class="article-header__headline">n8n PDF Invoice Extraction: Build Validated JSON Automation</h1>
+            <p class="article-header__subtitle">Build n8n PDF invoice extraction with OCR, structured JSON, validation, duplicate checks, and human review before sending approved data to your systems.</p>
+
+            <div class="article-byline">
+              <div class="article-byline__author">
+                <div class="article-byline__avatar" aria-hidden="true">TT</div>
+                <div>
+                  <div class="article-byline__name">Think Tech Editorial</div>
+                  <div class="article-byline__role">AI &amp; Local Compute Desk</div>
+                </div>
+              </div>
+
+              <div class="article-byline__meta">
+                <time datetime="2026-12-05">Dec 5, 2026</time>
+                <span aria-hidden="true">•</span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>9 min read</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <figure class="article-hero-figure" id="article-hero-figure">
+        <div class="article-hero-figure__frame">
+          <img src="https://tse1.mm.bing.net/th?q=scanned%20invoice%20beside%20laptop&amp;w=948&amp;h=548&amp;c=7" alt="Scanned PDF invoice beside laptop running validated JSON extraction automation" width="948" height="548" fetchpriority="high" referrerpolicy="no-referrer">
+          <figcaption>Scanned PDF invoice beside laptop running validated JSON extraction automation</figcaption>
+        </div>
+      </figure>
+
+      <div class="container">
+        <div class="article-layout">
+          <aside class="article-sidebar" aria-label="Article outline and sharing">
+            <div class="article-toc-card">
+              <h2 class="article-toc__title">Table of Contents</h2>
+              <ul class="toc-list" id="article-toc-list">
+                <li class="toc-item toc-item--h2"><a href="#before-you-start" data-toc-link="before-you-start">Before you start</a></li>
+<li class="toc-item toc-item--h2"><a href="#what-the-workflow-should-trust-and-what-it-should-not" data-toc-link="what-the-workflow-should-trust-and-what-it-should-not">What the workflow should trust—and what it should not</a></li>
+<li class="toc-item toc-item--h2"><a href="#choose-the-right-extraction-path" data-toc-link="choose-the-right-extraction-path">Choose the right extraction path</a></li>
+<li class="toc-item toc-item--h2"><a href="#build-the-n8n-workflow-and-json-result" data-toc-link="build-the-n8n-workflow-and-json-result">Build the n8n workflow and JSON result</a></li>
+<li class="toc-item toc-item--h2"><a href="#validate-totals-duplicates-and-exceptions" data-toc-link="validate-totals-duplicates-and-exceptions">Validate totals, duplicates, and exceptions</a></li>
+<li class="toc-item toc-item--h2"><a href="#deliver-approved-records-and-verify-the-workflow" data-toc-link="deliver-approved-records-and-verify-the-workflow">Deliver approved records and verify the workflow</a></li>
+<li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
+<li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
+<li class="toc-item toc-item--h3"><a href="#can-n8n-extract-data-directly-from-a-scanned-pdf-invoice" data-toc-link="can-n8n-extract-data-directly-from-a-scanned-pdf-invoice">Can n8n extract data directly from a scanned PDF invoice?</a></li>
+<li class="toc-item toc-item--h3"><a href="#should-i-use-an-llm-or-ocr-for-invoice-extraction" data-toc-link="should-i-use-an-llm-or-ocr-for-invoice-extraction">Should I use an LLM or OCR for invoice extraction?</a></li>
+<li class="toc-item toc-item--h3"><a href="#how-do-i-stop-n8n-retries-from-creating-duplicate-invoices" data-toc-link="how-do-i-stop-n8n-retries-from-creating-duplicate-invoices">How do I stop n8n retries from creating duplicate invoices?</a></li>
+<li class="toc-item toc-item--h2"><a href="#sources" data-toc-link="sources">Sources</a></li>
+              </ul>
+
+              <div class="article-share-box">
+                <span class="article-share-box__label">Share this guide</span>
+                <div class="share-buttons">
+                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=n8n PDF Invoice Extraction: Build Validated JSON Automation&amp;url=https://thinktechdaily.com/articles/n8n-pdf-invoice-extraction.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X
+                  </a>
+                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https://thinktechdaily.com/articles/n8n-pdf-invoice-extraction.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg> LinkedIn
+                  </a>
+                  <button class="share-btn" id="share-copy-link" type="button">
+                    <i data-lucide="link" aria-hidden="true"></i> Copy Link
+                  </button>
+                </div>
+                <span class="share-copy-status" id="share-copy-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </aside>
+
+          <div>
+            <div class="article-prose" id="article-prose">
+              <p class="article-lead">To extract PDF invoice data in n8n, first receive and preserve the file. Then extract text or use OCR, map the result to a fixed JSON schema, validate it, check for duplicates, and send approved records to your business system. This method supports searchable PDFs, scans, rotated pages, tables, varied layouts, and human review. An AI response is not proof that an invoice is correct or unique.</p>
+<h2 id="before-you-start">Before you start</h2>
+<p>Prepare access to the intake source, an OCR or document-AI provider if needed, and the destination system. Decide where to retain original PDFs and raw extraction results. Also decide who reviews exceptions and which fields accounting requires.</p>
+<p>A workflow can receive files from an Email Trigger, Webhook, Google Drive Trigger, Microsoft 365, or an S3-compatible storage event. Some n8n examples use Google Drive, Extract from File (PDF), Information Extractor, a Google Gemini chat model, batch processing, and Google Sheets. Another processes PDF attachments from incoming email and saves structured results to Google Sheets. Treat these as patterns. Before production, check each current node&#x27;s input format, binary behavior, limits, credentials, and privacy terms in its official documentation.</p>
+<p>Use n8n credentials instead of hard-coded tokens. Check the current retention, region, training-use, deletion, pricing, and API-limit terms for each external OCR or AI service. For self-hosted n8n, include the database and encryption key in your backup and recovery plan.</p>
+<h2 id="what-the-workflow-should-trust-and-what-it-should-not">What the workflow should trust—and what it should not</h2>
+<p>Separate invoice reading from invoice approval. The PDF is the source document. Extracted text is evidence. Normalized JSON is a working record. Validation decides whether the record can continue.</p>
+<p>The simplest end-to-end flow is:</p>
+<ul><li>Receive the PDF and record its file name, source, received time, and a hash when your storage system supports one.</li><li>Preserve the original binary.</li><li>Check whether the PDF contains usable text. If not, route it to an appropriate extraction service.</li><li>Convert the extracted content into a predictable invoice JSON object.</li><li>Normalize dates, currency codes, decimal values, supplier names, and line items.</li><li>Validate required fields, arithmetic totals, confidence, and duplicate keys.</li><li>Send uncertain or invalid records to human review.</li><li>Write approved data to the destination system and archive the original PDF with its raw extraction.</li></ul>
+<p>Do not trust an LLM&#x27;s guess when an invoice number is missing. Pause the record or send it to review when that number is missing or has low confidence. Keep raw extraction beside the normalized fields. This lets a reviewer distinguish an unreadable PDF, an OCR error, and a mapping problem. Logging only the final JSON removes that evidence.</p>
+<h2 id="choose-the-right-extraction-path">Choose the right extraction path</h2>
+<p>Use native PDF text extraction for digital invoices. Use OCR for image-only scans and document AI for difficult layouts. An LLM is mainly useful for mapping recovered content into your schema. A staged path is safer than sending every PDF directly to a model.</p>
+<div class="table-wrap"><table><thead><tr><th>Method</th><th>Best fit</th><th>Main weakness</th><th>Typical role</th></tr></thead><tbody><tr><td>Native PDF text</td><td>Searchable, upright digital PDFs</td><td>Fails on image-only pages and may scramble columns</td><td>First extraction attempt</td></tr><tr><td>OCR</td><td>Scans, photos, rotated pages</td><td>Character and reading-order errors</td><td>Text recovery</td></tr><tr><td>Document AI</td><td>Tables, forms, varied layouts</td><td>Provider cost, setup, and retention concerns</td><td>Layout-aware extraction</td></tr><tr><td>LLM</td><td>Inconsistent wording and field mapping</td><td>Hallucinated or misread values</td><td>Structured interpretation</td></tr></tbody></table></div>
+<p>After native extraction, add an IF check. If the result is blank, unusually short, or missing expected invoice terms, branch to the appropriate extraction service instead of passing empty content downstream. For rotated pages, use orientation correction. For tables, prefer a service that returns cells, rows, or bounding boxes when line-item accuracy matters. Plain text can lose column boundaries.</p>
+<p>An LLM helps when labels vary, such as Invoice date, Bill date, and Date of issue. Give it a strict schema and tell it to return null rather than inventing a value. Document AI helps when you need table structure or coordinates across many supplier layouts. None of these methods proves that the invoice is valid, payable, or unique.</p>
+<figure class="article-inline-figure"><img src="https://tse1.mm.bing.net/th?q=PDF%20invoice%20scanned%20document%20OCR&amp;w=624&amp;h=352&amp;c=7" alt="A scanned PDF invoice is shown as a document prepared for optical character recognition." width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>A scanned PDF invoice is shown as a document prepared for optical character recognition.</figcaption></figure>
+<h2 id="build-the-n8n-workflow-and-json-result">Build the n8n workflow and JSON result</h2>
+<p>Use one workflow item per PDF. For an email attachment, filter for MIME type application/pdf. For Google Drive or Microsoft 365, download the file before extraction. Keep the binary property named invoice_pdf. Do not convert it to base64 unless the next provider specifically requires it.</p>
+<ol><li>Add the intake trigger. Confirm that each item contains binary.invoice_pdf and file metadata. The expected result is one workflow item per PDF.</li><li>Add native PDF extraction or a suitable extraction node. Store returned text in raw_text while retaining the original binary.</li><li>Add an IF node that checks text quality. Route blank, very short, or failed results to a permitted retry or review.</li><li>Add an Information Extractor, structured-output model, or Code node. Map available evidence into the invoice schema.</li><li>Add a Code or Edit Fields node. Normalize values and attach source evidence.</li></ol>
+<p>Use one stable shape even when a value is unavailable:</p>
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">Invoice JSON</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-json">{
+  &quot;supplier&quot;: {
+    &quot;name&quot;: &quot;Example Supplies Ltd&quot;,
+    &quot;tax_id&quot;: null,
+    &quot;address&quot;: null
+  },
+  &quot;invoice_number&quot;: &quot;INV-1042&quot;,
+  &quot;invoice_date&quot;: &quot;2026-11-30&quot;,
+  &quot;due_date&quot;: &quot;2026-12-30&quot;,
+  &quot;currency&quot;: &quot;USD&quot;,
+  &quot;subtotal&quot;: 1250.00,
+  &quot;tax&quot;: 250.00,
+  &quot;total&quot;: 1500.00,
+  &quot;line_items&quot;: [
+    {
+      &quot;description&quot;: &quot;Consulting service&quot;,
+      &quot;quantity&quot;: 10,
+      &quot;unit_price&quot;: 125.00,
+      &quot;tax_rate&quot;: 20,
+      &quot;line_total&quot;: 1250.00
+    }
+  ],
+  &quot;confidence&quot;: {
+    &quot;overall&quot;: 0.91,
+    &quot;invoice_number&quot;: 0.98,
+    &quot;total&quot;: 0.96
+  },
+  &quot;source_evidence&quot;: {
+    &quot;invoice_number&quot;: &quot;Invoice No: INV-1042&quot;,
+    &quot;total&quot;: &quot;Total USD 1,500.00&quot;
+  },
+  &quot;source_file&quot;: {
+    &quot;name&quot;: &quot;invoice-1042.pdf&quot;,
+    &quot;mime_type&quot;: &quot;application/pdf&quot;
+  },
+  &quot;raw_text&quot;: &quot;...&quot;
+}</code></pre></div>
+<p>Use YYYY-MM-DD dates, uppercase three-letter currency codes where the source supports them, and numeric values instead of formatted strings. Convert decimal commas carefully: 1.250,00 and 1,250.00 do not mean the same thing in every locale. Preserve the printed value in source_evidence when conversion could be ambiguous.</p>
+<p>Ask the extractor for null when a field is missing, an empty array when line items are absent, and no extra keys. Use deterministic cleanup in a Code node. Do not calculate a missing total from partial evidence unless your accounting rules explicitly allow it.</p>
+<h2 id="validate-totals-duplicates-and-exceptions">Validate totals, duplicates, and exceptions</h2>
+<p>Validate records after extraction and before delivery. Check required fields, formats, arithmetic, duplicate keys, and confidence before writing to accounting or payment systems. A passing arithmetic check is a control, not proof that the invoice is correct.</p>
+<p>Useful checks include:</p>
+<ul><li>supplier.name, invoice_number, invoice_date, currency, and total are present.</li><li>Dates parse correctly and follow the chosen format.</li><li>Currency is allowed by your business process.</li><li>Monetary values are numeric and not negative unless credit notes are supported.</li><li>total is close enough to subtotal + tax under your documented rounding rule.</li><li>Each required line item has a description, quantity, unit price, and line total.</li><li>Required-field confidence meets your review threshold.</li></ul>
+<p>Do not assume that subtotal plus tax always equals total. Discounts, shipping, credits, withholding, multiple tax rates, and rounding can explain a difference. Store a validation_errors array instead of silently changing a value.</p>
+<p>For duplicate detection, calculate a stable key from normalized supplier identity, invoice number, currency, and total. A file hash helps too, but it will not catch the same invoice downloaded again with a different file name. Store the key in a database with a unique constraint, or query the destination before insertion. Make the final write idempotent. A repeated webhook or retry should update or skip the existing record, not create another payable.</p>
+<p>A PDF can contain several invoices. Detect page ranges or invoice-number changes before extraction, or use a service that returns multiple documents. Split the binary into one item per invoice when possible. If the pages cannot be separated reliably, send the whole file to review instead of attaching one total to several records.</p>
+<p>Use retries only for transient provider errors, such as timeouts or rate limits. Follow the provider&#x27;s current retry guidance. Do not retry validation failures. Route these cases to review:</p>
+<ul><li>missing invoice number or supplier;</li><li>unreadable or password-protected PDF;</li><li>conflicting totals or dates;</li><li>low confidence on a required field;</li><li>duplicate key found;</li><li>multiple invoices detected but not separated;</li><li>extraction or model failure after permitted retries.</li></ul>
+<p>The review branch can create an approval task, send a restricted email containing a review link, or write a row to a queue. Let the reviewer edit normalized fields while preserving the original extraction and recording who approved the change.</p>
+<figure class="article-inline-figure"><img src="https://tse1.mm.bing.net/th?q=PDF%20invoice%20validation%20on%20laptop&amp;w=624&amp;h=352&amp;c=7" alt="A PDF invoice is displayed on a laptop during data validation." width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>A PDF invoice is displayed on a laptop during data validation.</figcaption></figure>
+<h2 id="deliver-approved-records-and-verify-the-workflow">Deliver approved records and verify the workflow</h2>
+<p>Connect the approved branch only after validation and duplicate checks. Google Sheets suits a queue or audit view. PostgreSQL or MySQL provides a stronger base for unique constraints, status changes, and idempotent upserts. Accounting connectors such as QuickBooks or Xero need provider-specific field mapping and current API permissions. Check their official documentation before enabling writes.</p>
+<ol><li>Store the original PDF in controlled Google Drive, S3-compatible storage, or Microsoft 365 storage. Save its object key instead of copying the document into every system.</li><li>Insert or upsert the validated JSON into a database with status approved or ready_for_posting.</li><li>Send only the fields required by the accounting system, including the stored source reference and duplicate key.</li><li>Record the destination response, n8n execution ID, and final status in an audit table.</li><li>Notify accounts payable or start an approval workflow when the amount, supplier, or policy requires human authorization.</li></ol>
+<p>Test with all of these: a searchable text PDF, a scanned invoice, a rotated scan, a two-page invoice with a table, a credit note, a missing-field invoice, a duplicate file, a password-protected PDF, and a document containing multiple invoices. Include a supplier layout that was not used while designing the prompt. Each test should produce a correct validated record or a clear review status. It should never produce a plausible record with hidden uncertainty.</p>
+<p>Monitor received, extracted, reviewed, approved, rejected, duplicated, and failed documents. Log provider, operation, duration, status, and error category. Keep full invoice text and personal data out of ordinary logs. Restrict access to raw files and extracted text. When a prompt, provider, or node version changes, rerun the test set. Stop the rollout if required fields, totals, or duplicate handling regress.</p>
+<p>For self-hosted n8n, back up the database and encryption key according to your deployment design. Verify that a restore works before changing versions or infrastructure. Keep failed executions available for diagnosis while applying retention rules to invoice content. Completion means the original PDF is preserved, structured JSON exists, validation errors are visible, duplicates are controlled, and only approved data reaches the destination.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>Build the first version around deterministic controls. Preserve the PDF, detect empty extraction, select the right extraction path, normalize one schema, validate before delivery, and make writes idempotent. Use human review for uncertainty instead of hiding it behind an AI-generated value.</p>
+<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+<h3 id="can-n8n-extract-data-directly-from-a-scanned-pdf-invoice">Can n8n extract data directly from a scanned PDF invoice?</h3>
+<p>Yes. A native PDF text node may return little or no text from a scan. Detect that result, then send the binary PDF to an appropriate extraction service before structured extraction. Keep the original file and recovered text together so a reviewer can investigate errors.</p>
+<h3 id="should-i-use-an-llm-or-ocr-for-invoice-extraction">Should I use an LLM or OCR for invoice extraction?</h3>
+<p>Use OCR to recover text from image-only pages. Use an LLM to map that recovered content into your JSON schema. For difficult tables and varied layouts, document AI may provide more useful structure. Validate required fields, totals, confidence, and duplicates before delivery.</p>
+<h3 id="how-do-i-stop-n8n-retries-from-creating-duplicate-invoices">How do I stop n8n retries from creating duplicate invoices?</h3>
+<p>Create an idempotency key from normalized supplier identity, invoice number, currency, and total. Enforce uniqueness in a database and keep a file hash as a second signal. On a repeated webhook or retry, update or skip the existing record instead of inserting another payable.</p>
+<h2 id="sources">Sources</h2>
+<ul><li><a href="https://n8n.io/workflows/8476-automate-invoice-processing-with-ai-data-extraction-google-drive-and-sheets" target="_blank" rel="noopener noreferrer">Automate invoice processing with AI data extraction, Google Drive &amp; Sheets | n8n workflow template</a> (n8n.io)</li><li><a href="https://github.com/umur957/n8n-invoice-automation" target="_blank" rel="noopener noreferrer">GitHub - umur957/n8n-invoice-automation: End-to-end n8n workflow to parse PDF invoices from Gmail, extract data with AI (Mistral/Gemini), and save to Google She</a> (github.com)</li></ul>
+              <div class="article-tags"><span class="badge badge--navy">n8n</span></div>
+            </div>
+
+            <section class="author-box" aria-label="About the author">
+              <div class="author-box__avatar" aria-hidden="true">TT</div>
+              <div>
+                <div class="author-box__role">AI &amp; Local Compute Desk</div>
+                <h2 class="author-box__name">Think Tech Editorial</h2>
+                <p class="author-box__bio">Practical guides on running local language models, GPU sizing, and private AI workflows.</p>
+              </div>
+            </section>
+
+            <nav class="prev-next-grid" aria-label="Article navigation">
+              <a class="prev-next-card" href="n8n-ollama-local-ai-workflow.html">
+                <span class="prev-next-card__label"><i data-lucide="arrow-left" aria-hidden="true"></i> Previous Article</span>
+                <span class="prev-next-card__title">n8n Ollama Local AI: Verify Private Document Triage</span>
+              </a>
+              <a class="prev-next-card prev-next-card--next" href="automate-client-onboarding-self-hosted.html">
+                <span class="prev-next-card__label">Next Article <i data-lucide="arrow-right" aria-hidden="true"></i></span>
+                <span class="prev-next-card__title">Automate Client Onboarding Self-Hosted: Intake to Approval</span>
+              </a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="section section--surface" id="related-articles-section" aria-labelledby="related-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Continue Reading</span>
+            <h2 class="section-title" id="related-heading">Related Articles</h2>
+          </div>
+          <a class="section-link" href="../category.html">
+            All stories <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="articles-grid">
+          <article class="article-card" data-category="artificial-intelligence"><a class="article-card__media" href="self-hosted-ai-on-consumer-hardware.html" aria-label="Read Self-Hosted AI on Consumer Hardware: Practical Local Guide"><img src="https://tse1.mm.bing.net/th?q=local%20AI%20GPU%20server%20desk%20hardware&amp;w=948&amp;h=548&amp;c=7" alt="Local AI GPU hardware setup for running self-hosted language models" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>4 min read</span></div><h3 class="article-card__title"><a href="self-hosted-ai-on-consumer-hardware.html">Self-Hosted AI on Consumer Hardware: Practical Local Guide</a></h3><p class="article-card__excerpt">Running capable language models at home no longer requires enterprise rack GPUs. With 4-bit quantization and unified memory architectures, modern gaming graphics cards and Apple Silicon Macs run fast, private AI assistants right on your desk—with zero per-token fees and complete control over your documents.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 6, 2026</span></div></div><a class="section-link" href="self-hosted-ai-on-consumer-hardware.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+<article class="article-card" data-category="artificial-intelligence"><a class="article-card__media" href="n8n-ollama-local-ai-workflow.html" aria-label="Read n8n Ollama Local AI: Verify Private Document Triage"><img src="https://tse1.mm.bing.net/th?q=local%20AI%20workstation%20running%20n8n&amp;w=948&amp;h=548&amp;c=7" alt="Local AI workstation running private document triage with n8n and Ollama" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="n8n-ollama-local-ai-workflow.html">n8n Ollama Local AI: Verify Private Document Triage</a></h3><p class="article-card__excerpt">An n8n Ollama local AI workflow sends document text from an n8n trigger to a model that runs through Ollama. It checks the response, then routes the result. The document does not need to reach a hosted AI API. This guide covers private document triage, networking, output checks, failure handling, and privacy limits. “Local” means inference runs on infrastructure you control. It does not automatically protect n8n execution data, logs, backups, open ports, or connected services.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 6, 2026</span></div></div><a class="section-link" href="n8n-ollama-local-ai-workflow.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+<article class="article-card" data-category="software"><a class="article-card__media" href="practical-self-hosting-for-non-developers.html" aria-label="Read Practical Self-Hosting for Non-Developers: Start Safely Without Coding"><img src="https://tse1.mm.bing.net/th?q=mini%20PC%20home%20server%20desk%20setup&amp;w=948&amp;h=548&amp;c=7" alt="Compact mini PC home server setup for practical self-hosting" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>4 min read</span></div><h3 class="article-card__title"><a href="practical-self-hosting-for-non-developers.html">Practical Self-Hosting for Non-Developers: Start Safely Without Coding</a></h3><p class="article-card__excerpt">Self-hosting used to require comfort with Linux terminals, manual web server configs, and hand-written firewall rules. Today, practical self-hosting for non-developers looks much closer to installing apps on a smartphone or smart TV—provided you choose the right starting hardware, avoid risky router settings, and keep backups boring and automatic.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 6, 2026</span></div></div><a class="section-link" href="practical-self-hosting-for-non-developers.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="newsletter" aria-labelledby="article-newsletter-heading">
+      <div class="container">
+        <div class="newsletter-box">
+          <div>
+            <span class="newsletter-box__eyebrow">
+              <i data-lucide="mail" aria-hidden="true" style="width:14px;height:14px;"></i>
+              Daily Morning Briefing
+            </span>
+            <h2 class="newsletter-box__title" id="article-newsletter-heading">Stay Ahead of Technology.</h2>
+            <p class="newsletter-box__desc">Get the latest technology insights, AI updates, and expert guides delivered straight to your inbox.</p>
+          </div>
+
+          <form class="newsletter-form" data-newsletter-form novalidate>
+            <label class="sr-only" for="article-newsletter-email">Email address</label>
+            <div class="newsletter-form__row">
+              <input class="newsletter-form__input" id="article-newsletter-email" type="email" name="email" placeholder="Enter your email address" autocomplete="email" required>
+              <button class="btn btn--accent" type="submit">
+                Subscribe <i data-lucide="send" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="newsletter-form__hint">Curated every weekday morning. Zero spam, unsubscribe in one click.</p>
+            <div class="newsletter-form__feedback" data-newsletter-feedback role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-logo" href="../index.html">
+            <span class="brand-wordmark">
+              Think<span class="brand-wordmark__accent">Tech</span>
+              <span class="brand-wordmark__tag">Daily</span>
+            </span>
+          </a>
+          <p class="footer-brand__desc">
+            Independent technology journalism crafted for engineers, product builders, and curious minds navigating the future of software and silicon.
+          </p>
+          <div class="footer-socials" aria-label="Social Media">
+            <a class="social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on X">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a class="social-btn" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on LinkedIn">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+            <a class="social-btn" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on GitHub">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
+            </a>
+            <a class="social-btn" href="../category.html" aria-label="Browse Feed">
+              <i data-lucide="rss" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../category.html">All Articles</a></li>
+            <li><a href="../about.html">About Us</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="#newsletter">Newsletter</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Categories</h3>
+          <ul class="footer-links">
+            <li><a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a></li>
+            <li><a href="../category.html?cat=software">Software &amp; Applications</a></li>
+            <li><a href="../category.html?cat=gadgets">Gadgets &amp; Technology</a></li>
+            <li><a href="../category.html?cat=cybersecurity">Cybersecurity</a></li>
+            <li><a href="../category.html?cat=web-development">Web Development</a></li>
+            <li><a href="../category.html?cat=future-technology">Future Technology</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Publication</h3>
+          <ul class="footer-links">
+            <li><a href="../about.html#editorial-standards">Editorial Standards</a></li>
+            <li><a href="../about.html#team">Editorial Team</a></li>
+            <li><a href="../about.html#privacy-policy">Privacy Policy</a></li>
+            <li><a href="../about.html#terms-conditions">Terms &amp; Conditions</a></li>
+            <li><a href="../contact.html">Press &amp; Tips</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Think Tech Daily. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="../about.html#privacy-policy">Privacy Policy</a>
+          <a href="../about.html#terms-conditions">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" aria-hidden="true">
+    <div class="search-modal__dialog">
+      <div class="search-modal__bar">
+        <i data-lucide="search" aria-hidden="true"></i>
+        <h2 class="sr-only" id="search-modal-title">Search Think Tech Daily</h2>
+        <input class="search-modal__input" id="search-modal-input" type="search" placeholder="Search articles, topics, or tags..." autocomplete="off">
+        <button class="search-modal__close" type="button" data-search-close>ESC</button>
+      </div>
+      <div class="search-modal__body">
+        <div class="search-modal__status" id="search-results-status"></div>
+        <div class="search-results-list" id="search-results-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+    <i data-lucide="arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="../js/articles.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>
