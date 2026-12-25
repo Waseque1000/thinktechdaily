@@ -268,7 +268,7 @@
 
           <div>
             <div class="article-prose" id="article-prose">
-              <p class="article-lead">HTTP 413 Payload Too Large means a component rejected a request because its body exceeded a configured limit. With an n8n webhook, that component could be n8n, a reverse proxy, a managed platform, or another service. Use the response, route, and logs to find it. Then raise only the smallest relevant finite limit, or move large uploads elsewhere.</p>
+              <p class="article-lead">HTTP 413 Payload Too Large means a component rejected a request because its body exceeded a configured limit. With an <a href="n8n-webhook-404-not-registered-fix.html" data-interlink="true">n8n webhook</a>, that component could be n8n, a reverse proxy, a managed platform, or another service. Use the response, route, and logs to find it. Then raise only the smallest relevant finite limit, or move large uploads elsewhere.</p>
 <h2 id="what-you-observe">What you observe</h2>
 <p>A webhook that worked before may return 413 when the request gets larger. A small JSON request can succeed while a multipart form, binary upload, base64 value, or large JSON array fails. The status code alone doesn&#x27;t identify the rejecting layer.</p>
 <p>A request may pass through DNS, a CDN or WAF, a load balancer, a managed platform, a reverse proxy, and n8n. If an n8n HTTP Request node receives 413 from another service, that remote service rejected n8n&#x27;s outgoing request. Changing an inbound webhook setting won&#x27;t fix it.</p>
@@ -278,6 +278,13 @@
 <ol><li>Map the route used by the sender. Identify the hostname and DNS target. Then check for a CDN, WAF, load balancer, ingress controller, managed platform, Nginx, Apache HTTP Server, Traefik, or another proxy.</li><li>Confirm which container, pod, or n8n instance should receive the webhook. A Docker or Kubernetes memory setting isn&#x27;t the same as an HTTP body-size limit.</li><li>Send a harmless small JSON request with the expected authentication. This confirms routing and credentials. It doesn&#x27;t prove that multipart or binary requests are allowed.</li><li>Compare access and application logs for the same request. If a proxy records 413 and n8n has no matching entry, a proxy or platform stopped the request first. If n8n logs a body-size error, inspect its current payload setting. If only an HTTP Request node reports 413, inspect the remote API&#x27;s response headers and documentation.</li></ol>
 <div class="table-wrap"><table><thead><tr><th>Evidence</th><th>Likely rejecting layer</th><th>Next check</th></tr></thead><tbody><tr><td>Proxy-branded HTML 413</td><td>Nginx, Apache, Traefik, CDN, or ingress</td><td>Proxy and platform logs</td></tr><tr><td>No n8n log entry</td><td>Component before n8n</td><td>Reverse proxy, load balancer, or host</td></tr><tr><td>n8n error in the server log</td><td>n8n runtime</td><td>Current n8n payload setting</td></tr><tr><td>413 inside an HTTP Request node</td><td>Remote API</td><td>That API&#x27;s request limit</td></tr><tr><td>Small JSON works, file upload fails</td><td>Format or body-size limit</td><td>Multipart, binary, and encoding size</td></tr></tbody></table></div>
 <p>Managed services may impose limits you can&#x27;t change. Check the current official documentation for the exact n8n Cloud plan, CDN, load balancer, Kubernetes ingress, Cloud Run, Azure, or other platform in the route. Record the old configuration. Confirm that you can reload or restart the affected service before editing it.</p>
+<aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="n8n-webhook-524-timeout-cloudflare.html" data-interlink="true">n8n webhook 524 timeout Cloudflare: Find and fix it</a></li>
+  <li><a href="n8n-webhook-duplicate.html" data-interlink="true">n8n webhook triggering twice: prove cause, stop repeats</a></li>
+</ul>
+</aside>
 <h2 id="fix-the-layer-that-rejected-the-request">Fix the layer that rejected the request</h2>
 <p>Change one setting at a time, beginning with the smallest relevant component. After each change, reload or restart only the required service. Then repeat the controlled check described in the next section.</p>
 <p>For self-hosted n8n, inspect the environment variables supported by your exact n8n version. Recent material identifies N8N_PAYLOAD_SIZE_MAX and reports a 16 MiB default in n8n 2.41.5. Another source describes N8N_MAX_PAYLOAD_SIZE and a different default. Because the names and defaults conflict, don&#x27;t copy either value blindly. Confirm the supported variable, unit, scope, and restart requirement in the current official n8n documentation for the deployed version.</p>
@@ -298,6 +305,13 @@
 <p>Before accepting larger uploads, keep these controls in place:</p>
 <ul><li>Set a finite maximum body size.</li><li>Require webhook authentication or a signed request.</li><li>Allow expected content types and validate file signatures, not only extensions.</li><li>Apply request timeouts, rate limits, and concurrency controls.</li><li>Enforce storage quotas and clean up abandoned uploads.</li><li>Scan or isolate untrusted files before downstream processing.</li><li>Prevent filenames, paths, and metadata from controlling storage locations.</li><li>Keep a rollback copy of the configuration and define when to revert.</li></ul>
 <p>If the upload is optional for the automation, the safer reversible choice is often to restore the smaller limit and move the files to object storage.</p>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="n8n-javascript-heap-out-of-memory-docker.html" data-interlink="true">n8n JavaScript Heap Out of Memory Docker: Diagnose &amp; Fix</a></li>
+  <li><a href="n8n-dataforseo-nocodb-keyword-workflow.html" data-interlink="true">n8n DataForSEO NocoDB Workflow for Rerun-Safe Keywords</a></li>
+</ul>
+</aside>
 <h2 id="conclusion">Conclusion</h2>
 <p>Start with the response, route, and logs to identify the rejecting layer. Make one finite, version-appropriate change there. Verify it with controlled requests. If large files become the webhook&#x27;s main purpose, use object storage or a dedicated upload service instead.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>

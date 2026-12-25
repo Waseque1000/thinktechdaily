@@ -281,6 +281,13 @@
 <div class="table-wrap"><table><thead><tr><th>Area</th><th>Question to answer</th><th>Example finding</th></tr></thead><tbody><tr><td>User outcome</td><td>What must the user accomplish now?</td><td>Supervisors need reliable department-level reporting</td></tr><tr><td>Scope</td><td>Which screens, services, data, and integrations change?</td><td>Form, validation, permissions, mapping, report query</td></tr><tr><td>Risk</td><td>What could become wrong or unsafe?</td><td>Existing records may lack the value</td></tr><tr><td>Timeline</td><td>What work and sequencing change?</td><td>Migration and integration checks are now needed</td></tr><tr><td>Ownership</td><td>Who decides, builds, approves, and watches it?</td><td>Client product owner decides; engineering updates the flow</td></tr></tbody></table></div>
 <p>Keep facts, assumptions, decisions, and open questions separate. The fact may be that existing records have no department value. The assumption may be that supervisors can supply it. The open question may be whether old records need backfilling.</p>
 <p>Do not reduce the scan to an estimate. A change can be technically easy but blocked by access, test data, client approval, another team’s mapping, or a production-support agreement. End with a short impact summary. State what outcome changed, what must be touched, what risk was found, what timing is affected, and who must decide. Put anything unknown in open questions, not in an invented assumption.</p>
+<aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="decisions-incomplete-information.html" data-interlink="true">Decisions with incomplete information: an FDE decision loop</a></li>
+  <li><a href="fde-skill-development.html" data-interlink="true">FDE Skill Development: Prove End-to-End Delivery</a></li>
+</ul>
+</aside>
 <h2 id="make-the-decision-visible-without-overpromising">Make the decision visible without overpromising</h2>
 <p>Show choices and consequences instead of making one confident promise. For the department example, present a fast path, a complete path, and a staged path:</p>
 <ul><li><strong>Option A: Minimal change.</strong> Add the field and pass it through new submissions. This is quicker, but old records remain incomplete and reporting needs a caveat.</li><li><strong>Option B: Complete workflow.</strong> Add validation, role rules, mapping, historical-record handling, and end-to-end checks. This better matches the revised outcome, but expands the work and may alter the release sequence.</li><li><strong>Option C: Defer the reporting dependency.</strong> Capture the field and validate the intake flow now. Handle historical mapping separately. This reduces immediate work, but reporting remains partial until that decision is completed.</li></ul>
@@ -310,6 +317,13 @@
 <ul><li>Confirm the release completed through the approved path and the expected configuration is active.</li><li>Run the agreed production-safe workflow with an appropriate test or real business record, following the client’s data-handling rules.</li><li>Check the user-facing behavior, stored value, permissions, downstream mapping, and report or integration result.</li><li>Review relevant errors, alerts, and logs for the changed path.</li><li>Ask the named client owner to confirm that the workflow matches the revised business outcome.</li><li>Record what was observed, when it was checked, who confirmed it, and any remaining limitation.</li><li>Hand ongoing monitoring and support to the named owner with a runbook and escalation path.</li></ul>
 <p>For the department change, closure means checking four things. The right supervisor can enter an allowed value. An unauthorized user cannot bypass the rule. The stored value reaches the reporting system. The agreed treatment of older records is visible. If historical backfill was deferred, it remains open rather than being presented as complete.</p>
 <p>Mark the decision status explicitly: delivered and verified, delivered with a known limitation, awaiting a client decision, or rolled back. If verification fails, use the agreed rollback or mitigation path. Notify the decision owner and reopen the impact scan with the new evidence.</p>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="balancing-technical-quality-client-value.html" data-interlink="true">Balancing Technical Quality and Client Value</a></li>
+  <li><a href="fde-readiness-assessment.html" data-interlink="true">Assessing FDE readiness with an evidence-based checklist</a></li>
+</ul>
+</aside>
 <h2 id="conclusion">Conclusion</h2>
 <p>Good FDE ownership is visible from the changed request to the verified outcome. Classify the request, expose its impact, give the decision owner real choices, and keep the chosen path synchronized across the ticket, code, tests, release, and production support. You do not need to control every task. You do need to ensure that no important decision or consequence is left ownerless.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>

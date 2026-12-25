@@ -269,17 +269,31 @@
               <p class="article-lead">Family photos and home videos are the hardest digital assets to replace—and the fastest way to outgrow monthly cloud storage tiers. Modern self-hosted photo and media libraries now match commercial apps for timeline speed, mobile auto-backup, and TV streaming while keeping originals stored on drives you own.</p>
 <h2 id="pick-the-right-tool-for-photos-vs-video-libraries">Pick the Right Tool for Photos vs. Video Libraries</h2>
 <p>Photos and long-form video libraries have completely different indexing and playback needs. Trying to force one tool to handle both usually leads to clunky browsing:</p>
-<ul><li><strong>For smartphone photos &amp; family albums (Immich):</strong> Delivers instant timeline scrubbing, background iOS/Android camera backup, facial clustering, map view, and shared partner libraries.</li><li><strong>For movies, shows, and home video archives (Jellyfin):</strong> Handles Smart TV apps, subtitles, multi-user profiles, parental controls, and hardware-accelerated video transcoding cleanly.</li></ul>
+<ul><li><strong>For smartphone photos &amp; family albums (<a href="immich-setup-guide-photos-backup-remote-access.html" data-interlink="true">Immich</a>):</strong> Delivers instant timeline scrubbing, background iOS/Android camera backup, facial clustering, map view, and shared partner libraries.</li><li><strong>For movies, shows, and home video archives (<a href="how-to-set-up-jellyfin-home-server.html" data-interlink="true">Jellyfin</a>):</strong> Handles Smart TV apps, subtitles, multi-user profiles, parental controls, and hardware-accelerated video transcoding cleanly.</li></ul>
 <div class="table-wrap"><table><thead><tr><th>Media Type</th><th>Top Self-Hosted Pick</th><th>Key Hardware Requirement</th><th>Killer Feature</th></tr></thead><tbody><tr><td>Mobile Photos &amp; Clips</td><td>Immich</td><td>SSD for database &amp; thumbnails + HDD/NAS for originals</td><td>Background mobile sync + map &amp; face search</td></tr><tr><td>Movies, TV &amp; Home Video</td><td>Jellyfin</td><td>Intel Quick Sync (iGPU) or NVIDIA GPU for transcoding</td><td>Native Apple TV, Roku, Android TV, and web apps</td></tr><tr><td>Music &amp; Audiobooks</td><td>Navidrome / Audiobookshelf</td><td>Minimal CPU/RAM; standard storage</td><td>Gapless streaming and bookmark sync</td></tr></tbody></table></div>
 <h2 id="separate-database-speed-from-bulk-storage">Separate Database Speed From Bulk Storage</h2>
 <p>A smooth photo timeline depends on where thumbnails and databases live, not just raw terabytes of hard-drive space.</p>
 <ol><li><strong>Put app databases and thumbnails on an NVMe SSD:</strong> Scrolling back five years of family photos feels instantaneous when Postgres and thumbnail caches sit on solid-state storage.</li><li><strong>Store original RAWs, HEICs, and MKV files on mirrored spinning drives or a NAS:</strong> High-capacity SATA HDDs remain far cheaper per terabyte for archival media.</li><li><strong>Use human-readable storage templates (optional):</strong> Immich lets you organize uploaded photos into clean <code>Year/Month/Filename</code> folders so your originals remain easy to browse even without the app running.</li></ol>
+<aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="best-self-hosted-photo-backup-options.html" data-interlink="true">Best Self-Hosted Photo Backup Options</a></li>
+  <li><a href="jellyfin-vs-plex-media-server.html" data-interlink="true">Jellyfin vs Plex: Which Media Server Should You Choose?</a></li>
+</ul>
+</aside>
 <h2 id="enable-hardware-transcoding-without-overbuying">Enable Hardware Transcoding Without Overbuying</h2>
 <p>If your family streams 4K videos to phones over hotel Wi-Fi, your server often needs to shrink bitrate on the fly (<strong>transcoding</strong>). Software transcoding pegs CPU cores at 100%, whereas a modern Intel processor with <strong>Quick Sync Video (iGPU)</strong> handles multiple 1080p/4K streams effortlessly at under 15 watts.</p>
 <p>In Docker, pass <code>/dev/dri</code> into your Jellyfin container and enable Intel QSV or VA-API inside the Playback settings dashboard—no discrete gaming GPU required.</p>
 <h2 id="protect-photos-with-a-real-3-2-1-backup-rule">Protect Photos With a Real 3-2-1 Backup Rule</h2>
 <p>Never delete photos from phones after self-hosted upload until your backup rule is running cleanly:</p>
-<ul><li><strong>3 copies of your data:</strong> Live server library + local backup + off-site copy.</li><li><strong>2 different media types:</strong> Server RAID/mirror + external USB drive or separate NAS.</li><li><strong>1 off-site copy:</strong> Encrypted nightly sync (using <code>restic</code> or <code>borg</code>) to cloud object storage or a relative’s NAS over Tailscale.</li></ul>
+<ul><li><strong>3 copies of your data:</strong> Live server library + local backup + off-site copy.</li><li><strong>2 different media types:</strong> Server RAID/mirror + external USB drive or separate NAS.</li><li><strong>1 off-site copy:</strong> Encrypted nightly sync (using <code>restic</code> or <code>borg</code>) to cloud object storage or a relative’s NAS over <a href="tailscale-vs-wireguard-home-server-access.html" data-interlink="true">Tailscale</a>.</li></ul>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="self-hosted-apps-worth-running-2026.html" data-interlink="true">Self-Hosted Apps Worth Running in 2026</a></li>
+  <li><a href="how-to-choose-nas-for-self-hosting.html" data-interlink="true">How to Choose a NAS for Self-Hosting</a></li>
+</ul>
+</aside>
 <h2 id="conclusion">Conclusion</h2>
 <p>Combining Immich for mobile photo backup with Jellyfin for TV and movie streaming creates a fast, private household media hub. Keep databases on SSD, originals on high-capacity storage, and test an encrypted off-site restore before retiring cloud subscriptions.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>

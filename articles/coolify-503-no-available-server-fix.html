@@ -273,7 +273,7 @@
 
           <div>
             <div class="article-prose" id="article-prose">
-              <p class="article-lead">Coolify’s “503 no available server” usually means the reverse proxy received the HTTPS request but found no healthy application container to handle it. First, capture deployment, container, proxy, and host evidence. Then fix the cause, such as a stopped container, failed health check, wrong internal port, stale proxy state, or exhausted host resources. Avoid blindly restarting or redeploying.</p>
+              <p class="article-lead"><a href="install-coolify-hostinger-vps.html" data-interlink="true">Coolify</a>’s “503 no available server” usually means the reverse proxy received the HTTPS request but found no healthy application container to handle it. First, capture deployment, container, proxy, and host evidence. Then fix the cause, such as a stopped container, failed health check, wrong internal port, stale proxy state, or exhausted host resources. Avoid blindly restarting or redeploying.</p>
 <h2 id="what-the-503-means">What the 503 means</h2>
 <p>A 503 usually means the request reached the proxy, commonly Traefik, but no healthy backend was available for the requested domain. The error does not prove that the application code is broken.</p>
 <p>The problem can be in several places:</p>
@@ -298,6 +298,13 @@ uptime</code></pre></div>
 <ol start="3"><li>Check listening ports on the host.</li></ol>
 <div class="code-block"><div class="code-block__header"><span class="code-block__title">Linux shell</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">ss -lntp</code></pre></div>
 <p>Preserve the proxy logs too. An old Docker API client error can mean that the proxy cannot communicate with Docker. A host-local localhost test does not prove that the public route works. The proxy may reach the application through a Docker network instead.</p>
+<aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="coolify-server-crash-build.html" data-interlink="true">Coolify Server Crash During Build: Diagnose Safely</a></li>
+  <li><a href="deploy-n8n-hetzner-coolify.html" data-interlink="true">Deploy n8n on Hetzner with Coolify, Recoverably</a></li>
+</ul>
+</aside>
 <h2 id="trace-the-request-before-changing-anything">Trace the request before changing anything</h2>
 <p>Use the first failed check to choose the smallest repair. This sequence separates DNS and IP-family problems from HTTPS, proxy, container, application-port, and host-resource problems.</p>
 <div class="table-wrap"><table><thead><tr><th>Observation</th><th>Likely layer</th><th>Next check</th></tr></thead><tbody><tr><td>DNS points elsewhere or one address fails</td><td>DNS or IP family</td><td>Compare A and AAAA records and test each address</td></tr><tr><td>HTTPS reaches a certificate but returns 503</td><td>Proxy-to-backend route</td><td>Read proxy logs and inspect container health</td></tr><tr><td>Container is stopped or restarting</td><td>Application or host</td><td>Read deployment and container logs</td></tr><tr><td>Container is healthy but the route fails</td><td>Port, domain, label, or proxy state</td><td>Compare Coolify settings with the process and proxy route</td></tr><tr><td>Health check is unhealthy</td><td>Health check or application response</td><td>Test the check inside the container</td></tr><tr><td>Proxy logs show Docker API errors</td><td>Proxy or Docker compatibility</td><td>Check current Coolify guidance for the installed version</td></tr><tr><td>Only IPv4 or IPv6 fails</td><td>DNS, firewall, or host routing</td><td>Test the failing address separately</td></tr></tbody></table></div>
@@ -340,6 +347,13 @@ curl -6 -i https://app.example.com/</code></pre></div>
 <ol start="4"><li>If DNS publishes both A and AAAA records, confirm that IPv4 and IPv6 reach the intended server and return the same expected application response. If one family still returns 503, compare its destination, firewall path, and proxy logs with the working family.</li><li>While making one request, watch the new proxy log entry. It should match the intended hostname and reach an available backend. Review deployment and container logs for errors that appeared after the repair.</li></ol>
 <p>If the 503 returns, roll back the last configuration or deployment change instead of stacking more changes. Preserve the deployment log, container inspection, container logs, proxy logs, DNS results, and resource output for the next investigation.</p>
 <figure class="article-inline-figure"><img src="https://tse1.mm.bing.net/th?q=Coolify%20deployment%20HTTPS%20domain&amp;w=624&amp;h=352&amp;c=7" alt="A Coolify deployment page shows an HTTPS domain configured for an application." width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>A Coolify deployment page shows an HTTPS domain configured for an application.</figcaption></figure>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="migrate-vercel-to-coolify-nextjs.html" data-interlink="true">Migrate Vercel to Coolify for Next.js: controlled cutover</a></li>
+  <li><a href="docker-troubleshooting-for-homelabs.html" data-interlink="true">Docker Troubleshooting for Homelabs: Fast Fix Playbook</a></li>
+</ul>
+</aside>
 <h2 id="conclusion">Conclusion</h2>
 <p>Start with evidence, then repair only the failed layer. The 503 is fixed when the container stays healthy, uses the configured internal port, the proxy selects the intended server, and both public IP paths return the expected application response.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>

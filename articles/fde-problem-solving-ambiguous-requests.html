@@ -284,6 +284,13 @@
 <p>A useful problem statement includes impact, affected users, constraints, evidence, and a definition of done. For the shipment scenario, it could read: “Support agents need to answer shipment-status questions using approved records without copying data across systems. The first target is reducing avoidable lookup and verification work while preserving human approval, access controls, and an audit trail. Done means agents can retrieve the relevant record, see its source and freshness, correct an incorrect result, and complete the response through the existing ticket workflow.”</p>
 <p>Keep the categories separate. “Agents wait too long” is a symptom. “Add an AI assistant” is a request. “Shipment status is split across three systems” is a possible root cause. “The response must use approved data and require human approval” is a constraint. The statement should describe a checkable outcome, not a product already chosen.</p>
 <figure class="article-inline-figure"><img src="https://tse1.mm.bing.net/th?q=field%20engineer%20reviewing%20workflow%20documents&amp;w=624&amp;h=352&amp;c=7" alt="A field engineer reviews process documents with a client at a desk." width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>A field engineer reviews process documents with a client at a desk.</figcaption></figure>
+<aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="hypothesis-driven-client-investigation.html" data-interlink="true">Hypothesis-driven investigation: complaint to solution</a></li>
+  <li><a href="fde-skill-development.html" data-interlink="true">FDE Skill Development: Prove End-to-End Delivery</a></li>
+</ul>
+</aside>
 <h2 id="separate-hypotheses-before-choosing-technology">Separate hypotheses before choosing technology</h2>
 <p>Separate possible causes before choosing technology. List competing explanations, decide what evidence would change your mind, rank the risks, and run the smallest useful investigation.</p>
 <ol><li>List competing explanations for the problem. In the shipment workflow, they might be:</li></ol>
@@ -314,6 +321,13 @@
 <p>Several failure modes look like progress:</p>
 <ul><li><strong>Premature architecture:</strong> Selecting a platform before confirming the workflow or data source.</li><li><strong>Prototype confidence:</strong> Treating a successful happy-path demo as proof of reliability, security, or maintainability.</li><li><strong>Proxy metrics:</strong> Celebrating clicks or response speed while the actual business outcome remains unchanged.</li><li><strong>Unchanged symptom:</strong> Making search faster while users still cannot trust stale records.</li><li><strong>Unmanaged exceptions:</strong> Testing valid inputs but not missing, conflicting, delayed, or unauthorized data.</li><li><strong>Meeting-driven discovery:</strong> Scheduling another discussion when a narrow observation or reversible test would answer the question.</li><li><strong>Handoff without ownership:</strong> Delivering code without alerts, credentials, rollback instructions, or acceptance sign-off.</li></ul>
 <p>For the shipment scenario, success is not “an AI feature shipped.” It means the workflow meets agreed acceptance criteria, its limits are supported by evidence, automation has an explicit decision, and named owners can operate it.</p>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="decisions-incomplete-information.html" data-interlink="true">Decisions with incomplete information: an FDE decision loop</a></li>
+  <li><a href="separating-symptoms-requests-root-problems.html" data-interlink="true">Separating symptoms, requests, and root problems</a></li>
+</ul>
+</aside>
 <h2 id="conclusion">Conclusion</h2>
 <p>Use this loop whenever a client request arrives: frame the problem, separate facts from assumptions, rank competing hypotheses, run the smallest useful test, choose with visible trade-offs, validate in the real workflow, and document ownership. Uncertainty will remain, but it will be bounded, discussable, and easier to change before it becomes an expensive production problem.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>

@@ -283,6 +283,13 @@
 <p>Open the workflow and check the current state label in your installed n8n version. Save it, then publish or activate it as appropriate. Production calls generally appear in <strong>Executions</strong>, not as a live test on the editor canvas.</p>
 <p>Also check the hostname. A local container, staging domain, n8n Cloud workspace, or second self-hosted instance can have different registrations. If the URL points to the wrong instance, changing the workflow on the intended instance will not fix the request.</p>
 <figure class="article-inline-figure"><img src="https://tse1.mm.bing.net/th?q=n8n%20webhook%20production%20URL%20settings&amp;w=624&amp;h=352&amp;c=7" alt="The n8n Webhook node settings show the production URL for an active workflow." width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>The n8n Webhook node settings show the production URL for an active workflow.</figcaption></figure>
+<aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="n8n-webhook-524-timeout-cloudflare.html" data-interlink="true">n8n webhook 524 timeout Cloudflare: Find and fix it</a></li>
+  <li><a href="n8n-webhook-413-payload-too-large.html" data-interlink="true">n8n webhook 413 Payload Too Large: find limit, fix safely</a></li>
+</ul>
+</aside>
 <h2 id="match-the-method-path-query-and-slash">Match the method, path, query, and slash</h2>
 <p>The request must match the Webhook node’s method, path, URL family, slash, and required query details. Compare those values before changing the node. A browser address bar sends GET, so it cannot test a POST webhook.</p>
 <ol><li>Read the node’s <strong>HTTP Method</strong> and use that method.</li><li>Copy the node’s <strong>Path</strong>. Compare spelling, capitalization where relevant, hyphens, underscores, and path parameters.</li><li>Confirm that /webhook/ or /webhook-test/ matches the URL family selected earlier.</li><li>Compare the trailing slash exactly. Inspect response headers because a proxy redirect can alter the route or request method.</li><li>Confirm that required query details remain after the path. Check that a proxy did not remove or rewrite them.</li></ol>
@@ -293,7 +300,7 @@
 <figure class="article-inline-figure"><img src="https://tse1.mm.bing.net/th?q=n8n%20webhook%20method%20path%20settings&amp;w=624&amp;h=352&amp;c=7" alt="An n8n Webhook node configuration displays its HTTP method and path." width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>An n8n Webhook node configuration displays its HTTP method and path.</figcaption></figure>
 <h2 id="check-the-proxy-tunnel-container-and-instance">Check the proxy, tunnel, container, and instance</h2>
 <p>When the node and request match, inspect the deployment path. A reverse proxy can serve the n8n interface correctly while sending webhook requests to the wrong route or instance.</p>
-<p>For Nginx, Traefik, Cloudflare Tunnel, or another proxy, check that /webhook/ and /webhook-test/ reach n8n without path stripping or rewriting. Check the forwarded host and protocol values too. For Docker, verify the published port and container network. Identify which service receives the public request. For a tunnel, confirm that it targets the intended n8n instance.</p>
+<p>For Nginx, Traefik, <a href="cloudflare-tunnel-self-hosted-apps-setup-limits.html" data-interlink="true">Cloudflare Tunnel</a>, or another proxy, check that /webhook/ and /webhook-test/ reach n8n without path stripping or rewriting. Check the forwarded host and protocol values too. For Docker, verify the published port and container network. Identify which service receives the public request. For a tunnel, confirm that it targets the intended n8n instance.</p>
 <p>Environment-variable names and deployment requirements can differ between n8n versions and setups. Before changing WEBHOOK_URL, N8N_WEBHOOK_URL, or related settings, compare the current values with the official n8n documentation for the installed version. Record the existing configuration first. Restart only when the documented change requires it and the interruption is acceptable.</p>
 <p>With multiple n8n processes behind a proxy or load balancer, compare the proxy access log and n8n process log. Also compare the request host, route, and instance identifier where available. A request can reach an instance with different workflow state, which can look like a URL problem.</p>
 <h2 id="refresh-registration-without-rebuilding-the-workflow">Refresh registration without rebuilding the workflow</h2>
@@ -306,6 +313,13 @@
 <ol><li>Record the status, response body, and any redirect. Confirm that the original registration 404 is gone and that a redirect did not change the request method.</li><li>Open n8n’s <strong>Executions</strong> view and find the matching run. Production calls may appear there rather than on the editor canvas.</li><li>Confirm that the Webhook node received the expected method, path, query values, and body.</li><li>Compare only the matching timestamp, host, route, and instance in proxy and n8n logs. Redact authorization headers, cookies, webhook secrets, tokens, and personal data before sharing logs.</li></ol>
 <p>If an execution exists but a later node returns 404, webhook registration works. The later response is an application-level error. Stop changing webhook or proxy settings and troubleshoot that node separately.</p>
 <p>Escalate only after the copied URL and method match, the workflow is published or active, and the internal route works. Also require a reproducible public request that still reaches the wrong instance or returns the registration 404. Include the installed n8n version, deployment type, proxy or tunnel, redacted request details, relevant logs, and execution evidence.</p>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="n8n-webhook-duplicate.html" data-interlink="true">n8n webhook triggering twice: prove cause, stop repeats</a></li>
+  <li><a href="n8n-javascript-heap-out-of-memory-docker.html" data-interlink="true">n8n JavaScript Heap Out of Memory Docker: Diagnose &amp; Fix</a></li>
+</ul>
+</aside>
 <h2 id="conclusion">Conclusion</h2>
 <p>First identify whether the request uses the test or production URL. Then match its method and path, and refresh registration by listening, publishing, or activating the workflow. Investigate proxy, container, or multi-instance routing only afterward. The controlled request confirms the fix when it creates the expected execution.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>

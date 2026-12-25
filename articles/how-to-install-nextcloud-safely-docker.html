@@ -327,8 +327,22 @@
 
 networks:
   nc_net:</code></pre></div>
+<aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="how-to-secure-docker-ports-home-server.html" data-interlink="true">How to Secure Docker Ports on a Home Server</a></li>
+  <li><a href="docker-compose-beginners-safe-template.html" data-interlink="true">Docker Compose for Beginners: A Safe Starting Template</a></li>
+</ul>
+</aside>
 <h2 id="post-install-hardening-checks">Post-Install Hardening Checks</h2>
-<ol><li><strong>Put Nextcloud behind HTTPS:</strong> Point Caddy or Nginx Proxy Manager at <code>127.0.0.1:8080</code> with a real TLS certificate before creating accounts.</li><li><strong>Switch Background Jobs to Cron:</strong> Inside Admin Settings &rarr; Basic Settings, verify <em>Cron</em> is selected rather than AJAX.</li><li><strong>Enable 2FA (TOTP) on all admin accounts:</strong> Especially important if Nextcloud is reachable outside your home VPN.</li><li><strong>Fix security warnings:</strong> Visit Admin &rarr; Overview and resolve any missing <code>default_phone_region</code> or header notices immediately.</li></ol>
+<ol><li><strong>Put Nextcloud behind HTTPS:</strong> Point Caddy or <a href="nginx-proxy-manager-vs-caddy-beginners.html" data-interlink="true">Nginx Proxy Manager</a> at <code>127.0.0.1:8080</code> with a real TLS certificate before creating accounts.</li><li><strong>Switch Background Jobs to Cron:</strong> Inside Admin Settings &rarr; Basic Settings, verify <em>Cron</em> is selected rather than AJAX.</li><li><strong>Enable 2FA (TOTP) on all admin accounts:</strong> Especially important if Nextcloud is reachable outside your home VPN.</li><li><strong>Fix security warnings:</strong> Visit Admin &rarr; Overview and resolve any missing <code>default_phone_region</code> or header notices immediately.</li></ol>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="cloudflare-tunnel-self-hosted-apps-setup-limits.html" data-interlink="true">Cloudflare Tunnel for Self-Hosted Apps: Setup and Limits</a></li>
+  <li><a href="how-many-docker-apps-4gb-ram-vps.html" data-interlink="true">How Many Docker Apps on a 4GB RAM VPS?</a></li>
+</ul>
+</aside>
 <h2 id="conclusion">Conclusion</h2>
 <p>Combining PostgreSQL, Redis, a cron sidecar, and loopback port binding keeps Nextcloud fast, resilient, and insulated from accidental public exposure—while keeping your entire installation neatly inside one backup-friendly directory.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>

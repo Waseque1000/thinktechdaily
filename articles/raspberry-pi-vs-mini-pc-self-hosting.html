@@ -264,13 +264,27 @@
 
           <div>
             <div class="article-prose" id="article-prose">
-              <p class="article-lead">For years, the Raspberry Pi was the universal answer for anyone building a first home server. Today, inexpensive x86 mini PCs have flipped that math: once you add accessories to a Raspberry Pi 5, an Intel N100 mini PC often costs roughly the same while delivering faster storage, more RAM, and broader software support.</p>
+              <p class="article-lead">For years, the Raspberry Pi was the universal answer for anyone building a first home server. Today, inexpensive x86 mini PCs have flipped that math: once you add accessories to a Raspberry Pi 5, an Intel N100 <a href="best-mini-pc-home-server-2026.html" data-interlink="true">mini PC</a> often costs roughly the same while delivering faster storage, more RAM, and broader software support.</p>
 <h2 id="true-out-of-the-box-cost-comparison">True Out-of-the-Box Cost Comparison</h2>
 <div class="table-wrap"><table><thead><tr><th>Component</th><th>Raspberry Pi 5 (8 GB Setup)</th><th>Intel N100 Mini PC (16 GB Setup)</th></tr></thead><tbody><tr><td>Base Unit</td><td>~$80 (board only)</td><td>~$150–$180 (complete box)</td></tr><tr><td>Power Supply &amp; Case + Cooler</td><td>~$35–$45</td><td>Included</td></tr><tr><td>NVMe Storage (500 GB + HAT)</td><td>~$55 (PCIe HAT + SSD)</td><td>500 GB NVMe included</td></tr><tr><td>Architecture</td><td>ARM64</td><td>x86_64</td></tr><tr><td>Idle Power Draw</td><td>3W – 5W</td><td>7W – 12W</td></tr><tr><td>Hardware Video Transcoding</td><td>Very limited for 4K HDR</td><td>Full Intel Quick Sync</td></tr></tbody></table></div>
 <h2 id="where-a-mini-pc-wins-for-self-hosting">Where a Mini PC Wins for Self-Hosting</h2>
-<ul><li><strong>x86_64 Docker compatibility:</strong> Nearly every open-source project ships tested <code>linux/amd64</code> images first; obscure tools and game servers occasionally lack ARM64 builds.</li><li><strong>Real NVMe and SATA speed:</strong> Mini PCs provide full-bandwidth PCIe lanes, standard M.2 slots, and often a 2.5-inch SATA bay without fragile ribbon cables.</li><li><strong>Memory headroom:</strong> 16 GB or 32 GB of RAM lets you run Immich machine learning, Nextcloud, and Paperless-ngx simultaneously without swapping.</li><li><strong>Jellyfin &amp; Plex transcoding:</strong> Intel Quick Sync handles multiple 1080p/4K streams effortlessly, whereas a Pi struggles to transcode high-bitrate HEVC streams in real time.</li></ul>
+<ul><li><strong>x86_64 Docker compatibility:</strong> Nearly every open-source project ships tested <code>linux/amd64</code> images first; obscure tools and game servers occasionally lack ARM64 builds.</li><li><strong>Real NVMe and SATA speed:</strong> Mini PCs provide full-bandwidth PCIe lanes, standard M.2 slots, and often a 2.5-inch SATA bay without fragile ribbon cables.</li><li><strong>Memory headroom:</strong> 16 GB or 32 GB of RAM lets you run Immich machine learning, <a href="how-to-install-nextcloud-safely-docker.html" data-interlink="true">Nextcloud</a>, and <a href="paperless-ngx-consumer-not-picking-up-files.html" data-interlink="true">Paperless-ngx</a> simultaneously without swapping.</li><li><strong>Jellyfin &amp; Plex transcoding:</strong> Intel Quick Sync handles multiple 1080p/4K streams effortlessly, whereas a Pi struggles to transcode high-bitrate HEVC streams in real time.</li></ul>
+<aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="what-is-self-hosting-beginners-guide.html" data-interlink="true">What Is Self-Hosting? A Beginner’s Guide</a></li>
+  <li><a href="practical-self-hosting-for-non-developers.html" data-interlink="true">Practical Self-Hosting for Non-Developers: Start Safely Without Coding</a></li>
+</ul>
+</aside>
 <h2 id="where-the-raspberry-pi-still-shines">Where the Raspberry Pi Still Shines</h2>
 <ul><li><strong>GPIO &amp; hardware hacking:</strong> Direct hardware pins for temperature probes, relays, e-ink displays, and custom IoT bridges.</li><li><strong>Power over Ethernet (PoE) &amp; battery resilience:</strong> A 4-watt Pi running Pi-hole or WireGuard stays online for hours on a tiny USB-C UPS when the power goes out.</li><li><strong>Dedicated single-purpose appliances:</strong> Keeping DNS (Pi-hole/AdGuard Home) on a separate Pi ensures your home internet stays up even when you reboot your main mini PC lab.</li></ul>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="how-to-choose-nas-for-self-hosting.html" data-interlink="true">How to Choose a NAS for Self-Hosting</a></li>
+  <li><a href="is-self-hosting-safe-risks-benefits.html" data-interlink="true">Is Self-Hosting Safe? Risks, Benefits, and When Not To</a></li>
+</ul>
+</aside>
 <h2 id="conclusion">Conclusion</h2>
 <p>If you are buying one machine to run Docker apps, photos, passwords, and media, choose an x86 mini PC—it gives you more RAM, built-in NVMe storage, and painless transcoding for roughly the same money. Pick a Raspberry Pi when you need GPIO pins, PoE mounting, or a tiny always-on DNS backup node.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>

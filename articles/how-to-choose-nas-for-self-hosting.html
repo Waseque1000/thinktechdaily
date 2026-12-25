@@ -271,10 +271,24 @@
 <h2 id="size-your-bays-and-drives-correctly">Size Your Bays and Drives Correctly</h2>
 <p>Always calculate usable capacity after parity:</p>
 <ul><li><strong>2-Bay NAS (RAID 1 / SHR):</strong> Two 12 TB drives give you 12 TB usable storage with 1-drive fault tolerance (50% overhead).</li><li><strong>4-Bay NAS (RAID 5 / RAIDZ1 / SHR):</strong> Four 12 TB drives give you 36 TB usable storage with 1-drive fault tolerance (only 25% overhead).</li><li><strong>Avoid SMR drives:</strong> Always buy <strong>CMR (Conventional Magnetic Recording)</strong> NAS drives such as WD Red Plus, Seagate IronWolf, or Toshiba N300. Shingled (SMR) drives crawl during RAID rebuilds.</li></ul>
+<aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="what-is-self-hosting-beginners-guide.html" data-interlink="true">What Is Self-Hosting? A Beginner’s Guide</a></li>
+  <li><a href="nextcloud-vs-synology-drive-self-host.html" data-interlink="true">Nextcloud vs Synology Drive: Which Should You Self-Host?</a></li>
+</ul>
+</aside>
 <h2 id="separate-compute-from-storage-when-needed">Separate Compute From Storage When Needed</h2>
-<p>Many self-hosters discover a sweet spot: let a quiet, ultra-reliable 2-bay or 4-bay NAS focus purely on serving storage over NFS or SMB, while an inexpensive Intel N100 mini PC runs Docker apps like Immich, Jellyfin, and Nextcloud. You get Synology-level storage stability alongside cheap, easily upgradable compute.</p>
+<p>Many self-hosters discover a sweet spot: let a quiet, ultra-reliable 2-bay or 4-bay NAS focus purely on serving storage over NFS or SMB, while an inexpensive Intel N100 <a href="best-mini-pc-home-server-2026.html" data-interlink="true">mini PC</a> runs Docker apps like Immich, <a href="how-to-set-up-jellyfin-home-server.html" data-interlink="true">Jellyfin</a>, and <a href="how-to-install-nextcloud-safely-docker.html" data-interlink="true">Nextcloud</a>. You get Synology-level storage stability alongside cheap, easily upgradable compute.</p>
 <h2 id="networking-and-ups-checklist">Networking and UPS Checklist</h2>
 <ol><li><strong>Aim for 2.5GbE if buying new:</strong> Transferring 50 GB photo shoots or RAW video at 280 MB/s instead of 110 MB/s feels night-and-day different.</li><li><strong>Never skip an uninterruptible power supply (UPS):</strong> A $70–$120 USB-connected UPS gracefully shuts down your NAS during power outages before dirty shutdowns damage pools.</li><li><strong>Keep backups separate:</strong> Plug an external USB drive or sync encrypted backups to Backblaze B2 / Hetzner Storage Box—RAID is uptime, not a backup.</li></ol>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="3-2-1-backup-strategy-home-server.html" data-interlink="true">3-2-1 Backup Strategy for a Home Server</a></li>
+  <li><a href="raspberry-pi-vs-mini-pc-self-hosting.html" data-interlink="true">Raspberry Pi vs Mini PC for Self-Hosting</a></li>
+</ul>
+</aside>
 <h2 id="conclusion">Conclusion</h2>
 <p>Choose a turnkey 2-bay or 4-bay Intel-based NAS if you value quiet reliability and polished backup tooling out of the box, or build a DIY TrueNAS/Unraid machine if you want maximum terabytes per dollar and ZFS flexibility. Either way, insist on CMR drives and budget for an off-site backup from day one.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>

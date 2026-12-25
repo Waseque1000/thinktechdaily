@@ -271,6 +271,13 @@
 <p>Say a customer asks for a portal that imports records from an external system. Start by clarifying who can import, what happens to duplicates, which records are sensitive, and what “successful” means. Then choose a narrow first slice: one workflow, one API contract, one data migration, and one deployment path. This keeps delivery moving without pretending that every edge case must be solved before anyone can learn from the workflow.</p>
 <p>Before release, verify rejected authentication, malformed input, retry behavior, migration rollback, secret handling, useful logs, and the operator’s recovery steps. Check the handoff as well: another engineer should be able to find the relevant configuration, understand the failure signals, and follow the runbook. A local prototype can work while failing at any of these boundaries.</p>
 <p>If the import could corrupt data or expose sensitive records, stop and escalate rather than treating delivery speed as permission to guess. A specialist handoff should include the context, attempted diagnosis, risk, and specific decision that needs review. That is different from abandoning basic ownership with a statement such as “the platform team owns deployment.” You should still be able to explain your environment, secrets, health checks, and rollback boundary.</p>
+<aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="fde-capability-model.html" data-interlink="true">FDE Capability Model: Technical, Product, Communication</a></li>
+  <li><a href="fde-responsibilities-delivery-lifecycle.html" data-interlink="true">FDE responsibilities across the delivery lifecycle</a></li>
+</ul>
+</aside>
 <h2 id="choose-depth-where-failures-keep-demanding-better-judgment">Choose depth where failures keep demanding better judgment</h2>
 <p>Choose depth from recurring problems and the work you want to do, not from a list of fashionable tools. If integrations lose events, study distributed systems and reliability. If reports are slow or inconsistent, study data modeling and query behavior. If access mistakes worry you, study security. If complex workflows remain hard to use, study frontend architecture.</p>
 <p>Keep the project constraint narrow enough to expose fundamentals. For example, use one backend language and one database while investigating idempotency, migrations, or authorization. Framework hopping can hide the gap you need to see. Depth should change your decisions: you might choose an idempotency key, a safer migration, or an explicit permission model because you understand the failure, not because a library makes it convenient.</p>
@@ -287,6 +294,13 @@
 <h2 id="the-boundary-of-ownership">The boundary of ownership</h2>
 <p>An FDE does not need to independently master every specialist discipline. You should be able to move through the whole delivery path, identify where uncertainty or risk is concentrated, and bring in the right specialist before an irreversible or high-impact decision.</p>
 <p>That boundary should be explicit in the project plan and handoff. Own the feature’s goals, assumptions, contracts, verification, and operational context. Escalate security, sensitive-data, recovery, identity, network, distributed-systems, or platform decisions when you cannot verify the consequences. Breadth makes the handoff useful; depth helps you recognize when it is necessary.</p>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="fde-skill-development.html" data-interlink="true">FDE Skill Development: Prove End-to-End Delivery</a></li>
+  <li><a href="fde-readiness-assessment.html" data-interlink="true">Assessing FDE readiness with an evidence-based checklist</a></li>
+</ul>
+</aside>
 <h2 id="conclusion">Conclusion</h2>
 <p>The practical target is end-to-end ownership with honest boundaries: broad enough to find the next failure, deep enough to solve a meaningful class of failures well, and disciplined enough to hand off the rest safely. Plan the next project around evidence—a delivered slice, its runbook, its post-release behavior, and the gap that deserves your next depth investment.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>

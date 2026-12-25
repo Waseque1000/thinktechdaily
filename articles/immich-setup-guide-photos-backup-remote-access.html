@@ -272,11 +272,25 @@ wget -O compose.yaml https://github.com/immich-app/immich/releases/latest/downlo
 wget -O .env https://github.com/immich-app/immich/releases/latest/download/example.env</code></pre></div>
 <p>Edit <code>.env</code> to point <code>UPLOAD_LOCATION</code> to your bulk photo drive (for example <code>/mnt/storage/immich-library</code>), keep <code>DB_DATA_LOCATION</code> on a fast local SSD (never over an SMB network mount), and set a strong random <code>DB_PASSWORD</code>.</p>
 <h2 id="step-2-enable-storage-templates-and-backup-habits">Step 2: Enable Storage Templates and Backup Habits</h2>
-<ul><li><strong>Enable Storage Templates immediately:</strong> Under Administration &rarr; Settings &rarr; Storage Template, turn on clean date folders such as <code>{{y}}/{{MM}}/{{filename}}</code> so every photo lands in a tidy year/month directory on disk.</li><li><strong>Keep automatic database dumps safe:</strong> Immich creates automated PostgreSQL dumps in <code>UPLOAD_LOCATION/backups/</code>—include that directory in your off-site Restic or Borg backup.</li><li><strong>Test hardware acceleration (optional):</strong> If your mini PC has Intel Quick Sync, enable QSV transcoding so mobile video playback does not peg your CPU.</li></ul>
+<ul><li><strong>Enable Storage Templates immediately:</strong> Under Administration &rarr; Settings &rarr; Storage Template, turn on clean date folders such as <code>{{y}}/{{MM}}/{{filename}}</code> so every photo lands in a tidy year/month directory on disk.</li><li><strong>Keep automatic database dumps safe:</strong> Immich creates automated PostgreSQL dumps in <code>UPLOAD_LOCATION/backups/</code>—include that directory in your off-site Restic or Borg backup.</li><li><strong>Test hardware acceleration (optional):</strong> If your <a href="best-mini-pc-home-server-2026.html" data-interlink="true">mini PC</a> has Intel Quick Sync, enable QSV transcoding so mobile video playback does not peg your CPU.</li></ul>
+<aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="best-self-hosted-photo-backup-options.html" data-interlink="true">Best Self-Hosted Photo Backup Options</a></li>
+  <li><a href="self-hosted-photo-media-libraries.html" data-interlink="true">Self-Hosted Photo and Media Libraries: Keep Memories Private</a></li>
+</ul>
+</aside>
 <h2 id="step-3-set-up-safe-remote-access">Step 3: Set Up Safe Remote Access</h2>
 <div class="table-wrap"><table><thead><tr><th>Remote Access Pattern</th><th>Security Profile</th><th>Experience</th></tr></thead><tbody><tr><td>Tailscale / WireGuard + Dual Endpoint</td><td>Private only; zero public ports</td><td>Fast LAN uploads at home, seamless VPN uploads away</td></tr><tr><td>Reverse Proxy (Caddy / NPM) + Domain</td><td>Public HTTPS endpoint; enable strong passwords &amp; rate limits</td><td>Easy family sharing links and zero VPN needed for relatives</td></tr><tr><td>Cloudflare Tunnel</td><td>No router ports, Zero Trust option</td><td>Note: Cloudflare free tier enforces 100 MB per-request upload limits, which breaks large 4K videos unless chunked</td></tr></tbody></table></div>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="how-to-back-up-self-hosted-server-properly.html" data-interlink="true">How to Back Up a Self-Hosted Server Properly</a></li>
+  <li><a href="home-server-security-and-remote-access.html" data-interlink="true">Home-Server Security and Remote Access: Safe Architecture Guide</a></li>
+</ul>
+</aside>
 <h2 id="conclusion">Conclusion</h2>
-<p>Keep Immich’s database on fast local SSD storage, point <code>UPLOAD_LOCATION</code> to your main storage drive with Storage Templates enabled, and connect remotely through Tailscale or an HTTPS reverse proxy rather than raw IP port forwarding.</p>
+<p>Keep Immich’s database on fast local SSD storage, point <code>UPLOAD_LOCATION</code> to your main storage drive with Storage Templates enabled, and connect remotely through <a href="tailscale-vs-wireguard-home-server-access.html" data-interlink="true">Tailscale</a> or an HTTPS reverse proxy rather than raw IP port forwarding.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
 <h3 id="how-much-ram-does-immich-need">How much RAM does Immich need?</h3>
 <p>Immich runs comfortably on 4 GB RAM for basic usage, though 8 GB+ available on the host is ideal when machine-learning face detection and CLIP search run during large initial imports.</p>

@@ -264,13 +264,27 @@
 
           <div>
             <div class="article-prose" id="article-prose">
-              <p class="article-lead">If you want remote access to Immich, Home Assistant, or SSH without exposing services to the public internet, your two best options are <strong>Tailscale</strong> and vanilla <strong>WireGuard</strong>. Under the hood, both encrypt packets with WireGuard’s modern cryptography—the real difference lies in key management and NAT traversal.</p>
+              <p class="article-lead">If you want remote access to <a href="immich-setup-guide-photos-backup-remote-access.html" data-interlink="true">Immich</a>, Home Assistant, or SSH without exposing services to the public internet, your two best options are <strong>Tailscale</strong> and vanilla <strong>WireGuard</strong>. Under the hood, both encrypt packets with WireGuard’s modern cryptography—the real difference lies in key management and NAT traversal.</p>
 <h2 id="key-differences-at-a-glance">Key Differences at a Glance</h2>
 <div class="table-wrap"><table><thead><tr><th>Dimension</th><th>Tailscale</th><th>Vanilla WireGuard (e.g. wg-easy)</th></tr></thead><tbody><tr><td>Router Port Forwarding</td><td><strong>Not required</strong> (NAT traversal + DERP fallback)</td><td>Required (must open UDP port on router, breaks behind CGNAT)</td></tr><tr><td>Setup Time</td><td>Under 5 minutes across server and phone</td><td>15–30 minutes (DDNS + router port forward + peer QR codes)</td></tr><tr><td>Control Plane</td><td>Managed by Tailscale (or self-hosted via Headscale)</td><td>100% local and self-contained on your hardware</td></tr><tr><td>Throughput</td><td>Near-wire speed on direct connections; slower if relayed</td><td>Maximum kernel WireGuard throughput</td></tr><tr><td>Extra Features</td><td>MagicDNS, Tailscale Serve HTTPS, ACLs, Subnet Routers</td><td>Pure L3 VPN tunnel (simple and minimal)</td></tr></tbody></table></div>
 <h2 id="when-tailscale-is-the-clear-winner">When Tailscale Is the Clear Winner</h2>
-<ul><li><strong>Your ISP uses CGNAT, Starlink, or 5G home internet:</strong> Without a reachable public IPv4 address, standard WireGuard cannot accept incoming handshakes at home. Tailscale handles CGNAT seamlessly.</li><li><strong>You want internal HTTPS and easy hostnames:</strong> Tailscale’s <em>MagicDNS</em> and <code>tailscale serve</code> give apps like Vaultwarden valid HTTPS certificates inside your private tailnet with zero router changes.</li><li><strong>You manage multiple family devices:</strong> Adding a new phone or laptop takes a quick login instead of generating static key pairs and managing IP collisions.</li></ul>
+<ul><li><strong>Your ISP uses CGNAT, Starlink, or 5G home internet:</strong> Without a reachable public IPv4 address, standard WireGuard cannot accept incoming handshakes at home. Tailscale handles CGNAT seamlessly.</li><li><strong>You want internal HTTPS and easy hostnames:</strong> Tailscale’s <em>MagicDNS</em> and <code>tailscale serve</code> give apps like <a href="vaultwarden-vs-bitwarden-password-manager-guide.html" data-interlink="true">Vaultwarden</a> valid HTTPS certificates inside your private tailnet with zero router changes.</li><li><strong>You manage multiple family devices:</strong> Adding a new phone or laptop takes a quick login instead of generating static key pairs and managing IP collisions.</li></ul>
+<aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="home-server-security-and-remote-access.html" data-interlink="true">Home-Server Security and Remote Access: Safe Architecture Guide</a></li>
+  <li><a href="is-self-hosting-safe-risks-benefits.html" data-interlink="true">Is Self-Hosting Safe? Risks, Benefits, and When Not To</a></li>
+</ul>
+</aside>
 <h2 id="when-vanilla-wireguard-is-better">When Vanilla WireGuard Is Better</h2>
 <ul><li><strong>You want zero external control plane:</strong> If you already have a static IP or clean DDNS domain and want zero reliance on any third-party coordination service, running WireGuard (or <code>wg-easy</code>) keeps 100% of authentication on your own router or server.</li><li><strong>Maximum battery &amp; kernel simplicity:</strong> Kernel-space WireGuard has virtually zero daemon overhead on mobile devices when connected continuously.</li></ul>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="what-is-self-hosting-beginners-guide.html" data-interlink="true">What Is Self-Hosting? A Beginner’s Guide</a></li>
+  <li><a href="best-mini-pc-home-server-2026.html" data-interlink="true">Best Mini PC for a Home Server in 2026</a></li>
+</ul>
+</aside>
 <h2 id="conclusion">Conclusion</h2>
 <p>For 90% of home server owners—especially beginners or anyone behind CGNAT—<strong>Tailscale</strong> is the fastest, safest path to private remote access. Choose vanilla <strong>WireGuard</strong> when you have a public IPv4 address and want a zero-dependency tunnel managed entirely on your own hardware.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>

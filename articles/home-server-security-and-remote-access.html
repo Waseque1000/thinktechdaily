@@ -273,16 +273,30 @@
 <div class="table-wrap"><table><thead><tr><th>Remote Access Method</th><th>Public Ports Open</th><th>Best Use Case</th><th>Primary Security Control</th></tr></thead><tbody><tr><td>Mesh VPN (Tailscale / NetBird)</td><td>None</td><td>Admin panels, SSH, private family apps</td><td>Identity SSO + device keys + ACLs</td></tr><tr><td>Self-Hosted WireGuard</td><td>UDP 51820 only</td><td>Full control, minimal dependencies</td><td>Cryptographic peer keypairs</td></tr><tr><td>Cloudflare Tunnel</td><td>None</td><td>Sharing select web apps with outsiders</td><td>Cloudflare Access + WAF + TLS</td></tr><tr><td>Direct Port Forwarding + Reverse Proxy</td><td>TCP 80 / 443</td><td>Self-managed public hosting</td><td>UFW / DOCKER-USER + Fail2ban + MFA</td></tr></tbody></table></div>
 <h2 id="lock-down-the-host-before-adding-remote-tools">Lock Down the Host Before Adding Remote Tools</h2>
 <p>Remote access cannot compensate for an unhardened host operating system. Before installing tunnels or exposing web apps, enforce a baseline on the server itself:</p>
-<ol><li><strong>Disable password SSH logins:</strong> Require Ed25519 SSH keys and set <code>PasswordAuthentication no</code> in <code>/etc/ssh/sshd_config</code>.</li><li><strong>Audit Docker port bindings:</strong> Remember that Docker manipulates <code>iptables</code> directly and can bypass UFW rules when containers publish <code>0.0.0.0:PORT</code>. Bind private services to <code>127.0.0.1</code> or use <code>DOCKER-USER</code> firewall rules.</li><li><strong>Enable unattended security updates:</strong> Keep the Linux kernel, OpenSSH, and container runtime patched automatically.</li><li><strong>Separate admin access from app access:</strong> Never expose Proxmox, Portainer, or router UIs on a public domain.</li></ol>
+<ol><li><strong>Disable password SSH logins:</strong> Require Ed25519 SSH keys and set <code>PasswordAuthentication no</code> in <code>/etc/ssh/sshd_config</code>.</li><li><strong>Audit Docker port bindings:</strong> Remember that Docker manipulates <code>iptables</code> directly and can bypass UFW rules when containers publish <code>0.0.0.0:PORT</code>. Bind private services to <code>127.0.0.1</code> or use <code>DOCKER-USER</code> firewall rules.</li><li><strong>Enable unattended security updates:</strong> Keep the Linux kernel, OpenSSH, and container runtime patched automatically.</li><li><strong>Separate admin access from app access:</strong> Never expose <a href="proxmox-and-virtualization-for-home-labs.html" data-interlink="true">Proxmox</a>, Portainer, or router UIs on a public domain.</li></ol>
 <div class="code-block"><div class="code-block__header"><span class="code-block__title">Bind private services to localhost</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash"># Safer Docker Compose port mapping when fronted by a reverse proxy or VPN
 ports:
   - &quot;127.0.0.1:8080:8080&quot;</code></pre></div>
+<aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="is-self-hosting-safe-risks-benefits.html" data-interlink="true">Is Self-Hosting Safe? Risks, Benefits, and When Not To</a></li>
+  <li><a href="immich-setup-guide-photos-backup-remote-access.html" data-interlink="true">Immich Setup Guide: Photos, Backup, and Remote Access</a></li>
+</ul>
+</aside>
 <h2 id="choose-the-right-remote-access-pattern">Choose the Right Remote Access Pattern</h2>
 <p>Most homelabs fall into two distinct groups: private personal tools (dashboards, NAS files, SSH) and shared web apps (photo albums or family calendars). Treat them separately rather than putting everything behind one public wildcard domain.</p>
-<ul><li><strong>For private access:</strong> Use a mesh VPN like Tailscale or self-hosted WireGuard. Your laptop and phone authenticate with MFA and reach internal services using private Tailscale or LAN subnet IPs.</li><li><strong>For selective public sharing:</strong> Place a reverse proxy (Caddy or Traefik) or a zero-trust tunnel in front of only the specific service meant to be shared, and enforce multi-factor authentication at the proxy edge.</li></ul>
+<ul><li><strong>For private access:</strong> Use a mesh VPN like <a href="tailscale-vs-wireguard-home-server-access.html" data-interlink="true">Tailscale</a> or self-hosted WireGuard. Your laptop and phone authenticate with MFA and reach internal services using private Tailscale or LAN subnet IPs.</li><li><strong>For selective public sharing:</strong> Place a reverse proxy (Caddy or Traefik) or a zero-trust tunnel in front of only the specific service meant to be shared, and enforce multi-factor authentication at the proxy edge.</li></ul>
 <h2 id="verify-exposure-from-outside-your-network">Verify Exposure From Outside Your Network</h2>
 <p>Never test security from your living room Wi-Fi. Switch your phone to cellular data and verify what responds on your home public IP and domain names.</p>
 <ul><li>Confirm SSH, Proxmox (<code>8006</code>), and database ports time out or refuse connections from cellular data.</li><li>Check TLS certificates and confirm HTTP requests redirect cleanly to HTTPS.</li><li>Verify that disabling a user account or revoking a VPN device key immediately cuts off access.</li></ul>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="senior-friendly-technology-and-digital-safety.html" data-interlink="true">Senior-Friendly Technology and Digital Safety: Practical Checklist</a></li>
+  <li><a href="jellyfin-vs-plex-media-server.html" data-interlink="true">Jellyfin vs Plex: Which Media Server Should You Choose?</a></li>
+</ul>
+</aside>
 <h2 id="conclusion">Conclusion</h2>
 <p>Safe home-server remote access relies on zero open admin ports, encrypted identity-based tunnels, localhost-bound containers, and automated patching. Keep administrative control strictly private and expose only what genuinely requires public URLs.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>

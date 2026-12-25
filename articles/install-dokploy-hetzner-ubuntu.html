@@ -302,6 +302,13 @@ ufw allow 443/tcp
 ufw status numbered
 ufw enable</code></pre></div>
 <p>If SSH uses another port, allow that port instead of OpenSSH. Also inspect any Hetzner Cloud firewall attached to the server. Either firewall layer can block traffic. Reconnect from the second terminal after enabling UFW. If it fails, use the original session to correct the rule.</p>
+<aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="dokploy-0-31-build-secrets-leak-fix.html" data-interlink="true">Dokploy 0.31 build secrets leak: fix, verify clean rebuild</a></li>
+  <li><a href="install-coolify-hostinger-vps.html" data-interlink="true">Install Coolify on a Hostinger VPS: Verify It’s Ready</a></li>
+</ul>
+</aside>
 <h2 id="install-dokploy-using-the-supported-method">Install Dokploy using the supported method</h2>
 <p>Use the supported Dokploy installation method on a fresh Ubuntu host. The exact script URL and installer behavior are controlled by the release. Open Dokploy’s installation page immediately before running the installer. Stop if it shows a different command.</p>
 <ol><li>Confirm that you are root and that no unrelated service uses a required port.</li></ol>
@@ -350,6 +357,13 @@ docker ps --all</code></pre></div>
 docker service logs SERVICE_NAME --tail 100</code></pre></div>
 <p>If you need to roll back, do not delete Docker volumes or reinstall blindly. Capture the logs, service list, configuration, and generated credentials first. A reinstall can remove useful failure evidence and may affect deployed data.</p>
 <p>Keep a recovery note with the Hetzner server ID and IP, Ubuntu version, SSH key owner, firewall rules, Dokploy hostname, DNS provider, Dokploy version, proxy and service names, volume locations, administrator recovery method, and last known-good backup. Dokploy stores application data in Docker volumes. Identify how those volumes and database data will be backed up before the first production deployment.</p>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="docker-ufw-firewall-ubuntu-fix.html" data-interlink="true">Docker bypassing UFW firewall Ubuntu fix: trace ports safely</a></li>
+  <li><a href="deploy-n8n-hetzner-coolify.html" data-interlink="true">Deploy n8n on Hetzner with Coolify, Recoverably</a></li>
+</ul>
+</aside>
 <h2 id="conclusion">Conclusion</h2>
 <p>The installation is ready for a first application only after every access layer passes. SSH must still work, and Docker and Dokploy services must be healthy. Required ports must be reachable, the hostname must resolve to the VPS, the proxy must respond, TLS must be configured as intended, and dashboard login must succeed. Record the configuration and backup procedure before deploying data-bearing workloads.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>

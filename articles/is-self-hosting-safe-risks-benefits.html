@@ -265,11 +265,18 @@
 
           <div>
             <div class="article-prose" id="article-prose">
-              <p class="article-lead">Self-hosting can be remarkably safe—or surprisingly risky—depending entirely on how you expose your server and back up your data. Running apps at home removes corporate surveillance and third-party breaches from the equation, while shifting patching and availability responsibility onto you.</p>
+              <p class="article-lead"><a href="what-is-self-hosting-beginners-guide.html" data-interlink="true">Self-hosting</a> can be remarkably safe—or surprisingly risky—depending entirely on how you expose your server and back up your data. Running apps at home removes corporate surveillance and third-party breaches from the equation, while shifting patching and availability responsibility onto you.</p>
 <h2 id="the-real-benefits-of-self-hosting">The Real Benefits of Self-Hosting</h2>
 <ul><li><strong>Smaller target profile:</strong> Major SaaS breaches leak millions of accounts at once; a private server locked behind a VPN rarely faces targeted attacks.</li><li><strong>Zero third-party scanning:</strong> Your photos, documents, and notes stay on your drives rather than feeding ad profiles or AI training pipelines.</li><li><strong>Full lifecycle control:</strong> Vendors cannot abruptly raise prices, sunset features, or lock your account by automated mistake.</li></ul>
 <h2 id="the-four-biggest-risks-and-how-to-neutralize-them">The Four Biggest Risks—and How to Neutralize Them</h2>
 <div class="table-wrap"><table><thead><tr><th>Risk</th><th>How It Happens</th><th>Practical Mitigation</th></tr></thead><tbody><tr><td>Unprotected Port Forwarding</td><td>Opening port 80/443/22 directly on your router without hardening</td><td>Use Tailscale/WireGuard for private access or Cloudflare Tunnel + Access</td></tr><tr><td>Data Loss</td><td>Single drive failure, ransomware, or accidental <code>rm -rf</code></td><td>Automated encrypted 3-2-1 backups with periodic restore tests</td></tr><tr><td>Stale Software &amp; CVEs</td><td>Never updating host OS or Docker images for years</td><td>Enable unattended security updates and review release notes monthly</td></tr><tr><td>Docker Firewall Bypass</td><td>Using <code>0.0.0.0:PORT</code> unknowingly bypassing UFW</td><td>Bind internal ports to <code>127.0.0.1</code> and verify with external port scans</td></tr></tbody></table></div>
+<aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="practical-self-hosting-for-non-developers.html" data-interlink="true">Practical Self-Hosting for Non-Developers: Start Safely Without Coding</a></li>
+  <li><a href="home-server-security-and-remote-access.html" data-interlink="true">Home-Server Security and Remote Access: Safe Architecture Guide</a></li>
+</ul>
+</aside>
 <h2 id="when-you-should-not-self-host">When You Should Not Self-Host</h2>
 <p>Knowing what <em>not</em> to host is a sign of mature engineering. Avoid self-hosting a service when:</p>
 <ol><li><strong>You need 99.99% uptime for income or safety:</strong> Home ISPs go down, power blinks, and hardware fails while you are traveling.</li><li><strong>Deliverability depends on IP reputation:</strong> Self-hosting outbound email on residential or cheap VPS IPs leads to constant spam-folder rejections.</li><li><strong>You lack tested backups for irreplaceable records:</strong> Never move your sole copy of family photos or password vaults onto a server without a verified off-site backup.</li><li><strong>You cannot commit 30 minutes a month to maintenance:</strong> Unpatched internet-facing services eventually become liabilities.</li></ol>
@@ -280,11 +287,18 @@ sudo ufw default allow outgoing
 sudo ufw allow in on tailscale0
 sudo ufw enable</code></pre></div>
 <p>Pairing key-only SSH with a deny-all firewall policy and private VPN access eliminates nearly all automated internet noise.</p>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="how-to-choose-nas-for-self-hosting.html" data-interlink="true">How to Choose a NAS for Self-Hosting</a></li>
+  <li><a href="self-hosted-apps-worth-running-2026.html" data-interlink="true">Self-Hosted Apps Worth Running in 2026</a></li>
+</ul>
+</aside>
 <h2 id="conclusion">Conclusion</h2>
 <p>Self-hosting is safe when your threat model matches your habits: keep private apps off the open internet, bind Docker ports conservatively, automate off-site backups, and leave high-stakes email or public mission-critical workloads to specialized providers.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
 <h3 id="can-hackers-break-into-my-home-wi-fi-if-i-run-a-home-server">Can hackers break into my home Wi-Fi if I run a home server?</h3>
-<p>If you never open router ports and keep services restricted to your LAN or an authenticated VPN like Tailscale, external attackers cannot directly reach your server's services.</p>
+<p>If you never open router ports and keep services restricted to your LAN or an authenticated VPN like <a href="tailscale-vs-wireguard-home-server-access.html" data-interlink="true">Tailscale</a>, external attackers cannot directly reach your server's services.</p>
 <h3 id="is-data-loss-a-bigger-risk-than-hackers-for-home-servers">Is data loss a bigger risk than hackers for home servers?</h3>
 <p>Yes. For most beginners, a failed SSD, accidental deletion, or botched upgrade causes far more real-world harm than targeted hacking—making automated off-site backups essential.</p>
 <h3 id="should-beginners-self-host-their-own-email-server">Should beginners self-host their own email server?</h3>

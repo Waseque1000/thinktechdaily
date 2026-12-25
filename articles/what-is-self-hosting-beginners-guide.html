@@ -265,14 +265,21 @@
 
           <div>
             <div class="article-prose" id="article-prose">
-              <p class="article-lead">Self-hosting means running applications and storing data on a computer you control—a mini PC on your desk, a NAS in a closet, or a small rented VPS—instead of handing everything to commercial cloud platforms. You trade turnkey convenience for privacy, predictable costs, and ownership of your files.</p>
+              <p class="article-lead">Self-hosting means running applications and storing data on a computer you control—a <a href="best-mini-pc-home-server-2026.html" data-interlink="true">mini PC</a> on your desk, a NAS in a closet, or a small rented VPS—instead of handing everything to commercial cloud platforms. You trade turnkey convenience for privacy, predictable costs, and ownership of your files.</p>
 <h2 id="how-self-hosting-works-in-plain-english">How Self-Hosting Works in Plain English</h2>
 <p>Every cloud app you use today—Google Photos, Dropbox, Spotify, or 1Password—is simply software running on someone else’s Linux server. When you self-host, you run open-source equivalents on your own machine and connect to them over your home Wi-Fi or an encrypted tunnel.</p>
 <p>Modern self-hosting relies on three simple layers rather than complex manual setup:</p>
-<ul><li><strong>Host hardware &amp; OS:</strong> A mini PC, NAS, or VPS running Ubuntu Server, Debian, Proxmox, or an appliance OS like CasaOS or TrueNAS.</li><li><strong>Containers (Docker):</strong> Isolated app packages so Immich, Jellyfin, and Vaultwarden each bring their own dependencies without breaking one another.</li><li><strong>Access &amp; Storage:</strong> A local IP or reverse proxy inside your LAN, paired with a VPN (like Tailscale) when you are away from home.</li></ul>
+<ul><li><strong>Host hardware &amp; OS:</strong> A mini PC, NAS, or VPS running Ubuntu Server, Debian, <a href="proxmox-and-virtualization-for-home-labs.html" data-interlink="true">Proxmox</a>, or an appliance OS like CasaOS or TrueNAS.</li><li><strong>Containers (Docker):</strong> Isolated app packages so Immich, Jellyfin, and <a href="vaultwarden-vs-bitwarden-password-manager-guide.html" data-interlink="true">Vaultwarden</a> each bring their own dependencies without breaking one another.</li><li><strong>Access &amp; Storage:</strong> A local IP or reverse proxy inside your LAN, paired with a VPN (like Tailscale) when you are away from home.</li></ul>
 <h2 id="why-people-self-host-and-what-the-trade-offs-are">Why People Self-Host—and What the Trade-Offs Are</h2>
 <div class="table-wrap"><table><thead><tr><th>Dimension</th><th>Commercial Cloud SaaS</th><th>Self-Hosted Setup</th></tr></thead><tbody><tr><td>Data Ownership</td><td>Vendor terms, scanning policies, and lock-in</td><td>Plain files on drives you physically or logically control</td></tr><tr><td>Ongoing Cost</td><td>Monthly per-user or per-TB subscriptions</td><td>One-time hardware + modest power + off-site backup storage</td></tr><tr><td>Maintenance</td><td>Handled automatically by the provider</td><td>OS updates, container upgrades, and disk monitoring are yours</td></tr><tr><td>Reliability</td><td>High uptime SLAs across global data centers</td><td>Depends on your home power, ISP, and backup discipline</td></tr></tbody></table></div>
 <p>Self-hosting is not all-or-nothing. Many beginners keep critical email on a managed provider while self-hosting photos, media, home automation, and notes.</p>
+<aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="practical-self-hosting-for-non-developers.html" data-interlink="true">Practical Self-Hosting for Non-Developers: Start Safely Without Coding</a></li>
+  <li><a href="is-self-hosting-safe-risks-benefits.html" data-interlink="true">Is Self-Hosting Safe? Risks, Benefits, and When Not To</a></li>
+</ul>
+</aside>
 <h2 id="what-you-actually-need-to-get-started">What You Actually Need to Get Started</h2>
 <p>Resist buying enterprise rack servers on day one—they are loud, power-hungry, and overkill. A quiet Intel N100/N150 mini PC with 16 GB RAM and a 1 TB NVMe SSD draws 8–15 watts at idle and handles dozens of Docker containers effortlessly.</p>
 <ol><li><strong>Pick one reliable machine:</strong> A mini PC, spare desktop, or existing NAS.</li><li><strong>Install a stable Linux base:</strong> Ubuntu LTS or Debian with Docker Engine and Docker Compose.</li><li><strong>Start with one non-critical app:</strong> Try Homepage, Uptime Kuma, or Jellyfin before moving irreplaceable family photos or passwords.</li><li><strong>Set up remote access safely:</strong> Install Tailscale on your server and phone instead of forwarding router ports.</li><li><strong>Automate backups early:</strong> Follow the 3-2-1 backup rule before trusting the server with important files.</li></ol>
@@ -288,6 +295,13 @@
     volumes:
       - ./uptime-kuma-data:/app/data</code></pre></div>
 <p>Binding to <code>127.0.0.1</code> (or your LAN IP) keeps the service off random public exposure while you learn how volumes and reverse proxies work.</p>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="how-to-choose-nas-for-self-hosting.html" data-interlink="true">How to Choose a NAS for Self-Hosting</a></li>
+  <li><a href="raspberry-pi-vs-mini-pc-self-hosting.html" data-interlink="true">Raspberry Pi vs Mini PC for Self-Hosting</a></li>
+</ul>
+</aside>
 <h2 id="conclusion">Conclusion</h2>
 <p>Self-hosting gives you control over your digital life without needing a computer science degree. Start small on quiet hardware, isolate every service in Docker, avoid raw port forwarding, and build automated backups before you migrate your most important data.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>

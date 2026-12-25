@@ -265,7 +265,7 @@
 
           <div>
             <div class="article-prose" id="article-prose">
-              <p class="article-lead">Most beginner self-hosting guides hand you a wall of <code>docker run</code> flags—or a <code>compose.yaml</code> snippet that exposes ports to every network interface and lets logs grow without limit. A clean starting template prevents those mistakes before you deploy your second app.</p>
+              <p class="article-lead">Most beginner <a href="what-is-self-hosting-beginners-guide.html" data-interlink="true">self-hosting</a> guides hand you a wall of <code>docker run</code> flags—or a <code>compose.yaml</code> snippet that exposes ports to every network interface and lets logs grow without limit. A clean starting template prevents those mistakes before you deploy your second app.</p>
 <h2 id="a-safe-annotated-compose-yaml-template">A Safe, Annotated <code>compose.yaml</code> Template</h2>
 <p>Copy this structure as the starting skeleton for any new self-hosted service:</p>
 <div class="code-block"><div class="code-block__header"><span class="code-block__title">compose.yaml</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-yaml">services:
@@ -294,6 +294,13 @@ networks:
     driver: bridge</code></pre></div>
 <h2 id="why-each-guardrail-matters">Why Each Guardrail Matters</h2>
 <div class="table-wrap"><table><thead><tr><th>Setting</th><th>What Default Tutorials Do</th><th>Why This Template Is Safer</th></tr></thead><tbody><tr><td><code>127.0.0.1:8080:8080</code></td><td><code>8080:8080</code> (binds to <code>0.0.0.0</code>, bypassing UFW)</td><td>Only localhost / reverse proxy can connect; no accidental LAN or WAN exposure</td></tr><tr><td>Pinned tag (<code>:1.4</code>)</td><td><code>:latest</code></td><td>Prevents surprise major-version breaking migrations</td></tr><tr><td><code>no-new-privileges:true</code></td><td>Omitted</td><td>Stops processes inside the container from escalating privileges via setuid binaries</td></tr><tr><td><code>./data:/app/data</code></td><td>Anonymous Docker volumes</td><td>Predictable folder you can inspect and back up in one command</td></tr><tr><td><code>logging.max-size</code></td><td>Unlimited JSON logs</td><td>Stops chatty containers from silently filling your root SSD</td></tr></tbody></table></div>
+<aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="how-to-secure-docker-ports-home-server.html" data-interlink="true">How to Secure Docker Ports on a Home Server</a></li>
+  <li><a href="invoiceshelf-docker-compose.html" data-interlink="true">InvoiceShelf Docker Compose: Start to Verified Backups</a></li>
+</ul>
+</aside>
 <h2 id="keep-secrets-in-env-never-inline">Keep Secrets in <code>.env</code>, Never Inline</h2>
 <p>Store database passwords, API keys, and encryption secrets in a companion <code>.env</code> file locked down with <code>chmod 600 .env</code> rather than hardcoding them into <code>compose.yaml</code>. Reference them cleanly inside your YAML with <code>${DB_PASSWORD:?Set DB_PASSWORD in .env}</code> so Compose refuses to start if a secret is missing.</p>
 <h2 id="essential-day-to-day-compose-commands">Essential Day-to-Day Compose Commands</h2>
@@ -308,6 +315,13 @@ docker compose logs -f --tail 100 app
 
 # Update safely after checking release notes
 docker compose pull && docker compose up -d</code></pre></div>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="how-many-docker-apps-4gb-ram-vps.html" data-interlink="true">How Many Docker Apps on a 4GB RAM VPS?</a></li>
+  <li><a href="cloudflare-tunnel-self-hosted-apps-setup-limits.html" data-interlink="true">Cloudflare Tunnel for Self-Hosted Apps: Setup and Limits</a></li>
+</ul>
+</aside>
 <h2 id="conclusion">Conclusion</h2>
 <p>Using one consistent <code>compose.yaml</code> template—loopback-bound ports, bounded logs, pinned versions, and local <code>./data</code> folders—turns chaotic container experimentation into predictable, easily backed-up infrastructure.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>

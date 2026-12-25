@@ -278,6 +278,13 @@
 <p>Rapid prototyping is one of the highest-leverage habits in engineering when used for the right job: reducing uncertainty before making expensive architectural commitments. Should you build a custom PDF parser or call an extraction model? Will a third-party ERP API actually return line-item tax codes in under two seconds? A focused one-day spike answers those questions immediately.</p>
 <p>Problems start when a temporary spike accidentally ships straight to customers. Three simple rules keep rapid prototyping clean:</p>
 <ul><li><strong>State the question before coding:</strong> Write down what unknown the prototype exists to prove or disprove (for instance, <em>"Verify whether the client's legacy SOAP endpoint supports incremental date filtering"</em>).</li><li><strong>Keep prototype code isolated:</strong> Put experimental scripts in a separate spike branch or sandbox folder rather than mixing unvalidated shortcuts into shared domain models.</li><li><strong>Make an explicit keep-or-delete decision:</strong> Once the prototype answers the question, either delete the spike and rebuild cleanly on your real schema, or assign dedicated hardening tasks (auth, validation, migrations, tests) before merging.</li></ul>
+<aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="build-production-ready-ai-apps-full-stack.html" data-interlink="true">How to Build Production-Ready AI Applications as a Full Stack Developer</a></li>
+  <li><a href="essential-technical-skills-tools-fde-full-stack.html" data-interlink="true">Essential Technical Skills and Tools Every FDE-Minded Full Stack Engineer Needs</a></li>
+</ul>
+</aside>
 <h2 id="building-vertical-slices-instead-of-layers">Building vertical slices instead of horizontal layers</h2>
 <p>Many teams build software horizontally: two weeks designing every database table, two weeks building all backend CRUD endpoints, and two weeks wiring up the frontend. That pattern hides integration bugs, auth mismatches, and UX friction until week six—when changes are most expensive.</p>
 <p>Instead, ship <strong>vertical slices</strong>. A vertical slice cuts straight through every layer—UI form, input validation, API handler, database transaction or external integration, telemetry log, and deployment—for a single narrow user task.</p>
@@ -328,6 +335,13 @@ export async function readinessHandler(pool, res) {
 <p>Design critical paths to degrade gracefully: if a secondary enrichment API or AI summary times out after 5 seconds, let the operator save or process the core record anyway with a clear retry indicator. Then run a short weekly iteration cadence—inspect the top three error signatures, review user support notes, and ship the next small vertical slice.</p>
 <figure class="article-inline-figure"><img src="https://tse1.mm.bing.net/th?q=production%20debugging%20telemetry%20logs%20dashboard&amp;w=624&amp;h=352&amp;c=7" alt="Production telemetry and log monitoring dashboard showing latency and error trends" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Structured JSON logs, readiness probes, and business-outcome metrics keep post-launch iterations grounded in real production behavior</figcaption></figure>
 <div class="table-wrap"><table><thead><tr><th>Production Launch Check</th><th>What Must Be True</th><th>Why It Prevents Real-World Failures</th></tr></thead><tbody><tr><td>Config &amp; Secrets</td><td>All keys live in env/secret manager; zero hardcoded URLs</td><td>Prevents staging/prod collisions and credential leaks</td></tr><tr><td>Database &amp; Migrations</td><td>Automated migrations tested; unique constraints on external IDs</td><td>Stops duplicate webhook writes and broken rollouts</td></tr><tr><td>Graceful Failures</td><td>Timeouts, bounded retries, and safe UI error states active</td><td>Keeps upstream slowdowns from crashing the app</td></tr><tr><td>Observability &amp; Rollback</td><td>Correlation IDs, 5xx alerts, and 1-step rollback verified</td><td>Turns hours of guesswork into 5-minute incident recovery</td></tr></tbody></table></div>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="beyond-coding-fde-solve-business-problems.html" data-interlink="true">Beyond Coding: How FDE-Minded Engineers Solve Real Business Problems</a></li>
+  <li><a href="balancing-technical-quality-client-value.html" data-interlink="true">Balancing Technical Quality and Client Value</a></li>
+</ul>
+</aside>
 <h2 id="conclusion">Conclusion</h2>
 <p>Building software that survives the real world is less about heroic late-night rewrites and more about narrowing the distance between code and reality at every step. Use rapid prototypes to test risky unknowns, build thin vertical slices that reach real environments early, validate with messy data and live users, instrument correlation IDs for fast debugging, and iterate based on production telemetry. When those habits become automatic, crossing from MVP to reliable production software feels routine.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>

@@ -278,9 +278,16 @@
 <p>First confirm the destination n8n actually uses. Don&#x27;t rely on the URL you remember configuring. Inspect the HTTP Request node, URL-building expressions, credentials, and proxy settings. These details determine where the request runs and which path it takes.</p>
 <p>Write down:</p>
 <ul><li>The final protocol, such as http or https.</li><li>The hostname and port, including non-default ports.</li><li>The path and method.</li><li>Proxy-related node options and HTTP_PROXY, HTTPS_PROXY, or ALL_PROXY environment variables. These can change the outbound route.</li><li>The runtime that executed the request and its network attachments.</li></ul>
-<p>localhost means the current network namespace. It doesn&#x27;t automatically mean the machine running n8n. In Docker, localhost inside the n8n container normally points back to that container. In Docker Compose, another service is usually reached by its Compose service name on the shared Docker network. In Kubernetes, use the appropriate Kubernetes Service DNS name and port. Don&#x27;t assume the node or pod address.</p>
+<p>localhost means the current network namespace. It doesn&#x27;t automatically mean the machine running n8n. In Docker, localhost inside the n8n container normally points back to that container. In <a href="docker-compose-beginners-safe-template.html" data-interlink="true">Docker Compose</a>, another service is usually reached by its Compose service name on the shared Docker network. In Kubernetes, use the appropriate Kubernetes Service DNS name and port. Don&#x27;t assume the node or pod address.</p>
 <p>If n8n uses queue mode, inspect the worker that ran the failed job. The main process and worker can have different DNS, routes, environment variables, proxy settings, or network attachments. Run the checks from the worker, not only from the n8n editor or host.</p>
 <p>Stop if the final URL, execution runtime, or original error is unclear. Those details decide whether to test DNS, TCP, HTTP, a proxy, or the application.</p>
+<aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="n8n-webhook-524-timeout-cloudflare.html" data-interlink="true">n8n webhook 524 timeout Cloudflare: Find and fix it</a></li>
+  <li><a href="n8n-webhook-404-not-registered-fix.html" data-interlink="true">n8n webhook 404 not registered fix: find the right URL</a></li>
+</ul>
+</aside>
 <h2 id="run-dns-tcp-and-http-tests-from-the-n8n-runtime">Run DNS, TCP, and HTTP tests from the n8n runtime</h2>
 <p>Run every check inside the failing container or pod. If n8n runs directly on a host or worker, use that system instead. A laptop or Docker host can have different DNS, routes, proxy settings, and firewall treatment, so its successful test doesn&#x27;t validate the n8n runtime.</p>
 <ol><li>Open a shell in the runtime that made the request. Use the actual container or pod name.</li></ol>
@@ -308,6 +315,13 @@
 <ul><li>The execution uses the intended main process or queue worker.</li><li>The resolved hostname and port are correct for that environment.</li><li>The node receives the expected HTTP status and response shape.</li><li>Authentication still works without exposing the credential.</li><li>A reverse proxy doesn&#x27;t redirect the request to an unintended host.</li><li>TLS validation remains enabled.</li><li>The workflow doesn&#x27;t depend on a host-only URL that workers can&#x27;t reach.</li></ul>
 <p>For a long-running endpoint, an asynchronous workflow can avoid holding one HTTP connection open throughout the operation. One documented pattern is to accept the request, return a job identifier, and poll or resume later. This is an application-design change, not a replacement for fixing a broken route.</p>
 <p>Record the original error and UTC timestamp. Also record the node and execution IDs, runtime identity, URL with secrets removed, DNS result, resolved address, TCP result, HTTP status or bounded timeout, proxy involvement, and exact reversible change. If you need escalation, include the remaining error and say whether the failure occurred only on workers, only through a proxy, or only in one environment.</p>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="n8n-javascript-heap-out-of-memory-docker.html" data-interlink="true">n8n JavaScript Heap Out of Memory Docker: Diagnose &amp; Fix</a></li>
+  <li><a href="n8n-webhook-duplicate.html" data-interlink="true">n8n webhook triggering twice: prove cause, stop repeats</a></li>
+</ul>
+</aside>
 <h2 id="conclusion">Conclusion</h2>
 <p>Run the checks from the runtime that failed. Change only the layer supported by the evidence, then rerun the actual n8n node. If the bounded test still fails, roll back the targeted change and escalate with the recorded execution details instead of masking the problem.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>

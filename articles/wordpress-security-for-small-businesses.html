@@ -274,6 +274,13 @@
 <h2 id="lock-down-logins-and-user-accounts-first">Lock Down Logins and User Accounts First</h2>
 <p>Start with identity hygiene—it takes fifteen minutes and blocks the highest-volume attacks immediately:</p>
 <ul><li><strong>Enforce Two-Factor Authentication (2FA):</strong> Require authenticator-app 2FA for every user who can publish posts or install plugins.</li><li><strong>Apply least privilege:</strong> Only the site owner and primary technical maintainer should have the <strong>Administrator</strong> role. Marketing writers and freelancers belong on <strong>Editor</strong> or <strong>Author</strong>.</li><li><strong>Remove old contractor accounts and generic <code>admin</code> usernames:</strong> Audit Users quarterly and revoke stale application passwords.</li><li><strong>Disable XML-RPC if unused:</strong> Most modern sites no longer rely on legacy XML-RPC publishing; blocking or rate-limiting <code>/xmlrpc.php</code> removes a common brute-force amplifier.</li></ul>
+<aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="coolify-4-2-security-update-checklist.html" data-interlink="true">Coolify 4.2 Security Update: Checklist and Verification</a></li>
+  <li><a href="dokploy-0-31-build-secrets-leak-fix.html" data-interlink="true">Dokploy 0.31 build secrets leak: fix, verify clean rebuild</a></li>
+</ul>
+</aside>
 <h2 id="keep-plugins-lean-and-updates-safe">Keep Plugins Lean and Updates Safe</h2>
 <p>Every extra plugin adds maintenance surface. Review your plugin list every quarter and ask whether each plugin is actively maintained (updated within the past 6–12 months) and truly necessary.</p>
 <div class="code-block"><div class="code-block__header"><span class="code-block__title">Harden wp-config.php file editing</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-php">// Prevent code edits inside the WordPress admin dashboard
@@ -283,6 +290,13 @@ define( &#x27;DISALLOW_FILE_EDIT&#x27;, true );</code></pre></div>
 <h2 id="add-edge-protection-and-off-site-backups">Add Edge Protection and Off-Site Backups</h2>
 <p>Putting your domain behind an edge Web Application Firewall (such as Cloudflare’s managed rules and login rate limiting) filters out noisy scanner traffic before it ever touches your web server.</p>
 <p>Finally, <strong>never store backups exclusively on the same hosting server</strong>. If the hosting account is compromised, local backups are encrypted or deleted alongside the live site. Configure daily encrypted backups to independent off-site storage (S3, Backblaze B2, or a separate backup provider) with at least 14–30 days of retention.</p>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="cloudflare-tunnel-self-hosted-apps-setup-limits.html" data-interlink="true">Cloudflare Tunnel for Self-Hosted Apps: Setup and Limits</a></li>
+  <li><a href="how-to-secure-docker-ports-home-server.html" data-interlink="true">How to Secure Docker Ports on a Home Server</a></li>
+</ul>
+</aside>
 <h2 id="conclusion">Conclusion</h2>
 <p>Strong WordPress security for small businesses comes down to five habits: enforce 2FA and minimal admin roles, trim unused plugins, keep updates current, add edge login rate limiting, and maintain verified off-site daily backups.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>

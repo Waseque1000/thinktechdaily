@@ -269,7 +269,7 @@
 
           <div>
             <div class="article-prose" id="article-prose">
-              <p class="article-lead">To self-host InvoiceShelf with Docker Compose, first verify the current official image, release tag, supported database, environment variables, ports, and Compose requirements. Then run the app with persistent storage. Keep the database private, put HTTPS in front of the app, and test backups and container recreation before using real invoices. InvoiceShelf documents Docker as a self-hosting route and provides an official image and preconfigured Compose files.</p>
+              <p class="article-lead">To self-host InvoiceShelf with <a href="docker-compose-beginners-safe-template.html" data-interlink="true">Docker Compose</a>, first verify the current official image, release tag, supported database, environment variables, ports, and Compose requirements. Then run the app with persistent storage. Keep the database private, put HTTPS in front of the app, and test backups and container recreation before using real invoices. InvoiceShelf documents Docker as a <a href="what-is-self-hosting-beginners-guide.html" data-interlink="true">self-hosting</a> route and provides an official image and preconfigured Compose files.</p>
 <h2 id="check-the-supported-invoiceshelf-deployment-first">Check the supported InvoiceShelf deployment first</h2>
 <p>Use the current InvoiceShelf download page and project repository as the authority for the deployment you plan to run. InvoiceShelf lists stable and insider release channels. Use the stable channel for business data unless you deliberately want preview software. The official site also provides an image and preconfigured Docker Compose files.</p>
 <p>The documented minimal path uses SQLite. It publishes the web service on host port 8080, sets APP_URL, selects DB_CONNECTION=sqlite, and persists /var/www/html/storage. A separate database can help with independent dumps or different growth and recovery plans. However, the supplied material does not confirm that every current release supports MariaDB or PostgreSQL with the same variables. Confirm the release before adapting the example.</p>
@@ -340,6 +340,13 @@ networks:
 <p>For the documented SQLite route, remove the database service. Persist the exact official storage path instead of using the database skeleton. Validate the rendered Compose configuration before pulling images:</p>
 <div class="code-block"><div class="code-block__header"><span class="code-block__title">Linux shell</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">docker compose config</code></pre></div>
 <p>Check that the output contains pinned image tags, non-empty secrets, persistent host paths, and no published database port such as 3306:3306. Do not commit .env or backup files to a public repository.</p>
+<aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="how-to-secure-docker-ports-home-server.html" data-interlink="true">How to Secure Docker Ports on a Home Server</a></li>
+  <li><a href="docker-troubleshooting-for-homelabs.html" data-interlink="true">Docker Troubleshooting for Homelabs: Fast Fix Playbook</a></li>
+</ul>
+</aside>
 <h2 id="start-the-services-and-verify-persistence">Start the services and verify persistence</h2>
 <p>Start the database first when using a separate database service. This reveals database readiness problems before application errors obscure them.</p>
 <ol><li>Pull and start the database service.</li></ol>
@@ -366,7 +373,7 @@ docker compose up -d
 docker compose ps</code></pre></div>
 <p>Sign in again and confirm that the test record and attachment remain. docker compose down removes containers and the Compose network, but it does not remove bind-mounted host directories. The test passes when InvoiceShelf is reachable, login works, and the same data remains after recreation.</p>
 <h2 id="put-invoiceshelf-behind-https-and-configure-email">Put InvoiceShelf behind HTTPS and configure email</h2>
-<p>Use a reverse proxy such as Caddy, Nginx Proxy Manager, or Traefik in front of InvoiceShelf. Point the billing hostname to the proxy. Obtain a certificate through its supported certificate flow. Then forward requests to the app&#x27;s local host binding or a shared proxy network. Keep the database on the internal Compose network and publish no database port.</p>
+<p>Use a reverse proxy such as Caddy, <a href="nginx-proxy-manager-vs-caddy-beginners.html" data-interlink="true">Nginx Proxy Manager</a>, or Traefik in front of InvoiceShelf. Point the billing hostname to the proxy. Obtain a certificate through its supported certificate flow. Then forward requests to the app&#x27;s local host binding or a shared proxy network. Keep the database on the internal Compose network and publish no database port.</p>
 <p>Set APP_URL to the HTTPS address. Apply any trusted-proxy, trusted-host, or forwarded-header settings required by the current release. The exact names must come from that release&#x27;s documentation. Test the public HTTPS URL and the direct local endpoint. If the local endpoint works but the public request fails, check DNS, firewall rules, certificate issuance, and the proxy upstream in that order.</p>
 <p>Configure email only after the web application works. Use the release&#x27;s exact SMTP settings for server, port, encryption, username, password, sender address, and sender name. Send a test message to an address you control. Compare the result with the application mail log and the SMTP provider&#x27;s delivery log. If it fails, check DNS resolution and outbound firewall policy from the app&#x27;s network. Then check SMTP authentication and TLS mode.</p>
 <h2 id="back-up-the-database-and-files-then-rehearse-a-restore">Back up the database and files, then rehearse a restore</h2>
@@ -392,6 +399,13 @@ docker compose ps</code></pre></div>
 <p>Troubleshoot from the first failing layer:</p>
 <ul><li><strong>The app exits:</strong> Inspect docker compose logs app, the image tag, required variables, file ownership, mounted paths, and available disk space. A missing or renamed variable often indicates a release mismatch.</li><li><strong>The database connection fails:</strong> Inspect docker compose logs db. Compare the app&#x27;s database host, port, name, username, and password with the database service. Confirm readiness and use the Compose service name rather than localhost.</li><li><strong>Login loops or redirects:</strong> Check APP_URL, HTTPS forwarding headers, cookies, trusted-host settings, and the browser hostname. Do not erase application data as a first response.</li><li><strong>Email fails:</strong> Test the SMTP hostname and port from the app&#x27;s network. Then check encryption, credentials, sender policy, provider logs, and application mail logs.</li><li><strong>Invoices or attachments disappear:</strong> Inspect the host directories and mounts with docker inspect. Check container-user permissions and look for a second mount hiding the expected directory. Restore a test backup before changing paths.</li><li><strong>The proxy returns a gateway error:</strong> Request the local app endpoint and inspect application logs. Then inspect proxy upstream and certificate logs. A valid certificate does not prove that the upstream container is healthy.</li></ul>
 <p>Docker Compose is a poor fit if you cannot patch the host, protect secrets, monitor disk usage, or rehearse restores. The operator remains responsible for the server, firewall, Docker updates, DNS, TLS, SMTP credentials, access control, backups, and applicable business record-retention obligations.</p>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="dokploy-0-31-build-secrets-leak-fix.html" data-interlink="true">Dokploy 0.31 build secrets leak: fix, verify clean rebuild</a></li>
+  <li><a href="coolify-4-2-security-update-checklist.html" data-interlink="true">Coolify 4.2 Security Update: Checklist and Verification</a></li>
+</ul>
+</aside>
 <h2 id="conclusion">Conclusion</h2>
 <p>The deployment is ready when the official image and configuration are verified. The app must survive container recreation with its data intact. The database must have no public port. HTTPS and SMTP must work, and a separate restore rehearsal must succeed. Keep the Compose files, image tags, backups, and restore notes together so the next upgrade is controlled rather than guesswork.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>

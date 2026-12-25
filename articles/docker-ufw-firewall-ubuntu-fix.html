@@ -292,6 +292,13 @@ sudo docker inspect CONTAINER_NAME</code></pre></div>
 <p>Replace CONTAINER_NAME with the actual container name. In docker ps, look for values such as 0.0.0.0:8080-&gt;80/tcp, [::]:8080-&gt;80/tcp, or 127.0.0.1:8080-&gt;80/tcp. The first forms indicate wildcard host exposure; the last restricts the published host side to loopback.</p>
 <p>Save the Compose file or docker run command that defines the port mapping. That declaration must be the source of truth, because recreating a container can undo a manual workaround. Before editing UFW, Docker, iptables, or nftables, record the current rules using the backend your installation uses. Ubuntu and Docker versions can differ in whether commands display iptables compatibility rules backed by nftables, so verify the active backend and the current official documentation for your installed versions in 2026.</p>
 <p>Do not flush iptables, nftables, UFW, or Docker chains as a first fix. A flush can remove SSH access and Docker’s required networking rules without giving you a reliable rollback.</p>
+<aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="how-to-secure-docker-ports-home-server.html" data-interlink="true">How to Secure Docker Ports on a Home Server</a></li>
+  <li><a href="docker-troubleshooting-for-homelabs.html" data-interlink="true">Docker Troubleshooting for Homelabs: Fast Fix Playbook</a></li>
+</ul>
+</aside>
 <h2 id="trace-one-connection-from-the-client-to-the-container">Trace one connection from the client to the container</h2>
 <p>Trace the same destination port from the host, a client that should be allowed, and a client that should be denied. The host result alone is not enough.</p>
 <div class="table-wrap"><table><thead><tr><th>Check</th><th>Command or evidence</th><th>What it tells you</th></tr></thead><tbody><tr><td>Published bind</td><td>docker ps, Compose file, docker inspect</td><td>Which host address and port Docker exposes</td></tr><tr><td>Host socket</td><td>ss -lntup</td><td>Whether a host process is listening, and on which address</td></tr><tr><td>Container address</td><td>docker inspect</td><td>The bridge IP and container port</td></tr><tr><td>Packet interface</td><td>ip -br address, packet capture if needed</td><td>Whether traffic arrives on public, private, or loopback interface</td></tr><tr><td>Forwarding rules</td><td>ufw show raw, iptables/nftables inspection</td><td>Which chain sees translated traffic</td></tr><tr><td>Upstream result</td><td>Cloud or router logs and policy</td><td>Whether traffic is filtered before Ubuntu</td></tr><tr><td>Application result</td><td>Container logs and local request</td><td>Whether the service accepts the connection</td></tr></tbody></table></div>
@@ -336,6 +343,13 @@ curl --connect-timeout 5 http://SERVER_IP:8080</code></pre></div>
 <p>Run curl from the appropriate client, not automatically from the server. For non-HTTP services, use the matching client or nc.</p>
 <p>If the change causes trouble, restore the previous port mapping in the deployment declaration and recreate the container. If you added a dedicated firewall rule, remove that exact rule with the same managed tool that created it, after confirming the SSH allow rule remains. Do not flush chains. If remote access is lost, use the provider console or out-of-band recovery route and restore the saved configuration.</p>
 <p>Escalate the investigation when packets never reach Ubuntu, IPv6 behaves differently, Docker’s displayed mappings conflict with socket output, or native nftables and compatibility iptables show different policies. Those symptoms point to an upstream firewall, another network namespace, an application proxy, or a backend-specific rule—not necessarily a UFW failure. Check the current official Docker, Ubuntu, UFW, and cloud-provider documentation for the installed versions before making backend-level changes.</p>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="install-dokploy-hetzner-ubuntu.html" data-interlink="true">Install Dokploy Hetzner Ubuntu: A Verified Setup Runbook</a></li>
+  <li><a href="invoiceshelf-docker-compose.html" data-interlink="true">InvoiceShelf Docker Compose: Start to Verified Backups</a></li>
+</ul>
+</aside>
 <h2 id="conclusion">Conclusion</h2>
 <p>Start with the published bind address and the client’s packet path. If the service should be local or private, change the deployment declaration to bind it to <code>127.0.0.1</code> or a specific private address; otherwise apply a narrowly scoped forwarding policy. Keep the SSH recovery path and repeat the tests after recreation, restart, and reboot.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>

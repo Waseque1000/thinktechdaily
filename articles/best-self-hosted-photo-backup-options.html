@@ -268,9 +268,23 @@
 <h2 id="top-self-hosted-photo-backup-platforms-compared">Top Self-Hosted Photo Backup Platforms Compared</h2>
 <div class="table-wrap"><table><thead><tr><th>Option</th><th>Strengths</th><th>Trade-Offs</th><th>Best For</th></tr></thead><tbody><tr><td><strong>Immich</strong></td><td>Blazing fast timeline, iOS/Android auto-upload, CLIP semantic &amp; face search, live photos</td><td>Needs PostgreSQL + Redis + 2–4 GB RAM for ML jobs</td><td>Most home server owners wanting a Google Photos replacement</td></tr><tr><td><strong>Ente Photos</strong></td><td>True end-to-end encryption, family sharing, clean apps</td><td>Heavier S3/object-storage style setup</td><td>Privacy maximalists or VPS-hosted photo vaults</td></tr><tr><td><strong>PhotoPrism</strong></td><td>Mature folder indexing, RAW photo support, low drama</td><td>No official mobile backup app (relies on PhotoSync)</td><td>Photographers organizing existing folder trees on a NAS</td></tr><tr><td><strong>Nextcloud + Memories</strong></td><td>Reuses existing Nextcloud files, fast map &amp; timeline</td><td>Depends on Nextcloud maintenance &amp; tuning</td><td>Households already running Nextcloud</td></tr><tr><td><strong>Synology Photos</strong></td><td>Zero setup on DSM, reliable mobile app</td><td>Tied to Synology NAS hardware</td><td>Synology owners wanting zero maintenance</td></tr></tbody></table></div>
 <h2 id="what-matters-most-in-daily-use">What Matters Most in Daily Use</h2>
-<ol><li><strong>Background mobile upload reliability:</strong> iOS and Android aggressively pause background tasks. Test uploading 50 photos while locked overnight before trusting an app for family phones.</li><li><strong>Storage templates &amp; plain files:</strong> Check whether the app lets you store originals in clean <code>YYYY/MM/</code> folders so your photos stay readable even if the app disappears years later.</li><li><strong>External libraries vs. managed uploads:</strong> If you already have 10 years of DSLR folders on a NAS, tools like Immich external libraries or PhotoPrism let you index them in place without duplicating terabytes.</li></ol>
+<ol><li><strong>Background mobile upload reliability:</strong> iOS and Android aggressively pause background tasks. Test uploading 50 photos while locked overnight before trusting an app for family phones.</li><li><strong>Storage templates &amp; plain files:</strong> Check whether the app lets you store originals in clean <code>YYYY/MM/</code> folders so your photos stay readable even if the app disappears years later.</li><li><strong>External libraries vs. managed uploads:</strong> If you already have 10 years of DSLR folders on a NAS, tools like <a href="immich-setup-guide-photos-backup-remote-access.html" data-interlink="true">Immich</a> external libraries or PhotoPrism let you index them in place without duplicating terabytes.</li></ol>
+<aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="self-hosted-photo-media-libraries.html" data-interlink="true">Self-Hosted Photo and Media Libraries: Keep Memories Private</a></li>
+  <li><a href="nextcloud-vs-synology-drive-self-host.html" data-interlink="true">Nextcloud vs Synology Drive: Which Should You Self-Host?</a></li>
+</ul>
+</aside>
 <h2 id="do-not-forget-your-photo-backup-pipeline">Do Not Forget Your Photo Backup Pipeline</h2>
 <p>Copying photos from your phone to <em>one</em> server is sync, not a full backup. Pair your photo app with automated nightly snapshots to an external drive and encrypted off-site storage so a single SSD failure never wipes out family memories.</p>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="how-to-back-up-self-hosted-server-properly.html" data-interlink="true">How to Back Up a Self-Hosted Server Properly</a></li>
+  <li><a href="open-source-alternatives-to-paid-saas.html" data-interlink="true">Open-Source Alternatives to Paid SaaS for Teams &amp; Homes</a></li>
+</ul>
+</aside>
 <h2 id="conclusion">Conclusion</h2>
 <p><strong>Immich</strong> is the clear default for most self-hosters thanks to its polished mobile apps and fast search. Choose <strong>Ente</strong> if end-to-end encryption is non-negotiable, <strong>PhotoPrism</strong> for existing NAS photography folders, or <strong>Synology Photos</strong> if you already run DSM and want zero upkeep.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
@@ -279,7 +293,7 @@
 <h3 id="which-option-offers-end-to-end-encryption">Which option offers end-to-end encryption?</h3>
 <p>Ente Photos is fully open-source and end-to-end encrypted, making it ideal if you host on a rented VPS or want zero-knowledge encryption even on your own server.</p>
 <h3 id="should-i-delete-photos-from-my-phone-immediately-after-setting-up-a-self-hosted-backup">Should I delete photos from my phone immediately after setting up a self-hosted backup?</h3>
-<p>Wait at least a few weeks until you verify that your server's 3-2-1 backup is copying your photo library to a second physical drive and an off-site location.</p>
+<p>Wait at least a few weeks until you verify that your server's <a href="3-2-1-backup-strategy-home-server.html" data-interlink="true">3-2-1 backup</a> is copying your photo library to a second physical drive and an off-site location.</p>
               <div class="article-tags"><span class="badge badge--navy">Photo Backup</span><span class="badge badge--navy">Immich</span><span class="badge badge--navy">Self-Hosting</span></div>
             </div>
 

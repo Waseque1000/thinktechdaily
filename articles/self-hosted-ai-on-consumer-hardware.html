@@ -274,8 +274,15 @@
 <h2 id="pick-the-right-quantization-level">Pick the Right Quantization Level</h2>
 <p>Raw 16-bit model weights consume huge amounts of memory—roughly 2 GB per billion parameters. <strong>Quantization</strong> compresses weights to 4-bit (<code>Q4_K_M</code>) or 5-bit (<code>Q5_K_M</code>) precision with very little loss in everyday quality.</p>
 <ul><li><strong><code>Q4_K_M</code>:</strong> The best default balance of speed, memory footprint, and accuracy for consumer GPUs.</li><li><strong><code>Q5_K_M</code> or <code>Q6_K</code>:</strong> Worth choosing if you have spare VRAM and work heavily on code or structured JSON extraction.</li><li><strong>Context length (<code>num_ctx</code>):</strong> Remember that expanding context from 4K to 32K tokens consumes several extra gigabytes of VRAM for the KV cache. Keep context sized to what the task actually needs.</li></ul>
+<aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="self-hosted-apps-worth-running-2026.html" data-interlink="true">Self-Hosted Apps Worth Running in 2026</a></li>
+  <li><a href="best-mini-pc-home-server-2026.html" data-interlink="true">Best Mini PC for a Home Server in 2026</a></li>
+</ul>
+</aside>
 <h2 id="clean-stack-ollama-open-webui">Clean Stack: Ollama + Open WebUI</h2>
-<p>For most self-hosters, combining <strong>Ollama</strong> (built on <code>llama.cpp</code>) with <strong>Open WebUI</strong> gives a polished ChatGPT-style interface over your local network in minutes:</p>
+<p>For most self-hosters, combining <strong><a href="n8n-ollama-local-ai-workflow.html" data-interlink="true">Ollama</a></strong> (built on <code>llama.cpp</code>) with <strong>Open WebUI</strong> gives a polished ChatGPT-style interface over your local network in minutes:</p>
 <div class="code-block"><div class="code-block__header"><span class="code-block__title">Launch Ollama and Open WebUI with Docker</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash"># 1. Start Ollama API server (pull models such as qwen2.5:14b or llama3.1:8b)
 ollama pull qwen2.5:14b
 
@@ -285,9 +292,16 @@ docker run -d -p 3000:8080 \
   -v open-webui:/app/backend/data \
   --name open-webui \
   ghcr.io/open-webui/open-webui:main</code></pre></div>
-<p>Once running, keep Open WebUI bound to your local network or Tailscale VPN, upload private PDFs for local document Q&amp;A, and connect automation tools like n8n directly to Ollama’s local REST endpoint.</p>
+<p>Once running, keep Open WebUI bound to your local network or <a href="tailscale-vs-wireguard-home-server-access.html" data-interlink="true">Tailscale</a> VPN, upload private PDFs for local document Q&amp;A, and connect automation tools like n8n directly to Ollama’s local REST endpoint.</p>
 <h2 id="manage-heat-power-and-expectations">Manage Heat, Power, and Expectations</h2>
 <p>Consumer GPUs running sustained inference draw 200 to 350 watts. Ensure good case airflow, limit background batch jobs during hot afternoons, and be honest about strengths: local 8B–32B models excel at drafting, private document search, code review, and structured extraction, while frontier reasoning tasks can still be routed selectively to cloud APIs when needed.</p>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="self-hosted-photo-media-libraries.html" data-interlink="true">Self-Hosted Photo and Media Libraries: Keep Memories Private</a></li>
+  <li><a href="proxmox-and-virtualization-for-home-labs.html" data-interlink="true">Proxmox and Virtualization for Home Labs: Clean Setup Guide</a></li>
+</ul>
+</aside>
 <h2 id="conclusion">Conclusion</h2>
 <p>Self-hosted AI on consumer hardware is practical today when you match model size to your real VRAM or unified memory, rely on 4-bit GGUF quantization, and wrap Ollama in a private Open WebUI deployment.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>

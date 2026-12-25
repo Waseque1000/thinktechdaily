@@ -267,6 +267,13 @@
 <div class="table-wrap"><table><thead><tr><th>Criterion</th><th>Fast, simple option</th><th>More developed option</th></tr></thead><tbody><tr><td>Client value</td><td>Delivers the narrow workflow quickly</td><td>Supports more users or cases</td></tr><tr><td>Risk</td><td>Depends on manual checks</td><td>Reduces predictable failure modes</td></tr><tr><td>Reversibility</td><td>Easy to replace or undo</td><td>Costlier to change</td></tr><tr><td>Ownership</td><td>Requires a named operator</td><td>Includes clearer support paths</td></tr><tr><td>Operational cost</td><td>Low at small scale</td><td>Higher ongoing complexity</td></tr></tbody></table></div>
 <p>Full-stack work rewards breadth, but breadth can hide weak spots in APIs, data access, or deployment. Automated tests, type checks, linting, and CI checks can provide useful guardrails across layers. Use them where they protect the chosen outcome, not as a reason to build ceremony.</p>
 <figure class="article-inline-figure"><img src="https://tse1.mm.bing.net/th?q=software%20engineer%20mapping%20client%20request%20whiteboard&amp;w=624&amp;h=352&amp;c=7" alt="A software engineer maps a client request on a whiteboard beside a laptop." width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>A software engineer maps a client request on a whiteboard beside a laptop.</figcaption></figure>
+<aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="adapting-delivery-client-context.html" data-interlink="true">Adapting Delivery to Client Context: Discovery to Production</a></li>
+  <li><a href="decisions-incomplete-information.html" data-interlink="true">Decisions with incomplete information: an FDE decision loop</a></li>
+</ul>
+</aside>
 <h2 id="worked-example-the-same-implementation-can-be-right-or-reckless">Worked example: the same implementation can be right or reckless</h2>
 <p>The same implementation can be sensible for a small internal workflow and unsafe for a customer-facing one. The difference comes from the data, users, failure consequences, and operating needs. Match the safeguards to those conditions instead of judging the implementation in isolation.</p>
 <p>Say a client wants a form that collects requests, stores them, and sends an approval email. For an internal team using non-sensitive data, a small application may be proportionate. It could use managed authentication, a simple database, manual review, basic logs, and a documented backup and restore process.</p>
@@ -288,6 +295,13 @@
 <p>Reuse this sequence:</p>
 <ol><li>State the client outcome and acceptance criteria.</li><li>Identify users, data, constraints, owners, and failure consequences.</li><li>Separate requirements from requests and implementation preferences.</li><li>Rank quality needs by consequence in this use case.</li><li>Compare simple and developed options by value, risk, reversibility, ownership, and operating cost.</li><li>Record accepted debt, explicit limits, safeguards, ownership, and revisit triggers.</li><li>Validate the outcome in real use before adding polish.</li></ol>
 <p>A fast solution stops being responsible when it leaves sensitive data weakly protected, important records without a clear recovery path, or reliability below what the client’s operation requires. It also fails that test when nobody is assigned to operate it or the accepted shortcut spreads beyond its stated limit. If the client knowingly accepts manual review or limited scale, that can be sound engineering. The boundary must be visible, owned, and revisited when the consequences change.</p>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="mvp-to-production-software-real-world.html" data-interlink="true">From MVP to Production: How to Build Software That Actually Works in the Real World</a></li>
+  <li><a href="changing-requirements-responsibility.html" data-interlink="true">Managing responsibility across changing requirements</a></li>
+</ul>
+</aside>
 <h2 id="conclusion">Conclusion</h2>
 <p>A defensible FDE decision is neither the most elaborate design nor the fastest possible build. It links the client’s outcome to a proportionate level of technical quality. It also makes risks, limits, ownership, and recovery visible. That reasoning lets us move quickly without asking the client to unknowingly absorb engineering risk.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>

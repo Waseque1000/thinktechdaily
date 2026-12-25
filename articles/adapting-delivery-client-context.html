@@ -274,6 +274,13 @@
 <p>Use the signals to select a delivery mode:</p>
 <div class="table-wrap"><table><thead><tr><th>Delivery mode</th><th>Use it when</th><th>Main proof</th></tr></thead><tbody><tr><td>Prototype</td><td>The problem or solution is uncertain</td><td>Shared understanding and technical feasibility</td></tr><tr><td>Pilot</td><td>The workflow is plausible but production consequences need learning</td><td>Safe use by a limited group with a fallback</td></tr><tr><td>Production build</td><td>The outcome, owner, controls, and operating path are clear</td><td>Verified service meeting acceptance criteria</td></tr><tr><td>Phased rollout</td><td>Risk, adoption, or system change is too large for one cutover</td><td>Each stage works before the next expands</td></tr></tbody></table></div>
 <p>A technically sound prototype can still fail if the client cannot provide clean data, approve access, or name an operator. Those are delivery signals, not paperwork details.</p>
+<aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="balancing-technical-quality-client-value.html" data-interlink="true">Balancing Technical Quality and Client Value</a></li>
+  <li><a href="fde-minded-vs-conventional-full-stack.html" data-interlink="true">FDE-Minded vs Conventional Full-Stack: One Client Problem</a></li>
+</ul>
+</aside>
 <h2 id="change-discovery-and-solution-shape-to-match-the-real-uncertainty">Change discovery and solution shape to match the real uncertainty</h2>
 <p>Match discovery and solution design to what remains unknown. If the request is clear but the problem is not, study the workflow first. If the need is clear, choose the simplest solution that can answer the current question.</p>
 <p>When the request is clear but the underlying problem is not, spend discovery time on the surrounding workflow. Observe where work starts, which systems people use, which exceptions require judgment, and what “done” means to each stakeholder. Turn the findings into acceptance criteria and a decision log.</p>
@@ -288,7 +295,7 @@
 <p>For each blocker, record the decision needed, its owner, the date it affects delivery, the options, and your recommendation. If a stakeholder is unavailable, narrow the work to reversible tasks. Prepare the evidence they need, and state what cannot proceed safely.</p>
 <p>If priorities conflict, show the trade-off. Shipping feature A may delay reliability work, increase operational risk, or leave feature B unsupported.</p>
 <p>A common case is a client requesting a faster launch while security review and operational ownership remain unresolved. You can keep building isolated parts, create test data, and prepare rollback steps. Do not deploy sensitive-data access or claim production readiness without the required approval and owner.</p>
-<p>Changing requirements are normal, but unstructured service work is not. Reconfirm the outcome, record what changed, identify the effect on scope and risk, and ask for an explicit decision. That keeps you helpful without making you the silent owner of every client priority.</p>
+<p><a href="changing-requirements-responsibility.html" data-interlink="true">Changing requirements</a> are normal, but unstructured service work is not. Reconfirm the outcome, record what changed, identify the effect on scope and risk, and ask for an explicit decision. That keeps you helpful without making you the silent owner of every client priority.</p>
 <h2 id="roll-out-verify-and-hand-off-a-system-the-client-can-operate">Roll out, verify, and hand off a system the client can operate</h2>
 <p>A delivery is complete only when the client can operate the system safely. Before release, define the checks, alerts, actions, fallback, and owner. Verify the production workflow, then transfer the runbook and support path to the named operator.</p>
 <p>Delivery is not complete when code reaches production. Before release, define what you will observe, what failure looks like, who receives the alert, and what action follows. Add suitable logs and metrics, protect sensitive values, and make the success checks visible to the operator.</p>
@@ -300,6 +307,13 @@
 <p>Use this context-to-delivery checklist:</p>
 <ul><li>Clarify the outcome, users, constraints, and acceptance criteria.</li><li>Map urgency, risk, systems, security, data, capacity, decisions, and ownership.</li><li>Select prototype, pilot, production build, or phased rollout.</li><li>Record assumptions, client decisions, blockers, and scope changes.</li><li>Define tests, observability, fallback, release checks, and rollback conditions.</li><li>Verify the production workflow with the named operator.</li><li>Transfer the runbook, access responsibilities, known risks, and support path.</li></ul>
 <p>Adaptation stops at the quality boundary. A client’s urgency cannot justify skipping security review, meaningful testing, reliability work, production verification, or accountability for who operates the system.</p>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="fde-readiness-assessment.html" data-interlink="true">Assessing FDE readiness with an evidence-based checklist</a></li>
+  <li><a href="separating-symptoms-requests-root-problems.html" data-interlink="true">Separating symptoms, requests, and root problems</a></li>
+</ul>
+</aside>
 <h2 id="conclusion">Conclusion</h2>
 <p>The right delivery approach matches the client’s needs, risks, systems, decision process, and ability to own the result. Keep the loop flexible and decisions visible. Treat adoption and operation as part of the engineering work. That helps an FDE move quickly without turning speed into hidden risk.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>

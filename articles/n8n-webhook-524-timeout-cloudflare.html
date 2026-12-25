@@ -271,7 +271,7 @@
 
           <div>
             <div class="article-prose" id="article-prose">
-              <p class="article-lead">A Cloudflare 524 means Cloudflare reached the origin but received no HTTP response within its allowed wait. An n8n webhook may keep running after Cloudflare closes the connection. Trace the request through Cloudflare, the reverse proxy, n8n, and the workflow before changing any timeout.</p>
+              <p class="article-lead">A Cloudflare 524 means Cloudflare reached the origin but received no HTTP response within its allowed wait. An <a href="n8n-webhook-404-not-registered-fix.html" data-interlink="true">n8n webhook</a> may keep running after Cloudflare closes the connection. Trace the request through Cloudflare, the reverse proxy, n8n, and the workflow before changing any timeout.</p>
 <h2 id="what-you-observe">What you observe</h2>
 <p>A Cloudflare 524 usually means the production webhook did not answer the caller in time. n8n may have accepted the request and may still be running the workflow. Check the execution record before deciding that n8n failed.</p>
 <p>A long-running n8n Cloud webhook has reportedly ended with a 524 or 504 after about 100 seconds. In that deployment, Cloudflare enforced the connection limit. Treat that duration as specific to the deployment, not as a universal Cloudflare or n8n limit. Check the current limits for your Cloudflare plan, n8n hosting arrangement, and reverse proxy in their official documentation.</p>
@@ -280,6 +280,13 @@
 <p>Start with a harmless test payload or workflow. Record the exact URL, method, request body, response mode, and a correlation or request identifier when the sender supports one. These details let you compare the request across Cloudflare, the proxy, n8n, and downstream services.</p>
 <p>Do not expose an n8n origin publicly just to bypass Cloudflare. A direct-origin test can change TLS, routing, authentication, rate limits, and access controls. Use an existing safe, authenticated origin or internal route when your deployment provides one. Confirm that it reaches the same intended n8n instance.</p>
 <p>Preserve relevant n8n execution data, reverse-proxy logs, server logs, downstream-service events, and Cloudflare request information before changing settings. If execution data is disabled, redacted, or expired, reproduce the issue with a harmless correlation ID. Use only the logging level allowed by your privacy and retention policies.</p>
+<aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="n8n-webhook-413-payload-too-large.html" data-interlink="true">n8n webhook 413 Payload Too Large: find limit, fix safely</a></li>
+  <li><a href="n8n-econnrefused-vs-timeout-fix.html" data-interlink="true">n8n ECONNREFUSED vs timeout: fix connections safely</a></li>
+</ul>
+</aside>
 <h2 id="trace-the-request-before-changing-a-timeout">Trace the request before changing a timeout</h2>
 <p>Start with the smallest reversible test. Compare the production URL through Cloudflare with a minimal webhook that responds immediately. If a safe route exists, compare the same request with a direct-origin route.</p>
 <ol><li>Send a harmless request to the production webhook through Cloudflare. Save the request timestamp.</li></ol>
@@ -313,6 +320,13 @@
 <h2 id="verify-the-fix">Verify the fix</h2>
 <p>Verify the change through the real Cloudflare URL. Run the harmless test first, then test the real workflow with a controlled payload. Confirm both the timing and the execution result before declaring the issue fixed.</p>
 <ul><li>The minimal webhook returns promptly through Cloudflare.</li><li>The direct-origin comparison, when safely available, reaches the same instance and behaves consistently.</li><li>Cloudflare, proxy, and n8n records contain matching timestamps and the same correlation ID.</li><li>The real workflow finishes before the caller and proxy deadlines, or the caller receives a durable asynchronous acknowledgement instead.</li><li>Repeating the same event does not create a second job or repeat a non-repeatable side effect.</li><li>The final result is available through the agreed status, callback, or delivery mechanism without keeping the original connection open.</li></ul>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="n8n-webhook-duplicate.html" data-interlink="true">n8n webhook triggering twice: prove cause, stop repeats</a></li>
+  <li><a href="n8n-google-oauth-token-expired-7-days.html" data-interlink="true">n8n Google OAuth token expired after 7 days: fix it</a></li>
+</ul>
+</aside>
 <h2 id="conclusion">Conclusion</h2>
 <p>Start with the minimal webhook and compare timestamps across Cloudflare, the proxy, n8n, and the last workflow node. Change a timeout only for bounded synchronous work. Otherwise, acknowledge after durable job creation, process asynchronously, and make retries idempotent.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>

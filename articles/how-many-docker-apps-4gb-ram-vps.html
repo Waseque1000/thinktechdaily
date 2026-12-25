@@ -271,6 +271,13 @@
 <p>A VPS guide uses about 512 MB for the operating system on a 2 GB plan. That figure is a reference point, not a universal 4 GB allocation.</p>
 <p>Say you run Caddy or Nginx, PostgreSQL, Redis, Prometheus, Grafana, and three small web apps. PostgreSQL and Redis are shared dependencies, not free infrastructure. Prometheus and Grafana also consume resources, and the reverse proxy still counts. Every container draws from the same host budget, whether or not you think of it as a user-facing app.</p>
 <p>Keep space for image pulls, rebuilds, migrations, backups, and log growth. Those jobs can compete with live traffic. A quiet dashboard does not show whether the VPS can recover from a short spike. Check the current Docker Engine and Compose documentation for the resource-limit syntax supported by your installed versions. Defaults and provider-specific limits can change.</p>
+<aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="install-coolify-hostinger-vps.html" data-interlink="true">Install Coolify on a Hostinger VPS: Verify It’s Ready</a></li>
+  <li><a href="coolify-server-crash-build.html" data-interlink="true">Coolify Server Crash During Build: Diagnose Safely</a></li>
+</ul>
+</aside>
 <h2 id="classify-the-apps-before-you-count-them">Classify the apps before you count them</h2>
 <p>Start by classifying each app by its resource pattern. Lightweight stateless services are usually the easiest fit. Small APIs, webhooks, dashboards, and reverse proxies may stay idle much of the time, especially with modest traffic. Heavy databases, search tools, queues, and processing jobs need a smaller count.</p>
 <p>Docker itself does not make an application’s workload smaller. It packages and isolates the process, while the VPS still supplies the same finite RAM, CPU, and disk.</p>
@@ -300,6 +307,13 @@ docker compose logs --tail=100</code></pre></div>
 <p>If the stack is too large, work through these options:</p>
 <ul><li>Find the highest-peak container and reduce unnecessary workers, caches, or retention.</li><li>Apply sensible container memory and CPU limits after checking the application’s behavior.</li><li>Move builds, backups, indexing, or media jobs away from busy periods.</li><li>Remove an optional service if pressure continues.</li><li>Upgrade the VPS when normal peaks leave little recovery headroom or tuning harms performance.</li></ul>
 <p>If a test causes restarts, OOM kills, or persistent swap pressure, remove the new service instead of waiting for the host to settle. Save configuration and confirm backups before changing production services.</p>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="docker-ufw-firewall-ubuntu-fix.html" data-interlink="true">Docker bypassing UFW firewall Ubuntu fix: trace ports safely</a></li>
+  <li><a href="cloudflare-tunnel-self-hosted-apps-setup-limits.html" data-interlink="true">Cloudflare Tunnel for Self-Hosted Apps: Setup and Limits</a></li>
+</ul>
+</aside>
 <h2 id="conclusion">Conclusion</h2>
 <p>Start with 4–8 lightweight containers as a cautious planning range, or less for databases, search, media processing, and other burst-heavy workloads. Then replace the estimate with measurements from your actual Compose stack, shared services, peak jobs, and recovery tasks. Upgrade when pressure repeats; tuning should reduce risk, not hide it.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>

@@ -275,6 +275,13 @@
 <ul><li>A narrow adapter for the customer’s existing API.</li><li>A normalization step for duplicate records.</li><li>Permission checks linked to the customer’s identity system.</li><li>A human approval checkpoint.</li></ul>
 <p>This may be better than building a general platform abstraction before the workflow is understood.</p>
 <div class="table-wrap"><table><thead><tr><th>Responsibility</th><th>Output</th><th>Trade-off</th><th>Failure signal</th></tr></thead><tbody><tr><td>Discover the workflow</td><td>Process map and open questions</td><td>Speed versus hidden detail</td><td>Feature request accepted without observing work</td></tr><tr><td>Define success</td><td>Acceptance measures and exclusions</td><td>Customer fit versus scope</td><td>“The demo passed” is the only definition</td></tr><tr><td>Expose constraints</td><td>Data, permissions, API, and deployment inventory</td><td>Flexibility versus feasibility</td><td>Design assumes clean records or unlimited access</td></tr><tr><td>Choose the smallest design</td><td>Architecture note and rollout plan</td><td>Fast learning versus future reuse</td><td>Prototype cannot be operated safely</td></tr><tr><td>Set ownership</td><td>Support and escalation agreement</td><td>Autonomy versus dependency</td><td>Nobody knows who responds after launch</td></tr></tbody></table></div>
+<aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="fde-skill-development.html" data-interlink="true">FDE Skill Development: Prove End-to-End Delivery</a></li>
+  <li><a href="fde-minded-full-stack-engineer.html" data-interlink="true">What an FDE-Minded Full Stack Engineer Does</a></li>
+</ul>
+</aside>
 <h2 id="what-fde-responsibility-looks-like-while-building-validating-and-deploying">What FDE responsibility looks like while building, validating, and deploying</h2>
 <p>An FDE builds and delivers a complete working path, not just a polished screen. Each part must support the real workflow, handle expected failures, and fit the customer’s operating limits. The work includes application code, data handling, access controls, infrastructure, validation, and a safe rollout.</p>
 <p>The frontend should show source status, permission errors, and human-review states. The backend should enforce access rules and handle duplicate or missing records. API code needs retries, rate-limit handling, and useful error messages. Data work includes mapping fields, preserving provenance, and deciding what happens when a record cannot be matched.</p>
@@ -294,6 +301,13 @@
 <p>Common failure modes are predictable:</p>
 <ul><li><strong>Over-customizing:</strong> Every request becomes bespoke code. Keep an extension boundary and promote repeated patterns into reusable product work.</li><li><strong>Weak discovery:</strong> The dashboard is built before the data pipeline is trusted. Observe the workflow and test the real constraint first.</li><li><strong>Unclear ownership:</strong> Deployment succeeds, but support has no named owner. Agree on escalation and recovery before launch.</li><li><strong>Skipped validation:</strong> Only the happy path is tested. Include permissions, bad data, external failures, and rollback conditions.</li><li><strong>Premature handoff:</strong> The engineer leaves after deployment. Stay through adoption evidence and transfer operational knowledge.</li></ul>
 <p>FDE work may suit you if you can change direction when evidence changes. You must communicate with non-technical operators without losing precision. You must also care whether software works in someone’s day, not only whether it passes code review.</p>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="fde-business-model-ai-companies-billions.html" data-interlink="true">The FDE Business Model: Why AI Companies Are Investing Billions in Forward Deployed Engineers</a></li>
+  <li><a href="fde-minded-vs-conventional-full-stack.html" data-interlink="true">FDE-Minded vs Conventional Full-Stack: One Client Problem</a></li>
+</ul>
+</aside>
 <h2 id="conclusion">Conclusion</h2>
 <p>The defining FDE responsibility is outcome ownership across the delivery lifecycle. You discover the real problem, build a maintainable solution under real constraints, deploy it safely, help people use it, measure the change, and turn repeated lessons into better product capability. That is broader than standard full-stack implementation. Clear boundaries still matter, so urgency does not replace sound engineering.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>

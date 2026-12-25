@@ -266,7 +266,7 @@
 
           <div>
             <div class="article-prose" id="article-prose">
-              <p class="article-lead">Installing every self-hosted tool directly onto a single Linux machine works until one package upgrade breaks something else. Proxmox Virtual Environment (VE) solves that fragility by turning a modest mini PC or tower into a clean hypervisor where operating systems, Docker hosts, and test sandboxes stay isolated, backed up, and easy to roll back.</p>
+              <p class="article-lead">Installing every self-hosted tool directly onto a single Linux machine works until one package upgrade breaks something else. Proxmox Virtual Environment (VE) solves that fragility by turning a modest <a href="best-mini-pc-home-server-2026.html" data-interlink="true">mini PC</a> or tower into a clean hypervisor where operating systems, Docker hosts, and test sandboxes stay isolated, backed up, and easy to roll back.</p>
 <h2 id="why-proxmox-fits-modern-home-labs">Why Proxmox Fits Modern Home Labs</h2>
 <p>Proxmox combines KVM full virtualization and lightweight Linux Containers (LXC) inside one browser-based management console. Instead of rebuilding an entire server after an experiment goes wrong, you click <strong>Snapshot</strong>, test your change, and roll back in ten seconds if anything misbehaves.</p>
 <p>Virtualization also lets you separate critical infrastructure—such as your router, DNS blocker, or NAS—from noisy experimental apps that you restart frequently.</p>
@@ -274,6 +274,13 @@
 <p>Choosing between an LXC container and a full VM is the most common design question in a Proxmox homelab. Each serves a distinct purpose:</p>
 <div class="table-wrap"><table><thead><tr><th>Feature</th><th>LXC Container</th><th>Full Virtual Machine (KVM)</th></tr></thead><tbody><tr><td>Startup Speed &amp; Overhead</td><td>Seconds; shares host Linux kernel</td><td>Slower; runs complete dedicated OS kernel</td></tr><tr><td>RAM Footprint</td><td>Minimal (often 128–512 MB idle)</td><td>Higher (typically 1–4 GB+ allocated)</td></tr><tr><td>Docker Compatibility</td><td>Possible, but updates can hit kernel quirks</td><td>Best practice: run Docker inside an Ubuntu/Debian VM</td></tr><tr><td>OS Choice</td><td>Linux templates only</td><td>Linux, Windows, BSD, OPNsense</td></tr><tr><td>Hardware Passthrough</td><td>Straightforward GPU/iGPU sharing</td><td>Clean PCIe / USB controller passthrough</td></tr></tbody></table></div>
 <p>A clean rule of thumb works well for most homes: use <strong>LXCs</strong> for single-purpose lightweight Linux services (DNS, reverse proxy, media servers) and use a <strong>dedicated Linux VM</strong> for your Docker stack so container networking and kernel modules stay predictable.</p>
+<aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="what-is-self-hosting-beginners-guide.html" data-interlink="true">What Is Self-Hosting? A Beginner’s Guide</a></li>
+  <li><a href="raspberry-pi-vs-mini-pc-self-hosting.html" data-interlink="true">Raspberry Pi vs Mini PC for Self-Hosting</a></li>
+</ul>
+</aside>
 <h2 id="plan-hardware-storage-and-ssd-wear-early">Plan Hardware, Storage, and SSD Wear Early</h2>
 <p>Proxmox runs happily on consumer mini PCs with 16 GB to 64 GB of RAM, a 4- to 8-core CPU, and NVMe storage. However, consumer SSDs can wear out quickly if you enable enterprise-style ZFS RAID mirrors without checking drive endurance.</p>
 <p>Follow these practical hardware guidelines:</p>
@@ -282,6 +289,13 @@
 <p>Proxmox snapshots are convenient before software updates, <strong>but snapshots are not backups</strong>. If the underlying SSD fails, snapshots vanish alongside the VM.</p>
 <p>Configure <strong>Proxmox Backup Server (PBS)</strong> on a secondary low-power box or mount a NAS/USB backup target inside Proxmox Datacenter Storage:</p>
 <ol><li>Schedule automated nightly or weekly <code>vzdump</code> backups during off-peak hours.</li><li>Retain at least 7 daily and 4 weekly restore points using Zstandard (<code>zstd</code>) compression.</li><li>Test restoring one non-critical VM to a new VM ID once a quarter to prove your backups actually boot.</li></ol>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="self-hosted-ai-on-consumer-hardware.html" data-interlink="true">Self-Hosted AI on Consumer Hardware: Practical Local Guide</a></li>
+  <li><a href="senior-friendly-technology-and-digital-safety.html" data-interlink="true">Senior-Friendly Technology and Digital Safety: Practical Checklist</a></li>
+</ul>
+</aside>
 <h2 id="conclusion">Conclusion</h2>
 <p>Proxmox gives home labs enterprise-grade isolation, instant snapshots, and clean backups on affordable consumer hardware. Keep Docker inside a dedicated VM, reserve LXCs for lean Linux utilities, watch consumer SSD wear, and store compressed backups off the main host.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>

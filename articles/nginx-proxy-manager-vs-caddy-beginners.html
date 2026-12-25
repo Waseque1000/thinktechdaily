@@ -282,10 +282,24 @@ jellyfin.example.com {
     reverse_proxy 127.0.0.1:8096
 }</code></pre></div>
 <p>Caddy automatically handles HTTP-to-HTTPS redirects, Let’s Encrypt certificate issuance and renewal, HTTP/2 &amp; HTTP/3, and WebSocket upgrades without extra toggles.</p>
+<aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="coolify-503-no-available-server-fix.html" data-interlink="true">Coolify 503 No Available Server Fix: Find the Fault</a></li>
+  <li><a href="how-to-secure-docker-ports-home-server.html" data-interlink="true">How to Secure Docker Ports on a Home Server</a></li>
+</ul>
+</aside>
 <h2 id="when-nginx-proxy-manager-makes-more-sense">When Nginx Proxy Manager Makes More Sense</h2>
 <ul><li><strong>You strongly prefer a visual UI:</strong> Managing SSL certificates, custom error pages, and basic HTTP Access Lists in a browser feels intuitive on day one.</li><li><strong>Non-technical household members or teammates share management:</strong> Checking active routes in a table is easier than SSHing into a server to inspect a text file.</li></ul>
 <h2 id="pro-tip-local-only-https-via-dns-01">Pro Tip: Local-Only HTTPS via DNS-01</h2>
-<p>You do <strong>not</strong> need to open port 80 or 443 on your home router to get valid Let’s Encrypt certificates. Buy a cheap domain, point your subdomains at your server’s private LAN or Tailscale IP (split-horizon DNS), and let Caddy or NPM verify ownership via your DNS provider’s API token (DNS-01 challenge). Your browser trusts every app with zero internet exposure.</p>
+<p>You do <strong>not</strong> need to open port 80 or 443 on your home router to get valid Let’s Encrypt certificates. Buy a cheap domain, point your subdomains at your server’s private LAN or <a href="tailscale-vs-wireguard-home-server-access.html" data-interlink="true">Tailscale</a> IP (split-horizon DNS), and let Caddy or NPM verify ownership via your DNS provider’s API token (DNS-01 challenge). Your browser trusts every app with zero internet exposure.</p>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="wordpress-security-for-small-businesses.html" data-interlink="true">WordPress Security for Small Businesses: Practical Hardening</a></li>
+  <li><a href="dokploy-0-31-build-secrets-leak-fix.html" data-interlink="true">Dokploy 0.31 build secrets leak: fix, verify clean rebuild</a></li>
+</ul>
+</aside>
 <h2 id="conclusion">Conclusion</h2>
 <p>Choose <strong>Nginx Proxy Manager</strong> if you want a friendly web GUI from day one—just lock port 81 to your LAN or VPN. Choose <strong>Caddy</strong> if you are comfortable editing a 4-line text file and want a lightweight, set-and-forget reverse proxy that backs up in seconds.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>

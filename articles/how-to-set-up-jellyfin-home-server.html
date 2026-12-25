@@ -264,7 +264,7 @@
 
           <div>
             <div class="article-prose" id="article-prose">
-              <p class="article-lead">A clean Jellyfin deployment comes down to three details: mounting your media folders read-only, passing your mini PC’s integrated GPU into the container for effortless hardware transcoding, and naming files so Jellyfin’s metadata scraper gets every title right on the first scan.</p>
+              <p class="article-lead">A clean Jellyfin deployment comes down to three details: mounting your media folders read-only, passing your <a href="best-mini-pc-home-server-2026.html" data-interlink="true">mini PC</a>’s integrated GPU into the container for effortless hardware transcoding, and naming files so Jellyfin’s metadata scraper gets every title right on the first scan.</p>
 <h2 id="clean-media-folder-layout">Clean Media Folder Layout</h2>
 <p>Keep Movies and TV Shows in separate top-level directories so Jellyfin never confuses a miniseries with a feature film:</p>
 <div class="code-block"><div class="code-block__header"><span class="code-block__title">Recommended Media Tree</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-text">/mnt/storage/media/
@@ -294,8 +294,22 @@
       - /mnt/storage/media/movies:/media/movies:ro
       - /mnt/storage/media/shows:/media/shows:ro</code></pre></div>
 <p>Note: If you only watch inside your home LAN, binding <code>192.168.1.50:8096:8096</code> or sitting behind a reverse proxy keeps it off untrusted interfaces while letting Smart TVs on the LAN discover it.</p>
+<aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="jellyfin-vs-plex-media-server.html" data-interlink="true">Jellyfin vs Plex: Which Media Server Should You Choose?</a></li>
+  <li><a href="self-hosted-photo-media-libraries.html" data-interlink="true">Self-Hosted Photo and Media Libraries: Keep Memories Private</a></li>
+</ul>
+</aside>
 <h2 id="enable-hardware-transcoding-in-the-dashboard">Enable Hardware Transcoding in the Dashboard</h2>
 <ol><li>Open <code>http://SERVER_IP:8096</code> and finish the quick first-run wizard.</li><li>Go to <strong>Dashboard &rarr; Playback &rarr; Transcoding</strong>.</li><li>Set Hardware Acceleration to <strong>Intel QuickSync (QSV)</strong> or <strong>VA-API</strong> (<code>/dev/dri/renderD128</code>), enable tone-mapping if you stream 4K HDR to non-HDR screens, and save.</li><li>Play a high-bitrate video in a browser at reduced quality and verify with <code>intel_gpu_top</code> or low CPU usage that hardware transcoding is active.</li></ol>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="home-server-security-and-remote-access.html" data-interlink="true">Home-Server Security and Remote Access: Safe Architecture Guide</a></li>
+  <li><a href="raspberry-pi-vs-mini-pc-self-hosting.html" data-interlink="true">Raspberry Pi vs Mini PC for Self-Hosting</a></li>
+</ul>
+</aside>
 <h2 id="conclusion">Conclusion</h2>
 <p>With clean folder names, read-only media mounts, and <code>/dev/dri</code> hardware transcoding enabled, Jellyfin turns even a modest N100 mini PC into a silent, zero-subscription living room media server.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>

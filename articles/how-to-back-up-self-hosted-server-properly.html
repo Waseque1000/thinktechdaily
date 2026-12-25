@@ -283,8 +283,22 @@ restic backup /opt/stacks --exclude="**/cache/**"
 
 # 3. Prune old snapshots cleanly
 restic forget --keep-daily 7 --keep-weekly 4 --keep-monthly 6 --prune</code></pre></div>
+<aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="3-2-1-backup-strategy-home-server.html" data-interlink="true">3-2-1 Backup Strategy for a Home Server</a></li>
+  <li><a href="immich-setup-guide-photos-backup-remote-access.html" data-interlink="true">Immich Setup Guide: Photos, Backup, and Remote Access</a></li>
+</ul>
+</aside>
 <h2 id="remember-the-chicken-and-egg-recovery-rule">Remember the Chicken-and-Egg Recovery Rule</h2>
-<p>If your server burns down or your SSD dies completely, where are your Restic encryption password, B2 API keys, and SSH keys stored? If the only copy lived inside Vaultwarden on that same dead server, you are locked out of your own backups. Keep your backup encryption key and recovery credentials printed or stored on an encrypted offline USB stick in a safe place.</p>
+<p>If your server burns down or your SSD dies completely, where are your Restic encryption password, B2 API keys, and SSH keys stored? If the only copy lived inside <a href="vaultwarden-vs-bitwarden-password-manager-guide.html" data-interlink="true">Vaultwarden</a> on that same dead server, you are locked out of your own backups. Keep your backup encryption key and recovery credentials printed or stored on an encrypted offline USB stick in a safe place.</p>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="nextcloud-vs-synology-drive-self-host.html" data-interlink="true">Nextcloud vs Synology Drive: Which Should You Self-Host?</a></li>
+  <li><a href="practical-self-hosting-for-non-developers.html" data-interlink="true">Practical Self-Hosting for Non-Developers: Start Safely Without Coding</a></li>
+</ul>
+</aside>
 <h2 id="conclusion">Conclusion</h2>
 <p>Dump databases cleanly before backing up, let Restic or Borg deduplicate and encrypt your snapshots automatically, prune old snapshots with a retention policy, and test a real restore onto a scratch directory before an emergency forces you to.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>

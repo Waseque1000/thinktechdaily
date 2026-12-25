@@ -270,7 +270,7 @@
 
           <div>
             <div class="article-prose" id="article-prose">
-              <p class="article-lead">An n8n webhook that seems to trigger twice can involve two HTTP requests, two n8n executions, or one execution that repeats a side effect. Compare requests, execution IDs, payloads, headers, timestamps, and logs before changing anything. Then fix the source and add an idempotency check before any irreversible action.</p>
+              <p class="article-lead">An <a href="n8n-webhook-404-not-registered-fix.html" data-interlink="true">n8n webhook</a> that seems to trigger twice can involve two HTTP requests, two n8n executions, or one execution that repeats a side effect. Compare requests, execution IDs, payloads, headers, timestamps, and logs before changing anything. Then fix the source and add an idempotency check before any irreversible action.</p>
 <h2 id="what-you-are-seeing">What you are seeing</h2>
 <p>First, determine whether the duplicate involves requests, executions, or actions. One business event can produce two visible executions, two emails or records, or two actions inside one execution. These cases differ, so each needs a different fix.</p>
 <p>A browser can submit twice after a refresh, double-click, repeated form submission, or client-side code that calls the submit handler twice. An OPTIONS request is usually a CORS preflight, not another business event. Compare its method and payload with the POST request before counting it as a duplicate. A sender may also retry when the first response is slow or unsuccessful, while the original n8n execution continues.</p>
@@ -279,6 +279,13 @@
 <p>First, stop tests that could create real effects. Pause production tests that might send another email, charge a customer, create a booking, or write another record. Use a test destination or diagnostic table until you understand the duplicate path.</p>
 <p>Save the current workflow and relevant endpoint or proxy settings. This lets you roll back a change. Redact secrets from screenshots and logs. If both test and production endpoints might be configured, identify them before sending another request.</p>
 <p>The Webhook node’s response options and interface depend on your n8n version and deployment. Check the current official n8n documentation for your installation before changing response mode, status codes, queue behavior, or proxy settings.</p>
+<aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="n8n-webhook-524-timeout-cloudflare.html" data-interlink="true">n8n webhook 524 timeout Cloudflare: Find and fix it</a></li>
+  <li><a href="n8n-webhook-413-payload-too-large.html" data-interlink="true">n8n webhook 413 Payload Too Large: find limit, fix safely</a></li>
+</ul>
+</aside>
 <h2 id="correlate-the-request-execution-and-side-effect">Correlate the request, execution, and side effect</h2>
 <p>Start by linking one request to one execution and one downstream action. Open the workflow’s Executions view and compare suspicious runs. Record each execution ID, start time, status, item count, and data visible at the Webhook node. Don’t rely on the editor alone; headers, raw payloads, and timestamps help more.</p>
 <p>Use this order:</p>
@@ -305,6 +312,13 @@
 <p>Test with a harmless action before restoring real effects. The expected result is one incoming request, one n8n execution, one idempotency record, and one controlled output. Replaying the same event shouldn’t create another action. A new event ID should process once, so you can distinguish deduplication from rejecting every event.</p>
 <ol><li>Disable or replace real email, payment, booking, ticket, and record-creation nodes with a test destination or diagnostic table.</li><li>Save the current workflow and endpoint or proxy configuration so you can roll back.</li><li>Create one synthetic payload with a clearly marked event ID such as diagnostic-event-001. Don’t reuse a production event ID unless the provider specifically supports safe replay.</li><li>Send it once to the intended Test URL or Production URL, not both. Capture the sender log, proxy log, webhook response, and n8n execution ID.</li><li>Confirm that the response arrives within the sender’s documented window and that the event is durably recorded.</li><li>Replay the exact same payload and headers once. Confirm that a second delivery doesn’t create another action.</li><li>Send a new event ID and confirm that it is processed once. This distinguishes deduplication from rejecting every event.</li><li>Restore the real downstream nodes only after both checks pass. Monitor request counts, execution counts, idempotency conflicts, response times, and downstream results.</li></ol>
 <p>If one test request still creates two executions, stop production testing. Compare sender, proxy, and n8n counts again. If the counts are correct but the action is still doubled, trace the node path and the provider’s request log. Keep the test destination in place until both duplicate-delivery and duplicate-action cases are explained.</p>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="self-hosted-n8n-backup-s3.html" data-interlink="true">Back Up Self-Hosted n8n to S3 Without Losing Your Instance</a></li>
+  <li><a href="n8n-econnrefused-vs-timeout-fix.html" data-interlink="true">n8n ECONNREFUSED vs timeout: fix connections safely</a></li>
+</ul>
+</aside>
 <h2 id="conclusion">Conclusion</h2>
 <p>Start with the logs, not a delay. Identify whether the sender, URL, infrastructure, n8n execution, or workflow path produced the duplicate. Then make the smallest reversible fix and keep an atomic idempotency check before every irreversible action.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>

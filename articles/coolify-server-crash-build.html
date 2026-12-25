@@ -290,7 +290,7 @@
 
           <div>
             <div class="article-prose" id="article-prose">
-              <p class="article-lead">A “Coolify server crash during build” usually means one of five failures. The build failed, a container stopped, Docker failed, the VPS rebooted, or the provider became unreachable. First save the logs and timestamps. Then check access, uptime, RAM, swap, disk space, inodes, CPU, and Docker. Apply only the smallest reversible fix that the evidence supports.</p>
+              <p class="article-lead">A “<a href="install-coolify-hostinger-vps.html" data-interlink="true">Coolify</a> server crash during build” usually means one of five failures. The build failed, a container stopped, Docker failed, the VPS rebooted, or the provider became unreachable. First save the logs and timestamps. Then check access, uptime, RAM, swap, disk space, inodes, CPU, and Docker. Apply only the smallest reversible fix that the evidence supports.</p>
 <h2 id="did-coolify-crash-or-did-only-the-build-fail">Did Coolify crash, or did only the build fail?</h2>
 <p>First, check what you can still reach. A failed source build can leave SSH and Coolify available. A lost SSH connection or changed uptime points to a host, network, or provider problem. The word “crash” alone is too broad to choose a safe fix.</p>
 <p>Coolify can deploy a pre-built Docker image or build one from source. For a source deployment, Docker Engine builds the image on the server. That work can affect CPU and memory on the host. A pre-built image avoids this workload on the Coolify server.</p>
@@ -319,6 +319,13 @@ sudo journalctl -u docker --since &quot;2 hours ago&quot; --no-pager</code></pre
 <ol start="5"><li>Copy the Coolify build log, deployment ID, build method, and timestamps. Also save the Dockerfile, build arguments, and recent source or dependency changes.</li></ol>
 <p>Match the build-log timestamp with the kernel, Docker, and system journals. Look for out-of-memory messages, Killed, filesystem write errors, inability to create temporary files, failed image pulls, registry authentication errors, and Docker daemon restarts. Exact wording varies across kernels, Docker Engine versions, and logging setups.</p>
 <p>If SSH is unavailable, use the provider’s web console or serial console when available. Save screenshots and event timestamps before choosing a reboot or recovery action. Check the provider’s current status page and event history. Console features differ by provider, so confirm them in its current documentation.</p>
+<aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="coolify-503-no-available-server-fix.html" data-interlink="true">Coolify 503 No Available Server Fix: Find the Fault</a></li>
+  <li><a href="coolify-4-2-security-update-checklist.html" data-interlink="true">Coolify 4.2 Security Update: Checklist and Verification</a></li>
+</ul>
+</aside>
 <h2 id="match-the-timeline-to-the-failure">Match the timeline to the failure</h2>
 <p>Build a single timeline from the last successful build event, final build-log line, host uptime, and provider events. The build log can end before the kernel or Docker service records the failure.</p>
 <h3 id="memory-and-swap">Memory and swap</h3>
@@ -360,6 +367,13 @@ sudo journalctl -u docker --since &quot;2 hours ago&quot; --no-pager</code></pre
 <p>For recurring failures, reduce parallel builds and use a smaller build context with .dockerignore. Keep source builds off a production VPS when they repeatedly consume its resources. External CI or a dedicated builder can build the image before Coolify deploys it. Coolify documents external builds and larger server resources as ways to reduce build load.</p>
 <p>Monitor host reachability, memory, disk bytes, inodes, Docker service state, and reboot events. Treat swap activity as a warning signal, not proof of a healthy system. The host can stay up while performance degrades.</p>
 <p>When escalating, provide the deployment ID, exact timestamps and timezone, build method, relevant Coolify and Docker logs, kernel messages, uptime before and after, resource readings, and provider event details. Remove secrets and private tokens before sharing logs. Contact the hosting provider for unexplained reboots, console or storage failures, and matching provider incidents. Contact Coolify through its current support or community channels for deployment-specific issues.</p>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="deploy-n8n-hetzner-coolify.html" data-interlink="true">Deploy n8n on Hetzner with Coolify, Recoverably</a></li>
+  <li><a href="migrate-vercel-to-coolify-nextjs.html" data-interlink="true">Migrate Vercel to Coolify for Next.js: controlled cutover</a></li>
+</ul>
+</aside>
 <h2 id="conclusion">Conclusion</h2>
 <p>Save the timeline first. Then make one reversible change that matches the evidence. If the VPS keeps rebooting, stays unreachable through the provider console, or shows storage or hardware errors, stop rebuilding and escalate with the collected logs and timestamps.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>

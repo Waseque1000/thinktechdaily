@@ -284,17 +284,31 @@ networks:
   proxy_net:
     external: true</code></pre></div>
 <p>In the Cloudflare Zero Trust dashboard, point each public hostname (for example <code>status.yourdomain.com</code>) to the internal Docker service name (<code>http://uptime-kuma:3001</code>). Never publish the target app’s port directly on the host’s public interface.</p>
+<aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="n8n-webhook-524-timeout-cloudflare.html" data-interlink="true">n8n webhook 524 timeout Cloudflare: Find and fix it</a></li>
+  <li><a href="how-to-secure-docker-ports-home-server.html" data-interlink="true">How to Secure Docker Ports on a Home Server</a></li>
+</ul>
+</aside>
 <h2 id="critical-limits-every-self-hoster-must-know">Critical Limits Every Self-Hoster Must Know</h2>
 <div class="table-wrap"><table><thead><tr><th>Constraint</th><th>Exact Behavior</th><th>Impact on Self-Hosted Apps</th></tr></thead><tbody><tr><td>100 MB Upload Ceiling</td><td>Free/Pro proxied HTTP requests reject bodies &gt;100 MB (HTTP 413)</td><td>Breaks big video uploads in Immich or unchunked uploads in Nextcloud</td></tr><tr><td>Media Streaming Terms</td><td>Bulk video streaming on CDN proxy conflicts with ToS</td><td>Do <strong>not</strong> route Jellyfin or Plex through Cloudflare Tunnel</td></tr><tr><td>100-Second Edge Timeout</td><td>HTTP requests taking &gt;100s return Error 524</td><td>Long synchronous n8n webhooks must return 202 early or run async</td></tr><tr><td>Edge TLS Termination</td><td>Cloudflare inspects/proxies HTTP payloads at the edge</td><td>Put sensitive internal admin panels behind Cloudflare Access MFA—or keep them on Tailscale</td></tr></tbody></table></div>
 <h2 id="add-cloudflare-access-for-sensitive-dashboards">Add Cloudflare Access for Sensitive Dashboards</h2>
 <p>Never rely solely on an app’s built-in login page if you expose it publicly. Put a <strong>Cloudflare Access application policy</strong> (one-time email PIN, Google/GitHub SSO, or hardware key) in front of dashboards like Portainer, Homarr, or n8n so unauthenticated traffic never even reaches your home server.</p>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="how-many-docker-apps-4gb-ram-vps.html" data-interlink="true">How Many Docker Apps on a 4GB RAM VPS?</a></li>
+  <li><a href="wordpress-security-for-small-businesses.html" data-interlink="true">WordPress Security for Small Businesses: Practical Hardening</a></li>
+</ul>
+</aside>
 <h2 id="conclusion">Conclusion</h2>
-<p>Cloudflare Tunnel is unbeatable for publishing personal websites, webhooks, and lightweight web apps safely behind Zero Trust authentication with zero open router ports. Keep bulk media streaming (Jellyfin) and huge photo/video backups on Tailscale or a direct reverse proxy to stay clear of 100 MB limits and streaming restrictions.</p>
+<p>Cloudflare Tunnel is unbeatable for publishing personal websites, webhooks, and lightweight web apps safely behind Zero Trust authentication with zero open router ports. Keep bulk media streaming (<a href="how-to-set-up-jellyfin-home-server.html" data-interlink="true">Jellyfin</a>) and huge photo/video backups on <a href="tailscale-vs-wireguard-home-server-access.html" data-interlink="true">Tailscale</a> or a direct reverse proxy to stay clear of 100 MB limits and streaming restrictions.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
 <h3 id="can-i-stream-jellyfin-or-plex-movies-through-cloudflare-tunnel">Can I stream Jellyfin or Plex movies through Cloudflare Tunnel?</h3>
 <p>You should not. Streaming bulk non-HTML media over Cloudflare's free CDN proxy violates Cloudflare's Terms of Service (Section 2.8) and can trigger throttling or account suspension. Use Tailscale or a direct reverse proxy for media streaming.</p>
 <h3 id="why-do-large-file-uploads-fail-with-http-413-behind-cloudflare-tunnel">Why do large file uploads fail with HTTP 413 behind Cloudflare Tunnel?</h3>
-<p>Cloudflare's free and Pro plans enforce a 100 MB maximum HTTP request body limit per request. Uploading large videos to Immich or Nextcloud fails unless the client chunks uploads under 100 MB.</p>
+<p>Cloudflare's free and Pro plans enforce a 100 MB maximum HTTP request body limit per request. Uploading large videos to Immich or <a href="how-to-install-nextcloud-safely-docker.html" data-interlink="true">Nextcloud</a> fails unless the client chunks uploads under 100 MB.</p>
 <h3 id="can-cloudflare-read-traffic-passing-through-my-cloudflare-tunnel">Can Cloudflare read traffic passing through my Cloudflare Tunnel?</h3>
 <p>Yes—because Cloudflare terminates TLS at its edge to apply WAF rules, Access login checks, and caching before re-encrypting through the tunnel. For private tools where zero intermediary inspection is required, use Tailscale or WireGuard instead.</p>
               <div class="article-tags"><span class="badge badge--navy">Cloudflare Tunnel</span><span class="badge badge--navy">Zero Trust</span><span class="badge badge--navy">Self-Hosting</span></div>

@@ -270,11 +270,25 @@
 <ul><li><strong>3 total copies of your data:</strong> Your live working copy on the server plus two independent backups.</li><li><strong>2 different storage media/devices:</strong> For instance, your server’s internal NVMe/NAS pool plus a separate external USB drive or second backup NAS.</li><li><strong>1 copy stored off-site:</strong> Encrypted in cloud object storage (Backblaze B2, Cloudflare R2, Hetzner Storage Box) or synced to a trusted family member’s house.</li></ul>
 <h2 id="a-realistic-homelab-3-2-1-blueprint">A Realistic Homelab 3-2-1 Blueprint</h2>
 <div class="table-wrap"><table><thead><tr><th>Layer</th><th>Hardware / Service</th><th>Update Cadence</th><th>What It Protects Against</th></tr></thead><tbody><tr><td>Copy 1 (Primary)</td><td>Home Server NVMe / NAS ZFS Pool</td><td>Live + hourly local ZFS/Btrfs snapshots</td><td>Quick accidental deletion undo</td></tr><tr><td>Copy 2 (Local Backup)</td><td>Dedicated External HDD or Secondary NAS</td><td>Nightly Restic / Borg backup</td><td>Primary SSD/pool failure or bad OS upgrade</td></tr><tr><td>Copy 3 (Off-Site)</td><td>Backblaze B2 / Hetzner Storage Box / Remote NAS</td><td>Nightly encrypted sync</td><td>Fire, flood, theft, electrical surge</td></tr></tbody></table></div>
+<aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="how-to-back-up-self-hosted-server-properly.html" data-interlink="true">How to Back Up a Self-Hosted Server Properly</a></li>
+  <li><a href="best-self-hosted-photo-backup-options.html" data-interlink="true">Best Self-Hosted Photo Backup Options</a></li>
+</ul>
+</aside>
 <h2 id="prioritize-irreplaceable-data-to-keep-costs-low">Prioritize Irreplaceable Data to Keep Costs Low</h2>
 <p>You do not need to pay cloud storage fees for 15 TB of easily re-ripped movies. Split your data into two tiers:</p>
-<ol><li><strong>Tier 1 (Full 3-2-1):</strong> Family photos (Immich), tax/legal documents (Paperless-ngx), passwords (Vaultwarden), notes, and all <code>compose.yaml</code> + <code>.env</code> configurations. Typically 50 GB–1 TB, costing just a few dollars per month off-site.</li><li><strong>Tier 2 (Local backup or inventory only):</strong> Large media libraries or scratch downloads.</li></ol>
+<ol><li><strong>Tier 1 (Full 3-2-1):</strong> Family photos (<a href="immich-setup-guide-photos-backup-remote-access.html" data-interlink="true">Immich</a>), tax/legal documents (<a href="paperless-ngx-consumer-not-picking-up-files.html" data-interlink="true">Paperless-ngx</a>), passwords (<a href="vaultwarden-vs-bitwarden-password-manager-guide.html" data-interlink="true">Vaultwarden</a>), notes, and all <code>compose.yaml</code> + <code>.env</code> configurations. Typically 50 GB–1 TB, costing just a few dollars per month off-site.</li><li><strong>Tier 2 (Local backup or inventory only):</strong> Large media libraries or scratch downloads.</li></ol>
 <h2 id="adding-the-modern-1-immutability">Adding the Modern “+1”: Immutability</h2>
 <p>Today, many engineers expand 3-2-1 to <strong>3-2-1-1-0</strong>—adding <strong>1 offline or immutable copy</strong> (such as Backblaze B2 Object Lock or an unplugged USB drive rotated monthly) and <strong>0 errors</strong> verified by automated restore tests. If malware ever compromises your server, it cannot erase an immutable cloud bucket.</p>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="senior-friendly-technology-and-digital-safety.html" data-interlink="true">Senior-Friendly Technology and Digital Safety: Practical Checklist</a></li>
+  <li><a href="open-source-alternatives-to-paid-saas.html" data-interlink="true">Open-Source Alternatives to Paid SaaS for Teams &amp; Homes</a></li>
+</ul>
+</aside>
 <h2 id="conclusion">Conclusion</h2>
 <p>Combine fast local snapshots with a separate physical drive and one encrypted off-site destination for everything you cannot replace. Keep your media tiers separate so your off-site bill stays tiny while your memories stay bulletproof.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>

@@ -270,7 +270,7 @@
 
           <div>
             <div class="article-prose" id="article-prose">
-              <p class="article-lead">Hypothesis-driven investigation helps you turn an unclear client complaint into a focused problem, testable explanations, safe evidence gathering, and a sound recommendation. Instead of treating “build a dashboard” or “fix the API” as the problem, define the business outcome first. Then separate symptoms, causes, and assumptions. Rank explanations that could be proved wrong, and test the safest one that offers useful information. This approach is especially useful for a Forward Deployed Engineer. A well-built solution can still solve the wrong problem when the complaint was framed poorly.</p>
+              <p class="article-lead">Hypothesis-driven investigation helps you turn an unclear client complaint into a focused problem, testable explanations, safe evidence gathering, and a sound recommendation. Instead of treating “build a dashboard” or “fix the API” as the problem, define the business outcome first. Then separate symptoms, causes, and assumptions. Rank explanations that could be proved wrong, and test the safest one that offers useful information. This approach is especially useful for a <a href="fde-minded-full-stack-engineer.html" data-interlink="true">Forward Deployed Engineer</a>. A well-built solution can still solve the wrong problem when the complaint was framed poorly.</p>
 <h2 id="before-you-start-establish-access-and-boundaries">Before you start: establish access and boundaries</h2>
 <p>Before you begin, gather only what the investigation needs. Confirm who owns the process, what evidence is available, and which tests are safe.</p>
 <ul><li>A named process owner and the stakeholders who experience, operate, or approve changes.</li><li>The relevant workflow, systems, records, logs, and existing runbooks.</li><li>The client’s access, privacy, data-retention, rate-limit, monitoring, and change-control requirements.</li><li>A safe investigation boundary: read-only access, a sandbox, synthetic or approved data, or a feature flag where appropriate.</li><li>An agreed business outcome and a way to recognize useful improvement.</li></ul>
@@ -282,6 +282,13 @@
 <p>Suppose a client says, “The workflow is too slow. We need a dashboard.” That request doesn’t explain the problem. A better starting statement is: “Operations staff cannot determine the status of incoming cases during the review workflow, so they escalate cases manually.” This investigation covers the intake-to-review path for the operations team. A useful solution must preserve the existing system of record and avoid changes to production writes.</p>
 <p>The desired outcome might be faster status decisions, fewer manual escalations, or clearer ownership. Don’t choose among these for the client. Ask which outcome matters, who feels the cost, and what decision the client wants to make after the investigation.</p>
 <p>Discovery is part of building. It isn’t paperwork that comes first. Clarify the customer’s workflow, data, systems, constraints, users, and success criteria. Also identify the smallest meaningful unit of value. Define value evidence before creating a proof of concept. Otherwise, you may produce an impressive artifact that doesn’t affect the client’s decision.</p>
+<aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="fde-problem-solving-ambiguous-requests.html" data-interlink="true">FDE Problem-Solving: Turn Ambiguous Requests Into Solutions</a></li>
+  <li><a href="adapting-delivery-client-context.html" data-interlink="true">Adapting Delivery to Client Context: Discovery to Production</a></li>
+</ul>
+</aside>
 <h2 id="turn-the-complaint-into-testable-hypotheses-and-an-evidence-plan">Turn the complaint into testable hypotheses and an evidence plan</h2>
 <p>Before forming a theory, separate the complaint into four categories. This keeps observations, explanations, limits, and assumptions distinct.</p>
 <ul><li><strong>Symptom:</strong> “Users wait for status updates.”</li><li><strong>Possible cause:</strong> “The status API is slow,” or “the handoff has no clear owner.”</li><li><strong>Constraint:</strong> “The source system cannot be modified this quarter.”</li><li><strong>Assumption:</strong> “All teams use the same definition of ‘complete.’”</li></ul>
@@ -353,6 +360,13 @@ Confidence and reason:
 Owner and next step:</code></pre></div>
 <p>Check the record for familiar failure modes. Solution-first thinking turns “build a dashboard” into the problem statement. An unfalsifiable hypothesis turns every observation into confirmation. Busywork evidence produces many screenshots but no decision. Ignored contradictions hide differences in definitions or workflow paths. Unsafe production tests trade uncertainty for avoidable impact. A single-root-cause story can also be wrong; several contributors may coexist.</p>
 <p>The investigation is complete enough to recommend action when five conditions are met. The outcome and boundary are clear. The leading hypotheses have been tested as far as the evidence allows. Important contradictions are explained or recorded. Safety limits are explicit. The next action has an owner and acceptance criteria. Perfect certainty isn’t required. A defensible link between evidence, client impact, and the proposed next step is required.</p>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="beyond-coding-fde-solve-business-problems.html" data-interlink="true">Beyond Coding: How FDE-Minded Engineers Solve Real Business Problems</a></li>
+  <li><a href="balancing-technical-quality-client-value.html" data-interlink="true">Balancing Technical Quality and Client Value</a></li>
+</ul>
+</aside>
 <h2 id="conclusion">Conclusion</h2>
 <p>The practical sequence is frame, predict, inspect, test, and decide. Keep three things separate: what the client observed, what the system proves, and what you still assume. Then your recommendation is easier to trust and easier to revise when new evidence arrives.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>

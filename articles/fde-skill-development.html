@@ -285,6 +285,13 @@
 <p>Work through this foundation in order:</p>
 <ol><li>Build a small vertical slice. The browser submits data, the backend validates it, a relational database stores it, and the UI displays the result. Keep the slice thin instead of building every screen first.</li><li>Use Git deliberately. Create focused commits, review a diff, resolve a conflict, and recover a file from history. Customer-facing engineers need a safe way to change direction.</li><li>Trace HTTP. Learn methods, status codes, headers, cookies, JSON, timeouts, and error responses. Use browser developer tools and server logs to follow one request from click to response.</li><li>Explain the data model. Know why each table exists, how records relate, which fields need constraints, and what happens when data is missing or duplicated.</li><li>Test behavior at more than one level. Add unit tests for logic, an API test for a meaningful route, and a browser or integration test for the main user path. Tests should protect the customer outcome, not inflate coverage.</li><li>Debug from evidence. Reproduce the issue, narrow the failing boundary, inspect inputs and outputs, make one change, and verify the result. Don’t change several layers at once.</li></ol>
 <p>Your evidence should include a tested feature, a traced request, readable commits, and a short explanation of the data model and failure path. If you can’t explain where a request failed, more framework study won’t fix the gap. Leave this stage after you can perform the full path independently and explain what happens when each boundary rejects, delays, or corrupts the request.</p>
+<aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="fde-responsibilities-delivery-lifecycle.html" data-interlink="true">FDE responsibilities across the delivery lifecycle</a></li>
+  <li><a href="adapting-delivery-client-context.html" data-interlink="true">Adapting Delivery to Client Context: Discovery to Production</a></li>
+</ul>
+</aside>
 <h2 id="turn-application-skills-into-production-ready-delivery">Turn application skills into production-ready delivery</h2>
 <p>Useful breadth means you can assemble and operate a small application across its main boundaries. It doesn’t mean memorizing every cloud service. Build enough depth to recognize failure modes, choose a sensible default, and know when specialist help is needed.</p>
 <p>Your working map should include:</p>
@@ -316,6 +323,13 @@
 <p>Use the projects in this order:</p>
 <ol><li>Foundation: finish one thin vertical slice and its tests. Stop after you can trace and debug the full request path.</li><li>Integration: add identity, a third-party API, and a webhook. Stop after retries, timeouts, duplicates, and secrets are handled deliberately.</li><li>Production: deploy, add observability, rehearse diagnosis, and write recovery and handoff notes. Stop after another person can operate the system.</li><li>Customer delivery: repeat discovery, revise scope after feedback, and present tradeoffs. Stop after you can defend why the shipped scope solves the stated problem.</li></ol>
 <p>Completion means a reviewer can run the application, follow the main customer workflow, inspect tests and operational evidence, understand the scope and limitations, and recover from a documented failure. Three small, explainable systems with observable delivery outcomes are stronger evidence than many disconnected demos.</p>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="changing-requirements-responsibility.html" data-interlink="true">Managing responsibility across changing requirements</a></li>
+  <li><a href="separating-symptoms-requests-root-problems.html" data-interlink="true">Separating symptoms, requests, and root problems</a></li>
+</ul>
+</aside>
 <h2 id="conclusion">Conclusion</h2>
 <p>Start with one customer-shaped workflow. Make every stage visible: assumptions, code, integration behavior, deployment, diagnosis, and handoff. Use the gap worksheet to choose the next weak capability. Stop expanding your toolset while the current project still has an unexplained failure or undocumented handoff.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>

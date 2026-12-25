@@ -266,22 +266,36 @@
 
           <div>
             <div class="article-prose" id="article-prose">
-              <p class="article-lead">Self-hosting used to require comfort with Linux terminals, manual web server configs, and hand-written firewall rules. Today, practical self-hosting for non-developers looks much closer to installing apps on a smartphone or smart TV—provided you choose the right starting hardware, avoid risky router settings, and keep backups boring and automatic.</p>
+              <p class="article-lead"><a href="what-is-self-hosting-beginners-guide.html" data-interlink="true">Self-hosting</a> used to require comfort with Linux terminals, manual web server configs, and hand-written firewall rules. Today, practical self-hosting for non-developers looks much closer to installing apps on a smartphone or smart TV—provided you choose the right starting hardware, avoid risky router settings, and keep backups boring and automatic.</p>
 <h2 id="why-non-developers-are-self-hosting-now">Why Non-Developers Are Self-Hosting Now</h2>
 <p>Subscription fatigue and quiet changes to cloud storage pricing have pushed households and small teams to bring everyday tools back under their own roof. You do not need to write code to replace paid password managers, cloud photo storage, or family note-taking apps.</p>
 <p>Modern app-store layers such as CasaOS, Umbrel, and TrueNAS Apps wrap complex container setups inside clean web dashboards. You pick an application, set a username and password, choose a storage folder, and click Install.</p>
 <div class="table-wrap"><table><thead><tr><th>Approach</th><th>Technical Effort</th><th>Best For</th><th>Maintenance Load</th></tr></thead><tbody><tr><td>Managed NAS (Synology / QNAP)</td><td>Lowest</td><td>Photos, file sync, simple backups</td><td>Automatic OS updates</td></tr><tr><td>App-Store OS (CasaOS / Umbrel)</td><td>Low</td><td>Mini PCs, ad blocking, media, notes</td><td>Click-to-update dashboard</td></tr><tr><td>PaaS Panel (Coolify / Dockge)</td><td>Moderate</td><td>Web apps, n8n, team tools</td><td>Scheduled container updates</td></tr><tr><td>Raw Docker Compose CLI</td><td>Higher</td><td>Custom stacks and fine-grained tuning</td><td>Manual terminal edits</td></tr></tbody></table></div>
 <h2 id="choose-simple-quiet-hardware-first">Choose Simple, Quiet Hardware First</h2>
-<p>Avoid turning your main work laptop or an old power-hungry desktop tower into your first server. A refurbished business mini PC (such as an Intel N100 or 8th-gen Core mini desktop) costs less than a year of many cloud subscriptions, fits on a bookshelf, and sips 10 to 15 watts at idle.</p>
+<p>Avoid turning your main work laptop or an old power-hungry desktop tower into your first server. A refurbished business <a href="best-mini-pc-home-server-2026.html" data-interlink="true">mini PC</a> (such as an Intel N100 or 8th-gen Core mini desktop) costs less than a year of many cloud subscriptions, fits on a bookshelf, and sips 10 to 15 watts at idle.</p>
 <p>Look for three practical specs before buying:</p>
 <ul><li><strong>16 GB of RAM:</strong> Gives plenty of breathing room for five to ten lightweight apps without sluggishness.</li><li><strong>500 GB to 1 TB SSD:</strong> Keeps the operating system and app databases snappy.</li><li><strong>Wired Ethernet port:</strong> Plugging directly into your router prevents random Wi-Fi dropouts during backups.</li></ul>
+<aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="is-self-hosting-safe-risks-benefits.html" data-interlink="true">Is Self-Hosting Safe? Risks, Benefits, and When Not To</a></li>
+  <li><a href="how-to-choose-nas-for-self-hosting.html" data-interlink="true">How to Choose a NAS for Self-Hosting</a></li>
+</ul>
+</aside>
 <h2 id="start-with-three-high-value-apps">Start With Three High-Value Apps</h2>
 <p>Trying to replace every SaaS tool in one weekend creates frustration. Start with three forgiving applications that deliver immediate daily value without breaking anything if you restart the box:</p>
-<ol><li><strong>Network-wide ad &amp; tracker blocking (AdGuard Home or Pi-hole):</strong> Speeds up browsing across phones, tablets, and smart TVs with minimal configuration.</li><li><strong>Password management (Vaultwarden):</strong> Stores family logins locally while syncing cleanly with official Bitwarden browser extensions and mobile apps.</li><li><strong>Document or recipe organization (Paperless-ngx or Mealie):</strong> Gives you searchable household records without storing sensitive scans on third-party servers.</li></ol>
+<ol><li><strong>Network-wide ad &amp; tracker blocking (AdGuard Home or Pi-hole):</strong> Speeds up browsing across phones, tablets, and smart TVs with minimal configuration.</li><li><strong>Password management (<a href="vaultwarden-vs-bitwarden-password-manager-guide.html" data-interlink="true">Vaultwarden</a>):</strong> Stores family logins locally while syncing cleanly with official Bitwarden browser extensions and mobile apps.</li><li><strong>Document or recipe organization (Paperless-ngx or Mealie):</strong> Gives you searchable household records without storing sensitive scans on third-party servers.</li></ol>
 <h2 id="keep-updates-remote-access-and-backups-safe">Keep Updates, Remote Access, and Backups Safe</h2>
 <p>The biggest mistake beginners make is opening ports on their home router so they can reach their server from a coffee shop. Exposing home services directly to the public internet invites automated login bots within minutes.</p>
 <p>Instead, follow three non-negotiable habits:</p>
 <ul><li><strong>Use mesh VPN access instead of port forwarding:</strong> Tools like Tailscale create a private encrypted tunnel between your phone and your home server in two minutes without touching router firewall rules.</li><li><strong>Automate an off-server backup:</strong> A RAID drive protects against disk failure, not accidental deletion or power surges. Back up your app data folder to an external USB drive or encrypted cloud bucket weekly.</li><li><strong>Record your recovery basics:</strong> Write down your server IP address, admin account location, and password vault emergency key in a safe physical place.</li></ul>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="senior-friendly-technology-and-digital-safety.html" data-interlink="true">Senior-Friendly Technology and Digital Safety: Practical Checklist</a></li>
+  <li><a href="raspberry-pi-vs-mini-pc-self-hosting.html" data-interlink="true">Raspberry Pi vs Mini PC for Self-Hosting</a></li>
+</ul>
+</aside>
 <h2 id="conclusion">Conclusion</h2>
 <p>Practical self-hosting is no longer an engineering hobby reserved for Linux veterans. With a quiet mini PC, a visual app dashboard, private VPN access, and automated backups, non-developers can run reliable personal software in an afternoon.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>

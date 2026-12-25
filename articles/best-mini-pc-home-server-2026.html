@@ -268,14 +268,28 @@
               <p class="article-lead">Mini PCs have become the default starter hardware for home servers in 2026, replacing noisy used enterprise rack servers for almost every household workload. With 8–15W idle draw, dual 2.5GbE networking, and M.2 NVMe storage, a single palm-sized box comfortably runs an entire family’s self-hosted stack.</p>
 <h2 id="what-makes-a-great-home-server-mini-pc">What Makes a Great Home Server Mini PC</h2>
 <p>Consumer benchmarks focus on burst gaming speed, but a 24/7 home server cares about four very different metrics:</p>
-<ul><li><strong>Idle power consumption:</strong> Every 10 watts of continuous draw costs roughly 88 kWh per year. Modern Intel N-series and corporate Tiny PCs idle between 6W and 14W.</li><li><strong>Intel Quick Sync / media engine:</strong> Crucial if you plan to stream 4K HDR movies to phones or TVs using Jellyfin or Plex.</li><li><strong>Dual-channel or expandable RAM:</strong> Many ultra-cheap mini PCs solder 8 GB or 16 GB RAM; upgradable SO-DIMM slots give you headroom for Immich ML, Home Assistant, and VMs.</li><li><strong>2.5GbE LAN &amp; thermal sanity:</strong> Look for Intel i226-V or solid Realtek 2.5GbE ports and an accessible fan curve that stays whisper-quiet under load.</li></ul>
+<ul><li><strong>Idle power consumption:</strong> Every 10 watts of continuous draw costs roughly 88 kWh per year. Modern Intel N-series and corporate Tiny PCs idle between 6W and 14W.</li><li><strong>Intel Quick Sync / media engine:</strong> Crucial if you plan to stream 4K HDR movies to phones or TVs using <a href="how-to-set-up-jellyfin-home-server.html" data-interlink="true">Jellyfin</a> or Plex.</li><li><strong>Dual-channel or expandable RAM:</strong> Many ultra-cheap mini PCs solder 8 GB or 16 GB RAM; upgradable SO-DIMM slots give you headroom for <a href="immich-setup-guide-photos-backup-remote-access.html" data-interlink="true">Immich</a> ML, Home Assistant, and VMs.</li><li><strong>2.5GbE LAN &amp; thermal sanity:</strong> Look for Intel i226-V or solid Realtek 2.5GbE ports and an accessible fan curve that stays whisper-quiet under load.</li></ul>
 <h2 id="top-mini-pc-tiers-compared-for-2026">Top Mini PC Tiers Compared for 2026</h2>
 <div class="table-wrap"><table><thead><tr><th>Tier &amp; Representative Models</th><th>CPU / Platform</th><th>Best Use Case</th><th>Typical RAM / Storage</th></tr></thead><tbody><tr><td>Budget Efficiency ($150–$220)<br>Beelink EQ13 / GMKtec G3 Plus / Minisforum UN100P</td><td>Intel N100 / N150 (4C/4T)</td><td>Docker stack, Immich, Vaultwarden, Jellyfin (Quick Sync), Pi-hole</td><td>16 GB DDR4/DDR5, 1x M.2 NVMe + optional SATA</td></tr><tr><td>Proxmox &amp; Multi-VM Sweet Spot ($320–$480)<br>Minisforum MS-01 / Beelink SER8 / ASUS NUC 14</td><td>Intel Core i5/Ultra or AMD Ryzen 7 8845HS</td><td>Proxmox virtualization, local AI embeddings, game servers, 10GbE labs</td><td>32–64 GB DDR5, Dual M.2 PCIe 4.0 NVMe</td></tr><tr><td>Refurbished Enterprise ($120–$240)<br>Lenovo ThinkCentre M720q/M920q, Dell OptiPlex Micro</td><td>Intel 8th–12th Gen Core i5T</td><td>Bulletproof 24/7 reliability, PCIe riser for 10GbE NICs, quiet BIOS</td><td>16–64 GB DDR4, NVMe + 2.5" SATA bay</td></tr></tbody></table></div>
+<aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="raspberry-pi-vs-mini-pc-self-hosting.html" data-interlink="true">Raspberry Pi vs Mini PC for Self-Hosting</a></li>
+  <li><a href="3-2-1-backup-strategy-home-server.html" data-interlink="true">3-2-1 Backup Strategy for a Home Server</a></li>
+</ul>
+</aside>
 <h2 id="storage-limitations-and-how-to-handle-them">Storage Limitations and How to Handle Them</h2>
 <p>The one weakness of standard mini PCs is bulk spinning-disk capacity. If you need 20 TB+ of media or photo storage, avoid chaining cheap USB hard drive hubs—USB bridges frequently drop connections during heavy parity rebuilds.</p>
 <p>Instead, pair an efficient mini PC (handling compute and Docker) with a dedicated 2-bay or 4-bay NAS over gigabit or 2.5GbE Ethernet, or pick a multi-bay enclosure designed for native SATA/PCIe attachment.</p>
 <h2 id="bios-settings-to-enable-before-deploying">BIOS Settings to Enable Before Deploying</h2>
-<ol><li><strong>Restore on AC Power Loss:</strong> Set to <em>Power On</em> so your server boots automatically after an outage.</li><li><strong>Disable unused audio/RGB controllers:</strong> Reduces unnecessary interrupts and power draw.</li><li><strong>Enable Virtualization (VT-x / AMD-V &amp; IOMMU):</strong> Essential if you decide to install Proxmox VE or pass through an iGPU to containers.</li></ol>
+<ol><li><strong>Restore on AC Power Loss:</strong> Set to <em>Power On</em> so your server boots automatically after an outage.</li><li><strong>Disable unused audio/RGB controllers:</strong> Reduces unnecessary interrupts and power draw.</li><li><strong>Enable Virtualization (VT-x / AMD-V &amp; IOMMU):</strong> Essential if you decide to install <a href="proxmox-and-virtualization-for-home-labs.html" data-interlink="true">Proxmox</a> VE or pass through an iGPU to containers.</li></ol>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="self-hosted-ai-on-consumer-hardware.html" data-interlink="true">Self-Hosted AI on Consumer Hardware: Practical Local Guide</a></li>
+  <li><a href="how-to-choose-nas-for-self-hosting.html" data-interlink="true">How to Choose a NAS for Self-Hosting</a></li>
+</ul>
+</aside>
 <h2 id="conclusion">Conclusion</h2>
 <p>For most beginners and everyday homelabs in 2026, an Intel N100/N150 mini PC with 16–32 GB RAM hits the ideal balance of price, silence, and Quick Sync transcoding. Step up to a Ryzen or Core Ultra mini PC—or a refurbished corporate Tiny PC—when you need multiple Proxmox VMs or 10GbE networking.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>

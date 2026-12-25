@@ -267,9 +267,16 @@
             <div class="article-prose" id="article-prose">
               <p class="article-lead">One of the most common surprises for new home server owners is discovering that a container port is reachable across the network—or even the internet—despite running <code>sudo ufw deny 8080</code>. Securing Docker ports takes only a few habits, starting with how you declare <code>ports:</code> in Compose.</p>
 <h2 id="why-docker-ignores-standard-ufw-rules">Why Docker Ignores Standard UFW Rules</h2>
-<p>When you write <code>"8080:80"</code> in Docker Compose, Docker interprets that as <code>"0.0.0.0:8080:80"</code> (and often IPv6 <code>[::]:8080</code>). It inserts destination-NAT rules into the Linux kernel’s <code>FORWARD</code> path, routing incoming packets straight to the container bridge before UFW’s normal <code>INPUT</code> rules ever inspect them.</p>
+<p>When you write <code>"8080:80"</code> in <a href="docker-compose-beginners-safe-template.html" data-interlink="true">Docker Compose</a>, Docker interprets that as <code>"0.0.0.0:8080:80"</code> (and often IPv6 <code>[::]:8080</code>). It inserts destination-NAT rules into the Linux kernel’s <code>FORWARD</code> path, routing incoming packets straight to the container bridge before UFW’s normal <code>INPUT</code> rules ever inspect them.</p>
 <h2 id="three-clean-ways-to-lock-down-docker-ports">Three Clean Ways to Lock Down Docker Ports</h2>
 <div class="table-wrap"><table><thead><tr><th>Method</th><th>Compose Example</th><th>When to Use It</th></tr></thead><tbody><tr><td>Bind to Loopback</td><td><code>"127.0.0.1:8080:80"</code></td><td>Apps sitting behind Caddy, Nginx Proxy Manager, or Cloudflare Tunnel on the same host</td></tr><tr><td>Bind to Private/VPN IP</td><td><code>"100.x.y.z:8080:80"</code> or LAN IP</td><td>Services reachable only over Tailscale/WireGuard or your trusted home subnet</td></tr><tr><td>Remove <code>ports:</code> Entirely</td><td>Use <code>expose: ["80"]</code> + shared proxy network</td><td>Databases (Postgres, Redis) and web apps proxied inside a shared Docker bridge network</td></tr></tbody></table></div>
+<aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="docker-ufw-firewall-ubuntu-fix.html" data-interlink="true">Docker bypassing UFW firewall Ubuntu fix: trace ports safely</a></li>
+  <li><a href="docker-troubleshooting-for-homelabs.html" data-interlink="true">Docker Troubleshooting for Homelabs: Fast Fix Playbook</a></li>
+</ul>
+</aside>
 <h2 id="step-by-step-audit-your-existing-containers">Step-by-Step: Audit Your Existing Containers</h2>
 <p>Run this quick audit on your home server to catch any wildcard bindings:</p>
 <div class="code-block"><div class="code-block__header"><span class="code-block__title">Check Exposed Container Ports</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash"># 1. Look for 0.0.0.0 or ::: bindings
@@ -280,6 +287,13 @@ sudo ss -lntup | grep -E 'docker-proxy|0\.0\.0\.0|:::'</code></pre></div>
 <p>Every database (PostgreSQL, MariaDB, Redis) should have <strong>zero</strong> published host ports unless an external host genuinely needs to query it. Put the app and its database on a private Docker network so they talk container-to-container without touching the host network.</p>
 <h2 id="defense-in-depth-with-docker-user-or-ufw-docker">Defense in Depth With <code>DOCKER-USER</code></h2>
 <p>If your home server also sits on a VPS with a public IP, or on an untrusted guest VLAN, add a cloud firewall in front of the server or configure rules in the <code>DOCKER-USER</code> iptables chain (or an audited tool like <code>ufw-docker</code>) so forwarded traffic cannot bypass your perimeter policy.</p>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="invoiceshelf-docker-compose.html" data-interlink="true">InvoiceShelf Docker Compose: Start to Verified Backups</a></li>
+  <li><a href="how-to-install-nextcloud-safely-docker.html" data-interlink="true">How to Install Nextcloud Safely with Docker</a></li>
+</ul>
+</aside>
 <h2 id="conclusion">Conclusion</h2>
 <p>Never rely on UFW alone to hide a wildcard Docker port. Audit your <code>docker ps</code> output, remove unnecessary <code>ports:</code> from databases, bind proxied apps to <code>127.0.0.1</code>, and verify exposure from a separate device before assuming a service is private.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>

@@ -289,6 +289,13 @@ docker ps --format &#x27;table {{.Names}}\t{{.Status}}\t{{.Ports}}&#x27;
 ss -lntup</code></pre></div>
 <p>Docker should respond, Coolify-related containers should show running statuses, and the listening sockets should match the access path documented for the installed release. Container names and service layouts can change, so use the names and ports shown by this installation rather than expecting permanent defaults.</p>
 <figure class="article-inline-figure"><img src="https://tse1.mm.bing.net/th?q=Coolify%20installer%20terminal%20on%20Hostinger%20VPS&amp;w=624&amp;h=352&amp;c=7" alt="A terminal on a Hostinger VPS displays the Coolify installation command and server output." width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>A terminal on a Hostinger VPS displays the Coolify installation command and server output.</figcaption></figure>
+<aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="coolify-server-crash-build.html" data-interlink="true">Coolify Server Crash During Build: Diagnose Safely</a></li>
+  <li><a href="coolify-4-2-security-update-checklist.html" data-interlink="true">Coolify 4.2 Security Update: Checklist and Verification</a></li>
+</ul>
+</aside>
 <h2 id="verify-the-dashboard-server-registration-and-storage">Verify the dashboard, server registration, and storage</h2>
 <ol start="8"><li>Open the dashboard at the address shown by the installer or in the current Coolify documentation. Test the VPS IP first. If the IP works but the hostname does not, treat that as a DNS problem rather than proof that Coolify is broken. Complete the initial account setup with a unique password stored in a password manager.</li><li>Open the dashboard’s Servers or Resources view. The local VPS should appear connected or available, with Docker access and resource information. A working login page proves only that the web interface responds; it does not prove that the registered server or Docker daemon is healthy.</li><li>Inspect the dashboard and Docker status for repeated restart loops, permission errors, failed health checks, and port-binding conflicts. Save relevant output before making another change.</li><li>Create a small test resource only if you can remove it safely. Attach a named persistent volume, write a test file or application state, restart the resource, and confirm that the data remains. This checks persistence rather than just container startup.</li></ol>
 <h2 id="connect-the-domain-dns-and-https">Connect the domain, DNS, and HTTPS</h2>
@@ -302,6 +309,13 @@ ss -lntup</code></pre></div>
 <p>Confirm this evidence:</p>
 <ul><li>SSH works through the recorded recovery path.</li><li>The supported operating-system image and required resources were checked against the current official documentation.</li><li>Docker responds, and Coolify containers remain running rather than repeatedly restarting.</li><li>Coolify lists the local VPS as connected or available and shows Docker and resource information.</li><li>The dashboard is reachable through the intended IP or hostname path.</li><li>DNS resolves the application hostname to the VPS, and HTTPS presents a valid certificate.</li><li>A test resource starts, receives traffic when configured, and retains data in its persistent volume after a restart.</li><li>Backups cover persistent volumes and databases, not only application source code.</li><li>The backup destination exists, credentials are stored safely, and a restore procedure is written down and tested.</li></ul>
 <p>If you cannot restore the first test volume or database, fix the backup and recovery process before adding workloads.</p>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="deploy-n8n-hetzner-coolify.html" data-interlink="true">Deploy n8n on Hetzner with Coolify, Recoverably</a></li>
+  <li><a href="install-dokploy-hetzner-ubuntu.html" data-interlink="true">Install Dokploy Hetzner Ubuntu: A Verified Setup Runbook</a></li>
+</ul>
+</aside>
 <h2 id="conclusion">Conclusion</h2>
 <p>The Hostinger VPS is ready for a first Coolify deployment when SSH recovery still works, Docker and Coolify remain healthy, the dashboard shows an available server, the domain reaches the reverse proxy over HTTPS, and test data survives a restart. Keep the verification record with the server documentation so the next firewall, DNS, or application change can be reversed without guesswork.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
