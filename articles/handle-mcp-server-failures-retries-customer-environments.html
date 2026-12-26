@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="IsaPakhNut5acW6xMLNEn-YHvqFS-6qQelJmlymGHYg">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MLC58JGV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <title>How to Handle MCP Server Failures and Retries in Customer Environments | Think Tech Daily</title>
+  <meta name="description" content="Handle MCP server retry logic safely with error taxonomy, actionable isError feedback, jittered backoff, idempotency keys, and per-tenant circuit breakers.">
+  <meta name="keywords" content="MCP server retry, Model Context Protocol error handling, MCP circuit breaker, LLM tool retry loop, idempotent MCP writes, MCP isError">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://thinktechdaily.com/articles/handle-mcp-server-failures-retries-customer-environments.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Think Tech Daily">
+  <meta property="og:title" content="How to Handle MCP Server Failures and Retries in Customer Environments">
+  <meta property="og:description" content="Handle MCP server retry logic safely with error taxonomy, actionable isError feedback, jittered backoff, idempotency keys, and per-tenant circuit breakers.">
+  <meta property="og:url" content="https://thinktechdaily.com/articles/handle-mcp-server-failures-retries-customer-environments.html">
+  <meta property="og:image" content="https://www.bing.com/th?id=OIP.pTkNWyhZVvpnr_5sxxNeRQHaHa&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+  <meta property="article:published_time" content="2026-12-26">
+  <meta property="article:section" content="Web Development">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Handle MCP Server Failures and Retries in Customer Environments">
+  <meta name="twitter:description" content="Handle MCP server retry logic safely with error taxonomy, actionable isError feedback, jittered backoff, idempotency keys, and per-tenant circuit breakers.">
+  <meta name="twitter:image" content="https://www.bing.com/th?id=OIP.pTkNWyhZVvpnr_5sxxNeRQHaHa&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "How to Handle MCP Server Failures and Retries in Customer Environments",
+  "description": "Handle MCP server retry logic safely with error taxonomy, actionable isError feedback, jittered backoff, idempotency keys, and per-tenant circuit breakers.",
+  "keywords": "MCP server retry, Model Context Protocol error handling, MCP circuit breaker, LLM tool retry loop, idempotent MCP writes, MCP isError",
+  "image": [
+    "https://www.bing.com/th?id=OIP.pTkNWyhZVvpnr_5sxxNeRQHaHa&w=948&h=548&c=7&rs=1"
+  ],
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "wordCount": 1932,
+  "articleSection": "Web Development",
+  "author": {
+    "@type": "Organization",
+    "name": "Think Tech Editorial"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Think Tech Daily",
+    "url": "https://thinktechdaily.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://thinktechdaily.com/articles/handle-mcp-server-failures-retries-customer-environments.html"
+  }
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://thinktechdaily.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Web Development",
+      "item": "https://thinktechdaily.com/category.html?cat=web-development"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to Handle MCP Server Failures and Retries in Customer Environments",
+      "item": "https://thinktechdaily.com/articles/handle-mcp-server-failures-retries-customer-environments.html"
+    }
+  ]
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Should an MCP server return JSON-RPC errors or isError true for tool failures?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Reserve JSON-RPC protocol error codes (such as <code>-32601</code> or <code>-32602</code>) for malformed protocol messages or unknown methods. For runtime tool failures like downstream API 4xx/5xx responses, missing permissions, or open circuit breakers, return a normal tool result with <code>isError: true</code> so the LLM can read the structured reason and respond appropriately."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do you prevent duplicate writes during MCP server retries?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Compute a deterministic idempotency key in the MCP gateway or server using the tenant ID, agent turn ID, tool name, and canonicalized arguments. Forward that key in an <code>Idempotency-Key</code> header to supporting APIs and cache committed receipts in Redis so retries never double-execute mutations."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many retries should an MCP server perform synchronously?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Limit synchronous server-side retries to 2 or 3 total attempts within a strict 5-to-6-second wall-clock deadline using full-jitter exponential backoff. If the downstream system remains unavailable or returns a large <code>Retry-After</code> header, fail fast with a non-retryable <code>isError: true</code> payload rather than stalling the interactive user session."
+      }
+    }
+  ]
+}
+</script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/article.css">
+
+  <!-- Lucide Icons -->
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-static-article="true">
+  <a class="skip-link" href="#article-page-root">Skip to article</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../index.html" aria-label="Think Tech Daily Home">
+        <span class="brand-wordmark">
+          Think<span class="brand-wordmark__accent">Tech</span>
+          <span class="brand-wordmark__tag">Daily</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="nav-link" href="../category.html?cat=software">Software</a>
+        <a class="nav-link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="nav-link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="nav-link" href="../category.html?cat=tech-news">Tech News</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-search-open aria-label="Search articles">
+          <i data-lucide="search" aria-hidden="true"></i>
+          <span class="search-trigger__label">Search</span>
+          <span class="search-trigger__kbd" aria-hidden="true">/</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+      <div class="mobile-nav__list">
+        <a class="mobile-nav__link" href="../index.html">Home</a>
+        <a class="mobile-nav__link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="mobile-nav__link" href="../category.html?cat=software">Software</a>
+        <a class="mobile-nav__link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="mobile-nav__link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="mobile-nav__link" href="../category.html?cat=tech-news">Tech News</a>
+      </div>
+      <div class="mobile-nav__footer">
+        <a class="btn btn--secondary" style="flex: 1;" href="../about.html">About Us</a>
+        <a class="btn btn--primary" style="flex: 1;" href="../contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" id="reading-progress-bar"></div>
+  </div>
+
+  <main id="article-page-root">
+    <article id="article-reading-area">
+      <header class="article-header">
+        <div class="container">
+          <div class="article-header__inner">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              <a href="../index.html">Home</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <a href="../category.html?cat=web-development">Web Development</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <span aria-current="page">How to Handle MCP Server Failures and Retries in Customer Environments</span>
+            </nav>
+
+            <a class="badge" href="../category.html?cat=web-development">Web Development</a>
+            <h1 class="article-header__headline">How to Handle MCP Server Failures and Retries in Customer Environments</h1>
+            <p class="article-header__subtitle">Preventing infinite LLM token retry loops with crisp failure taxonomies, actionable isError responses, jittered backoff, idempotency keys, and per-tenant circuit breakers.</p>
+
+            <div class="article-byline">
+              <div class="article-byline__author">
+                <div class="article-byline__avatar" aria-hidden="true">TT</div>
+                <div>
+                  <div class="article-byline__name">Think Tech Editorial</div>
+                  <div class="article-byline__role">AI Systems &amp; MCP Engineering Desk</div>
+                </div>
+              </div>
+
+              <div class="article-byline__meta">
+                <time datetime="2026-12-26">Dec 26, 2026</time>
+                <span aria-hidden="true">•</span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>10 min read</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <figure class="article-hero-figure" id="article-hero-figure">
+        <div class="article-hero-figure__frame">
+          <img src="https://www.bing.com/th?id=OIP.pTkNWyhZVvpnr_5sxxNeRQHaHa&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Distributed systems retry logic and circuit breaker topology for enterprise MCP servers" width="948" height="548" fetchpriority="high" referrerpolicy="no-referrer">
+          <figcaption>Separating server-side transient retries from deterministic LLM-facing isError messages prevents infinite agent loops and downstream outages.</figcaption>
+        </div>
+      </figure>
+
+      <div class="container">
+        <div class="article-layout">
+          <aside class="article-sidebar" aria-label="Article outline and sharing">
+            <div class="article-toc-card">
+              <h2 class="article-toc__title">Table of Contents</h2>
+              <ul class="toc-list" id="article-toc-list">
+                <li class="toc-item toc-item--h2"><a href="#why-llms-enter-infinite-retry-loops-on-mcp-errors" data-toc-link="why-llms-enter-infinite-retry-loops-on-mcp-errors">Why LLMs Enter Infinite Retry Loops on MCP Errors</a></li>
+                <li class="toc-item toc-item--h2"><a href="#the-four-way-mcp-failure-taxonomy" data-toc-link="the-four-way-mcp-failure-taxonomy">The Four-Way MCP Failure Taxonomy</a></li>
+                <li class="toc-item toc-item--h2"><a href="#designing-actionable-iserror-payloads-for-agents" data-toc-link="designing-actionable-iserror-payloads-for-agents">Designing Actionable isError Payloads for Agents</a></li>
+                <li class="toc-item toc-item--h2"><a href="#exponential-backoff-idempotency-keys-and-circuit-breakers" data-toc-link="exponential-backoff-idempotency-keys-and-circuit-breakers">Exponential Backoff, Idempotency Keys, and Circuit Breakers</a></li>
+                <li class="toc-item toc-item--h3"><a href="#full-jitter-backoff-with-deadline-budgets" data-toc-link="full-jitter-backoff-with-deadline-budgets">1. Full-Jitter Backoff Within Strict Latency Budgets</a></li>
+                <li class="toc-item toc-item--h3"><a href="#idempotency-keys-on-state-changing-mcp-tools" data-toc-link="idempotency-keys-on-state-changing-mcp-tools">2. Idempotency Keys on State-Changing MCP Tools</a></li>
+                <li class="toc-item toc-item--h3"><a href="#per-tenant-circuit-breakers" data-toc-link="per-tenant-circuit-breakers">3. Per-Tenant, Per-Upstream Circuit Breakers</a></li>
+                <li class="toc-item toc-item--h2"><a href="#handling-long-running-erp-operations-and-timeouts" data-toc-link="handling-long-running-erp-operations-and-timeouts">Handling Long-Running Customer ERP Operations</a></li>
+                <li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
+                <li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
+                <li class="toc-item toc-item--h3"><a href="#should-an-mcp-server-return-json-rpc-errors-or-iserror-true-for-tool-failures" data-toc-link="should-an-mcp-server-return-json-rpc-errors-or-iserror-true-for-tool-failures">Should an MCP server return JSON-RPC errors or isError true for tool failures?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#how-do-you-prevent-duplicate-writes-during-mcp-server-retries" data-toc-link="how-do-you-prevent-duplicate-writes-during-mcp-server-retries">How do you prevent duplicate writes during MCP server retries?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#how-many-retries-should-an-mcp-server-perform-synchronously" data-toc-link="how-many-retries-should-an-mcp-server-perform-synchronously">How many retries should an MCP server perform synchronously?</a></li>
+              </ul>
+
+              <div class="article-share-box">
+                <span class="article-share-box__label">Share this guide</span>
+                <div class="share-buttons">
+                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=How%20to%20Handle%20MCP%20Server%20Failures%20and%20Retries%20in%20Customer%20Environments&amp;url=https%3A//thinktechdaily.com/articles/handle-mcp-server-failures-retries-customer-environments.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X
+                  </a>
+                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//thinktechdaily.com/articles/handle-mcp-server-failures-retries-customer-environments.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg> LinkedIn
+                  </a>
+                  <button class="share-btn" id="share-copy-link" type="button">
+                    <i data-lucide="link" aria-hidden="true"></i> Copy Link
+                  </button>
+                </div>
+                <span class="share-copy-status" id="share-copy-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </aside>
+
+          <div>
+            <div class="article-prose" id="article-prose">
+<p class="article-lead">In deterministic software, a naive retry loop wastes a few CPU cycles. In an AI agent pipeline, a poorly classified error triggers an autonomous reasoning loop where the LLM keeps calling the exact same failing tool six times in a row—burning $0.40 in frontier tokens, hitting customer API rate limits, and frustrating the user for thirty seconds. Effective <strong>MCP server retry</strong> engineering separates server-managed transient recovery from model-facing error feedback so agents never hammer permanent failures or duplicate state-changing writes.</p><h2 id="why-llms-enter-infinite-retry-loops-on-mcp-errors">Why LLMs Enter Infinite Retry Loops on MCP Errors</h2><p>When an MCP server encounters an exception and returns a vague string like <code>&quot;Error: Request failed with status code 400&quot;</code> or throws an unhandled JSON-RPC <code>-32603 Internal Error</code>, the orchestrating LLM has zero semantic guidance. Trained to be helpful and persistent, modern models interpret ambiguity as a temporary glitch or assume tweaking whitespace in the arguments might make the call succeed.</p><p>Worse still, there are two completely independent retry actors in an MCP stack: the <strong>MCP transport/server HTTP client</strong> (which handles network blips in milliseconds) and the <strong>LLM agent loop</strong> (which reasons over <code>isError: true</code> tool results across full inference turns). If both layers retry blindly without coordination, a 3x server retry multiplied by a 4x agent retry turns one flaky customer ERP endpoint into 12 duplicate requests—an instant thundering herd.</p><figure class="article-inline-figure"><img src="https://www.bing.com/th?id=OIP.nZTDC_L9ndhDHg3bQ_M4XwHaDQ&amp;w=624&amp;h=352&amp;c=7&amp;rs=1" alt="Exponential backoff queue and structured error handling flow in distributed MCP systems" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Coordinating server-side jittered backoff with deterministic LLM recovery instructions stops cascading token burn and duplicate mutations.</figcaption></figure><h2 id="the-four-way-mcp-failure-taxonomy">The Four-Way MCP Failure Taxonomy</h2><p>Every error leaving an MCP server must be classified into one of four categories before deciding whether the server retries, the agent adjusts parameters, or the workflow aborts immediately. Notice the crucial distinction between JSON-RPC protocol errors (malformed JSON, unknown method) and MCP tool execution results (<code>isError: true</code> inside a valid JSON-RPC response, which lets the LLM read the explanation and respond gracefully).</p><div class="table-wrap"><table><thead><tr><th>Failure Class</th><th>Typical Downstream Signals</th><th>Server-Side Retry?</th><th>LLM Agent Guidance (<code>isError: true</code>)</th><th>Example Tool Recovery Action</th></tr></thead><tbody><tr><td>Transient Network / Upstream</td><td><code>502</code>, <code>503</code>, <code>504</code>, <code>ECONNRESET</code>, <code>429 Too Many Requests</code></td><td>Yes (bounded jittered backoff; honor <code>Retry-After</code>)</td><td>Return <code>TRANSIENT_UNAVAILABLE</code>; tell model not to retry immediately</td><td>Inform user customer ERP is temporarily unreachable; offer retry later</td></tr><tr><td>Correctable Argument Error</td><td><code>400 Bad Request</code>, <code>404 Not Found</code>, Zod schema mismatch</td><td>Never</td><td>Return <code>INVALID_ARGUMENT</code> with exact valid field constraints or IDs</td><td>Model runs a lookup tool or fixes date format and calls once more</td></tr><tr><td>Policy / Auth Denial</td><td><code>401 Unauthorized</code> (after token refresh), <code>403 Forbidden</code>, RBAC deny</td><td>Never (except 1x token refresh on <code>401</code>)</td><td>Return <code>PERMISSION_DENIED</code> + explicit DO NOT RETRY directive</td><td>Model stops calling tool and explains missing permission to user</td></tr><tr><td>Open Circuit / Quota Exhausted</td><td>Customer ERP breaker open, monthly tenant quota hit</td><td>Never (fail fast &lt; 2 ms)</td><td>Return <code>DEPENDENCY_CIRCUIT_OPEN</code> with <code>retry_after_sec</code></td><td>Model skips optional enrichment and answers from available context</td></tr></tbody></table></div>
+<aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="monitor-mcp-tool-calls-production-enterprise-deployment.html" data-interlink="true">How to Monitor MCP Tool Calls in a Production Enterprise Deployment</a></li>
+  <li><a href="enforce-least-privilege-access-mcp-server-deployment.html" data-interlink="true">How to Enforce Least-Privilege Access in an MCP Server Deployment</a></li>
+</ul>
+</aside>
+<h2 id="designing-actionable-iserror-payloads-for-agents">Designing Actionable isError Payloads for Agents</h2><p>The <a href="rag-llms-mcp-ai-agents-modern-ai-products.html" data-interlink="true">Model Context Protocol</a> intentionally uses <code>isError: true</code> in <code>CallToolResult</code> so the LLM sees the failure as a structured observation inside its conversation turn. Treat that text block as a prompt contract written specifically for the reasoning model—not a human stack trace.</p><p>An actionable <code>isError: true</code> payload contains four deterministic fields formatted cleanly in JSON or structured key-value text:</p><ul><li><strong><code>error_code</code>:</strong> A stable machine-readable enum (<code>PERMISSION_DENIED</code>, <code>INVALID_FIELD</code>, <code>UPSTREAM_CIRCUIT_OPEN</code>).</li><li><strong><code>retryable_by_agent</code>:</strong> An explicit boolean (<code>false</code> for <code>403</code>, <code>503</code> after server retries, and circuit-open states; <code>true</code> only when the model can change its input arguments).</li><li><strong><code>message</code>:</strong> Concise explanation of what failed without leaking stack traces or internal URLs.</li><li><strong><code>next_action</code>:</strong> Concrete instruction for the model, such as <code>&quot;Call crm__search_accounts to obtain a valid 18-character Account ID before retrying.&quot;</code> or <code>&quot;Stop calling this tool and inform the user they lack finance:approve scope.&quot;</code></li></ul><div class="code-block"><div class="code-block__header"><span class="code-block__title">actionable-iserror-response.json — Structured Agent Error Contract</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-json">{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 42,
+  &quot;result&quot;: {
+    &quot;isError&quot;: true,
+    &quot;content&quot;: [
+      {
+        &quot;type&quot;: &quot;text&quot;,
+        &quot;text&quot;: &quot;{\&quot;error_code\&quot;:\&quot;PERMISSION_DENIED\&quot;,\&quot;retryable_by_agent\&quot;:false,\&quot;message\&quot;:\&quot;ERP rejected write (403) for workspace org_418.\&quot;,\&quot;next_action\&quot;:\&quot;Stop calling erp__create_invoice in this turn and inform the user that finance:write approval is required.\&quot;}&quot;
+      }
+    ]
+  }
+}</code></pre></div><aside class="article-callout article-callout--tip" data-highlight-box="true"><div class="article-callout__title">Engineering Tip: Add Explicit &ldquo;Do Not Retry&rdquo; Directives on Fatal Errors</div><p>Frontier LLMs respond remarkably well to explicit negative constraints inside tool error text. Including <code>retryable_by_agent: false</code> and <code>next_action: &quot;Do not invoke create_refund again in this turn; report the 403 permission error to the user.&quot;</code> eliminates over 90% of wasted post-failure agent turns.</p></aside><h2 id="exponential-backoff-idempotency-keys-and-circuit-breakers">Exponential Backoff, Idempotency Keys, and Circuit Breakers</h2><p>Customer-hosted environments—legacy on-prem SAP instances behind VPNs, rate-limited NetSuite sandboxes, or custom webhooks—fail in bursts rather than isolated single requests. Protect both your MCP worker pool and the customer's system with three complementary mechanisms.</p><h3 id="full-jitter-backoff-with-deadline-budgets">1. Full-Jitter Backoff Within Strict Latency Budgets</h3><p>Never run unbounded exponential backoff inside a synchronous MCP tool call; an agent orchestrator waiting 45 seconds for one tool will time out the entire user request. Cap total server-side retry budget at <strong>2 to 3 attempts within a 6-second wall-clock deadline</strong>, using <em>full jitter</em> (<code>sleep = random(0, min(cap, base * 2^attempt))</code>) so concurrent tenant calls do not synchronize into retry waves. If downstream returns <code>429</code> with a <code>Retry-After</code> header exceeding 4 seconds, skip server-side waiting and return <code>RATE_LIMITED</code> immediately so the agent or background job queue can reschedule cleanly.</p><h3 id="idempotency-keys-on-state-changing-mcp-tools">2. Idempotency Keys on State-Changing MCP Tools</h3><p>Retrying a read-only <code>GET</code> is safe; retrying a <code>POST /invoices</code> or <code>create_ticket</code> call after a socket timeout at 4.9 seconds risks creating duplicate invoices in the customer's ERP if the upstream server actually committed the write before the TCP drop.</p><p>Enforce mandatory idempotency for every write tool:</p><ul><li>Derive a deterministic idempotency key from <code>sha256(tenant_id + session_id + turn_id + tool_name + canonical_args)</code> at the <a href="build-mcp-gateway-multi-customer-ai-deployments.html" data-interlink="true">MCP gateway</a> or server layer before the first attempt—never rely on the LLM to invent a UUID.</li><li>Store the in-flight lock and final response in Redis (with a 24-hour TTL) and forward an <code>Idempotency-Key</code> header to downstream APIs that support it (Stripe, Adyen, modern REST services).</li><li>If the upstream system lacks native idempotency headers (many legacy ERPs), execute a pre-write uniqueness check or persist a local <code>mcp_write_receipts</code> table keyed by the deterministic hash before dispatching mutations.</li></ul><h3 id="per-tenant-circuit-breakers">3. Per-Tenant, Per-Upstream Circuit Breakers</h3><p>A global circuit breaker is dangerous in multi-customer deployments: if Tenant A's misconfigured firewall drops packets to their Jira Data Center instance, Tenant B's healthy Jira Cloud integration must keep working. Scope circuit breakers strictly to <code>(tenant_id, upstream_id)</code>.</p><p>The TypeScript implementation below combines failure classification, full-jitter retries within a strict deadline, idempotency deduplication, and a Redis-backed per-tenant circuit breaker.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">mcp-resilience.ts — Classified Retries, Idempotency, and Tenant Circuit Breaker</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-typescript">import { createHash } from 'node:crypto';
+
+function buildAgentError(code: string, message: string, nextAction: string, retryableByAgent: boolean) {
+  return {
+    isError: true,
+    content: [{ type: 'text' as const, text: JSON.stringify({ error_code: code, retryable_by_agent: retryableByAgent, message, next_action: nextAction }) }],
+  };
+}
+
+class TenantCircuitBreaker {
+  private state = new Map&lt;string, { failures: number; openUntil: number }&gt;();
+  constructor(private readonly threshold = 5, private readonly cooldownMs = 30_000) {}
+  isOpen(key: string): boolean {
+    const s = this.state.get(key);
+    return Boolean(s &amp;&amp; s.failures &gt;= this.threshold &amp;&amp; Date.now() &lt;= s.openUntil);
+  }
+  recordSuccess(key: string) { this.state.delete(key); }
+  recordFailure(key: string) {
+    const cur = this.state.get(key) ?? { failures: 0, openUntil: 0 };
+    const failures = cur.failures + 1;
+    this.state.set(key, { failures, openUntil: failures &gt;= this.threshold ? Date.now() + this.cooldownMs : 0 });
+  }
+}
+
+const breaker = new TenantCircuitBreaker();
+
+export async function executeResilientToolCall&lt;T&gt;(params: {
+  tenantId: string;
+  upstreamId: string;
+  turnId: string;
+  toolName: string;
+  isWrite: boolean;
+  args: Record&lt;string, unknown&gt;;
+  idemStore: { get: (k: string) =&gt; Promise&lt;T | null&gt;; set: (k: string, v: T) =&gt; Promise&lt;void&gt; };
+  invokeDownstream: (idemKey?: string) =&gt; Promise&lt;{ status: number; data?: T; retryAfterSec?: number }&gt;;
+}) {
+  const bKey = `${params.tenantId}:${params.upstreamId}`;
+  if (breaker.isOpen(bKey)) {
+    return buildAgentError('CIRCUIT_OPEN', `${params.upstreamId} is degraded.`, 'Do not retry this turn; notify the user.', false);
+  }
+
+  const idemKey = params.isWrite
+    ? createHash('sha256').update(JSON.stringify([params.tenantId, params.turnId, params.toolName, params.args])).digest('hex')
+    : undefined;
+  if (idemKey) {
+    const cached = await params.idemStore.get(idemKey);
+    if (cached) return { content: [{ type: 'text' as const, text: JSON.stringify(cached) }] };
+  }
+
+  const deadline = Date.now() + 6_000;
+  const maxAttempts = params.isWrite ? 2 : 3;
+  for (let attempt = 0; attempt &lt; maxAttempts; attempt++) {
+    const res = await params.invokeDownstream(idemKey);
+    if (res.status &gt;= 200 &amp;&amp; res.status &lt; 300) {
+      breaker.recordSuccess(bKey);
+      if (idemKey &amp;&amp; res.data !== undefined) await params.idemStore.set(idemKey, res.data);
+      return { content: [{ type: 'text' as const, text: JSON.stringify(res.data) }] };
+    }
+    if (res.status === 401 || res.status === 403) {
+      return buildAgentError('POLICY_DENIED', `Rejected (${res.status})`, 'Do not retry; ask user to reauthorize.', false);
+    }
+    if (res.status === 400 || res.status === 404 || res.status === 422) {
+      return buildAgentError('INVALID_ARGUMENT', `Bad input (${res.status})`, 'Fix IDs via read tools and retry once.', true);
+    }
+    breaker.recordFailure(bKey);
+    const backoff = Math.floor(Math.random() * Math.min(2_000, 250 * 2 ** attempt));
+    if (attempt === maxAttempts - 1 || (res.retryAfterSec &amp;&amp; res.retryAfterSec * 1000 &gt; 4_000) || Date.now() + backoff &gt; deadline) {
+      return buildAgentError('TRANSIENT', `Upstream ${res.status} after retries.`, 'Stop retrying this turn.', false);
+    }
+    await new Promise((r) =&gt; setTimeout(r, backoff));
+  }
+  return buildAgentError('TRANSIENT', 'Retry budget exhausted.', 'Abort retries.', false);
+}</code></pre></div><aside class="article-callout article-callout--warn" data-highlight-box="true"><div class="article-callout__title">Warning: Never Auto-Retry Non-Idempotent Writes Without a Deduplication Key</div><p>If a customer's legacy ERP times out after receiving a payment or purchase-order creation request, an automatic server retry without an idempotency key or pre-flight existence check will double-book financial transactions. Restrict automatic retries on mutations strictly to connections that either failed before TLS handshake or carry a verified <code>Idempotency-Key</code>.</p></aside><h2 id="handling-long-running-erp-operations-and-timeouts">Handling Long-Running Customer ERP Operations</h2><p>Enterprise ERPs such as NetSuite, SAP, or Workday routinely take 20 to 60 seconds to generate financial exports or sync bulk inventory—longer than typical interactive MCP tool timeouts. Instead of bumping HTTP timeouts to two minutes and holding open worker sockets, convert slow customer operations into an <strong>async job pattern</strong>: have <code>start_erp_export</code> return HTTP <code>202</code>-equivalent MCP content with a <code>job_id</code> and poll status via a lightweight <code>get_export_status</code> tool or MCP progress notifications (<code>notifications/progress</code>).</p><p>On the orchestrator side, always pair per-tool timeouts with a hard per-turn tool-call ceiling (for example, max 8 tool invocations or 2 consecutive identical tool errors per turn). Even if a new LLM checkpoint ignores <code>retryable_by_agent: false</code>, the orchestrator's deterministic loop breaker cuts off the runaway chain before token budgets spike.</p>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="test-mcp-server-real-customer-workflows-before-rollout.html" data-interlink="true">How to Test an MCP Server Against Real Customer Workflows Before Rollout</a></li>
+  <li><a href="test-mcp-tool-selection-accuracy-before-production.html" data-interlink="true">How to Test MCP Tool Selection Accuracy Before Production</a></li>
+</ul>
+</aside>
+<h2 id="conclusion">Conclusion</h2><p>Resilient <strong>MCP server retry</strong> design bridges two worlds: traditional distributed-systems reliability and probabilistic LLM reasoning. By classifying failures cleanly into transient, argument, policy, and circuit-open categories, recovering fast network blips internally with full-jitter backoff and idempotency keys, isolating unhealthy customer environments with per-tenant circuit breakers, and emitting crystal-clear <code>isError: true</code> guidance, your MCP infrastructure stays fast, safe, and cost-predictable under real-world customer turbulence.</p><h2 id="frequently-asked-questions">Frequently Asked Questions</h2><h3 id="should-an-mcp-server-return-json-rpc-errors-or-iserror-true-for-tool-failures">Should an MCP server return JSON-RPC errors or isError true for tool failures?</h3><p>Reserve JSON-RPC protocol error codes (such as <code>-32601</code> or <code>-32602</code>) for malformed protocol messages or unknown methods. For runtime tool failures like downstream API 4xx/5xx responses, missing permissions, or open circuit breakers, return a normal tool result with <code>isError: true</code> so the LLM can read the structured reason and respond appropriately.</p><h3 id="how-do-you-prevent-duplicate-writes-during-mcp-server-retries">How do you prevent duplicate writes during MCP server retries?</h3><p>Compute a deterministic idempotency key in the MCP gateway or server using the tenant ID, agent turn ID, tool name, and canonicalized arguments. Forward that key in an <code>Idempotency-Key</code> header to supporting APIs and cache committed receipts in Redis so retries never double-execute mutations.</p><h3 id="how-many-retries-should-an-mcp-server-perform-synchronously">How many retries should an MCP server perform synchronously?</h3><p>Limit synchronous server-side retries to 2 or 3 total attempts within a strict 5-to-6-second wall-clock deadline using full-jitter exponential backoff. If the downstream system remains unavailable or returns a large <code>Retry-After</code> header, fail fast with a non-retryable <code>isError: true</code> payload rather than stalling the interactive user session.</p>
+              <div class="article-tags"><span class="badge badge--navy">MCP Reliability</span><span class="badge badge--navy">Circuit Breakers</span><span class="badge badge--navy">Distributed Systems</span></div>
+            </div>
+
+            <section class="author-box" aria-label="About the author">
+              <div class="author-box__avatar" aria-hidden="true">TT</div>
+              <div>
+                <div class="author-box__role">AI Systems &amp; MCP Engineering Desk</div>
+                <h2 class="author-box__name">Think Tech Editorial</h2>
+                <p class="author-box__bio">Production engineering playbooks on Model Context Protocol servers, enterprise agent security, and AI systems integration.</p>
+              </div>
+            </section>
+
+            <nav class="prev-next-grid" aria-label="Article navigation">
+              <a class="prev-next-card" href="audit-data-access-mcp-servers-regulated-environments.html">
+                <span class="prev-next-card__label"><i data-lucide="arrow-left" aria-hidden="true"></i> Previous Article</span>
+                <span class="prev-next-card__title">How to Audit Data Access Through MCP Servers in Regulated Environments</span>
+              </a>
+              <a class="prev-next-card prev-next-card--next" href="expose-customer-crm-mcp-server-without-violating-boundaries.html"><span class="prev-next-card__label">Next Article <i data-lucide="arrow-right" aria-hidden="true"></i></span><span class="prev-next-card__title">How to Expose a Customer CRM as an MCP Server Without Violating Data Boundaries</span></a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="section section--surface" id="related-articles-section" aria-labelledby="related-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Continue Reading</span>
+            <h2 class="section-title" id="related-heading">Related Articles</h2>
+          </div>
+          <a class="section-link" href="../category.html">
+            All stories <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="articles-grid">
+          <article class="article-card" data-category="web-development"><a class="article-card__media" href="build-mcp-gateway-multi-customer-ai-deployments.html" aria-label="Read How to Build an MCP Gateway for Multi-Customer AI Deployments"><img src="https://www.bing.com/th?id=OIP.c1ENaxLNBwVRPTL64Uy6XQHaER&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Cloud architecture diagram of a multi-tenant MCP gateway routing requests to backend tool servers" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=web-development">Web Development</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="build-mcp-gateway-multi-customer-ai-deployments.html">How to Build an MCP Gateway for Multi-Customer AI Deployments</a></h3><p class="article-card__excerpt">Point-to-point MCP connections collapse as soon as you onboard dozens of enterprise customers with heterogeneous tool entitlements and credentials. An MCP gateway centralizes authentication, tenant-scoped tools/list filtering, secret injection, circuit breaking, and payload guardrails in a single control plane.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="build-mcp-gateway-multi-customer-ai-deployments.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="web-development"><a class="article-card__media" href="rate-limit-mcp-tool-calls-noisy-customer-workloads.html" aria-label="Read How to Rate-Limit MCP Tool Calls for Noisy Customer Workloads"><img src="https://www.bing.com/th?id=OIP.MjuNxV0WoDmIV4a72dqHGAHaEI&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Distributed Redis token-bucket rate limiting architecture protecting downstream APIs from noisy MCP workloads" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=web-development">Web Development</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="rate-limit-mcp-tool-calls-noisy-customer-workloads.html">How to Rate-Limit MCP Tool Calls for Noisy Customer Workloads</a></h3><p class="article-card__excerpt">Autonomous AI agents do not behave like human web users: a single prompt can unleash 25 parallel MCP tool calls and enter aggressive retry loops on transient failures. Effective MCP rate limiting pairs multi-tier Redis token buckets and downstream quota isolation with structured Retry-After hints that guide the LLM to back off gracefully.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="rate-limit-mcp-tool-calls-noisy-customer-workloads.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="web-development"><a class="article-card__media" href="version-mcp-tools-without-breaking-customer-agents.html" aria-label="Read How to Version MCP Tools Without Breaking Customer Agents"><img src="https://www.bing.com/th?id=OIP.3EzRI7CkZ9X5nYUYl-vLCwHaDf&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Software release versioning and backwards compatibility architecture for MCP tools" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=web-development">Web Development</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="version-mcp-tools-without-breaking-customer-agents.html">How to Version MCP Tools Without Breaking Customer Agents</a></h3><p class="article-card__excerpt">Renaming an MCP parameter or restructuring a JSON return field breaks pinned customer agent prompts silently at runtime. Safe MCP tool versioning relies on additive schema evolution, side-by-side versioned tool namespaces, server-side adapter routers, and telemetry-backed deprecation windows.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="version-mcp-tools-without-breaking-customer-agents.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="newsletter" aria-labelledby="article-newsletter-heading">
+      <div class="container">
+        <div class="newsletter-box">
+          <div>
+            <span class="newsletter-box__eyebrow">
+              <i data-lucide="mail" aria-hidden="true" style="width:14px;height:14px;"></i>
+              Daily Morning Briefing
+            </span>
+            <h2 class="newsletter-box__title" id="article-newsletter-heading">Stay Ahead of Technology.</h2>
+            <p class="newsletter-box__desc">Get the latest technology insights, AI updates, and expert guides delivered straight to your inbox.</p>
+          </div>
+
+          <form class="newsletter-form" data-newsletter-form novalidate>
+            <label class="sr-only" for="article-newsletter-email">Email address</label>
+            <div class="newsletter-form__row">
+              <input class="newsletter-form__input" id="article-newsletter-email" type="email" name="email" placeholder="Enter your email address" autocomplete="email" required>
+              <button class="btn btn--accent" type="submit">
+                Subscribe <i data-lucide="send" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="newsletter-form__hint">Curated every weekday morning. Zero spam, unsubscribe in one click.</p>
+            <div class="newsletter-form__feedback" data-newsletter-feedback role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-logo" href="../index.html">
+            <span class="brand-wordmark">
+              Think<span class="brand-wordmark__accent">Tech</span>
+              <span class="brand-wordmark__tag">Daily</span>
+            </span>
+          </a>
+          <p class="footer-brand__desc">
+            Independent technology journalism crafted for engineers, product builders, and curious minds navigating the future of software and silicon.
+          </p>
+          <div class="footer-socials" aria-label="Social Media">
+            <a class="social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on X">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a class="social-btn" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on LinkedIn">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+            <a class="social-btn" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on GitHub">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
+            </a>
+            <a class="social-btn" href="../category.html" aria-label="Browse Feed">
+              <i data-lucide="rss" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../category.html">All Articles</a></li>
+            <li><a href="../about.html">About Us</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="#newsletter">Newsletter</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Categories</h3>
+          <ul class="footer-links">
+            <li><a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a></li>
+            <li><a href="../category.html?cat=software">Software &amp; Applications</a></li>
+            <li><a href="../category.html?cat=gadgets">Gadgets &amp; Technology</a></li>
+            <li><a href="../category.html?cat=cybersecurity">Cybersecurity</a></li>
+            <li><a href="../category.html?cat=web-development">Web Development</a></li>
+            <li><a href="../category.html?cat=future-technology">Future Technology</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Publication</h3>
+          <ul class="footer-links">
+            <li><a href="../about.html#editorial-standards">Editorial Standards</a></li>
+            <li><a href="../about.html#team">Editorial Team</a></li>
+            <li><a href="../about.html#privacy-policy">Privacy Policy</a></li>
+            <li><a href="../about.html#terms-conditions">Terms &amp; Conditions</a></li>
+            <li><a href="../contact.html">Press &amp; Tips</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Think Tech Daily. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="../about.html#privacy-policy">Privacy Policy</a>
+          <a href="../about.html#terms-conditions">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" aria-hidden="true">
+    <div class="search-modal__dialog">
+      <div class="search-modal__bar">
+        <i data-lucide="search" aria-hidden="true"></i>
+        <h2 class="sr-only" id="search-modal-title">Search Think Tech Daily</h2>
+        <input class="search-modal__input" id="search-modal-input" type="search" placeholder="Search articles, topics, or tags..." autocomplete="off">
+        <button class="search-modal__close" type="button" data-search-close>ESC</button>
+      </div>
+      <div class="search-modal__body">
+        <div class="search-modal__status" id="search-results-status"></div>
+        <div class="search-results-list" id="search-results-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+    <i data-lucide="arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="../js/articles.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

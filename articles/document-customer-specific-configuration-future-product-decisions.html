@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="IsaPakhNut5acW6xMLNEn-YHvqFS-6qQelJmlymGHYg">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MLC58JGV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <title>How to Document Customer-Specific Configuration for Future Product Decisions | Think Tech Daily</title>
+  <meta name="description" content="Build structured customer config documentation with typed overrides, rationale tags, and drift aggregation to turn field workarounds into roadmap signals.">
+  <meta name="keywords" content="customer config documentation, configuration drift management, tenant overrides, product roadmap signals, feature flags, forward deployed engineering">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://thinktechdaily.com/articles/document-customer-specific-configuration-future-product-decisions.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Think Tech Daily">
+  <meta property="og:title" content="How to Document Customer-Specific Configuration for Future Product Decisions">
+  <meta property="og:description" content="Build structured customer config documentation with typed overrides, rationale tags, and drift aggregation to turn field workarounds into roadmap signals.">
+  <meta property="og:url" content="https://thinktechdaily.com/articles/document-customer-specific-configuration-future-product-decisions.html">
+  <meta property="og:image" content="https://www.bing.com/th?id=OIP.xq6a3rb-HPoLboRx-HnDewHaEK&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+  <meta property="article:published_time" content="2026-12-26">
+  <meta property="article:section" content="Software &amp; Applications">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Document Customer-Specific Configuration for Future Product Decisions">
+  <meta name="twitter:description" content="Build structured customer config documentation with typed overrides, rationale tags, and drift aggregation to turn field workarounds into roadmap signals.">
+  <meta name="twitter:image" content="https://www.bing.com/th?id=OIP.xq6a3rb-HPoLboRx-HnDewHaEK&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "How to Document Customer-Specific Configuration for Future Product Decisions",
+  "description": "Build structured customer config documentation with typed overrides, rationale tags, and drift aggregation to turn field workarounds into roadmap signals.",
+  "keywords": "customer config documentation, configuration drift management, tenant overrides, product roadmap signals, feature flags, forward deployed engineering",
+  "image": [
+    "https://www.bing.com/th?id=OIP.xq6a3rb-HPoLboRx-HnDewHaEK&w=948&h=548&c=7&rs=1"
+  ],
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "wordCount": 1736,
+  "articleSection": "Software & Applications",
+  "author": {
+    "@type": "Organization",
+    "name": "Think Tech Editorial"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Think Tech Daily",
+    "url": "https://thinktechdaily.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://thinktechdaily.com/articles/document-customer-specific-configuration-future-product-decisions.html"
+  }
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://thinktechdaily.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Software & Applications",
+      "item": "https://thinktechdaily.com/category.html?cat=software"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to Document Customer-Specific Configuration for Future Product Decisions",
+      "item": "https://thinktechdaily.com/articles/document-customer-specific-configuration-future-product-decisions.html"
+    }
+  ]
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the most important field in customer config documentation?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The structured rationale tag paired with a plain-English summary is the single highest-value field. Knowing a parameter was changed is routine; knowing whether it masks a platform bug, satisfies a compliance rule, or compensates for a missing product feature drives future engineering decisions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do you prevent FDEs from bypassing config documentation during emergencies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Allow fast emergency overrides in production, but enforce a nightly drift detector comparing live cluster or feature-flag state against Git manifests. Any undocumented live delta opens an automated remediation task requiring the engineer to backfill rationale metadata within 48 hours."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When should a customer-specific override become a core product feature?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Promote an override to a native product feature when multiple independent deployments repeat the same workaround, when maintaining the custom config slows down standard platform upgrades, or when the override carries a high support-incident rate across field teams."
+      }
+    }
+  ]
+}
+</script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/article.css">
+
+  <!-- Lucide Icons -->
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-static-article="true">
+  <a class="skip-link" href="#article-page-root">Skip to article</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../index.html" aria-label="Think Tech Daily Home">
+        <span class="brand-wordmark">
+          Think<span class="brand-wordmark__accent">Tech</span>
+          <span class="brand-wordmark__tag">Daily</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="nav-link is-active" href="../category.html?cat=software">Software</a>
+        <a class="nav-link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="nav-link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="nav-link" href="../category.html?cat=tech-news">Tech News</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-search-open aria-label="Search articles">
+          <i data-lucide="search" aria-hidden="true"></i>
+          <span class="search-trigger__label">Search</span>
+          <span class="search-trigger__kbd" aria-hidden="true">/</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+      <div class="mobile-nav__list">
+        <a class="mobile-nav__link" href="../index.html">Home</a>
+        <a class="mobile-nav__link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="mobile-nav__link" href="../category.html?cat=software">Software</a>
+        <a class="mobile-nav__link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="mobile-nav__link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="mobile-nav__link" href="../category.html?cat=tech-news">Tech News</a>
+      </div>
+      <div class="mobile-nav__footer">
+        <a class="btn btn--secondary" style="flex: 1;" href="../about.html">About Us</a>
+        <a class="btn btn--primary" style="flex: 1;" href="../contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" id="reading-progress-bar"></div>
+  </div>
+
+  <main id="article-page-root">
+    <article id="article-reading-area">
+      <header class="article-header">
+        <div class="container">
+          <div class="article-header__inner">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              <a href="../index.html">Home</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <a href="../category.html?cat=software">Software &amp; Applications</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <span aria-current="page">How to Document Customer-Specific Configuration for Future Product Decisions</span>
+            </nav>
+
+            <a class="badge" href="../category.html?cat=software">Software &amp; Applications</a>
+            <h1 class="article-header__headline">How to Document Customer-Specific Configuration for Future Product Decisions</h1>
+            <p class="article-header__subtitle">Separating baseline product defaults from tenant overrides using typed configuration manifests, rationale tags, and automated signal aggregation so field workarounds directly inform the core roadmap.</p>
+
+            <div class="article-byline">
+              <div class="article-byline__author">
+                <div class="article-byline__avatar" aria-hidden="true">TT</div>
+                <div>
+                  <div class="article-byline__name">Think Tech Editorial</div>
+                  <div class="article-byline__role">Forward Deployed Handover &amp; Operations Desk</div>
+                </div>
+              </div>
+
+              <div class="article-byline__meta">
+                <time datetime="2026-12-26">Dec 26, 2026</time>
+                <span aria-hidden="true">•</span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>9 min read</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <figure class="article-hero-figure" id="article-hero-figure">
+        <div class="article-hero-figure__frame">
+          <img src="https://www.bing.com/th?id=OIP.xq6a3rb-HPoLboRx-HnDewHaEK&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Feature flag and configuration drift matrix feeding enterprise product roadmap decisions" width="948" height="548" fetchpriority="high" referrerpolicy="no-referrer">
+          <figcaption>Aggregating structured customer overrides across deployments reveals where one-off field workarounds have converged into missing core product capabilities.</figcaption>
+        </div>
+      </figure>
+
+      <div class="container">
+        <div class="article-layout">
+          <aside class="article-sidebar" aria-label="Article outline and sharing">
+            <div class="article-toc-card">
+              <h2 class="article-toc__title">Table of Contents</h2>
+              <ul class="toc-list" id="article-toc-list">
+                <li class="toc-item toc-item--h2"><a href="#why-untracked-customer-overrides-distort-product-roadmaps" data-toc-link="why-untracked-customer-overrides-distort-product-roadmaps">Why Untracked Customer Overrides Distort Product Roadmaps</a></li>
+                <li class="toc-item toc-item--h2"><a href="#separating-baseline-defaults-from-customer-deltas" data-toc-link="separating-baseline-defaults-from-customer-deltas">Separating Baseline Defaults From Customer Deltas</a></li>
+                <li class="toc-item toc-item--h2"><a href="#schema-enforced-config-inventory-and-drift-capture" data-toc-link="schema-enforced-config-inventory-and-drift-capture">Schema-Enforced Config Inventory and Drift Capture</a></li>
+                <li class="toc-item toc-item--h2"><a href="#translating-config-clusters-into-roadmap-evidence" data-toc-link="translating-config-clusters-into-roadmap-evidence">Translating Config Clusters Into Product Decisions</a></li>
+                <li class="toc-item toc-item--h2"><a href="#governing-override-lifecycle-and-deprecation" data-toc-link="governing-override-lifecycle-and-deprecation">Governing Override Lifecycle and Deprecation</a></li>
+                <li class="toc-item toc-item--h2"><a href="#enforcing-ci-schema-checks-and-upgrade-safety" data-toc-link="enforcing-ci-schema-checks-and-upgrade-safety">Enforcing CI Schema Checks and Upgrade Safety</a></li>
+                <li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
+                <li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
+                <li class="toc-item toc-item--h3"><a href="#what-is-the-most-important-field-in-customer-config-documentation" data-toc-link="what-is-the-most-important-field-in-customer-config-documentation">What is the most important field in customer config documentation?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#how-do-you-prevent-fdes-from-bypassing-config-documentation-during-emergencies" data-toc-link="how-do-you-prevent-fdes-from-bypassing-config-documentation-during-emergencies">How do you prevent FDEs from bypassing config documentation during emergencies?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#when-should-a-customer-specific-override-become-a-core-product-feature" data-toc-link="when-should-a-customer-specific-override-become-a-core-product-feature">When should a customer-specific override become a core product feature?</a></li>
+              </ul>
+
+              <div class="article-share-box">
+                <span class="article-share-box__label">Share this guide</span>
+                <div class="share-buttons">
+                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=How%20to%20Document%20Customer-Specific%20Configuration%20for%20Future%20Product%20Decisions&amp;url=https%3A//thinktechdaily.com/articles/document-customer-specific-configuration-future-product-decisions.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X
+                  </a>
+                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//thinktechdaily.com/articles/document-customer-specific-configuration-future-product-decisions.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg> LinkedIn
+                  </a>
+                  <button class="share-btn" id="share-copy-link" type="button">
+                    <i data-lucide="link" aria-hidden="true"></i> Copy Link
+                  </button>
+                </div>
+                <span class="share-copy-status" id="share-copy-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </aside>
+
+          <div>
+            <div class="article-prose" id="article-prose">
+<p class="article-lead">In enterprise AI and infrastructure deployments, Forward Deployed Engineers bridge the gap between a general-purpose platform and messy customer reality. That bridge is almost always built out of configuration: custom timeout thresholds, modified retrieval weights, bespoke RBAC claim mappings, and feature flags toggled solely for one tenant. Without disciplined <strong>customer config documentation</strong>, those overrides calcify into invisible shadow forks that blind Product Management to what customers actually depend on—and why.</p><h2 id="why-untracked-customer-overrides-distort-product-roadmaps">Why Untracked Customer Overrides Distort Product Roadmaps</h2><p>When an FDE edits a Helm chart value or database setting to get a customer live before quarter-end, two failure modes emerge simultaneously. First, the core product team believes their out-of-the-box defaults are working well across the fleet because no formal feature request ticket was filed. Second, when six different FDEs invent six slightly different workarounds for the same underlying limitation—such as custom webhook retry delays or manual token chunk overrides—none of those signals aggregate into a single prioritized product investment.</p><p>Worse still, undocumented overrides create upgrade landmines. When the platform team deprecates a flag or changes a default parser behavior in v3.4, nobody knows which high-ARR accounts rely on the old setting until production pipelines break after upgrade.</p><aside class="article-callout article-callout--warn" data-highlight-box="true"><div class="article-callout__title">Never Store Production Overrides Without Rationale Metadata</div><p>A bare key-value diff such as <code>rerank_top_k: 45</code> tells future engineers what changed, never why it changed. Without an attached rationale class and expiration condition, teams are terrified to clean up legacy overrides years after the original bug or hardware constraint vanished.</p></aside><h2 id="separating-baseline-defaults-from-customer-deltas">Separating Baseline Defaults From Customer Deltas</h2><p>Effective configuration documentation begins with strict architectural separation: store immutable platform defaults in one layer and declarative tenant overlays in a separate Git-tracked manifest. Every key inside a customer overlay must carry structured metadata explaining its origin. Across production FDE fleets, overrides fall into five distinct categories with dramatically different implications for Product Management:</p><div class="table-wrap"><table><thead><tr><th>Override Rationale Tag</th><th>What It Represents</th><th>Product Roadmap Signal</th><th>Required Lifecycle Policy</th></tr></thead><tbody><tr><td><code>unmet_product_gap</code></td><td>Workaround for a missing native capability</td><td>High-priority candidate for core feature build</td><td>Must link to tracked product issue ID</td></tr><tr><td><code>workaround_bug</code></td><td>Temporary mitigation for a known platform defect</td><td>Signals urgency and blast radius of open bug</td><td>Auto-flagged for removal when fix ships</td></tr><tr><td><code>compliance_mandate</code></td><td>Customer legal, residency, or retention rule</td><td>Validates need for configurable policy primitives</td><td>Permanent per-tenant policy; audit annually</td></tr><tr><td><code>legacy_system_quirk</code></td><td>Adaptation to an unusual customer ERP or proxy</td><td>Usually stays external; consider adapter plugin</td><td>Review before major integration upgrades</td></tr><tr><td><code>domain_tuning</code></td><td>Optimal threshold for vertical corpus characteristics</td><td>Informs smarter auto-tuning or preset profiles</td><td>Benchmark periodically against new models</td></tr></tbody></table></div><p>Classifying every deviation at commit time stops FDEs and Product Managers from arguing over anecdotes. Instead of debating whether &ldquo;customers seem to need custom SSO role mapping,&rdquo; the organization can query how many production tenants carry an <code>unmet_product_gap</code> override on the auth module.</p><aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="create-deployment-decision-log-future-fdes.html" data-interlink="true">How to Create a “Deployment Decision Log” for Future FDEs</a></li>
+  <li><a href="create-reusable-customer-environment-profile-template.html" data-interlink="true">How to Create a Reusable “Customer Environment Profile” Template</a></li>
+</ul>
+</aside>
+<h2 id="schema-enforced-config-inventory-and-drift-capture">Schema-Enforced Config Inventory and Drift Capture</h2><p>Documentation stored inside Google Docs or Confluence drifts out of date within days of deployment. Make the documentation live inside the same configuration repository that deploys the customer environment, enforced by CI schema checks. Every customer overlay file should validate that no override enters production without an owner, rationale tag, and review date.</p><p>Below is a declarative tenant overlay manifest showing how operational settings and product feedback metadata sit side by side in Git.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">tenant_overlay_manifest.yaml — Annotated Customer Configuration Delta</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-yaml">tenant_id: enterprise-logistics-north
+base_release: &quot;2.18.0&quot;
+annual_contract_tier: &quot;strategic&quot;
+overrides:
+  - path: &quot;retrieval.hybrid_alpha&quot;
+    default_value: 0.70
+    override_value: 0.35
+    rationale_tag: &quot;domain_tuning&quot;
+    summary: &quot;Part numbers use alphanumeric SKUs where lexical BM25 must outweigh dense embeddings.&quot;
+    linked_issue: &quot;PROD-1142&quot;
+    owner: &quot;fde-supplychain&quot;
+    review_after: &quot;2027-03-01&quot;
+
+  - path: &quot;connectors.sap_odata.max_connections&quot;
+    default_value: 16
+    override_value: 3
+    rationale_tag: &quot;legacy_system_quirk&quot;
+    summary: &quot;Customer SAP NetWeaver gateway drops TCP sockets above 4 concurrent connections.&quot;
+    linked_issue: null
+    owner: &quot;fde-supplychain&quot;
+    review_after: &quot;2027-06-01&quot;
+
+  - path: &quot;auth.saml_group_regex_transform&quot;
+    default_value: null
+    override_value: &quot;^CORP_AI_([A-Z_]+)_PRD_GROUP&quot;
+    rationale_tag: &quot;unmet_product_gap&quot;
+    summary: &quot;Platform lacks UI-based nested AD group mapping; FDE regex hook injected at ingress.&quot;
+    linked_issue: &quot;PROD-1890&quot;
+    owner: &quot;fde-identity&quot;
+    review_after: &quot;2027-01-15&quot;</code></pre></div><p>Because each override lives in a predictable YAML structure, engineering tooling can parse every customer repository nightly without manual spreadsheets. The aggregation script below scans all tenant manifests, groups recurring overrides by configuration path and rationale tag, and ranks product gaps by fleet prevalence and contract tier.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">aggregate_product_signals.py — Converting Fleet Config Overrides Into Roadmap Evidence</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-python">import glob
+from collections import defaultdict
+import yaml
+
+TIER_WEIGHTS = {&quot;strategic&quot;: 3, &quot;enterprise&quot;: 2, &quot;growth&quot;: 1}
+
+def collect_override_signals(manifest_glob: str) -&gt; list[dict]:
+    clusters = defaultdict(lambda: {&quot;tenants&quot;: set(), &quot;tags&quot;: set(), &quot;issues&quot;: set(), &quot;score&quot;: 0})
+
+    for path in sorted(glob.glob(manifest_glob)):
+        with open(path, &quot;r&quot;, encoding=&quot;utf-8&quot;) as fh:
+            doc = yaml.safe_load(fh)
+        tenant = doc[&quot;tenant_id&quot;]
+        weight = TIER_WEIGHTS.get(doc.get(&quot;annual_contract_tier&quot;, &quot;growth&quot;), 1)
+
+        for item in doc.get(&quot;overrides&quot;, []):
+            key = item[&quot;path&quot;]
+            clusters[key][&quot;tenants&quot;].add(tenant)
+            clusters[key][&quot;tags&quot;].add(item[&quot;rationale_tag&quot;])
+            if item.get(&quot;linked_issue&quot;):
+                clusters[key][&quot;issues&quot;].add(item[&quot;linked_issue&quot;])
+            if item[&quot;rationale_tag&quot;] in (&quot;unmet_product_gap&quot;, &quot;workaround_bug&quot;):
+                clusters[key][&quot;score&quot;] += weight * 2
+            else:
+                clusters[key][&quot;score&quot;] += weight
+
+    report = []
+    for config_path, stats in clusters.items():
+        report.append({
+            &quot;config_path&quot;: config_path,
+            &quot;affected_tenants&quot;: len(stats[&quot;tenants&quot;]),
+            &quot;rationale_tags&quot;: sorted(stats[&quot;tags&quot;]),
+            &quot;linked_issues&quot;: sorted(stats[&quot;issues&quot;]),
+            &quot;roadmap_priority_score&quot;: stats[&quot;score&quot;],
+        })
+    return sorted(report, key=lambda row: row[&quot;roadmap_priority_score&quot;], reverse=True)</code></pre></div><figure class="article-inline-figure"><img src="https://www.bing.com/th?id=OIP.PwAXtHVbJaMMPvx9AGH8SAHaGa&amp;w=624&amp;h=352&amp;c=7&amp;rs=1" alt="Customer configuration override heatmap highlighting core product roadmap gaps" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Clustering configuration deltas across customer manifests exposes repeating workarounds that warrant promotion into first-class product features.</figcaption></figure><h2 id="translating-config-clusters-into-roadmap-evidence">Translating Config Clusters Into Product Decisions</h2><p>Not every frequent override belongs inside the core product. Sometimes an override exists because customers genuinely need environment-specific knobs; other times it signals that the default architecture made the wrong assumption. During quarterly roadmap planning, Product Management and FDE leads should review the aggregated override report against a clear decision matrix.</p><div class="table-wrap"><table><thead><tr><th>Observed Fleet Pattern</th><th>Product Decision</th><th>Engineering Action</th></tr></thead><tbody><tr><td>Same <code>unmet_product_gap</code> override appears in 25%+ of active tenants</td><td>Promote to native product feature</td><td>Build first-class UI/API support and auto-migrate legacy overrides</td></tr><tr><td>Values cluster tightly around one non-default setting across 70% of sites</td><td>Revise platform baseline default</td><td>Update core default in next minor release with release-note notice</td></tr><tr><td>Bimodal split (e.g., SKU keyword search vs. prose semantic search)</td><td>Introduce named domain presets</td><td>Replace raw numeric tuning knobs with curated workflow profiles</td></tr><tr><td>Unique <code>legacy_system_quirk</code> isolated to a single customer</td><td>Keep isolated as tenant configuration</td><td>Enforce strict boundary contract; avoid polluting core codebase</td></tr></tbody></table></div><p>Notice how this framework prevents bloated settings pages. Instead of blindly exposing fifty internal parameters in the admin UI, Product teams see whether customers actually need a domain preset, a smarter adaptive default, or a dedicated integration capability.</p><h2 id="governing-override-lifecycle-and-deprecation">Governing Override Lifecycle and Deprecation</h2><p>Even the cleanest documentation turns toxic if overrides never expire. Pair your manifest pipeline with two governance mechanisms: <strong>runtime drift detection</strong> and <strong>automated sunset sweeps</strong>. Runtime drift checks compare live Kubernetes ConfigMaps, Terraform state, or feature-flag evaluations against the Git manifest every night so emergency hotfixes applied via console cannot hide undocumented. Meanwhile, monthly sunset sweeps alert FDE owners whenever a <code>review_after</code> date passes or a <code>linked_issue</code> closes in Jira.</p><aside class="article-callout article-callout--tip" data-highlight-box="true"><div class="article-callout__title">Auto-Close Workarounds During Major Release Upgrades</div><p>Include a mandatory pre-upgrade check that cross-references a customer&rsquo;s <code>workaround_bug</code> overrides against the target release&rsquo;s resolved issue list. Removing obsolete overrides during planned upgrades keeps customer environments convergent with standard product testing.</p></aside><h2 id="enforcing-ci-schema-checks-and-upgrade-safety">Enforcing CI Schema Checks and Upgrade Safety</h2><p>Configuration documentation only stays trustworthy when CI enforces the exact same discipline on customer repositories that unit tests enforce on application code. Wire a pre-merge policy gate into every tenant configuration repo so no engineer can modify a production Helm value, prompt parameter, or connector rate limit without updating the accompanying rationale block. Reject pull requests automatically if <code>rationale_tag</code> is missing, if an <code>unmet_product_gap</code> lacks a valid product tracker key, or if a secret literal appears inside a plain configuration file instead of a secret manager reference.</p><p>Beyond static linting, maintain a strict hierarchy between <strong>environment topology</strong>, <strong>sensitive credentials</strong>, and <strong>behavioral overrides</strong>:</p><ul><li><strong>Keep credentials out of config documentation:</strong> Document only non-sensitive behavioral deltas, feature toggles, and integration limits in the shared manifest repository; store API keys, certificates, and client secrets exclusively in Vault, AWS Secrets Manager, or customer KMS backends.</li><li><strong>Snapshot effective merged config on every deploy:</strong> Emit a read-only checksum of the final merged runtime configuration (base defaults plus tenant overlay) into OpenTelemetry resource attributes so incident responders immediately know whether an unexpected override changed production behavior.</li><li><strong>Run upgrade compatibility dry-runs against the entire fleet:</strong> Before releasing a minor or major platform version, run a synthetic merge of the new baseline schema against every customer&rsquo;s documented overlay manifest. Any renamed key, changed type, or deprecated flag surfaces immediately before a single enterprise cluster upgrades.</li></ul><div class="code-block"><div class="code-block__header"><span class="code-block__title">ci_validate_overrides.py — Pre-Merge Policy and Fleet Compatibility Check</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-python">import re
+import yaml
+
+SECRET_HINT = re.compile(r&quot;(sk-[A-Za-z0-9]{16,}|BEGIN RSA PRIVATE KEY|password\s*=)&quot;, re.I)
+
+def validate_manifest(path: str, valid_schema_paths: set[str]) -&gt; list[str]:
+    errors = []
+    raw = open(path, &quot;r&quot;, encoding=&quot;utf-8&quot;).read()
+    if SECRET_HINT.search(raw):
+        errors.append(&quot;Detected potential credential literal inside config manifest&quot;)
+
+    doc = yaml.safe_load(raw)
+    for item in doc.get(&quot;overrides&quot;, []):
+        cfg_path = item.get(&quot;path&quot;, &quot;&quot;)
+        if cfg_path not in valid_schema_paths:
+            errors.append(f&quot;Unknown or deprecated schema path: {cfg_path}&quot;)
+        if item.get(&quot;rationale_tag&quot;) == &quot;unmet_product_gap&quot; and not item.get(&quot;linked_issue&quot;):
+            errors.append(f&quot;Override {cfg_path} marked unmet_product_gap without linked_issue&quot;)
+        if not item.get(&quot;review_after&quot;):
+            errors.append(f&quot;Override {cfg_path} missing mandatory review_after date&quot;)
+    return errors</code></pre></div><p>Finally, establish a monthly 30-minute calibration sync between FDE leads and Product Managers focused exclusively on the top ten highest-weighted overrides from the aggregation script. Pair each override cluster with support ticket counts and upgrade blockers so Product sees the full maintenance tax of missing primitives. When Product confirms that seven strategic accounts independently override chunk overlap or SSO group regexes, roadmap prioritization shifts away from loud anecdotes toward verifiable fleet telemetry.</p><aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="build-customer-specific-troubleshooting-guide-agent-traces.html" data-interlink="true">How to Build a Customer-Specific Troubleshooting Guide From Agent Traces</a></li>
+  <li><a href="train-customer-internal-team-debug-own-ai-workflows.html" data-interlink="true">How to Train a Customer’s Internal Team to Debug Their Own AI Workflows</a></li>
+</ul>
+</aside>
+<h2 id="conclusion">Conclusion</h2><p>Custom field configuration is inevitable when deploying AI systems into complex enterprises, but configuration chaos is optional. When teams enforce schema-validated deltas, require explicit rationale tags at commit time, and aggregate fleet drift into quarterly planning reviews, <strong>customer config documentation</strong> stops being administrative overhead and becomes the sharpest empirical <a href="how-to-build-customer-feedback-loop-saas-mvp.html" data-interlink="true">feedback loop</a> connecting <a href="rise-of-forward-deployed-engineering-palantir-to-ai.html" data-interlink="true">Forward Deployed Engineering</a> to the core product roadmap.</p><h2 id="frequently-asked-questions">Frequently Asked Questions</h2><h3 id="what-is-the-most-important-field-in-customer-config-documentation">What is the most important field in customer config documentation?</h3><p>The structured rationale tag paired with a plain-English summary is the single highest-value field. Knowing a parameter was changed is routine; knowing whether it masks a platform bug, satisfies a compliance rule, or compensates for a missing product feature drives future engineering decisions.</p><h3 id="how-do-you-prevent-fdes-from-bypassing-config-documentation-during-emergencies">How do you prevent FDEs from bypassing config documentation during emergencies?</h3><p>Allow fast emergency overrides in production, but enforce a nightly drift detector comparing live cluster or feature-flag state against Git manifests. Any undocumented live delta opens an automated remediation task requiring the engineer to backfill rationale metadata within 48 hours.</p><h3 id="when-should-a-customer-specific-override-become-a-core-product-feature">When should a customer-specific override become a core product feature?</h3><p>Promote an override to a native product feature when multiple independent deployments repeat the same workaround, when maintaining the custom config slows down standard platform upgrades, or when the override carries a high support-incident rate across field teams.</p>
+              <div class="article-tags"><span class="badge badge--navy">Configuration Management</span><span class="badge badge--navy">Product Engineering</span><span class="badge badge--navy">FDE Operations</span></div>
+            </div>
+
+            <section class="author-box" aria-label="About the author">
+              <div class="author-box__avatar" aria-hidden="true">TT</div>
+              <div>
+                <div class="author-box__role">Forward Deployed Handover &amp; Operations Desk</div>
+                <h2 class="author-box__name">Think Tech Editorial</h2>
+                <p class="author-box__bio">Production engineering playbooks on customer handover, operational readiness, incident knowledge management, and forward-deployed systems reliability.</p>
+              </div>
+            </section>
+
+            <nav class="prev-next-grid" aria-label="Article navigation">
+              <a class="prev-next-card" href="build-knowledge-base-from-past-fde-incident-reports.html">
+                <span class="prev-next-card__label"><i data-lucide="arrow-left" aria-hidden="true"></i> Previous Article</span>
+                <span class="prev-next-card__title">How to Build a Knowledge Base From Past FDE Incident Reports</span>
+              </a>
+              <a class="prev-next-card prev-next-card--next" href="train-customer-internal-team-debug-own-ai-workflows.html"><span class="prev-next-card__label">Next Article <i data-lucide="arrow-right" aria-hidden="true"></i></span><span class="prev-next-card__title">How to Train a Customer’s Internal Team to Debug Their Own AI Workflows</span></a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="section section--surface" id="related-articles-section" aria-labelledby="related-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Continue Reading</span>
+            <h2 class="section-title" id="related-heading">Related Articles</h2>
+          </div>
+          <a class="section-link" href="../category.html">
+            All stories <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="articles-grid">
+          <article class="article-card" data-category="software"><a class="article-card__media" href="train-customer-internal-team-debug-own-ai-workflows.html" aria-label="Read How to Train a Customer’s Internal Team to Debug Their Own AI Workflows"><img src="https://www.bing.com/th?id=OIP.zR4NrZyiHTQxfqbJ8AidTgHaHa&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Engineering workshop and pair debugging session training customer operators on AI workflows" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="train-customer-internal-team-debug-own-ai-workflows.html">How to Train a Customer’s Internal Team to Debug Their Own AI Workflows</a></h3><p class="article-card__excerpt">Handing over a slide deck and a Confluence wiki never makes an enterprise team self-sufficient on an AI system. Because LLM and RAG workflows fail silently through retrieval drift, schema mismatches, and tool timeouts rather than deterministic stack traces, FDEs must train customer engineers through graduated trace literacy, controlled chaos drills, and blind triage exams before stepping back.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="train-customer-internal-team-debug-own-ai-workflows.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="software"><a class="article-card__media" href="build-knowledge-base-from-past-fde-incident-reports.html" aria-label="Read How to Build a Knowledge Base From Past FDE Incident Reports"><img src="https://www.bing.com/th?id=OIP.oO1yul5SuKVhY6HkgVKU0gHaEK&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Searchable engineering knowledge base indexing past incident reports and root cause signatures" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="build-knowledge-base-from-past-fde-incident-reports.html">How to Build a Knowledge Base From Past FDE Incident Reports</a></h3><p class="article-card__excerpt">Most Forward Deployed Engineering teams write thorough incident postmortems that nobody can find six weeks later during a live customer outage. By normalizing incident reports into a strict symptom-and-fingerprint schema, scrubbing tenant-sensitive payloads, and serving entries through hybrid BM25 and vector retrieval, teams convert raw operational pain into instant diagnostic leverage.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="build-knowledge-base-from-past-fde-incident-reports.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="software"><a class="article-card__media" href="build-fde-lessons-learned-repository-across-deployments.html" aria-label="Read How to Build an FDE “Lessons Learned” Repository Across Deployments"><img src="https://www.bing.com/th?id=OIP.YUa-bpeQOXgo_skY5KZ0WQHaDy&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Cross-deployment engineering retrospective and shared architectural lessons learned repository" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>8 min read</span></div><h3 class="article-card__title"><a href="build-fde-lessons-learned-repository-across-deployments.html">How to Build an FDE “Lessons Learned” Repository Across Deployments</a></h3><p class="article-card__excerpt">Every Forward Deployed Engineer discovers painful architectural realities in the field—only for another FDE cohort to repeat the exact same mistake at a new enterprise three months later. Building a cross-deployment lessons learned repository requires stripping tenant-specific trivia, enforcing pattern and anti-pattern templates with verifiable evidence, and embedding retrieval directly into scoping reviews.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="build-fde-lessons-learned-repository-across-deployments.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="newsletter" aria-labelledby="article-newsletter-heading">
+      <div class="container">
+        <div class="newsletter-box">
+          <div>
+            <span class="newsletter-box__eyebrow">
+              <i data-lucide="mail" aria-hidden="true" style="width:14px;height:14px;"></i>
+              Daily Morning Briefing
+            </span>
+            <h2 class="newsletter-box__title" id="article-newsletter-heading">Stay Ahead of Technology.</h2>
+            <p class="newsletter-box__desc">Get the latest technology insights, AI updates, and expert guides delivered straight to your inbox.</p>
+          </div>
+
+          <form class="newsletter-form" data-newsletter-form novalidate>
+            <label class="sr-only" for="article-newsletter-email">Email address</label>
+            <div class="newsletter-form__row">
+              <input class="newsletter-form__input" id="article-newsletter-email" type="email" name="email" placeholder="Enter your email address" autocomplete="email" required>
+              <button class="btn btn--accent" type="submit">
+                Subscribe <i data-lucide="send" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="newsletter-form__hint">Curated every weekday morning. Zero spam, unsubscribe in one click.</p>
+            <div class="newsletter-form__feedback" data-newsletter-feedback role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-logo" href="../index.html">
+            <span class="brand-wordmark">
+              Think<span class="brand-wordmark__accent">Tech</span>
+              <span class="brand-wordmark__tag">Daily</span>
+            </span>
+          </a>
+          <p class="footer-brand__desc">
+            Independent technology journalism crafted for engineers, product builders, and curious minds navigating the future of software and silicon.
+          </p>
+          <div class="footer-socials" aria-label="Social Media">
+            <a class="social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on X">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a class="social-btn" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on LinkedIn">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+            <a class="social-btn" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on GitHub">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
+            </a>
+            <a class="social-btn" href="../category.html" aria-label="Browse Feed">
+              <i data-lucide="rss" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../category.html">All Articles</a></li>
+            <li><a href="../about.html">About Us</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="#newsletter">Newsletter</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Categories</h3>
+          <ul class="footer-links">
+            <li><a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a></li>
+            <li><a href="../category.html?cat=software">Software &amp; Applications</a></li>
+            <li><a href="../category.html?cat=gadgets">Gadgets &amp; Technology</a></li>
+            <li><a href="../category.html?cat=cybersecurity">Cybersecurity</a></li>
+            <li><a href="../category.html?cat=web-development">Web Development</a></li>
+            <li><a href="../category.html?cat=future-technology">Future Technology</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Publication</h3>
+          <ul class="footer-links">
+            <li><a href="../about.html#editorial-standards">Editorial Standards</a></li>
+            <li><a href="../about.html#team">Editorial Team</a></li>
+            <li><a href="../about.html#privacy-policy">Privacy Policy</a></li>
+            <li><a href="../about.html#terms-conditions">Terms &amp; Conditions</a></li>
+            <li><a href="../contact.html">Press &amp; Tips</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Think Tech Daily. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="../about.html#privacy-policy">Privacy Policy</a>
+          <a href="../about.html#terms-conditions">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" aria-hidden="true">
+    <div class="search-modal__dialog">
+      <div class="search-modal__bar">
+        <i data-lucide="search" aria-hidden="true"></i>
+        <h2 class="sr-only" id="search-modal-title">Search Think Tech Daily</h2>
+        <input class="search-modal__input" id="search-modal-input" type="search" placeholder="Search articles, topics, or tags..." autocomplete="off">
+        <button class="search-modal__close" type="button" data-search-close>ESC</button>
+      </div>
+      <div class="search-modal__body">
+        <div class="search-modal__status" id="search-results-status"></div>
+        <div class="search-results-list" id="search-results-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+    <i data-lucide="arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="../js/articles.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="IsaPakhNut5acW6xMLNEn-YHvqFS-6qQelJmlymGHYg">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MLC58JGV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <title>How to Replicate a Customer’s SSO and Permission Model in a Test Environment | Think Tech Daily</title>
+  <meta name="description" content="Replicate a customer SSO permission test environment using Keycloak OIDC/SAML fixtures, SCIM sync simulation, OPA RBAC policies, and negative access tests.">
+  <meta name="keywords" content="SSO permission test environment, Keycloak SAML OIDC testing, enterprise RBAC ABAC testing, group overage claims, SCIM deprovisioning test, OPA authorization matrix">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://thinktechdaily.com/articles/replicate-customer-sso-permission-model-test-environment.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Think Tech Daily">
+  <meta property="og:title" content="How to Replicate a Customer’s SSO and Permission Model in a Test Environment">
+  <meta property="og:description" content="Replicate a customer SSO permission test environment using Keycloak OIDC/SAML fixtures, SCIM sync simulation, OPA RBAC policies, and negative access tests.">
+  <meta property="og:url" content="https://thinktechdaily.com/articles/replicate-customer-sso-permission-model-test-environment.html">
+  <meta property="og:image" content="https://www.bing.com/th?id=OIP.2loZAne4AkpNpcmaFKKW4QHaEK&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+  <meta property="article:published_time" content="2026-12-26">
+  <meta property="article:section" content="Cybersecurity">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Replicate a Customer’s SSO and Permission Model in a Test Environment">
+  <meta name="twitter:description" content="Replicate a customer SSO permission test environment using Keycloak OIDC/SAML fixtures, SCIM sync simulation, OPA RBAC policies, and negative access tests.">
+  <meta name="twitter:image" content="https://www.bing.com/th?id=OIP.2loZAne4AkpNpcmaFKKW4QHaEK&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "How to Replicate a Customer’s SSO and Permission Model in a Test Environment",
+  "description": "Replicate a customer SSO permission test environment using Keycloak OIDC/SAML fixtures, SCIM sync simulation, OPA RBAC policies, and negative access tests.",
+  "keywords": "SSO permission test environment, Keycloak SAML OIDC testing, enterprise RBAC ABAC testing, group overage claims, SCIM deprovisioning test, OPA authorization matrix",
+  "image": [
+    "https://www.bing.com/th?id=OIP.2loZAne4AkpNpcmaFKKW4QHaEK&w=948&h=548&c=7&rs=1"
+  ],
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "wordCount": 1695,
+  "articleSection": "Cybersecurity",
+  "author": {
+    "@type": "Organization",
+    "name": "Think Tech Editorial"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Think Tech Daily",
+    "url": "https://thinktechdaily.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://thinktechdaily.com/articles/replicate-customer-sso-permission-model-test-environment.html"
+  }
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://thinktechdaily.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Cybersecurity",
+      "item": "https://thinktechdaily.com/category.html?cat=cybersecurity"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to Replicate a Customer’s SSO and Permission Model in a Test Environment",
+      "item": "https://thinktechdaily.com/articles/replicate-customer-sso-permission-model-test-environment.html"
+    }
+  ]
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Should we test both SAML and OIDC in our local SSO sandbox?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, if you support both protocols across enterprise customers. SAML integrations introduce XML signature placement, RelayState preservation, clock skew, and NameID format bugs that OIDC tests never uncover, while OIDC introduces token size limits and group overage pointers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do we handle clock skew in SAML integration testing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Configure your SAML fixture generator to emit assertions with NotBefore and NotOnOrAfter timestamps skewed by 90 to 180 seconds, then verify your Service Provider enforces a bounded tolerance window (typically 60 to 120 seconds) without accepting stale replayed assertions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How often should we refresh the customer permission fixtures?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Re-validate your realm and policy fixtures whenever a customer adds a new application role, changes IdP group naming conventions, migrates identity providers, or introduces a new sensitive data tier requiring attribute-based filtering."
+      }
+    }
+  ]
+}
+</script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/article.css">
+
+  <!-- Lucide Icons -->
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-static-article="true">
+  <a class="skip-link" href="#article-page-root">Skip to article</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../index.html" aria-label="Think Tech Daily Home">
+        <span class="brand-wordmark">
+          Think<span class="brand-wordmark__accent">Tech</span>
+          <span class="brand-wordmark__tag">Daily</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="nav-link" href="../category.html?cat=software">Software</a>
+        <a class="nav-link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="nav-link is-active" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="nav-link" href="../category.html?cat=tech-news">Tech News</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-search-open aria-label="Search articles">
+          <i data-lucide="search" aria-hidden="true"></i>
+          <span class="search-trigger__label">Search</span>
+          <span class="search-trigger__kbd" aria-hidden="true">/</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+      <div class="mobile-nav__list">
+        <a class="mobile-nav__link" href="../index.html">Home</a>
+        <a class="mobile-nav__link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="mobile-nav__link" href="../category.html?cat=software">Software</a>
+        <a class="mobile-nav__link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="mobile-nav__link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="mobile-nav__link" href="../category.html?cat=tech-news">Tech News</a>
+      </div>
+      <div class="mobile-nav__footer">
+        <a class="btn btn--secondary" style="flex: 1;" href="../about.html">About Us</a>
+        <a class="btn btn--primary" style="flex: 1;" href="../contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" id="reading-progress-bar"></div>
+  </div>
+
+  <main id="article-page-root">
+    <article id="article-reading-area">
+      <header class="article-header">
+        <div class="container">
+          <div class="article-header__inner">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              <a href="../index.html">Home</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <a href="../category.html?cat=cybersecurity">Cybersecurity</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <span aria-current="page">How to Replicate a Customer’s SSO and Permission Model in a Test Environment</span>
+            </nav>
+
+            <a class="badge" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+            <h1 class="article-header__headline">How to Replicate a Customer’s SSO and Permission Model in a Test Environment</h1>
+            <p class="article-header__subtitle">Mirroring Okta and Entra ID SAML/OIDC claims, group-overage payloads, SCIM deprovisioning lag, and OPA/RBAC authorization graphs locally without touching production identity directories.</p>
+
+            <div class="article-byline">
+              <div class="article-byline__author">
+                <div class="article-byline__avatar" aria-hidden="true">TT</div>
+                <div>
+                  <div class="article-byline__name">Think Tech Editorial</div>
+                  <div class="article-byline__role">Forward Deployed Testing &amp; Simulation Desk</div>
+                </div>
+              </div>
+
+              <div class="article-byline__meta">
+                <time datetime="2026-12-26">Dec 26, 2026</time>
+                <span aria-hidden="true">•</span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>8 min read</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <figure class="article-hero-figure" id="article-hero-figure">
+        <div class="article-hero-figure__frame">
+          <img src="https://www.bing.com/th?id=OIP.2loZAne4AkpNpcmaFKKW4QHaEK&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Enterprise SSO identity provider and RBAC permission mapping test architecture" width="948" height="548" fetchpriority="high" referrerpolicy="no-referrer">
+          <figcaption>Decoupling identity token generation from policy evaluation lets engineers reproduce complex customer group hierarchies and edge-case claim shapes in seconds.</figcaption>
+        </div>
+      </figure>
+
+      <div class="container">
+        <div class="article-layout">
+          <aside class="article-sidebar" aria-label="Article outline and sharing">
+            <div class="article-toc-card">
+              <h2 class="article-toc__title">Table of Contents</h2>
+              <ul class="toc-list" id="article-toc-list">
+                <li class="toc-item toc-item--h2"><a href="#why-generic-dev-auth-misses-enterprise-permission-bugs" data-toc-link="why-generic-dev-auth-misses-enterprise-permission-bugs">Why Generic Dev Auth Misses Enterprise Permission Bugs</a></li>
+                <li class="toc-item toc-item--h2"><a href="#capturing-the-customers-identity-and-authorization-contract" data-toc-link="capturing-the-customers-identity-and-authorization-contract">Capturing the Customer’s Identity and Authorization Contract</a></li>
+                <li class="toc-item toc-item--h2"><a href="#configuring-keycloak-to-mirror-customer-claim-shapes" data-toc-link="configuring-keycloak-to-mirror-customer-claim-shapes">Configuring Keycloak to Mirror Customer Claim Shapes</a></li>
+                <li class="toc-item toc-item--h3"><a href="#simulating-saml-quirks-overage-claims-and-scim-lag" data-toc-link="simulating-saml-quirks-overage-claims-and-scim-lag">Simulating SAML Quirks, Group Overages, and SCIM Revocation Lag</a></li>
+                <li class="toc-item toc-item--h2"><a href="#enforcing-fine-grained-rbac-and-abac-with-opa" data-toc-link="enforcing-fine-grained-rbac-and-abac-with-opa">Enforcing Fine-Grained RBAC and ABAC Policies</a></li>
+                <li class="toc-item toc-item--h2"><a href="#automating-the-persona-and-negative-access-matrix" data-toc-link="automating-the-persona-and-negative-access-matrix">Automating the Persona and Negative-Access Matrix</a></li>
+                <li class="toc-item toc-item--h2"><a href="#persona-coverage-matrix-for-customer-onboarding" data-toc-link="persona-coverage-matrix-for-customer-onboarding">Persona Coverage Matrix for Customer Onboarding</a></li>
+                <li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
+                <li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
+                <li class="toc-item toc-item--h3"><a href="#should-we-test-both-saml-and-oidc-in-our-local-sso-sandbox" data-toc-link="should-we-test-both-saml-and-oidc-in-our-local-sso-sandbox">Should we test both SAML and OIDC in our local SSO sandbox?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#how-do-we-handle-clock-skew-in-saml-integration-testing" data-toc-link="how-do-we-handle-clock-skew-in-saml-integration-testing">How do we handle clock skew in SAML integration testing?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#how-often-should-we-refresh-the-customer-permission-fixtures" data-toc-link="how-often-should-we-refresh-the-customer-permission-fixtures">How often should we refresh the customer permission fixtures?</a></li>
+              </ul>
+
+              <div class="article-share-box">
+                <span class="article-share-box__label">Share this guide</span>
+                <div class="share-buttons">
+                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=How%20to%20Replicate%20a%20Customer%E2%80%99s%20SSO%20and%20Permission%20Model%20in%20a%20Test%20Environment&amp;url=https%3A//thinktechdaily.com/articles/replicate-customer-sso-permission-model-test-environment.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X
+                  </a>
+                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//thinktechdaily.com/articles/replicate-customer-sso-permission-model-test-environment.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg> LinkedIn
+                  </a>
+                  <button class="share-btn" id="share-copy-link" type="button">
+                    <i data-lucide="link" aria-hidden="true"></i> Copy Link
+                  </button>
+                </div>
+                <span class="share-copy-status" id="share-copy-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </aside>
+
+          <div>
+            <div class="article-prose" id="article-prose">
+<p class="article-lead">Enterprise onboarding frequently stalls not because an application fails to verify a signature, but because real customer identity providers emit wildly different claims and permission graphs than a developer’s default login flow. Building a faithful <strong>SSO permission test environment</strong> lets engineering teams reproduce Okta SAML assertions, Entra ID group overages, custom tenant attributes, and SCIM deprovisioning races without requesting risky guest credentials inside a customer’s live directory.</p><h2 id="why-generic-dev-auth-misses-enterprise-permission-bugs">Why Generic Dev Auth Misses Enterprise Permission Bugs</h2><p>In local development, teams typically bypass SSO with a mocked user header or authenticate against a flat test tenant containing three roles: <code>admin</code>, <code>editor</code>, and <code>viewer</code>. Production enterprise directories break that simplicity in four recurring ways:</p><ul><li><strong>Nested and bloated group memberships:</strong> A finance analyst in Entra ID or Active Directory may belong to 180 security groups. Once groups exceed 150 or 200 entries, Entra ID omits the <code>groups</code> array from the JWT entirely and injects a <code>_claim_names</code> overage pointer requiring a Microsoft Graph callback—silently revoking all permissions if your app lacks overage resolution.</li><li><strong>SAML 2.0 attribute and NameID drift:</strong> One customer sends <code>emailaddress</code> as a persistent opaque GUID in <code>NameID</code> while another sends an uppercase UPN, or signs only the assertion instead of the full SAML response envelope.</li><li><strong>Hybrid RBAC plus ABAC scoping:</strong> Roles alone rarely grant access; customers require policy checks combining a role (<code>claims_adjuster</code>) with organizational attributes (<code>region=EMEA</code>, <code>clearance=L2</code>, <code>tenant_id=acme</code>).</li><li><strong>SCIM deprovisioning lag vs. active JWTs:</strong> A contractor is disabled via SCIM or removed from an IdP group, yet holds a valid access token for 45 more minutes. Without session revocation or policy re-evaluation, deleted users retain access.</li></ul><aside class="article-callout article-callout--warn" data-highlight-box="true"><div class="article-callout__title">Never Connect Automated CI Suites to a Customer Production IdP</div><p>Using live customer Okta or Entra ID tenants for automated integration testing creates audit noise, risks locking out shared service accounts via MFA triggers, and leaks test artifacts into enterprise SIEM logs. Always extract the customer’s sanitized metadata XML, claim mapping schema, and role matrix into an ephemeral local IdP.</p></aside><h2 id="capturing-the-customers-identity-and-authorization-contract">Capturing the Customer’s Identity and Authorization Contract</h2><p>Before configuring your local environment, collect four artifacts during security onboarding: the customer’s SAML metadata XML or OIDC discovery document, a sanitized sample assertion or ID token from each persona tier, their SCIM group-to-role mapping table, and their maximum token lifetime and session revocation rules.</p><div class="table-wrap"><table><thead><tr><th>Customer IdP Pattern</th><th>Production Failure Mode</th><th>Sandbox Replication Method</th><th>Test Assertion Required</th></tr></thead><tbody><tr><td>Entra ID group overage (&gt;150 groups)</td><td>JWT drops <code>groups</code> claim; user gets zero access</td><td>Keycloak / mock IdP injects <code>_claim_sources</code> + Graph stub</td><td>App resolves Graph endpoint and reconstructs full role set</td></tr><tr><td>SAML assertion-only signature</td><td>XML parser rejects valid login expecting signed Response</td><td>Keycloak SAML client toggle <code>saml.assertion.signature</code></td><td>Login succeeds with signed assertion and unsigned envelope</td></tr><tr><td>Multi-tenant ABAC attributes</td><td>User from Tenant A reads Tenant B record via IDOR</td><td>Custom OIDC protocol mapper emitting <code>tenant_id</code> &amp; <code>region</code></td><td>Cross-tenant query returns HTTP 403 and emits audit event</td></tr><tr><td>SCIM user suspension</td><td>Deprovisioned user keeps calling API with valid JWT</td><td>SCIM <code>PATCH Active=false</code> endpoint + cache bust check</td><td>API denies request immediately even before JWT <code>exp</code></td></tr></tbody></table></div><figure class="article-inline-figure"><img src="https://www.bing.com/th?id=OIP.W-2MdjW3-Bih7guVEOjD3QHaEa&amp;w=624&amp;h=352&amp;c=7&amp;rs=1" alt="SAML 2.0 assertion claims and RBAC permission mapping diagram" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Separating claim normalization at the identity boundary from fine-grained policy evaluation ensures SAML, OIDC, and SCIM inputs map into one deterministic permission model.</figcaption></figure><aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="create-customer-environment-scorecard-before-deployment.html" data-interlink="true">How to Create a “Customer Environment Scorecard” Before Deployment</a></li>
+  <li><a href="simulate-customer-legacy-authentication-flow-test-harness.html" data-interlink="true">How to Simulate a Customer’s Legacy Authentication Flow in a Test Harness</a></li>
+</ul>
+</aside>
+<h2 id="configuring-keycloak-to-mirror-customer-claim-shapes">Configuring Keycloak to Mirror Customer Claim Shapes</h2><p>Keycloak running in a single container gives your test suite a full-featured SAML 2.0 and OIDC provider supporting custom protocol mappers, nested group hierarchies, key rotation, and short token expirations. Checking a parameterized realm export JSON into Git lets every engineer and CI job boot the exact customer identity topology on demand.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">realm-export-customer.json — Keycloak Realm Mirroring Nested Groups and ABAC Claims</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-json">{
+  "realm": "customer-acme-mirror",
+  "enabled": true,
+  "accessTokenLifespan": 300,
+  "ssoSessionIdleTimeout": 1800,
+  "groups": [
+    {
+      "name": "org-emea",
+      "subGroups": [
+        { "name": "emea-claims-adjusters", "attributes": { "region": ["EMEA"], "clearance": ["2"] } },
+        { "name": "emea-auditors", "attributes": { "region": ["EMEA"], "clearance": ["3"] } }
+      ]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "platform-app",
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "test-client-secret",
+      "directAccessGrantsEnabled": true,
+      "protocolMappers": [
+        {
+          "name": "nested-groups-full-path",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-group-membership-mapper",
+          "config": {
+            "full.path": "true",
+            "claim.name": "groups",
+            "access.token.claim": "true",
+            "id.token.claim": "true"
+          }
+        },
+        {
+          "name": "tenant-id-mapper",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-user-attribute-mapper",
+          "config": {
+            "user.attribute": "tenant_id",
+            "claim.name": "tenant_id",
+            "jsonType.label": "String",
+            "access.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ]
+}</code></pre></div><p>Notice <code>"full.path": "true"</code> on the group mapper. Many enterprise customers configure group claims to emit full LDAP distinguished names or slash-delimited paths (<code>/org-emea/emea-claims-adjusters</code>) rather than bare leaf names—a formatting detail that breaks brittle string-equality role checks if untested.</p><h3 id="simulating-saml-quirks-overage-claims-and-scim-lag">Simulating SAML Quirks, Group Overages, and SCIM Revocation Lag</h3><p>Beyond basic OIDC group mappers, three customer identity edge cases routinely cause post-deployment authorization outages and must be exercised directly in your local test harness:</p><ul><li><strong>Entra ID group claim overages:</strong> When a user belongs to more than 150 groups in an enterprise directory, the <a href="connect-mcp-server-customer-identity-provider-sso.html" data-interlink="true">identity provider</a> omits the inline <code>groups</code> array and substitutes <code>_claim_names</code> and <code>_claim_sources</code> pointing to a Graph API membership endpoint. Add a lightweight mock Graph endpoint to your sandbox that returns paginated group GUIDs, and verify your token exchange middleware resolves every page before caching session permissions.</li><li><strong>SAML 2.0 signature and clock-skew drift:</strong> Customer IdPs vary on whether they sign the outer SAML <code>&lt;Response&gt;</code>, the inner <code>&lt;Assertion&gt;</code>, or both, and corporate NTP servers occasionally drift by 60 to 120 seconds relative to cloud runners. Parameterize your SAML test fixture generator to emit assertions with configurable skew and assertion-only signatures so parser upgrades never break legacy enterprise federations.</li><li><strong>Session cache invalidation after SCIM suspension:</strong> Because JWTs are stateless until expiration, an organization that relies exclusively on token TTL leaves disabled employees active for up to an hour. Maintain a short-TTL revocation check or Redis session tombstone table updated synchronously by your <code>/scim/v2/Users</code> handler, and assert in CI that deactivated accounts receive HTTP 403 on their very next API call.</li></ul><h2 id="enforcing-fine-grained-rbac-and-abac-with-opa">Enforcing Fine-Grained RBAC and ABAC Policies</h2><p>Once your local IdP emits authentic claims, test your authorization layer across every role, organizational boundary, and object sensitivity tier. Expressing customer permission rules in Open Policy Agent (OPA) Rego or an equivalent policy engine lets you unit-test hundreds of positive and negative access combinations in milliseconds before running end-to-end API requests. Separating identity parsing from policy evaluation also makes customer audits straightforward: security teams can inspect the exact declarative rule set governing tenant boundaries, regional scoping, and clearance thresholds without digging through imperative controller branches.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">tenant_rbac.rego — Customer Tenant, Group Path, and Clearance Policy</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-rego">package customer.authz
+
+import rego.v1
+
+default allow := false
+
+# Deny immediately if SCIM status marks user inactive despite valid JWT
+allow if {
+  input.user.scim_active == true
+  same_tenant
+  has_action_permission
+}
+
+same_tenant if {
+  input.claims.tenant_id == input.resource.tenant_id
+}
+
+has_action_permission if {
+  input.action == "claim:read"
+  some grp in input.claims.groups
+  endswith(grp, "/emea-claims-adjusters")
+  input.resource.region == "EMEA"
+  to_number(input.claims.clearance) &gt;= input.resource.required_clearance
+}
+
+has_action_permission if {
+  input.action == "claim:audit"
+  some grp in input.claims.groups
+  endswith(grp, "/emea-auditors")
+  to_number(input.claims.clearance) &gt;= 3
+}</code></pre></div><aside class="article-callout article-callout--tip" data-highlight-box="true"><div class="article-callout__title">Always Include Cross-Tenant and Downgraded-User Negative Tests</div><p>Security regressions rarely break happy-path admin logins; they happen when a valid token from Customer A reads Customer B’s resource ID, or when a user stripped of a role via SCIM keeps elevated permissions in a cached session. Make negative 403 assertions mandatory in CI.</p></aside><h2 id="automating-the-persona-and-negative-access-matrix">Automating the Persona and Negative-Access Matrix</h2><p>Wire your test suite directly to the Keycloak realm and your application’s SCIM provisioning endpoint so every build executes a complete persona matrix. Testing real signed JWTs—including tampered signatures, expired timestamps, missing optional claims, and suspended SCIM profiles—validates middleware parsing and authorization enforcement end to end.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">test_sso_authz_matrix.py — End-to-End Persona, Cross-Tenant, and SCIM Revocation Suite</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-python">import httpx
+import pytest
+
+KEYCLOAK_TOKEN_URL = "http://localhost:8180/realms/customer-acme-mirror/protocol/openid-connect/token"
+APP_API = "http://localhost:8000"
+
+def fetch_token(username: str, password: str) -&gt; str:
+    resp = httpx.post(
+        KEYCLOAK_TOKEN_URL,
+        data={
+            "grant_type": "password",
+            "client_id": "platform-app",
+            "client_secret": "test-client-secret",
+            "username": username,
+            "password": password,
+        },
+        timeout=5.0,
+    )
+    resp.raise_for_status()
+    return resp.json()["access_token"]
+
+@pytest.mark.parametrize(
+    "username,claim_id,expected_status",
+    [
+        ("alice_emea_l2", "CLM-EMEA-L2-001", 200),
+        ("alice_emea_l2", "CLM-EMEA-L3-999", 403),
+        ("alice_emea_l2", "CLM-AMER-L1-010", 403),
+        ("bob_tenant_b_admin", "CLM-EMEA-L2-001", 403),
+        ("carol_emea_auditor", "CLM-EMEA-L3-999", 200),
+    ],
+)
+def test_customer_permission_matrix(username: str, claim_id: str, expected_status: int):
+    token = fetch_token(username, "test-pass-123")
+    resp = httpx.get(
+        f"{APP_API}/v1/claims/{claim_id}",
+        headers={"Authorization": f"Bearer {token}"},
+        timeout=5.0,
+    )
+    assert resp.status_code == expected_status
+
+def test_scim_deprovisioned_user_loses_access_immediately():
+    token = fetch_token("alice_emea_l2", "test-pass-123")
+    # Simulate customer IdP disabling user via SCIM 2.0 PATCH
+    scim_resp = httpx.patch(
+        f"{APP_API}/scim/v2/Users/alice_emea_l2",
+        json={"Operations": [{"op": "replace", "path": "active", "value": False}]},
+        headers={"Authorization": "Bearer scim-sync-secret"},
+        timeout=5.0,
+    )
+    scim_resp.raise_for_status()
+
+    api_resp = httpx.get(
+        f"{APP_API}/v1/claims/CLM-EMEA-L2-001",
+        headers={"Authorization": f"Bearer {token}"},
+        timeout=5.0,
+    )
+    assert api_resp.status_code == 403</code></pre></div><h2 id="persona-coverage-matrix-for-customer-onboarding">Persona Coverage Matrix for Customer Onboarding</h2><p>Every customer onboarding checklist should map real organizational roles to explicit test personas before enabling production SSO cutover:</p><div class="table-wrap"><table><thead><tr><th>Test Persona</th><th>Identity Attributes</th><th>Expected Allowed Actions</th><th>Critical Negative Boundary</th></tr></thead><tbody><tr><td>Regional Operator</td><td>Single tenant, nested regional group, L2 clearance</td><td>Read/update records within assigned region</td><td>Blocked from L3 records and sibling regions</td></tr><tr><td>Cross-Tenant Admin</td><td>Full admin role inside Tenant B</td><td>Full access within Tenant B workspace</td><td>Zero read/list visibility into Tenant A IDs</td></tr><tr><td>Over-Quota Group User</td><td>200+ group memberships triggering claim overage</td><td>Resolves full roles via Graph fallback</td><td>Does not silently degrade to unauthorized 401 loop</td></tr><tr><td>Deprovisioned Contractor</td><td>Valid unexpired JWT, <code>SCIM active=false</code></td><td>None</td><td>Rejected immediately with 403 across all endpoints</td></tr></tbody></table></div><aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="test-ai-workflow-under-customer-specific-data-volume.html" data-interlink="true">How to Test an AI Workflow Under Customer-Specific Data Volume</a></li>
+  <li><a href="simulate-customer-multi-step-approval-process-sandbox.html" data-interlink="true">How to Simulate a Customer’s Multi-Step Approval Process in a Sandbox</a></li>
+</ul>
+</aside>
+<h2 id="conclusion">Conclusion</h2><p>Investing in a realistic <strong>SSO permission test environment</strong> protects both customer security posture and onboarding velocity. By mirroring exact SAML and OIDC claim shapes in Keycloak, exercising SCIM deprovisioning states, encoding ABAC boundaries in deterministic policies, and gating releases on a cross-tenant negative access matrix, engineering teams eliminate privilege escalations and broken enterprise logins long before production cutover.</p><h2 id="frequently-asked-questions">Frequently Asked Questions</h2><h3 id="should-we-test-both-saml-and-oidc-in-our-local-sso-sandbox">Should we test both SAML and OIDC in our local SSO sandbox?</h3><p>Yes, if you support both protocols across enterprise customers. SAML integrations introduce XML signature placement, RelayState preservation, <a href="test-data-synchronization-customer-systems-clock-skew.html" data-interlink="true">clock skew</a>, and NameID format bugs that OIDC tests never uncover, while OIDC introduces token size limits and group overage pointers.</p><h3 id="how-do-we-handle-clock-skew-in-saml-integration-testing">How do we handle clock skew in SAML integration testing?</h3><p>Configure your SAML fixture generator to emit assertions with NotBefore and NotOnOrAfter timestamps skewed by 90 to 180 seconds, then verify your Service Provider enforces a bounded tolerance window (typically 60 to 120 seconds) without accepting stale replayed assertions.</p><h3 id="how-often-should-we-refresh-the-customer-permission-fixtures">How often should we refresh the customer permission fixtures?</h3><p>Re-validate your realm and policy fixtures whenever a customer adds a new application role, changes IdP group naming conventions, migrates identity providers, or introduces a new sensitive data tier requiring attribute-based filtering.</p>
+              <div class="article-tags"><span class="badge badge--navy">SSO &amp; Identity</span><span class="badge badge--navy">Authorization</span><span class="badge badge--navy">Security Testing</span></div>
+            </div>
+
+            <section class="author-box" aria-label="About the author">
+              <div class="author-box__avatar" aria-hidden="true">TT</div>
+              <div>
+                <div class="author-box__role">Forward Deployed Testing &amp; Simulation Desk</div>
+                <h2 class="author-box__name">Think Tech Editorial</h2>
+                <p class="author-box__bio">Production engineering playbooks on customer integration testing, fault injection, sandbox topology replication, and release readiness.</p>
+              </div>
+            </section>
+
+            <nav class="prev-next-grid" aria-label="Article navigation">
+              <a class="prev-next-card" href="test-ai-workflow-against-customer-rate-limits.html">
+                <span class="prev-next-card__label"><i data-lucide="arrow-left" aria-hidden="true"></i> Previous Article</span>
+                <span class="prev-next-card__title">How to Test an AI Workflow Against Customer-Specific Rate Limits</span>
+              </a>
+              <a class="prev-next-card prev-next-card--next" href="inject-realistic-failures-customer-integration-test-suite.html"><span class="prev-next-card__label">Next Article <i data-lucide="arrow-right" aria-hidden="true"></i></span><span class="prev-next-card__title">How to Inject Realistic Failures Into a Customer Integration Test Suite</span></a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="section section--surface" id="related-articles-section" aria-labelledby="related-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Continue Reading</span>
+            <h2 class="section-title" id="related-heading">Related Articles</h2>
+          </div>
+          <a class="section-link" href="../category.html">
+            All stories <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="articles-grid">
+          <article class="article-card" data-category="cybersecurity"><a class="article-card__media" href="build-sandbox-mirrors-customer-network-segmentation.html" aria-label="Read How to Build a Sandbox That Mirrors a Customer’s Network Segmentation"><img src="https://www.bing.com/th?id=OIP.HWc3Po3r0H4U0n_1mu2iXAHaGU&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Segmented enterprise network sandbox topology showing isolated DMZ, application, and data zones separated by stateful firewalls" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=cybersecurity">Cybersecurity</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>8 min read</span></div><h3 class="article-card__title"><a href="build-sandbox-mirrors-customer-network-segmentation.html">How to Build a Sandbox That Mirrors a Customer’s Network Segmentation</a></h3><p class="article-card__excerpt">Software that works flawlessly in a flat cloud VPC often fails on day one inside a segmented enterprise network. By building a local multi-zone sandbox with internal bridges, nftables stateful rules, Squid SNI proxies, and split-horizon DNS, forward-deployed teams catch blocked ports, broken keep-alives, and proxy blind spots before shipping.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="build-sandbox-mirrors-customer-network-segmentation.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="cybersecurity"><a class="article-card__media" href="simulate-customer-legacy-authentication-flow-test-harness.html" aria-label="Read How to Simulate a Customer’s Legacy Authentication Flow in a Test Harness"><img src="https://www.bing.com/th?id=OIP.EoXpG7GTFcHBSaEMzbfuwgHaEL&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Enterprise legacy authentication simulation architecture supporting NTLM, Kerberos, SOAP WS-Security, and mTLS" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=cybersecurity">Cybersecurity</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="simulate-customer-legacy-authentication-flow-test-harness.html">How to Simulate a Customer’s Legacy Authentication Flow in a Test Harness</a></h3><p class="article-card__excerpt">Mocking enterprise authentication with static Bearer tokens leaves integrations blind to TCP connection-affinity bugs, XML canonicalization errors, and session-cookie redirects. Building faithful legacy auth simulation into local and CI test harnesses catches identity breakages before touching customer Active Directory or mainframes.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="simulate-customer-legacy-authentication-flow-test-harness.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="cybersecurity"><a class="article-card__media" href="manage-vulnerability-scanning-customer-specific-code.html" aria-label="Read How to Manage Vulnerability Scanning for Customer-Specific Code"><img src="https://www.bing.com/th?id=OIP.JHHpUldboYBb6a21o827FQHaEe&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="DevSecOps CI/CD vulnerability scanning pipeline monitoring SAST, SCA, and container images for customer deployments" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=cybersecurity">Cybersecurity</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>8 min read</span></div><h3 class="article-card__title"><a href="manage-vulnerability-scanning-customer-specific-code.html">How to Manage Vulnerability Scanning for Customer-Specific Code</a></h3><p class="article-card__excerpt">Integrate Semgrep, Trivy, and dependency gates into customer CI pipelines to manage CVEs, license risk, and remediation SLAs on forked FDE integration code.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="manage-vulnerability-scanning-customer-specific-code.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="newsletter" aria-labelledby="article-newsletter-heading">
+      <div class="container">
+        <div class="newsletter-box">
+          <div>
+            <span class="newsletter-box__eyebrow">
+              <i data-lucide="mail" aria-hidden="true" style="width:14px;height:14px;"></i>
+              Daily Morning Briefing
+            </span>
+            <h2 class="newsletter-box__title" id="article-newsletter-heading">Stay Ahead of Technology.</h2>
+            <p class="newsletter-box__desc">Get the latest technology insights, AI updates, and expert guides delivered straight to your inbox.</p>
+          </div>
+
+          <form class="newsletter-form" data-newsletter-form novalidate>
+            <label class="sr-only" for="article-newsletter-email">Email address</label>
+            <div class="newsletter-form__row">
+              <input class="newsletter-form__input" id="article-newsletter-email" type="email" name="email" placeholder="Enter your email address" autocomplete="email" required>
+              <button class="btn btn--accent" type="submit">
+                Subscribe <i data-lucide="send" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="newsletter-form__hint">Curated every weekday morning. Zero spam, unsubscribe in one click.</p>
+            <div class="newsletter-form__feedback" data-newsletter-feedback role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-logo" href="../index.html">
+            <span class="brand-wordmark">
+              Think<span class="brand-wordmark__accent">Tech</span>
+              <span class="brand-wordmark__tag">Daily</span>
+            </span>
+          </a>
+          <p class="footer-brand__desc">
+            Independent technology journalism crafted for engineers, product builders, and curious minds navigating the future of software and silicon.
+          </p>
+          <div class="footer-socials" aria-label="Social Media">
+            <a class="social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on X">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a class="social-btn" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on LinkedIn">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+            <a class="social-btn" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on GitHub">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
+            </a>
+            <a class="social-btn" href="../category.html" aria-label="Browse Feed">
+              <i data-lucide="rss" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../category.html">All Articles</a></li>
+            <li><a href="../about.html">About Us</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="#newsletter">Newsletter</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Categories</h3>
+          <ul class="footer-links">
+            <li><a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a></li>
+            <li><a href="../category.html?cat=software">Software &amp; Applications</a></li>
+            <li><a href="../category.html?cat=gadgets">Gadgets &amp; Technology</a></li>
+            <li><a href="../category.html?cat=cybersecurity">Cybersecurity</a></li>
+            <li><a href="../category.html?cat=web-development">Web Development</a></li>
+            <li><a href="../category.html?cat=future-technology">Future Technology</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Publication</h3>
+          <ul class="footer-links">
+            <li><a href="../about.html#editorial-standards">Editorial Standards</a></li>
+            <li><a href="../about.html#team">Editorial Team</a></li>
+            <li><a href="../about.html#privacy-policy">Privacy Policy</a></li>
+            <li><a href="../about.html#terms-conditions">Terms &amp; Conditions</a></li>
+            <li><a href="../contact.html">Press &amp; Tips</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Think Tech Daily. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="../about.html#privacy-policy">Privacy Policy</a>
+          <a href="../about.html#terms-conditions">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" aria-hidden="true">
+    <div class="search-modal__dialog">
+      <div class="search-modal__bar">
+        <i data-lucide="search" aria-hidden="true"></i>
+        <h2 class="sr-only" id="search-modal-title">Search Think Tech Daily</h2>
+        <input class="search-modal__input" id="search-modal-input" type="search" placeholder="Search articles, topics, or tags..." autocomplete="off">
+        <button class="search-modal__close" type="button" data-search-close>ESC</button>
+      </div>
+      <div class="search-modal__body">
+        <div class="search-modal__status" id="search-results-status"></div>
+        <div class="search-results-list" id="search-results-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+    <i data-lucide="arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="../js/articles.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

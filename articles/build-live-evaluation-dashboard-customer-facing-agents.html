@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="IsaPakhNut5acW6xMLNEn-YHvqFS-6qQelJmlymGHYg">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MLC58JGV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <title>How to Build a Live Evaluation Dashboard for Customer-Facing Agents | Think Tech Daily</title>
+  <meta name="description" content="Build a live AI agent evaluation dashboard combining deterministic checks, async LLM-as-a-Judge scoring, human calibration, and version regression views.">
+  <meta name="keywords" content="AI agent evaluation dashboard, live LLM evaluation, LLM as a judge pipeline, production agent monitoring, judge calibration, canary evaluation">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://thinktechdaily.com/articles/build-live-evaluation-dashboard-customer-facing-agents.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Think Tech Daily">
+  <meta property="og:title" content="How to Build a Live Evaluation Dashboard for Customer-Facing Agents">
+  <meta property="og:description" content="Build a live AI agent evaluation dashboard combining deterministic checks, async LLM-as-a-Judge scoring, human calibration, and version regression views.">
+  <meta property="og:url" content="https://thinktechdaily.com/articles/build-live-evaluation-dashboard-customer-facing-agents.html">
+  <meta property="og:image" content="https://www.bing.com/th?id=OIF.PWl6ihe2jFjd3OKTJfjhYw&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+  <meta property="article:published_time" content="2026-12-26">
+  <meta property="article:section" content="Artificial Intelligence">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Build a Live Evaluation Dashboard for Customer-Facing Agents">
+  <meta name="twitter:description" content="Build a live AI agent evaluation dashboard combining deterministic checks, async LLM-as-a-Judge scoring, human calibration, and version regression views.">
+  <meta name="twitter:image" content="https://www.bing.com/th?id=OIF.PWl6ihe2jFjd3OKTJfjhYw&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "How to Build a Live Evaluation Dashboard for Customer-Facing Agents",
+  "description": "Build a live AI agent evaluation dashboard combining deterministic checks, async LLM-as-a-Judge scoring, human calibration, and version regression views.",
+  "keywords": "AI agent evaluation dashboard, live LLM evaluation, LLM as a judge pipeline, production agent monitoring, judge calibration, canary evaluation",
+  "image": [
+    "https://www.bing.com/th?id=OIF.PWl6ihe2jFjd3OKTJfjhYw&w=948&h=548&c=7&rs=1"
+  ],
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "wordCount": 1716,
+  "articleSection": "Artificial Intelligence",
+  "author": {
+    "@type": "Organization",
+    "name": "Think Tech Editorial"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Think Tech Daily",
+    "url": "https://thinktechdaily.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://thinktechdaily.com/articles/build-live-evaluation-dashboard-customer-facing-agents.html"
+  }
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://thinktechdaily.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Artificial Intelligence",
+      "item": "https://thinktechdaily.com/category.html?cat=artificial-intelligence"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to Build a Live Evaluation Dashboard for Customer-Facing Agents",
+      "item": "https://thinktechdaily.com/articles/build-live-evaluation-dashboard-customer-facing-agents.html"
+    }
+  ]
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much of production agent traffic should an LLM judge evaluate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Evaluate 100% of runs using fast deterministic checks, and run semantic LLM judges on 100% of high-risk or escalated runs plus a 5% to 15% deterministic sample of routine traffic. This stratified design caps evaluation costs while guaranteeing visibility into edge-case failures."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should customers see the same evaluation dashboard as internal engineers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Share the same underlying verified metrics, but expose tailored views. Internal engineers need canary comparisons, rubric failure breakdowns, and trace waterfalls, whereas customer stakeholders need workflow pass rates, policy compliance counts, escalation trends, and SLA adherence without internal stack noise."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I stop LLM judge scores from drifting over time?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pin your judge to an immutable model snapshot rather than a rolling alias, enforce binary or tightly anchored structured schemas, version every rubric prompt, and re-run weekly calibration checks against a fixed human-labeled golden holdout set."
+      }
+    }
+  ]
+}
+</script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/article.css">
+
+  <!-- Lucide Icons -->
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-static-article="true">
+  <a class="skip-link" href="#article-page-root">Skip to article</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../index.html" aria-label="Think Tech Daily Home">
+        <span class="brand-wordmark">
+          Think<span class="brand-wordmark__accent">Tech</span>
+          <span class="brand-wordmark__tag">Daily</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link is-active" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="nav-link" href="../category.html?cat=software">Software</a>
+        <a class="nav-link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="nav-link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="nav-link" href="../category.html?cat=tech-news">Tech News</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-search-open aria-label="Search articles">
+          <i data-lucide="search" aria-hidden="true"></i>
+          <span class="search-trigger__label">Search</span>
+          <span class="search-trigger__kbd" aria-hidden="true">/</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+      <div class="mobile-nav__list">
+        <a class="mobile-nav__link" href="../index.html">Home</a>
+        <a class="mobile-nav__link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="mobile-nav__link" href="../category.html?cat=software">Software</a>
+        <a class="mobile-nav__link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="mobile-nav__link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="mobile-nav__link" href="../category.html?cat=tech-news">Tech News</a>
+      </div>
+      <div class="mobile-nav__footer">
+        <a class="btn btn--secondary" style="flex: 1;" href="../about.html">About Us</a>
+        <a class="btn btn--primary" style="flex: 1;" href="../contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" id="reading-progress-bar"></div>
+  </div>
+
+  <main id="article-page-root">
+    <article id="article-reading-area">
+      <header class="article-header">
+        <div class="container">
+          <div class="article-header__inner">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              <a href="../index.html">Home</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <span aria-current="page">How to Build a Live Evaluation Dashboard for Customer-Facing Agents</span>
+            </nav>
+
+            <a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+            <h1 class="article-header__headline">How to Build a Live Evaluation Dashboard for Customer-Facing Agents</h1>
+            <p class="article-header__subtitle">Designing a real-time observability and scoring architecture that combines deterministic operational checks, asynchronous LLM-as-a-Judge rubrics, human calibration, and canary regression views.</p>
+
+            <div class="article-byline">
+              <div class="article-byline__author">
+                <div class="article-byline__avatar" aria-hidden="true">TT</div>
+                <div>
+                  <div class="article-byline__name">Think Tech Editorial</div>
+                  <div class="article-byline__role">Agent Observability &amp; Reliability Desk</div>
+                </div>
+              </div>
+
+              <div class="article-byline__meta">
+                <time datetime="2026-12-26">Dec 26, 2026</time>
+                <span aria-hidden="true">•</span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>9 min read</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <figure class="article-hero-figure" id="article-hero-figure">
+        <div class="article-hero-figure__frame">
+          <img src="https://www.bing.com/th?id=OIF.PWl6ihe2jFjd3OKTJfjhYw&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Real-time AI agent evaluation dashboard displaying pass rates, judge rubric scores, and latency trends" width="948" height="548" fetchpriority="high" referrerpolicy="no-referrer">
+          <figcaption>Effective live dashboards pair fast deterministic pass/fail checks with asynchronous semantic judge scores segmented by prompt version and customer tenant.</figcaption>
+        </div>
+      </figure>
+
+      <div class="container">
+        <div class="article-layout">
+          <aside class="article-sidebar" aria-label="Article outline and sharing">
+            <div class="article-toc-card">
+              <h2 class="article-toc__title">Table of Contents</h2>
+              <ul class="toc-list" id="article-toc-list">
+                <li class="toc-item toc-item--h2"><a href="#why-offline-benchmarks-miss-live-degradation" data-toc-link="why-offline-benchmarks-miss-live-degradation">Why Offline Benchmarks Miss Live Production Degradation</a></li>
+                <li class="toc-item toc-item--h2"><a href="#three-tier-signal-architecture-for-live-evals" data-toc-link="three-tier-signal-architecture-for-live-evals">The Three-Tier Signal Architecture</a></li>
+                <li class="toc-item toc-item--h2"><a href="#designing-an-async-stratified-evaluation-worker" data-toc-link="designing-an-async-stratified-evaluation-worker">Designing an Asynchronous Stratified Evaluation Worker</a></li>
+                <li class="toc-item toc-item--h2"><a href="#calibrating-automated-judges-against-human-fdes" data-toc-link="calibrating-automated-judges-against-human-fdes">Calibrating Automated Judges Against Human Reviewers</a></li>
+                <li class="toc-item toc-item--h2"><a href="#querying-live-metrics-and-version-regressions" data-toc-link="querying-live-metrics-and-version-regressions">Powering Version Comparison and Tenant Drill-Downs</a></li>
+                <li class="toc-item toc-item--h2"><a href="#dashboard-views-and-stakeholder-ownership" data-toc-link="dashboard-views-and-stakeholder-ownership">Structuring Views for Different Stakeholders</a></li>
+                <li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
+                <li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
+                <li class="toc-item toc-item--h3"><a href="#how-much-of-production-agent-traffic-should-an-llm-judge-evaluate" data-toc-link="how-much-of-production-agent-traffic-should-an-llm-judge-evaluate">How much of production agent traffic should an LLM judge evaluate?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#should-customers-see-the-same-evaluation-dashboard-as-internal-engineers" data-toc-link="should-customers-see-the-same-evaluation-dashboard-as-internal-engineers">Should customers see the same evaluation dashboard as internal engineers?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#how-do-i-stop-llm-judge-scores-from-drifting-over-time" data-toc-link="how-do-i-stop-llm-judge-scores-from-drifting-over-time">How do I stop LLM judge scores from drifting over time?</a></li>
+              </ul>
+
+              <div class="article-share-box">
+                <span class="article-share-box__label">Share this guide</span>
+                <div class="share-buttons">
+                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=How%20to%20Build%20a%20Live%20Evaluation%20Dashboard%20for%20Customer-Facing%20Agents&amp;url=https%3A//thinktechdaily.com/articles/build-live-evaluation-dashboard-customer-facing-agents.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X
+                  </a>
+                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//thinktechdaily.com/articles/build-live-evaluation-dashboard-customer-facing-agents.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg> LinkedIn
+                  </a>
+                  <button class="share-btn" id="share-copy-link" type="button">
+                    <i data-lucide="link" aria-hidden="true"></i> Copy Link
+                  </button>
+                </div>
+                <span class="share-copy-status" id="share-copy-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </aside>
+
+          <div>
+            <div class="article-prose" id="article-prose">
+<p class="article-lead">Offline test suites prove an agent works on yesterday&rsquo;s curated examples, not today&rsquo;s live customer traffic. Within days of go-live, users introduce ambiguous multi-intent requests, upstream APIs change payload shapes, and seasonal policies shift faster than static golden datasets can keep up. Building a production <strong>AI agent evaluation dashboard</strong> bridges that gap—continuously scoring real agent runs in near real time so engineering and customer teams spot quality regressions hours before support queues fill up.</p><h2 id="why-offline-benchmarks-miss-live-degradation">Why Offline Benchmarks Miss Live Production Degradation</h2><p>In <a href="rise-of-forward-deployed-engineering-palantir-to-ai.html" data-interlink="true">Forward Deployed Engineering</a> engagements, quality rarely collapses because a single unit test suddenly breaks. Instead, degradation arrives through three subtle production dynamics:</p><ul><li><strong>Input distribution drift:</strong> Customers begin pasting multi-page PDF tables, regional slang, or incomplete order references that never appeared in staging fixtures.</li><li><strong>Upstream dependency drift:</strong> A customer&rsquo;s CRM or inventory service silently alters a field name or starts returning paginated results, causing the agent to reason over partial context without raising an exception.</li><li><strong>Model and prompt interaction regressions:</strong> Fixing one edge case in a system prompt subtly raises refusal rates or tool-call verbosity on an unrelated workflow—an effect invisible unless scored continuously across live intent slices.</li></ul><p>A live dashboard solves this by treating every production trace as an ongoing test signal rather than waiting for weekly manual spot checks.</p><h2 id="three-tier-signal-architecture-for-live-evals">The Three-Tier Signal Architecture</h2><p>Teams often stall trying to evaluate every interaction with a slow, expensive frontier LLM judge. In practice, a scalable live evaluation pipeline layers three complementary signal tiers so fast, free checks cover 100% of traffic while expensive semantic judges focus where judgment is genuinely needed.</p><div class="table-wrap"><table><thead><tr><th>Signal Tier</th><th>Execution Timing</th><th>Traffic Coverage</th><th>Examples Tracked on Dashboard</th><th>Typical Latency / Cost</th></tr></thead><tbody><tr><td>1. Deterministic Code Checks</td><td>Inline or &lt;1s post-run</td><td>100% of runs</td><td>JSON schema validity, citation ID grounding, step count cap, tool error rate, policy regexes</td><td>Sub-millisecond / near zero</td></tr><tr><td>2. Asynchronous Semantic Judges</td><td>Async worker (10s&ndash;2m lag)</td><td>Stratified 5%&ndash;25% + 100% of escalations</td><td>Faithfulness to tool outputs, tone/policy adherence, answer completeness, hallucination score</td><td>1&ndash;3s async / budgeted per tenant</td></tr><tr><td>3. Behavioral &amp; User Outcomes</td><td>Delayed (minutes to 72h)</td><td>100% of completed sessions</td><td>Thumbs up/down, human escalation rate, repeat contact within 24h, manual agent edits</td><td>Zero inference cost</td></tr></tbody></table></div><aside class="article-callout article-callout--warn" data-highlight-box="true"><div class="article-callout__title">Keep Slow Semantic Judges Off the Critical User Path</div><p>Never block a customer&rsquo;s response waiting for an LLM-as-a-Judge evaluation call. Run only fast, deterministic safety and schema checks inline; push completed trace envelopes to a queue for asynchronous semantic scoring so customer p95 latency remains unaffected.</p></aside><aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="build-canary-deployment-process-customer-ai-agents.html" data-interlink="true">How to Build a Canary Deployment Process for Customer AI Agents</a></li>
+  <li><a href="compare-agent-performance-across-customer-environments.html" data-interlink="true">How to Compare Agent Performance Across Customer Environments</a></li>
+</ul>
+</aside>
+<h2 id="designing-an-async-stratified-evaluation-worker">Designing an Asynchronous Stratified Evaluation Worker</h2><p>Once your agent emits structured trace envelopes to Kafka, SQS, or Redis Streams, a dedicated evaluation worker consumes finished runs, applies stratified sampling, and executes versioned judge rubrics. Stratified sampling is critical: pure random sampling wastes budget scoring routine greetings while missing rare high-risk workflows.</p><p>Always force-evaluate 100% of runs that escalated to a human, hit a tool error, exceeded normal step counts, or touched high-value actions (such as billing adjustments), while sampling 5% to 10% of routine completions to track baseline drift. Constrain every judge output with strict structured schemas and integer rubrics (such as binary <code>PASS</code>/<code>FAIL</code> or 1&ndash;3 anchored scales) rather than vague 1&ndash;10 ratings that fluctuate wildly across runs.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">live_eval_worker.py — Stratified Trace Sampling and Structured Judge Evaluation</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-python">import hashlib
+from dataclasses import dataclass
+from typing import Literal
+from pydantic import BaseModel, Field
+
+RUBRIC_VERSION = "faithfulness_v2.3"
+
+class JudgeVerdict(BaseModel):
+    faithfulness: Literal["PASS", "FAIL"]
+    completeness: int = Field(ge=1, le=3)
+    policy_violation: bool
+    failure_category: Literal["none", "hallucination", "incomplete_tool_use", "policy_breach", "tone"]
+    evidence_quote: str = Field(max_length=240)
+
+@dataclass
+class TraceEnvelope:
+    trace_id: str
+    tenant_id: str
+    workflow: str
+    prompt_hash: str
+    escalated: bool
+    step_count: int
+    tool_errors: int
+    user_input: str
+    tool_observations: str
+    final_response: str
+
+def should_run_semantic_judge(trace: TraceEnvelope, baseline_rate: float = 0.10) -&gt; bool:
+    # Always score anomalies, escalations, and multi-step edge cases
+    if trace.escalated or trace.tool_errors &gt; 0 or trace.step_count &gt;= 6:
+        return True
+    if trace.workflow in {"billing_refund", "account_permissions"}:
+        return True
+    # Deterministic hash sampling keeps cohort comparisons stable
+    bucket = int(hashlib.md5(trace.trace_id.encode()).hexdigest()[:8], 16) / 0xFFFFFFFF
+    return bucket &lt; baseline_rate
+
+def evaluate_trace_async(trace: TraceEnvelope, judge_client, store) -&gt; None:
+    # Tier 1: deterministic checks run on 100% of consumed traces
+    deterministic_ok = bool(trace.final_response.strip()) and trace.tool_errors == 0
+
+    verdict = None
+    if should_run_semantic_judge(trace):
+        verdict = judge_client.score(
+            rubric_version=RUBRIC_VERSION,
+            user_input=trace.user_input,
+            context=trace.tool_observations,
+            response=trace.final_response,
+            response_format=JudgeVerdict,
+        )
+
+    store.insert_eval_record({
+        "trace_id": trace.trace_id,
+        "tenant_id": trace.tenant_id,
+        "workflow": trace.workflow,
+        "prompt_hash": trace.prompt_hash,
+        "rubric_version": RUBRIC_VERSION if verdict else "deterministic_only",
+        "deterministic_ok": deterministic_ok,
+        "faithfulness": verdict.faithfulness if verdict else None,
+        "completeness": verdict.completeness if verdict else None,
+        "policy_violation": verdict.policy_violation if verdict else False,
+        "failure_category": verdict.failure_category if verdict else "none",
+    })</code></pre></div><p>Notice that deterministic sampling uses a hash of <code>trace_id</code> rather than <code>random.random()</code>, guaranteeing idempotency if a consumer retries a message and preventing duplicate judge charges.</p><figure class="article-inline-figure"><img src="https://www.bing.com/th?id=OIP.qHO0FBo2KgsNJARrc9O6iAHaFQ&amp;w=624&amp;h=352&amp;c=7&amp;rs=1" alt="Asynchronous LLM-as-a-Judge evaluation pipeline diagram with stratified sampling and warehouse sink" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>An asynchronous evaluation pipeline separates low-latency user traffic from stratified judge scoring and feeds calibrated metrics into an analytical warehouse.</figcaption></figure><h2 id="calibrating-automated-judges-against-human-fdes">Calibrating Automated Judges Against Human Reviewers</h2><p>An uncalibrated LLM judge creates false confidence—or worse, pages engineers over phantom quality drops. Treat your judge model as a measurement instrument that must be validated against human domain experts before its numbers appear on a customer-facing screen.</p><p>Build a golden calibration set of 150 to 300 real production traces balanced across passing runs and subtle failures, labeled independently by two Forward Deployed Engineers or customer SMEs. Measure agreement using Cohen&rsquo;s kappa (&kappa;) alongside precision and recall on the <code>FAIL</code> class. Aim for &kappa; &ge; 0.75 and false-negative rate below 8% on critical policy breaches before trusting a judge metric for alerting. Whenever you change the judge prompt or swap the underlying judge model snapshot, re-run calibration and bump <code>RUBRIC_VERSION</code> so historical dashboard trendlines clearly annotate rubric changes.</p><p>The calibration script below computes failure-class recall, precision, and Cohen&rsquo;s kappa so CI blocks deploying unverified judge rubric edits.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">calibrate_judge.py — Measuring Judge Agreement Against Human FDE Labels</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-python">def evaluate_judge_calibration(human_labels: list[str], judge_labels: list[str]) -&gt; dict:
+    assert len(human_labels) == len(judge_labels) and len(human_labels) &gt;= 100
+    tp = sum(1 for h, j in zip(human_labels, judge_labels) if h == "FAIL" and j == "FAIL")
+    fp = sum(1 for h, j in zip(human_labels, judge_labels) if h == "PASS" and j == "FAIL")
+    fn = sum(1 for h, j in zip(human_labels, judge_labels) if h == "FAIL" and j == "PASS")
+    tn = sum(1 for h, j in zip(human_labels, judge_labels) if h == "PASS" and j == "PASS")
+    n = len(human_labels)
+    po = (tp + tn) / n
+    p_human_fail = (tp + fn) / n
+    p_judge_fail = (tp + fp) / n
+    pe = (p_human_fail * p_judge_fail) + ((1 - p_human_fail) * (1 - p_judge_fail))
+    kappa = (po - pe) / (1 - pe) if pe &lt; 1.0 else 0.0
+    fail_recall = tp / (tp + fn) if (tp + fn) else 0.0
+    fail_precision = tp / (tp + fp) if (tp + fp) else 0.0
+    return {
+        "cohens_kappa": round(kappa, 3),
+        "fail_recall": round(fail_recall, 3),
+        "fail_precision": round(fail_precision, 3),
+        "gate_passed": kappa &gt;= 0.75 and fail_recall &gt;= 0.92,
+    }</code></pre></div><p>In addition to static calibration, schedule a weekly 50-trace blind audit where FDEs grade fresh production outputs without seeing the automated judge&rsquo;s verdict. Comparing blind human scores against live dashboard numbers catches silent rubric drift caused by emerging customer phrasing or new product policies.</p><h2 id="querying-live-metrics-and-version-regressions">Powering Version Comparison and Tenant Drill-Downs</h2><p>The analytical backend behind your dashboard—whether ClickHouse, BigQuery, Postgres with Timescale, or DuckDB—should slice every metric by <code>tenant_id</code>, <code>workflow</code>, and <code>prompt_hash</code>. Aggregate global averages hide localized breakages: a 2% overall dip often means one enterprise customer&rsquo;s billing workflow dropped from 94% to 61% accuracy.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">dashboard_metrics.sql — Hourly Evaluation Rollup and Version Regression Query</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-sql">SELECT
+    date_trunc('hour', evaluated_at) AS bucket_hour,
+    tenant_id,
+    workflow,
+    prompt_hash,
+    count(*) AS total_runs,
+    round(100.0 * avg(CASE WHEN deterministic_ok THEN 1 ELSE 0 END), 2) AS deterministic_pass_pct,
+    round(100.0 * avg(CASE WHEN faithfulness = 'PASS' THEN 1 ELSE 0 END), 2) AS faithfulness_pct,
+    round(avg(completeness), 2) AS avg_completeness_1_to_3,
+    countIf(policy_violation = true) AS policy_breaches,
+    countIf(failure_category = 'hallucination') AS hallucinations
+FROM agent_live_evaluations
+WHERE evaluated_at &gt;= now() - INTERVAL 24 HOUR
+GROUP BY bucket_hour, tenant_id, workflow, prompt_hash
+HAVING total_runs &gt;= 20
+ORDER BY bucket_hour DESC, faithfulness_pct ASC;</code></pre></div><p>Sorting by lowest <code>faithfulness_pct</code> across active <code>prompt_hash</code> cohorts immediately surfaces canary regressions during rollouts, letting on-call engineers compare candidate builds against the production baseline side by side.</p><h2 id="dashboard-views-and-stakeholder-ownership">Structuring Views for Different Stakeholders</h2><p>One overcrowded Grafana board rarely serves everyone well. Organize your live evaluation interface into three purposeful views backed by the same underlying evaluation table:</p><div class="table-wrap"><table><thead><tr><th>Dashboard View</th><th>Primary Audience</th><th>Key Visual Panels</th><th>Action Triggered</th></tr></thead><tbody><tr><td>On-Call Reliability &amp; Canary View</td><td>FDEs &amp; Platform Engineers</td><td>Canary vs. baseline faithfulness delta, deterministic failure spikes, top failing trace IDs</td><td>Automated rollback or prompt/model pin reversion</td></tr><tr><td>Workflow &amp; Rubric Diagnostics</td><td>AI Engineers &amp; Prompt Owners</td><td>Failure category breakdown by workflow, judge-vs-human drift, step-count distributions</td><td>Targeted fixture addition and prompt/tool refinement</td></tr><tr><td>Customer Value &amp; Trust Summary</td><td>Customer Success &amp; Exec Sponsors</td><td>Rework-free pass rate, policy compliance %, escalation trend, SLA attainment</td><td>Autonomy tier promotion or workflow expansion</td></tr></tbody></table></div><aside class="article-callout article-callout--tip" data-highlight-box="true"><div class="article-callout__title">Always Link Every Aggregate Metric Directly to Trace Exemplars</div><p>A chart showing faithfulness dropped from 94% to 81% at 14:00 UTC is frustrating unless engineers can click the dip and open the exact 10 failing traces. Store the <code>trace_id</code> and <code>evidence_quote</code> on every evaluation row so root-cause analysis starts with concrete examples in two clicks.</p></aside><aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="detect-when-agent-relying-on-degraded-data-source.html" data-interlink="true">How to Detect When an Agent Starts Relying on a Degraded Data Source</a></li>
+  <li><a href="measure-cost-per-agent-run-customer-deployment.html" data-interlink="true">How to Measure the Cost per Agent Run in a Customer Deployment</a></li>
+</ul>
+</aside>
+<h2 id="conclusion">Conclusion</h2><p>A production-grade <strong>AI agent evaluation dashboard</strong> replaces guesswork with continuous empirical visibility. By combining 100% deterministic checks on the hot path, stratified asynchronous LLM-as-a-Judge scoring calibrated against human experts, version-sliced SQL rollups, and one-click trace drill-downs, teams catch subtle customer regressions early and earn the operational trust required to expand agent autonomy.</p><h2 id="frequently-asked-questions">Frequently Asked Questions</h2><h3 id="how-much-of-production-agent-traffic-should-an-llm-judge-evaluate">How much of production agent traffic should an LLM judge evaluate?</h3><p>Evaluate 100% of runs using fast deterministic checks, and run semantic LLM judges on 100% of high-risk or escalated runs plus a 5% to 15% deterministic sample of routine traffic. This stratified design caps evaluation costs while guaranteeing visibility into edge-case failures.</p><h3 id="should-customers-see-the-same-evaluation-dashboard-as-internal-engineers">Should customers see the same evaluation dashboard as internal engineers?</h3><p>Share the same underlying verified metrics, but expose tailored views. Internal engineers need canary comparisons, rubric failure breakdowns, and trace waterfalls, whereas customer stakeholders need workflow pass rates, policy compliance counts, escalation trends, and SLA adherence without internal stack noise.</p><h3 id="how-do-i-stop-llm-judge-scores-from-drifting-over-time">How do I stop LLM judge scores from drifting over time?</h3><p>Pin your judge to an immutable model snapshot rather than a rolling alias, enforce binary or tightly anchored structured schemas, version every rubric prompt, and re-run weekly calibration checks against a fixed human-labeled golden holdout set.</p>
+              <div class="article-tags"><span class="badge badge--navy">Live Evaluation</span><span class="badge badge--navy">Observability</span><span class="badge badge--navy">LLM-as-a-Judge</span></div>
+            </div>
+
+            <section class="author-box" aria-label="About the author">
+              <div class="author-box__avatar" aria-hidden="true">TT</div>
+              <div>
+                <div class="author-box__role">Agent Observability &amp; Reliability Desk</div>
+                <h2 class="author-box__name">Think Tech Editorial</h2>
+                <p class="author-box__bio">Production engineering playbooks on AI agent observability, live evaluation pipelines, silent failure detection, and autonomous workflow governance.</p>
+              </div>
+            </section>
+
+            <nav class="prev-next-grid" aria-label="Article navigation">
+              <a class="prev-next-card" href="instrument-ai-agent-log-every-tool-call-decision.html">
+                <span class="prev-next-card__label"><i data-lucide="arrow-left" aria-hidden="true"></i> Previous Article</span>
+                <span class="prev-next-card__title">How to Instrument an AI Agent to Log Every Tool Call and Decision</span>
+              </a>
+              <a class="prev-next-card prev-next-card--next" href="detect-silent-agent-failures-do-not-throw-errors.html"><span class="prev-next-card__label">Next Article <i data-lucide="arrow-right" aria-hidden="true"></i></span><span class="prev-next-card__title">How to Detect Silent Agent Failures That Do Not Throw Errors</span></a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="section section--surface" id="related-articles-section" aria-labelledby="related-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Continue Reading</span>
+            <h2 class="section-title" id="related-heading">Related Articles</h2>
+          </div>
+          <a class="section-link" href="../category.html">
+            All stories <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="articles-grid">
+          <article class="article-card" data-category="artificial-intelligence"><a class="article-card__media" href="detect-silent-agent-failures-do-not-throw-errors.html" aria-label="Read How to Detect Silent Agent Failures That Do Not Throw Errors"><img src="https://www.bing.com/th?id=OIP.XaGpIcepDxbIAtWBPgPW9gHaE2&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Anomaly detection chart highlighting silent AI agent drift despite zero HTTP or runtime exceptions" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="detect-silent-agent-failures-do-not-throw-errors.html">How to Detect Silent Agent Failures That Do Not Throw Errors</a></h3><p class="article-card__excerpt">The costliest production incidents in customer AI deployments rarely trigger a 500 error or Python traceback. Instead, agents return clean HTTP 200 JSON responses while fabricating policy clauses, misreading empty API arrays as missing accounts, or quietly skipping required verification tools. Deterministic semantic invariants and trajectory fingerprinting expose these silent failures before users notice.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="detect-silent-agent-failures-do-not-throw-errors.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="artificial-intelligence"><a class="article-card__media" href="instrument-ai-agent-log-every-tool-call-decision.html" aria-label="Read How to Instrument an AI Agent to Log Every Tool Call and Decision"><img src="https://www.bing.com/th?id=OIP.hGJA0bMucGyV2EmYy5yTzwHaEI&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Distributed OpenTelemetry trace graph showing LLM reasoning spans and nested tool execution calls" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="instrument-ai-agent-log-every-tool-call-decision.html">How to Instrument an AI Agent to Log Every Tool Call and Decision</a></h3><p class="article-card__excerpt">Traditional API access logs tell you an agent returned HTTP 200 after 11 seconds, but hide which prompt version fired, why the planner chose a destructive tool, or where a retry loop burned 40,000 tokens. By combining OpenTelemetry GenAI spans with decision checkpoints and redaction-first exporters, engineering teams gain full causal visibility without leaking sensitive customer data.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="instrument-ai-agent-log-every-tool-call-decision.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="artificial-intelligence"><a class="article-card__media" href="measure-agent-task-completion-by-customer-workflow.html" aria-label="Read How to Measure Agent Task Completion by Customer Workflow"><img src="https://www.bing.com/th?id=OIP.fBrwLsFBYwtO7ZissXimuwHaD4&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Analytics view comparing AI agent task completion rates across distinct customer workflows" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>8 min read</span></div><h3 class="article-card__title"><a href="measure-agent-task-completion-by-customer-workflow.html">How to Measure Agent Task Completion by Customer Workflow</a></h3><p class="article-card__excerpt">Reporting a single blended 78% containment rate hides the fact that simple password resets succeed 96% of the time while invoice reconciliation fails silently 60% of the time—and forces human reps to redo the work hours later. Measuring task completion per customer workflow with verified post-conditions gives Forward Deployed Engineers and customer sponsors an honest scorecard.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="measure-agent-task-completion-by-customer-workflow.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="newsletter" aria-labelledby="article-newsletter-heading">
+      <div class="container">
+        <div class="newsletter-box">
+          <div>
+            <span class="newsletter-box__eyebrow">
+              <i data-lucide="mail" aria-hidden="true" style="width:14px;height:14px;"></i>
+              Daily Morning Briefing
+            </span>
+            <h2 class="newsletter-box__title" id="article-newsletter-heading">Stay Ahead of Technology.</h2>
+            <p class="newsletter-box__desc">Get the latest technology insights, AI updates, and expert guides delivered straight to your inbox.</p>
+          </div>
+
+          <form class="newsletter-form" data-newsletter-form novalidate>
+            <label class="sr-only" for="article-newsletter-email">Email address</label>
+            <div class="newsletter-form__row">
+              <input class="newsletter-form__input" id="article-newsletter-email" type="email" name="email" placeholder="Enter your email address" autocomplete="email" required>
+              <button class="btn btn--accent" type="submit">
+                Subscribe <i data-lucide="send" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="newsletter-form__hint">Curated every weekday morning. Zero spam, unsubscribe in one click.</p>
+            <div class="newsletter-form__feedback" data-newsletter-feedback role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-logo" href="../index.html">
+            <span class="brand-wordmark">
+              Think<span class="brand-wordmark__accent">Tech</span>
+              <span class="brand-wordmark__tag">Daily</span>
+            </span>
+          </a>
+          <p class="footer-brand__desc">
+            Independent technology journalism crafted for engineers, product builders, and curious minds navigating the future of software and silicon.
+          </p>
+          <div class="footer-socials" aria-label="Social Media">
+            <a class="social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on X">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a class="social-btn" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on LinkedIn">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+            <a class="social-btn" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on GitHub">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
+            </a>
+            <a class="social-btn" href="../category.html" aria-label="Browse Feed">
+              <i data-lucide="rss" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../category.html">All Articles</a></li>
+            <li><a href="../about.html">About Us</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="#newsletter">Newsletter</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Categories</h3>
+          <ul class="footer-links">
+            <li><a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a></li>
+            <li><a href="../category.html?cat=software">Software &amp; Applications</a></li>
+            <li><a href="../category.html?cat=gadgets">Gadgets &amp; Technology</a></li>
+            <li><a href="../category.html?cat=cybersecurity">Cybersecurity</a></li>
+            <li><a href="../category.html?cat=web-development">Web Development</a></li>
+            <li><a href="../category.html?cat=future-technology">Future Technology</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Publication</h3>
+          <ul class="footer-links">
+            <li><a href="../about.html#editorial-standards">Editorial Standards</a></li>
+            <li><a href="../about.html#team">Editorial Team</a></li>
+            <li><a href="../about.html#privacy-policy">Privacy Policy</a></li>
+            <li><a href="../about.html#terms-conditions">Terms &amp; Conditions</a></li>
+            <li><a href="../contact.html">Press &amp; Tips</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Think Tech Daily. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="../about.html#privacy-policy">Privacy Policy</a>
+          <a href="../about.html#terms-conditions">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" aria-hidden="true">
+    <div class="search-modal__dialog">
+      <div class="search-modal__bar">
+        <i data-lucide="search" aria-hidden="true"></i>
+        <h2 class="sr-only" id="search-modal-title">Search Think Tech Daily</h2>
+        <input class="search-modal__input" id="search-modal-input" type="search" placeholder="Search articles, topics, or tags..." autocomplete="off">
+        <button class="search-modal__close" type="button" data-search-close>ESC</button>
+      </div>
+      <div class="search-modal__body">
+        <div class="search-modal__status" id="search-results-status"></div>
+        <div class="search-results-list" id="search-results-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+    <i data-lucide="arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="../js/articles.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

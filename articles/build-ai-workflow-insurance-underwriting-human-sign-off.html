@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="IsaPakhNut5acW6xMLNEn-YHvqFS-6qQelJmlymGHYg">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MLC58JGV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <title>How to Build an AI Workflow for Insurance Underwriting With Human Sign-Off | Think Tech Daily</title>
+  <meta name="description" content="Design insurance underwriting AI workflows with ACORD extraction, page citations, deterministic appetite checks, and durable human sign-off audit trails.">
+  <meta name="keywords" content="insurance underwriting AI, human in the loop underwriting, ACORD loss run extraction, commercial P&amp;C underwriting workflow, evidence cited LLM, underwriting audit trail">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://thinktechdaily.com/articles/build-ai-workflow-insurance-underwriting-human-sign-off.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Think Tech Daily">
+  <meta property="og:title" content="How to Build an AI Workflow for Insurance Underwriting With Human Sign-Off">
+  <meta property="og:description" content="Design insurance underwriting AI workflows with ACORD extraction, page citations, deterministic appetite checks, and durable human sign-off audit trails.">
+  <meta property="og:url" content="https://thinktechdaily.com/articles/build-ai-workflow-insurance-underwriting-human-sign-off.html">
+  <meta property="og:image" content="https://www.bing.com/th?id=OIP.t9U3d-bmcmC-hmP7pgO48wHaM9&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+  <meta property="article:published_time" content="2026-12-26">
+  <meta property="article:section" content="Artificial Intelligence">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Build an AI Workflow for Insurance Underwriting With Human Sign-Off">
+  <meta name="twitter:description" content="Design insurance underwriting AI workflows with ACORD extraction, page citations, deterministic appetite checks, and durable human sign-off audit trails.">
+  <meta name="twitter:image" content="https://www.bing.com/th?id=OIP.t9U3d-bmcmC-hmP7pgO48wHaM9&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "How to Build an AI Workflow for Insurance Underwriting With Human Sign-Off",
+  "description": "Design insurance underwriting AI workflows with ACORD extraction, page citations, deterministic appetite checks, and durable human sign-off audit trails.",
+  "keywords": "insurance underwriting AI, human in the loop underwriting, ACORD loss run extraction, commercial P&C underwriting workflow, evidence cited LLM, underwriting audit trail",
+  "image": [
+    "https://www.bing.com/th?id=OIP.t9U3d-bmcmC-hmP7pgO48wHaM9&w=948&h=548&c=7&rs=1"
+  ],
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "wordCount": 1726,
+  "articleSection": "Artificial Intelligence",
+  "author": {
+    "@type": "Organization",
+    "name": "Think Tech Editorial"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Think Tech Daily",
+    "url": "https://thinktechdaily.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://thinktechdaily.com/articles/build-ai-workflow-insurance-underwriting-human-sign-off.html"
+  }
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://thinktechdaily.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Artificial Intelligence",
+      "item": "https://thinktechdaily.com/category.html?cat=artificial-intelligence"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to Build an AI Workflow for Insurance Underwriting With Human Sign-Off",
+      "item": "https://thinktechdaily.com/articles/build-ai-workflow-insurance-underwriting-human-sign-off.html"
+    }
+  ]
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can an AI underwriting system auto-bind commercial policies without human sign-off?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In small-business micro-commercial lines with strict rulebooks, straight-through processing is sometimes permitted under explicit filing rules, but most mid-market commercial and specialty lines require licensed human underwriter sign-off. Even when straight-through routing is enabled, deterministic appetite engines—not LLMs—must enforce binding authority limits."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do we prevent LLM hallucinations when reading multi-page PDF loss runs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Combine layout-aware OCR table extraction with mandatory bounding-box citation schemas, sum-check invariants (verifying extracted line totals against printed summary footers), and low-confidence escalation gates. Any row where OCR confidence or reconciliation math fails routes directly to human verification."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What needs to be stored for insurance underwriting AI audit trails?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Store SHA-256 hashes of all original submission files, pinned OCR and model versions, the exact versioned appetite ruleset, all extracted fields with page citations, third-party enrichment payloads, and the cryptographically linked human sign-off record in immutable WORM storage."
+      }
+    }
+  ]
+}
+</script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/article.css">
+
+  <!-- Lucide Icons -->
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-static-article="true">
+  <a class="skip-link" href="#article-page-root">Skip to article</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../index.html" aria-label="Think Tech Daily Home">
+        <span class="brand-wordmark">
+          Think<span class="brand-wordmark__accent">Tech</span>
+          <span class="brand-wordmark__tag">Daily</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link is-active" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="nav-link" href="../category.html?cat=software">Software</a>
+        <a class="nav-link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="nav-link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="nav-link" href="../category.html?cat=tech-news">Tech News</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-search-open aria-label="Search articles">
+          <i data-lucide="search" aria-hidden="true"></i>
+          <span class="search-trigger__label">Search</span>
+          <span class="search-trigger__kbd" aria-hidden="true">/</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+      <div class="mobile-nav__list">
+        <a class="mobile-nav__link" href="../index.html">Home</a>
+        <a class="mobile-nav__link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="mobile-nav__link" href="../category.html?cat=software">Software</a>
+        <a class="mobile-nav__link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="mobile-nav__link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="mobile-nav__link" href="../category.html?cat=tech-news">Tech News</a>
+      </div>
+      <div class="mobile-nav__footer">
+        <a class="btn btn--secondary" style="flex: 1;" href="../about.html">About Us</a>
+        <a class="btn btn--primary" style="flex: 1;" href="../contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" id="reading-progress-bar"></div>
+  </div>
+
+  <main id="article-page-root">
+    <article id="article-reading-area">
+      <header class="article-header">
+        <div class="container">
+          <div class="article-header__inner">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              <a href="../index.html">Home</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <span aria-current="page">How to Build an AI Workflow for Insurance Underwriting With Human Sign-Off</span>
+            </nav>
+
+            <a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+            <h1 class="article-header__headline">How to Build an AI Workflow for Insurance Underwriting With Human Sign-Off</h1>
+            <p class="article-header__subtitle">Engineering an evidence-cited extraction pipeline, deterministic appetite rules engine, and durable human-in-the-loop sign-off workflow for commercial P&amp;C and specialty underwriting.</p>
+
+            <div class="article-byline">
+              <div class="article-byline__author">
+                <div class="article-byline__avatar" aria-hidden="true">TT</div>
+                <div>
+                  <div class="article-byline__name">Think Tech Editorial</div>
+                  <div class="article-byline__role">Enterprise Industry &amp; Field Deployment Desk</div>
+                </div>
+              </div>
+
+              <div class="article-byline__meta">
+                <time datetime="2026-12-26">Dec 26, 2026</time>
+                <span aria-hidden="true">•</span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>9 min read</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <figure class="article-hero-figure" id="article-hero-figure">
+        <div class="article-hero-figure__frame">
+          <img src="https://www.bing.com/th?id=OIP.t9U3d-bmcmC-hmP7pgO48wHaM9&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Insurance underwriting analyst reviewing financial risk assessment and policy documentation" width="948" height="548" fetchpriority="high" referrerpolicy="no-referrer">
+          <figcaption>Regulated commercial underwriting pairs automated ACORD and loss-run extraction with page-level citations and explicit human sign-off before binding.</figcaption>
+        </div>
+      </figure>
+
+      <div class="container">
+        <div class="article-layout">
+          <aside class="article-sidebar" aria-label="Article outline and sharing">
+            <div class="article-toc-card">
+              <h2 class="article-toc__title">Table of Contents</h2>
+              <ul class="toc-list" id="article-toc-list">
+                <li class="toc-item toc-item--h2"><a href="#why-unregulated-autonomy-breaks-underwriting-compliance" data-toc-link="why-unregulated-autonomy-breaks-underwriting-compliance">Why Unregulated Autonomy Breaks Underwriting Compliance</a></li>
+                <li class="toc-item toc-item--h2"><a href="#multi-stage-submission-intake-and-evidence-citation" data-toc-link="multi-stage-submission-intake-and-evidence-citation">Multi-Stage Submission Intake and Evidence Citation</a></li>
+                <li class="toc-item toc-item--h2"><a href="#deterministic-appetite-rules-and-escalation-tiers" data-toc-link="deterministic-appetite-rules-and-escalation-tiers">Deterministic Appetite Rules and Escalation Tiers</a></li>
+                <li class="toc-item toc-item--h2"><a href="#reconciling-sov-spreadsheets-and-loss-run-math-invariants" data-toc-link="reconciling-sov-spreadsheets-and-loss-run-math-invariants">Reconciling SOV Spreadsheets and Loss-Run Math Invariants</a></li>
+                <li class="toc-item toc-item--h2"><a href="#implementing-durable-human-sign-off-and-audit-trails" data-toc-link="implementing-durable-human-sign-off-and-audit-trails">Implementing Durable Human Sign-Off and Audit Trails</a></li>
+                <li class="toc-item toc-item--h2"><a href="#designing-the-review-ui-and-catching-rubber-stamping" data-toc-link="designing-the-review-ui-and-catching-rubber-stamping">Designing the Review UI and Catching Rubber-Stamping</a></li>
+                <li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
+                <li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
+                <li class="toc-item toc-item--h3"><a href="#can-an-ai-underwriting-system-auto-bind-commercial-policies" data-toc-link="can-an-ai-underwriting-system-auto-bind-commercial-policies">Can an AI underwriting system auto-bind commercial policies without human sign-off?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#how-do-we-prevent-llm-hallucinations-when-reading-loss-runs" data-toc-link="how-do-we-prevent-llm-hallucinations-when-reading-loss-runs">How do we prevent LLM hallucinations when reading multi-page PDF loss runs?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#what-needs-to-be-stored-for-insurance-underwriting-ai-audit-trails" data-toc-link="what-needs-to-be-stored-for-insurance-underwriting-ai-audit-trails">What needs to be stored for insurance underwriting AI audit trails?</a></li>
+              </ul>
+
+              <div class="article-share-box">
+                <span class="article-share-box__label">Share this guide</span>
+                <div class="share-buttons">
+                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=How%20to%20Build%20an%20AI%20Workflow%20for%20Insurance%20Underwriting%20With%20Human%20Sign-Off&amp;url=https%3A//thinktechdaily.com/articles/build-ai-workflow-insurance-underwriting-human-sign-off.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X
+                  </a>
+                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//thinktechdaily.com/articles/build-ai-workflow-insurance-underwriting-human-sign-off.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg> LinkedIn
+                  </a>
+                  <button class="share-btn" id="share-copy-link" type="button">
+                    <i data-lucide="link" aria-hidden="true"></i> Copy Link
+                  </button>
+                </div>
+                <span class="share-copy-status" id="share-copy-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </aside>
+
+          <div>
+            <div class="article-prose" id="article-prose">
+<p class="article-lead">A single commercial property or casualty submission rarely arrives as a clean JSON payload. Brokers email a bundle containing a scanned ACORD 125 application, a 40-page multi-carrier PDF loss run, a multi-tab Statement of Values (SOV) spreadsheet, and three paragraphs of unstructured exposure narrative. Building production <strong>insurance underwriting AI</strong> does not mean automating binding decisions behind an opaque score—it means compressing four hours of manual triage into an evidence-cited underwriting dossier where a licensed human underwriter retains final sign-off authority.</p><h2 id="why-unregulated-autonomy-breaks-underwriting-compliance">Why Unregulated Autonomy Breaks Underwriting Compliance</h2><p>Unlike consumer e-commerce recommendations, commercial underwriting operates under strict legal and treaty constraints. Managing General Agents (MGAs) and carrier desks operate within binding authority contracts that cap maximum total insured value (TIV), restrict excluded NAICS/SIC classes, and mandate documented rating worksheets. If an LLM silently misreads a deductible on page 19 of a loss run or hallucinates an affirmative sprinkler indicator, the carrier faces regulatory market-conduct penalties and potential treaty rescission.</p><p>Three engineering non-negotiables shape every field deployment:</p><ul><li><strong>Zero unverified numerical inference:</strong> Premium bases, payroll figures, square footage, and incurred claim totals must come from deterministic calculations or verified extraction with source coordinates—never free-form model arithmetic.</li><li><strong>Evidence-first UX:</strong> Every extracted field must carry a clickable pointer back to the exact document ID, page number, and bounding-box snippet so an underwriter can verify edge cases in seconds rather than hunting through attachments.</li><li><strong>Immutable decision lineage:</strong> State insurance departments and reinsurers require reconstructing what model version, rule table, third-party enrichment snapshot, and human sign-off identity produced a quote months or years after bind.</li></ul><aside class="article-callout article-callout--warn" data-highlight-box="true"><div class="article-callout__title">Separate Extraction Uncertainty From Rating Math</div><p>Never ask an LLM to calculate loss ratios, experience modifiers, or scheduled property TIV totals inside a prompt. Extract typed atomic fields with provenance first, validate schema invariants, and run all rating and appetite arithmetic in deterministic, unit-tested Python or SQL functions.</p></aside><h2 id="multi-stage-submission-intake-and-evidence-citation">Multi-Stage Submission Intake and Evidence Citation</h2><p>Broker packets mix native PDFs, faxed scans, and messy Excel SOV tabs. A reliable pipeline splits ingestion into four deterministic stages before any underwriting judgment occurs:</p><ol><li><strong>Document classification &amp; triage:</strong> Route each attachment by MIME type and page-level visual classifier into ACORD forms (125/126/130/140), loss runs, SOV workbooks, or narrative emails.</li><li><strong>Layout-aware OCR &amp; table parsing:</strong> Preserve column alignment on multi-year loss runs (valuation date, paid loss, open reserve, ALAE) and retain normalized bounding-box coordinates (<code>[x0, y0, x1, y1]</code>) on every extracted token.</li><li><strong>Structured schema extraction with mandatory citations:</strong> Require every extracted risk attribute to include its raw string value, normalized typed value, confidence score, and exact source reference.</li><li><strong>Third-party risk enrichment:</strong> Query HazardHub, CoreLogic, Dun &amp; Bradstreet, or OSHA databases asynchronously using normalized addresses and FEINs, caching raw API snapshots alongside the submission record.</li></ol><figure class="article-inline-figure"><img src="https://www.bing.com/th?id=OIP.i7dQUfovj0Xb2DbaD_YBuQHaEF&amp;w=624&amp;h=352&amp;c=7&amp;rs=1" alt="Evidence-cited underwriting recommendation card with source document verification" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Surfacing source page coordinates and appetite rule traces alongside AI risk summaries enables underwriters to audit and sign off rapidly.</figcaption></figure><aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="build-ai-workflow-clinical-trial-document-review.html" data-interlink="true">How to Build an AI Workflow for Clinical Trial Document Review</a></li>
+  <li><a href="deploy-ai-construction-site-office-unreliable-power.html" data-interlink="true">How to Deploy AI in a Construction Site Office With Unreliable Power</a></li>
+</ul>
+</aside>
+<h2 id="deterministic-appetite-rules-and-escalation-tiers">Deterministic Appetite Rules and Escalation Tiers</h2><p>Once submission facts are normalized and cited, pass them through a deterministic appetite and referral rules engine before generating an underwriter brief. Keeping eligibility rules in versioned code or decision tables ensures compliance officers can audit thresholds without tuning prompt wording.</p><div class="table-wrap"><table><thead><tr><th>Risk Condition / Signal</th><th>Engine Classification</th><th>AI System Action</th><th>Required Human Sign-Off</th></tr></thead><tbody><tr><td>Excluded NAICS class or sanctioned entity match</td><td>Auto-Decline Candidate</td><td>Draft decline rationale citing rule ID and source form</td><td>Desk underwriter confirms decline notice</td></tr><tr><td>Missing 3-year loss run or low OCR confidence (&lt;0.82)</td><td>Incomplete / Hold</td><td>Generate broker follow-up request listing exact gaps</td><td>Underwriting assistant reviews &amp; sends</td></tr><tr><td>In-appetite, clean losses, TIV within junior authority</td><td>Fast-Track Recommend</td><td>Pre-fill rating worksheet &amp; draft quote terms</td><td>Authorized underwriter signs off before bind</td></tr><tr><td>TIV &gt; authority limit or severe prior loss frequency</td><td>Senior Referral</td><td>Compile comparative loss summary &amp; mitigation questions</td><td>Senior CUO / specialty referral sign-off</td></tr></tbody></table></div><p>Notice that even in the &ldquo;Auto-Decline&rdquo; or &ldquo;Fast-Track&rdquo; lanes, the system stages an explicit sign-off step rather than issuing external binder commitments autonomously. In practice, separating data verification from pricing approval lets junior staff clear incomplete submissions while reserving senior underwriters for judgment calls.</p><h2 id="reconciling-sov-spreadsheets-and-loss-run-math-invariants">Reconciling SOV Spreadsheets and Loss-Run Math Invariants</h2><p>Commercial property and workers&rsquo; compensation submissions frequently fail silently during document ingestion because Statement of Values (SOV) spreadsheets hide merged headers, currency footnotes, or secondary sub-limits, while multi-carrier loss runs split paid losses, outstanding case reserves, and Allocated Loss Adjustment Expenses (ALAE) across inconsistent columns. Relying purely on LLM confidence scores misses arithmetic inconsistencies that immediately stand out to a seasoned underwriter.</p><p>Enforce deterministic cross-footing and reconciliation invariants immediately after extraction:</p><ul><li><strong>Loss-run column reconciliation:</strong> Assert that <code>paid + reserve + expense == incurred</code> on every claim row and verify that the sum of individual extracted claims matches printed policy-year summary totals within one dollar of rounding tolerance. Any mismatch automatically flags the specific PDF page for human review before rating runs.</li><li><strong>SOV address &amp; COPE completeness checks:</strong> Validate Construction, Occupancy, Protection, and Exposure (COPE) fields per location against geocoded parcel records. Flag missing roof-year metadata, unverified sprinkler endorsements, or duplicate building IDs that inflate Total Insured Value (TIV).</li><li><strong>Cross-document entity resolution:</strong> Compare named insured FEINs, payroll totals, and effective dates between the ACORD 125 application and attached loss runs; mismatches frequently indicate omitted subsidiary entities or prior-carrier coverage gaps.</li></ul><h2 id="implementing-durable-human-sign-off-and-audit-trails">Implementing Durable Human Sign-Off and Audit Trails</h2><p>Commercial submissions often stall for days while waiting on broker clarifications or senior referral review. Standard stateless HTTP handlers break when a workflow needs to pause for 72 hours and resume cleanly upon human approval. Model the underwriting lifecycle as a durable state machine (using Temporal, DBOS, or an append-only Postgres state log) where sign-off mutations are cryptographically tied to an exact snapshot hash.</p><p>Below is a production Python pattern enforcing deterministic appetite evaluation, snapshot hashing, and tamper-evident sign-off validation before a submission can transition to quote issuance.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">underwriting_gate.py — Deterministic Appetite Engine &amp; Snapshot-Locked Sign-Off</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-python">import hashlib
+import json
+from dataclasses import dataclass
+from datetime import datetime, timezone
+
+@dataclass
+class AppetiteDecision:
+    tier: str
+    reasons: list[str]
+    snapshot_hash: str
+
+def evaluate_appetite(submission: dict, rules: dict) -&gt; AppetiteDecision:
+    reasons = []
+    naics = submission.get("naics_code", "")
+    tiv_usd = float(submission.get("total_insured_value", 0))
+    five_yr_incurred = sum(float(c["incurred"]) for c in submission.get("claims", []))
+    min_ocr_conf = min((float(f["conf"]) for f in submission.get("cited_fields", [])), default=1.0)
+
+    if naics in rules["excluded_naics"]:
+        reasons.append(f"RULE_EXCL_NAICS: {naics} is outside treaty appetite")
+        tier = "DECLINE_RECOMMENDED"
+    elif min_ocr_conf &lt; rules["min_field_confidence"]:
+        reasons.append(f"RULE_LOW_CONF: minimum extraction confidence {min_ocr_conf:.2f} below gate")
+        tier = "MANUAL_VERIFICATION_REQUIRED"
+    elif tiv_usd &gt; rules["junior_tiv_limit"] or five_yr_incurred &gt; rules["loss_referral_threshold"]:
+        reasons.append("RULE_SENIOR_REFERRAL: TIV or incurred loss exceeds desk authority")
+        tier = "SENIOR_REFERRAL"
+    else:
+        reasons.append("RULE_IN_APPETITE: All automated eligibility checks passed")
+        tier = "FAST_TRACK_REVIEW"
+
+    canonical = json.dumps({"submission": submission, "tier": tier, "reasons": reasons}, sort_keys=True)
+    snapshot_hash = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+    return AppetiteDecision(tier=tier, reasons=reasons, snapshot_hash=snapshot_hash)
+
+def record_human_signoff(decision: AppetiteDecision, underwriter_id: str, presented_hash: str, action: str, notes: str) -&gt; dict:
+    if presented_hash != decision.snapshot_hash:
+        raise ValueError("Sign-off rejected: underlying submission data changed after review brief generation")
+    if action not in ("APPROVE_QUOTE", "REFER", "DECLINE"):
+        raise ValueError(f"Invalid underwriting disposition: {action}")
+
+    return {
+        "underwriter_id": underwriter_id,
+        "action": action,
+        "snapshot_hash": decision.snapshot_hash,
+        "appetite_tier": decision.tier,
+        "rationale_notes": notes.strip(),
+        "signed_at_utc": datetime.now(timezone.utc).isoformat(),
+    }</code></pre></div><p>Checking <code>presented_hash == decision.snapshot_hash</code> closes a critical race condition: if an updated endorsement PDF arrives from the broker while an underwriter is reviewing an older brief, the sign-off endpoint refuses to commit stale approval until the updated dossier is re-evaluated. In addition, binding the sign-off action to an explicit OIDC user claim and role tier ensures junior desk analysts cannot bypass senior CUO referral thresholds by replaying API requests directly against the workflow service.</p><p>Before deploying changes to extraction prompts or appetite tables, run an automated golden-dossier <a href="build-customer-specific-regression-suite-support-tickets.html" data-interlink="true">regression suite</a> covering historical bound, declined, and referred submissions. Verify that no historical referral case flips silently into fast-track approval and that every modified rule increments the versioned ruleset identifier recorded on subsequent quotes.</p><h2 id="designing-the-review-ui-and-catching-rubber-stamping">Designing the Review UI and Catching Rubber-Stamping</h2><p>Even with strong backend gates, human-in-the-loop workflows fail operationally if reviewers begin blindly clicking &ldquo;Approve&rdquo; to clear their queue. Rubber-stamping happens when AI confidence calibration is poor or when verifying a flagged claim requires opening four separate PDFs.</p><p>Prevent reviewer fatigue and preserve genuine human oversight with three UX and telemetry patterns:</p><ul><li><strong>Side-by-side citation pinning:</strong> Clicking any extracted loss-run total or occupancy field inside the underwriting brief immediately scrolls the embedded PDF viewer to the exact highlighted bounding box.</li><li><strong>Mandatory override justification:</strong> Allow underwriters to override any AI-extracted value or tier recommendation, but require a structured reason code (for example, <code>OCR_MISREAD_RESERVE</code> or <code>BROKER_MITIGATION_ACCEPTED</code>). Feed those overrides directly into your weekly evaluation regression suite.</li><li><strong>Review-time and edit-rate monitoring:</strong> Track median time-to-sign-off and field edit rates per underwriter cohort. If fast-track approvals drop below ten seconds with zero field inspections on complex accounts, insert randomized verification checks or tighten referral thresholds.</li></ul><div class="code-block"><div class="code-block__header"><span class="code-block__title">audit_bundle_export.py — Immutable Compliance Packet Assembly</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-python">def build_audit_packet(submission_id: str, doc_hashes: list[str], decision_log: dict, signoff_record: dict) -&gt; dict:
+    # Persisted to WORM object storage (S3 Object Lock) upon bind or decline
+    return {
+        "submission_id": submission_id,
+        "source_document_sha256": sorted(doc_hashes),
+        "model_versions": {
+            "ocr_engine": "layout-v3.2",
+            "extractor_llm": "pinned-2026-01",
+            "appetite_ruleset": "commercial-gl-2026.4",
+        },
+        "automated_evaluation": decision_log,
+        "human_signoff": signoff_record,
+    }</code></pre></div><aside class="article-callout article-callout--tip" data-highlight-box="true"><div class="article-callout__title">Measure Calibration Against Bound &amp; Lost Submissions</div><p>Evaluate extraction accuracy separately from underwriting outcome correlation. Track field-level F1 on loss-run totals and ACORD classifications weekly, and audit declined versus bound submissions quarterly with senior CUOs to verify that AI triage prioritizes genuinely profitable accounts.</p></aside><aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="deploy-ai-utility-grid-inspection-under-regulatory-constraints.html" data-interlink="true">How to Deploy AI for Utility Grid Inspection Under Regulatory Constraints</a></li>
+  <li><a href="deploy-ai-agent-hospital-environment-strict-network-segmentation.html" data-interlink="true">How to Deploy an AI Agent in a Hospital Environment With Strict Network Segmentation</a></li>
+</ul>
+</aside>
+<h2 id="conclusion">Conclusion</h2><p>High-trust <strong>insurance underwriting AI</strong> accelerates quote turnaround without compromising regulatory compliance or treaty discipline. By pairing layout-aware extraction and page-level citations with deterministic appetite rules, snapshot-locked human sign-off gates, and immutable WORM audit packets, engineering teams empower underwriters to inspect edge cases rapidly while keeping every binding decision defensible.</p><h2 id="frequently-asked-questions">Frequently Asked Questions</h2><h3 id="can-an-ai-underwriting-system-auto-bind-commercial-policies">Can an AI underwriting system auto-bind commercial policies without human sign-off?</h3><p>In small-business micro-commercial lines with strict rulebooks, straight-through processing is sometimes permitted under explicit filing rules, but most mid-market commercial and specialty lines require licensed human underwriter sign-off. Even when straight-through routing is enabled, deterministic appetite engines—not LLMs—must enforce binding authority limits.</p><h3 id="how-do-we-prevent-llm-hallucinations-when-reading-loss-runs">How do we prevent LLM hallucinations when reading multi-page PDF loss runs?</h3><p>Combine layout-aware OCR table extraction with mandatory bounding-box citation schemas, sum-check invariants (verifying extracted line totals against printed summary footers), and low-confidence escalation gates. Any row where OCR confidence or reconciliation math fails routes directly to human verification.</p><h3 id="what-needs-to-be-stored-for-insurance-underwriting-ai-audit-trails">What needs to be stored for insurance underwriting AI audit trails?</h3><p>Store SHA-256 hashes of all original submission files, pinned OCR and model versions, the exact versioned appetite ruleset, all extracted fields with page citations, third-party enrichment payloads, and the cryptographically linked human sign-off record in immutable WORM storage.</p>
+              <div class="article-tags"><span class="badge badge--navy">Insurtech AI</span><span class="badge badge--navy">Human in the Loop</span><span class="badge badge--navy">Regulated Workflows</span></div>
+            </div>
+
+            <section class="author-box" aria-label="About the author">
+              <div class="author-box__avatar" aria-hidden="true">TT</div>
+              <div>
+                <div class="author-box__role">Enterprise Industry &amp; Field Deployment Desk</div>
+                <h2 class="author-box__name">Think Tech Editorial</h2>
+                <p class="author-box__bio">Production engineering playbooks for enterprise AI deployments across industrial operations, regulated workflows, legacy infrastructure, and field environments.</p>
+              </div>
+            </section>
+
+            <nav class="prev-next-grid" aria-label="Article navigation">
+              <a class="prev-next-card" href="deploy-ai-port-terminal-operations-scheduling.html">
+                <span class="prev-next-card__label"><i data-lucide="arrow-left" aria-hidden="true"></i> Previous Article</span>
+                <span class="prev-next-card__title">How to Deploy AI for Port and Terminal Operations Scheduling</span>
+              </a>
+              <a class="prev-next-card prev-next-card--next" href="deploy-ai-construction-site-office-unreliable-power.html"><span class="prev-next-card__label">Next Article <i data-lucide="arrow-right" aria-hidden="true"></i></span><span class="prev-next-card__title">How to Deploy AI in a Construction Site Office With Unreliable Power</span></a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="section section--surface" id="related-articles-section" aria-labelledby="related-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Continue Reading</span>
+            <h2 class="section-title" id="related-heading">Related Articles</h2>
+          </div>
+          <a class="section-link" href="../category.html">
+            All stories <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="articles-grid">
+          <article class="article-card" data-category="artificial-intelligence"><a class="article-card__media" href="deploy-ai-port-terminal-operations-scheduling.html" aria-label="Read How to Deploy AI for Port and Terminal Operations Scheduling"><img src="https://www.bing.com/th?id=OIF.AEl8T6lSI9lcx/8ivo5vAw&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Container shipping port terminal with ship-to-shore gantry cranes and stacked intermodal containers" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="deploy-ai-port-terminal-operations-scheduling.html">How to Deploy AI for Port and Terminal Operations Scheduling</a></h3><p class="article-card__excerpt">Container terminals fail when isolated ML models predict arrival delays without respecting quay crane clash limits, yard block density, and truck gate appointments. Production port AI scheduling pairs calibrated forecasts with deterministic constraint solvers and rolling-horizon re-optimization.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="deploy-ai-port-terminal-operations-scheduling.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="artificial-intelligence"><a class="article-card__media" href="deploy-ai-telecom-network-fault-triage.html" aria-label="Read How to Deploy AI for Telecom Network Fault Triage"><img src="https://www.bing.com/th?id=OIP.RZb_m5YaWdSAEVXyvhNBTQHaE5&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Telecommunications 5G cell tower and network operations center fault monitoring display" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>10 min read</span></div><h3 class="article-card__title"><a href="deploy-ai-telecom-network-fault-triage.html">How to Deploy AI for Telecom Network Fault Triage</a></h3><p class="article-card__excerpt">When a regional metro fiber ring cuts, a single physical break triggers tens of thousands of cascading BGP, DWDM, and 5G gNodeB alarms within seconds. By pairing deterministic topology-graph compression with grounded LLM incident briefs and strict change-window guardrails, telecom operators cut mean time to isolate without risking autonomous radio resets.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="deploy-ai-telecom-network-fault-triage.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="artificial-intelligence"><a class="article-card__media" href="build-ai-workflow-mining-equipment-maintenance-logs.html" aria-label="Read How to Build an AI Workflow for Mining Equipment Maintenance Logs"><img src="https://www.bing.com/th?id=OIF.Q5B/qEmMw85dwwkNGBYoDQ&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Open-pit mining haul truck and heavy excavator undergoing field maintenance inspection" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="build-ai-workflow-mining-equipment-maintenance-logs.html">How to Build an AI Workflow for Mining Equipment Maintenance Logs</a></h3><p class="article-card__excerpt">Heavy-equipment maintenance logs in open-pit and underground mines are packed with shorthand, typos, and mismatched fleet IDs that break naive RAG pipelines. By normalizing mechanic notes against ISO 14224 asset hierarchies, joining J1939 SPN/FMI machine telemetry, and running store-and-forward edge sync into SAP PM or Maximo, engineering teams turn chaotic shift histories into actionable reliability workflows.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="build-ai-workflow-mining-equipment-maintenance-logs.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="newsletter" aria-labelledby="article-newsletter-heading">
+      <div class="container">
+        <div class="newsletter-box">
+          <div>
+            <span class="newsletter-box__eyebrow">
+              <i data-lucide="mail" aria-hidden="true" style="width:14px;height:14px;"></i>
+              Daily Morning Briefing
+            </span>
+            <h2 class="newsletter-box__title" id="article-newsletter-heading">Stay Ahead of Technology.</h2>
+            <p class="newsletter-box__desc">Get the latest technology insights, AI updates, and expert guides delivered straight to your inbox.</p>
+          </div>
+
+          <form class="newsletter-form" data-newsletter-form novalidate>
+            <label class="sr-only" for="article-newsletter-email">Email address</label>
+            <div class="newsletter-form__row">
+              <input class="newsletter-form__input" id="article-newsletter-email" type="email" name="email" placeholder="Enter your email address" autocomplete="email" required>
+              <button class="btn btn--accent" type="submit">
+                Subscribe <i data-lucide="send" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="newsletter-form__hint">Curated every weekday morning. Zero spam, unsubscribe in one click.</p>
+            <div class="newsletter-form__feedback" data-newsletter-feedback role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-logo" href="../index.html">
+            <span class="brand-wordmark">
+              Think<span class="brand-wordmark__accent">Tech</span>
+              <span class="brand-wordmark__tag">Daily</span>
+            </span>
+          </a>
+          <p class="footer-brand__desc">
+            Independent technology journalism crafted for engineers, product builders, and curious minds navigating the future of software and silicon.
+          </p>
+          <div class="footer-socials" aria-label="Social Media">
+            <a class="social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on X">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a class="social-btn" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on LinkedIn">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+            <a class="social-btn" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on GitHub">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
+            </a>
+            <a class="social-btn" href="../category.html" aria-label="Browse Feed">
+              <i data-lucide="rss" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../category.html">All Articles</a></li>
+            <li><a href="../about.html">About Us</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="#newsletter">Newsletter</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Categories</h3>
+          <ul class="footer-links">
+            <li><a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a></li>
+            <li><a href="../category.html?cat=software">Software &amp; Applications</a></li>
+            <li><a href="../category.html?cat=gadgets">Gadgets &amp; Technology</a></li>
+            <li><a href="../category.html?cat=cybersecurity">Cybersecurity</a></li>
+            <li><a href="../category.html?cat=web-development">Web Development</a></li>
+            <li><a href="../category.html?cat=future-technology">Future Technology</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Publication</h3>
+          <ul class="footer-links">
+            <li><a href="../about.html#editorial-standards">Editorial Standards</a></li>
+            <li><a href="../about.html#team">Editorial Team</a></li>
+            <li><a href="../about.html#privacy-policy">Privacy Policy</a></li>
+            <li><a href="../about.html#terms-conditions">Terms &amp; Conditions</a></li>
+            <li><a href="../contact.html">Press &amp; Tips</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Think Tech Daily. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="../about.html#privacy-policy">Privacy Policy</a>
+          <a href="../about.html#terms-conditions">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" aria-hidden="true">
+    <div class="search-modal__dialog">
+      <div class="search-modal__bar">
+        <i data-lucide="search" aria-hidden="true"></i>
+        <h2 class="sr-only" id="search-modal-title">Search Think Tech Daily</h2>
+        <input class="search-modal__input" id="search-modal-input" type="search" placeholder="Search articles, topics, or tags..." autocomplete="off">
+        <button class="search-modal__close" type="button" data-search-close>ESC</button>
+      </div>
+      <div class="search-modal__body">
+        <div class="search-modal__status" id="search-results-status"></div>
+        <div class="search-results-list" id="search-results-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+    <i data-lucide="arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="../js/articles.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

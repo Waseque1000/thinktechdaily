@@ -272,7 +272,7 @@
 <div class="article-callout__title">Related Guides</div>
 <ul class="article-callout__list">
   <li><a href="coolify-503-no-available-server-fix.html" data-interlink="true">Coolify 503 No Available Server Fix: Find the Fault</a></li>
-  <li><a href="install-dokploy-hetzner-ubuntu.html" data-interlink="true">Install Dokploy Hetzner Ubuntu: A Verified Setup Runbook</a></li>
+  <li><a href="docker-compose-beginners-safe-template.html" data-interlink="true">Docker Compose for Beginners: A Safe Starting Template</a></li>
 </ul>
 </aside>
 <h2 id="caddy-in-practice-minimal-config-maximum-durability">Caddy in Practice: Four Lines Per App</h2><p>Many beginners hesitate to try Caddy because they picture writing 80 lines of cryptic Nginx boilerplate. In reality, Caddy was built specifically to eliminate proxy boilerplate. Publishing three services—including automatic HTTP-to-HTTPS redirects, HTTP/2 and HTTP/3, WebSocket upgrades, and TLS certificate renewal—takes twelve lines.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">Caddyfile &mdash; Local-Only Wildcard HTTPS via Cloudflare DNS-01</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-text"># Wildcard cert covers all subdomains on your private LAN/Tailscale without opening port 80/443

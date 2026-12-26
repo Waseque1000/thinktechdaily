@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="IsaPakhNut5acW6xMLNEn-YHvqFS-6qQelJmlymGHYg">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MLC58JGV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <title>How to Build an AI Workflow for Clinical Trial Document Review | Think Tech Daily</title>
+  <meta name="description" content="Build a GxP clinical trial AI workflow for protocol and ICF review with bbox-anchored citations, 21 CFR Part 11 audit trails, and OQ validation gates.">
+  <meta name="keywords" content="clinical trial AI workflow, 21 CFR Part 11 AI audit trail, ICF protocol reconciliation, eTMF AI review, GxP computer system validation, ALCOA+ clinical AI">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://thinktechdaily.com/articles/build-ai-workflow-clinical-trial-document-review.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Think Tech Daily">
+  <meta property="og:title" content="How to Build an AI Workflow for Clinical Trial Document Review">
+  <meta property="og:description" content="Build a GxP clinical trial AI workflow for protocol and ICF review with bbox-anchored citations, 21 CFR Part 11 audit trails, and OQ validation gates.">
+  <meta property="og:url" content="https://thinktechdaily.com/articles/build-ai-workflow-clinical-trial-document-review.html">
+  <meta property="og:image" content="https://www.bing.com/th?id=OIP.4M02rn17E822DvHhWMOCjAHaEK&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+  <meta property="article:published_time" content="2026-12-26">
+  <meta property="article:section" content="Artificial Intelligence">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Build an AI Workflow for Clinical Trial Document Review">
+  <meta name="twitter:description" content="Build a GxP clinical trial AI workflow for protocol and ICF review with bbox-anchored citations, 21 CFR Part 11 audit trails, and OQ validation gates.">
+  <meta name="twitter:image" content="https://www.bing.com/th?id=OIP.4M02rn17E822DvHhWMOCjAHaEK&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "How to Build an AI Workflow for Clinical Trial Document Review",
+  "description": "Build a GxP clinical trial AI workflow for protocol and ICF review with bbox-anchored citations, 21 CFR Part 11 audit trails, and OQ validation gates.",
+  "keywords": "clinical trial AI workflow, 21 CFR Part 11 AI audit trail, ICF protocol reconciliation, eTMF AI review, GxP computer system validation, ALCOA+ clinical AI",
+  "image": [
+    "https://www.bing.com/th?id=OIP.4M02rn17E822DvHhWMOCjAHaEK&w=948&h=548&c=7&rs=1"
+  ],
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "wordCount": 1716,
+  "articleSection": "Artificial Intelligence",
+  "author": {
+    "@type": "Organization",
+    "name": "Think Tech Editorial"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Think Tech Daily",
+    "url": "https://thinktechdaily.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://thinktechdaily.com/articles/build-ai-workflow-clinical-trial-document-review.html"
+  }
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://thinktechdaily.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Artificial Intelligence",
+      "item": "https://thinktechdaily.com/category.html?cat=artificial-intelligence"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to Build an AI Workflow for Clinical Trial Document Review",
+      "item": "https://thinktechdaily.com/articles/build-ai-workflow-clinical-trial-document-review.html"
+    }
+  ]
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do you prevent AI hallucinations in clinical trial document reviews?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Require structured outputs containing verbatim quotes and page/bounding-box coordinates, then run a deterministic post-processor that verifies every quote exists inside the extracted document page before presenting the finding. Unverified claims are dropped automatically."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does FDA 21 CFR Part 11 allow AI-assisted clinical document review?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, when the system operates under validated GxP change controls, preserves immutable audit trails linking model/prompt versions to outputs, enforces attributable human reviewer sign-off with mandatory override rationales, and maintains documented IQ/OQ/PQ validation evidence."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why not use standard chunk-based RAG for Protocol and ICF comparison?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Naive fixed-token chunking splits Schedules of Assessments across boundaries, detaches table footnotes from cells, and misses omissions—because vector similarity cannot easily detect what is missing from an ICF unless structured clauses are systematically enumerated and cross-checked."
+      }
+    }
+  ]
+}
+</script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/article.css">
+
+  <!-- Lucide Icons -->
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-static-article="true">
+  <a class="skip-link" href="#article-page-root">Skip to article</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../index.html" aria-label="Think Tech Daily Home">
+        <span class="brand-wordmark">
+          Think<span class="brand-wordmark__accent">Tech</span>
+          <span class="brand-wordmark__tag">Daily</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link is-active" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="nav-link" href="../category.html?cat=software">Software</a>
+        <a class="nav-link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="nav-link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="nav-link" href="../category.html?cat=tech-news">Tech News</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-search-open aria-label="Search articles">
+          <i data-lucide="search" aria-hidden="true"></i>
+          <span class="search-trigger__label">Search</span>
+          <span class="search-trigger__kbd" aria-hidden="true">/</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+      <div class="mobile-nav__list">
+        <a class="mobile-nav__link" href="../index.html">Home</a>
+        <a class="mobile-nav__link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="mobile-nav__link" href="../category.html?cat=software">Software</a>
+        <a class="mobile-nav__link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="mobile-nav__link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="mobile-nav__link" href="../category.html?cat=tech-news">Tech News</a>
+      </div>
+      <div class="mobile-nav__footer">
+        <a class="btn btn--secondary" style="flex: 1;" href="../about.html">About Us</a>
+        <a class="btn btn--primary" style="flex: 1;" href="../contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" id="reading-progress-bar"></div>
+  </div>
+
+  <main id="article-page-root">
+    <article id="article-reading-area">
+      <header class="article-header">
+        <div class="container">
+          <div class="article-header__inner">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              <a href="../index.html">Home</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <span aria-current="page">How to Build an AI Workflow for Clinical Trial Document Review</span>
+            </nav>
+
+            <a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+            <h1 class="article-header__headline">How to Build an AI Workflow for Clinical Trial Document Review</h1>
+            <p class="article-header__subtitle">Designing a GxP-ready pipeline for reviewing Protocols, Informed Consent Forms, SAE narratives, and eTMF artifacts using layout-preserving extraction, bounding-box citation grounding, 21 CFR Part 11 audit trails, and Operational Qualification suites.</p>
+
+            <div class="article-byline">
+              <div class="article-byline__author">
+                <div class="article-byline__avatar" aria-hidden="true">TT</div>
+                <div>
+                  <div class="article-byline__name">Think Tech Editorial</div>
+                  <div class="article-byline__role">Enterprise Industry &amp; Field Deployment Desk</div>
+                </div>
+              </div>
+
+              <div class="article-byline__meta">
+                <time datetime="2026-12-26">Dec 26, 2026</time>
+                <span aria-hidden="true">•</span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>9 min read</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <figure class="article-hero-figure" id="article-hero-figure">
+        <div class="article-hero-figure__frame">
+          <img src="https://www.bing.com/th?id=OIP.4M02rn17E822DvHhWMOCjAHaEK&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Clinical trial regulatory documentation and electronic Trial Master File review workstation" width="948" height="548" fetchpriority="high" referrerpolicy="no-referrer">
+          <figcaption>Every automated finding in a clinical trial document review pipeline must anchor deterministically to document version, page number, and exact text spans.</figcaption>
+        </div>
+      </figure>
+
+      <div class="container">
+        <div class="article-layout">
+          <aside class="article-sidebar" aria-label="Article outline and sharing">
+            <div class="article-toc-card">
+              <h2 class="article-toc__title">Table of Contents</h2>
+              <ul class="toc-list" id="article-toc-list">
+                <li class="toc-item toc-item--h2"><a href="#architecting-for-gxp-and-alcoa-plus-integrity" data-toc-link="architecting-for-gxp-and-alcoa-plus-integrity">Architecting for GxP and ALCOA+ Data Integrity</a></li>
+                <li class="toc-item toc-item--h2"><a href="#layout-preserving-extraction-and-citation-grounding" data-toc-link="layout-preserving-extraction-and-citation-grounding">Layout-Preserving Extraction and Citation Grounding</a></li>
+                <li class="toc-item toc-item--h2"><a href="#cross-document-reconciliation-and-sae-consistency" data-toc-link="cross-document-reconciliation-and-sae-consistency">Cross-Document Reconciliation and SAE Consistency</a></li>
+                <li class="toc-item toc-item--h2"><a href="#redacting-subject-pii-and-phi-across-narrative-reviews" data-toc-link="redacting-subject-pii-and-phi-across-narrative-reviews">Redacting Subject PII and PHI Across Narrative Reviews</a></li>
+                <li class="toc-item toc-item--h2"><a href="#part-11-audit-trails-and-human-sign-off" data-toc-link="part-11-audit-trails-and-human-sign-off">21 CFR Part 11 Audit Trails and Human-in-the-Loop Sign-Off</a></li>
+                <li class="toc-item toc-item--h2"><a href="#gxp-validation-iq-oq-pq-testing-harness" data-toc-link="gxp-validation-iq-oq-pq-testing-harness">GxP Validation: Automated IQ, OQ, and PQ Gates</a></li>
+                <li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
+                <li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
+                <li class="toc-item toc-item--h3"><a href="#how-do-you-prevent-ai-hallucinations-in-clinical-trial-document-reviews" data-toc-link="how-do-you-prevent-ai-hallucinations-in-clinical-trial-document-reviews">How do you prevent AI hallucinations in clinical trial document reviews?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#does-fda-21-cfr-part-11-allow-ai-assisted-clinical-document-review" data-toc-link="does-fda-21-cfr-part-11-allow-ai-assisted-clinical-document-review">Does FDA 21 CFR Part 11 allow AI-assisted clinical document review?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#why-not-use-standard-chunk-based-rag-for-protocol-and-icf-comparison" data-toc-link="why-not-use-standard-chunk-based-rag-for-protocol-and-icf-comparison">Why not use standard chunk-based RAG for Protocol and ICF comparison?</a></li>
+              </ul>
+
+              <div class="article-share-box">
+                <span class="article-share-box__label">Share this guide</span>
+                <div class="share-buttons">
+                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=How%20to%20Build%20an%20AI%20Workflow%20for%20Clinical%20Trial%20Document%20Review&amp;url=https%3A//thinktechdaily.com/articles/build-ai-workflow-clinical-trial-document-review.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X
+                  </a>
+                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//thinktechdaily.com/articles/build-ai-workflow-clinical-trial-document-review.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg> LinkedIn
+                  </a>
+                  <button class="share-btn" id="share-copy-link" type="button">
+                    <i data-lucide="link" aria-hidden="true"></i> Copy Link
+                  </button>
+                </div>
+                <span class="share-copy-status" id="share-copy-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </aside>
+
+          <div>
+            <div class="article-prose" id="article-prose">
+<p class="article-lead">Phase II and Phase III clinical trials generate massive regulatory paper trails: 200-page Protocols that undergo multiple amendments, country-specific Informed Consent Forms (ICFs), Investigator Brochures (IBs), Serious Adverse Event (SAE) narratives, and tens of thousands of electronic Trial Master File (eTMF) artifacts. A single missed mismatch between a protocol dosing amendment and a site ICF can trigger an FDA warning letter or halt patient enrollment. Building a production <strong>clinical trial AI workflow</strong> is not a generic RAG summarization problem—it is a GxP-governed verification pipeline anchored by layout-aware extraction, verbatim citation enforcement, immutable 21 CFR Part 11 audit trails, and Computer System Assurance (CSA) validation.</p><h2 id="architecting-for-gxp-and-alcoa-plus-integrity">Architecting for GxP and ALCOA+ Data Integrity</h2><p>Under ICH E6(R2/R3) Good Clinical Practice and FDA 21 CFR Part 11, any computerized system supporting regulated trial decisions must uphold ALCOA+ principles: records must be Attributable, Legible, Contemporaneous, Original, Accurate, Complete, Consistent, Enduring, and Available. Free-form LLM chat interfaces fail ALCOA+ immediately when they paraphrase clinical dosing schedules without pointing to exact source versions or when model weights update silently mid-study.</p><p>Enforce three architectural guardrails from day one:</p><ul><li><strong>Immutable document snapshotting:</strong> Hash every ingested PDF with SHA-256 and bind every AI review run to an explicit study ID, protocol amendment number, and document checksum so findings remain reproducible years later during an agency inspection.</li><li><strong>Zero ungrounded assertions:</strong> Any extracted inclusion/exclusion rule, dosing window, or discrepancy alert that lacks an exact verbatim quote and page/bounding-box coordinate must be discarded automatically by deterministic post-validation before reaching a Clinical Research Associate (CRA).</li><li><strong>Pinned inference configuration:</strong> Lock the exact model version, quantization build, system prompt template hash, and temperature (<code>0.0</code>) inside versioned study configuration manifests. Never allow live vendor model auto-aliasing inside a validated clinical pipeline.</li></ul><div class="table-wrap"><table><thead><tr><th>Trial Document Class</th><th>Primary Review Objective</th><th>High-Severity Error Mode</th><th>Required Verification Output</th></tr></thead><tbody><tr><td>Protocol &amp; Amendments</td><td>Track schedule of assessments, eligibility, dosing deltas</td><td>Missed washout window change across amendment v3 vs v4</td><td>Side-by-side section diff with verbatim clause citations</td></tr><tr><td>Informed Consent Form (ICF)</td><td>Verify risk language &amp; visit count match current Protocol</td><td>ICF omits newly added hepatic toxicity risk from IB/Protocol</td><td>Clause-by-clause coverage matrix + missing-risk flag</td></tr><tr><td>SAE / CIOMS Narratives</td><td>Check timeline consistency, MedDRA terms, causality fields</td><td>Onset date contradicts concomitant medication stop date</td><td>Structured timeline graph + contradictory-span highlights</td></tr><tr><td>eTMF Artifacts (1572, CVs)</td><td>Validate completeness, expiration dates, wet/digital signatures</td><td>Expired medical license or missing Principal Investigator sign-off</td><td>Deterministic rule check + cropped signature-block evidence</td></tr></tbody></table></div><aside class="article-callout article-callout--warn" data-highlight-box="true"><div class="article-callout__title">Never Strip Tables Into Flat Unstructured Text During PDF Ingestion</div><p>Schedules of Assessments (SoA) in clinical protocols encode visit windows, PK blood-draw timings, and ECG triggers across dense multi-page grids with footnotes and superscripts. Running naive text extraction flattens column alignment and causes LLMs to hallucinate which procedure belongs to Week 12 versus Week 24. Use layout-aware table parsers preserving cell coordinates and footnote bindings.</p></aside><h2 id="layout-preserving-extraction-and-citation-grounding">Layout-Preserving Extraction and Citation Grounding</h2><p>Clinical trial PDFs combine scanned site signatures, multi-column ICF templates, and dense Schedule of Assessments matrices. Begin ingestion with a layout-aware OCR and document-structure parser that emits structured Markdown tables alongside word-level bounding boxes (<code>[x0, y0, x1, y1]</code>) keyed by 1-indexed page number. Preserve superscript footnote markers explicitly because critical clinical exceptions—such as &ldquo;fasting required only for Cohort B&rdquo;—routinely hide inside tiny table footnotes.</p><figure class="article-inline-figure"><img src="https://www.bing.com/th?id=OIP.dA__idMpdLDmv8eatXYrtgHaE0&amp;w=624&amp;h=352&amp;c=7&amp;rs=1" alt="Clinical trial document extraction pipeline showing bounding-box citations and human reviewer verification" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Binding every AI discrepancy finding to verbatim spans and exact PDF bounding boxes enables rapid CRA verification during regulatory audits.</figcaption></figure><p>When the reasoning stage compares a site ICF against the master Protocol, require structured Pydantic output containing exact <code>source_quote</code> strings for both documents. A deterministic verifier then confirms that each quoted string actually exists in the extracted text of the referenced page before displaying the finding.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">citation_grounded_schema.py — Deterministic Span Verification for Trial Discrepancies</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-python">import difflib
+from typing import Literal
+from pydantic import BaseModel, Field
+
+class DocumentAnchor(BaseModel):
+    doc_sha256: str
+    section_ref: str
+    page_number: int = Field(ge=1)
+    bbox_norm: tuple[float, float, float, float]
+    verbatim_quote: str = Field(min_length=12)
+
+class ProtocolIcfDiscrepancy(BaseModel):
+    check_category: Literal["DOSING", "VISIT_COUNT", "ELIGIBILITY", "SAFETY_RISK"]
+    severity: Literal["CRITICAL", "MAJOR", "MINOR"]
+    summary: str
+    protocol_anchor: DocumentAnchor
+    icf_anchor: DocumentAnchor
+
+def verify_anchor_exists(anchor: DocumentAnchor, page_texts: dict[int, str], min_ratio: float = 0.94) -&gt; bool:
+    raw_page = " ".join(page_texts.get(anchor.page_number, "").split())
+    quote_norm = " ".join(anchor.verbatim_quote.split())
+    if quote_norm in raw_page:
+        return True
+    # Allow minor OCR hyphenation tolerance while rejecting fabricated quotes
+    matcher = difflib.SequenceMatcher(None, quote_norm, raw_page)
+    match = matcher.find_longest_match(0, len(quote_norm), 0, len(raw_page))
+    return (match.size / max(len(quote_norm), 1)) &gt;= min_ratio
+
+def filter_grounded_findings(
+    candidates: list[ProtocolIcfDiscrepancy],
+    protocol_pages: dict[int, str],
+    icf_pages: dict[int, str],
+) -&gt; list[ProtocolIcfDiscrepancy]:
+    verified = []
+    for item in candidates:
+        if verify_anchor_exists(item.protocol_anchor, protocol_pages) and verify_anchor_exists(
+            item.icf_anchor, icf_pages
+        ):
+            verified.append(item)
+    return verified</code></pre></div><aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="deploy-ai-agent-hospital-environment-strict-network-segmentation.html" data-interlink="true">How to Deploy an AI Agent in a Hospital Environment With Strict Network Segmentation</a></li>
+  <li><a href="integrate-ai-cold-chain-logistics-monitoring-system.html" data-interlink="true">How to Integrate AI With a Cold Chain Logistics Monitoring System</a></li>
+</ul>
+</aside>
+<h2 id="cross-document-reconciliation-and-sae-consistency">Cross-Document Reconciliation and SAE Consistency</h2><p>High-value clinical review relies less on summarizing single files and more on deterministic graph checks across document pairs. Extract canonical entities—visit days, lab analytes, exclusion thresholds, adverse event onset timestamps, and drug-dose schedules—into typed intermediate JSON structures first, then run Python comparison assertions alongside targeted semantic equivalence checks for plain-language ICF phrasing.</p><p>For example, a Protocol stating &ldquo;Subjects with eGFR &lt; 45 mL/min/1.73m&sup2; are excluded&rdquo; while a site ICF tells patients &ldquo;You cannot join if your kidney function score is below 60&rdquo; requires semantic unit alignment rather than string matching. Structuring both clauses into <code>{metric: &quot;eGFR&quot;, operator: &quot;&lt;&quot;, value: 45}</code> versus <code>{value: 60}</code> lets deterministic rules flag the conflict with zero ambiguity. Similarly, when evaluating Serious Adverse Event (SAE) CIOMS narratives against Case Report Form (CRF) extracts, validate chronological invariants automatically: adverse event resolution dates cannot precede onset dates, concomitant rescue medications must align with hospital admission windows, and investigator causality assessments must match narrative summary phrasing.</p><h2 id="redacting-subject-pii-and-phi-across-narrative-reviews">Redacting Subject PII and PHI Across Narrative Reviews</h2><p>While Protocols and master ICF templates contain no patient identifiers, SAE narratives, DSMB safety listings, and uploaded site eTMF monitoring reports routinely leak subject initials, birth dates, site investigator phone numbers, and localized hospital admission dates. If any stage of your inference pipeline runs inside a sponsor-managed cloud VPC rather than an on-premises <a href="package-model-for-air-gapped-customer-environment.html" data-interlink="true">air-gapped</a> GPU cluster, scrub Protected Health Information and GDPR personal data deterministically prior to model invocation.</p><p>Combine regex pattern masking for structured subject IDs and ISO/clinical dates with a local NER redaction pass running inside the sponsor&rsquo;s secure ingestion boundary. Replace detected entities with deterministic placeholders (such as <code>&lt;SUBJECT_ID_14&gt;</code> or <code>&lt;EVENT_DATE_OFFSET_+3D&gt;</code>) that preserve relative clinical chronology for timeline verification without exposing real calendar dates or patient initials to the reasoning model.</p><h2 id="part-11-audit-trails-and-human-sign-off">21 CFR Part 11 Audit Trails and Human-in-the-Loop Sign-Off</h2><p>In regulated clinical operations, the AI workflow acts strictly as an assistive decision-support layer—never an autonomous regulatory approver. Every finding reviewed by a CRA, Medical Monitor, or Regulatory Affairs specialist must record an explicit disposition (<code>CONFIRMED_ISSUE</code>, <code>FALSE_POSITIVE</code>, or <code>WAIVED_WITH_RATIONALE</code>) linked to an immutable, hash-chained <a href="audit-data-access-mcp-servers-regulated-environments.html" data-interlink="true">audit trail</a> that captures the reviewer&rsquo;s authenticated identity, timestamp, reason code, and exact AI artifact versions.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">part11_audit_chain.py — Tamper-Evident Hash-Chained Clinical Review Log</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-python">import hashlib
+import json
+import time
+from dataclasses import dataclass
+
+@dataclass(frozen=True)
+class Part11AuditEntry:
+    study_id: str
+    finding_id: str
+    reviewer_user_id: str
+    disposition: str
+    rationale: str
+    model_version_digest: str
+    prompt_template_hash: str
+    prev_entry_hash: str
+    timestamp_utc: str
+    entry_hash: str
+
+def append_part11_record(
+    study_id: str,
+    finding_id: str,
+    reviewer_user_id: str,
+    disposition: str,
+    rationale: str,
+    model_version_digest: str,
+    prompt_template_hash: str,
+    prev_entry_hash: str,
+) -&gt; Part11AuditEntry:
+    if disposition in {"FALSE_POSITIVE", "WAIVED_WITH_RATIONALE"} and len(rationale.strip()) &lt; 10:
+        raise ValueError("21 CFR Part 11 requires a documented rationale for overrides.")
+
+    ts = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    body = {
+        "study_id": study_id,
+        "finding_id": finding_id,
+        "reviewer_user_id": reviewer_user_id,
+        "disposition": disposition,
+        "rationale": rationale.strip(),
+        "model_version_digest": model_version_digest,
+        "prompt_template_hash": prompt_template_hash,
+        "prev_entry_hash": prev_entry_hash,
+        "timestamp_utc": ts,
+    }
+    digest = hashlib.sha256(json.dumps(body, sort_keys=True).encode("utf-8")).hexdigest()
+    return Part11AuditEntry(**body, entry_hash=digest)</code></pre></div><div class="table-wrap"><table><thead><tr><th>Compliance Requirement</th><th>Engineering Implementation</th><th>Inspection Evidence Artifact</th></tr></thead><tbody><tr><td>Model &amp; Prompt Immutability</td><td>Pinned container digest + SHA-256 prompt manifest per study</td><td>Validation configuration freeze record</td></tr><tr><td>Citation Traceability</td><td>Deterministic substring/bbox check against source PDF pages</td><td>JSON provenance ledger + cropped PDF overlays</td></tr><tr><td>Electronic Sign-Off (Part 11)</td><td>SSO re-authentication + mandatory rationale on overrides</td><td>Append-only hash-chained audit table export</td></tr><tr><td>PHI / PII Isolation</td><td>Redaction of subject initials/DOBs prior to external inference</td><td>Zero-retention BAA &amp; DLP redaction test report</td></tr></tbody></table></div><h2 id="gxp-validation-iq-oq-pq-testing-harness">GxP Validation: Automated IQ, OQ, and PQ Gates</h2><p>Pharmaceutical QA teams will not release an AI review pipeline into live studies without Computer System Validation (CSV) or FDA Computer Software Assurance (CSA) evidence covering Installation Qualification (IQ), Operational Qualification (OQ), and Performance Qualification (PQ). Rather than writing manual Word screenshots for every release, build an automated OQ <a href="build-customer-specific-regression-suite-support-tickets.html" data-interlink="true">regression suite</a> executed against a golden synthetic dossier containing seeded, known discrepancies (subtle dosing errors, omitted adverse risks, corrupted OCR pages, and adversarial prompt injections).</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">gxp_oq_validation.py — Automated Operational Qualification Gate</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-python">def run_oq_compliance_gate(pipeline_fn, golden_cases: list[dict]) -&gt; dict:
+    missed_critical = []
+    ungrounded_leaks = []
+
+    for case in golden_cases:
+        outputs = pipeline_fn(case["protocol_pdf"], case["icf_pdf"])
+        detected_ids = {item["seeded_defect_code"] for item in outputs if item.get("seeded_defect_code")}
+        for expected in case["expected_critical_defects"]:
+            if expected not in detected_ids:
+                missed_critical.append((case["case_id"], expected))
+
+        for item in outputs:
+            if not item.get("verified_bbox_anchor"):
+                ungrounded_leaks.append((case["case_id"], item["summary"]))
+
+    if missed_critical or ungrounded_leaks:
+        raise AssertionError(
+            f"OQ GATE FAILED: missed_critical={missed_critical}, ungrounded_leaks={ungrounded_leaks}"
+        )
+    return {"oq_status": "PASS", "cases_verified": len(golden_cases)}</code></pre></div><aside class="article-callout article-callout--tip" data-highlight-box="true"><div class="article-callout__title">Measure Precision Against Human Dual-Review False-Negative Costs</div><p>In clinical regulatory review, missing a critical safety discrepancy (false negative) is orders of magnitude more expensive than surfacing two borderline warnings (false positives) that a CRA clears in ten seconds. Calibrate extraction thresholds for &ge;98% critical discrepancy recall while relying on bbox-highlighted side-by-side diffs to keep reviewer triage fast.</p></aside><aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="build-ai-workflow-insurance-underwriting-human-sign-off.html" data-interlink="true">How to Build an AI Workflow for Insurance Underwriting With Human Sign-Off</a></li>
+  <li><a href="deploy-ai-port-terminal-operations-scheduling.html" data-interlink="true">How to Deploy AI for Port and Terminal Operations Scheduling</a></li>
+</ul>
+</aside>
+<h2 id="conclusion">Conclusion</h2><p>A trustworthy <strong>clinical trial AI workflow</strong> succeeds when every architectural layer prioritizes regulatory verifiability over conversational fluency. By combining layout-preserving PDF table extraction, deterministic bounding-box citation verification, hash-chained 21 CFR Part 11 reviewer audit trails, and automated GxP Operational Qualification test suites, clinical engineering teams compress Protocol, ICF, and eTMF review cycles while giving QA and regulatory auditors complete line-of-sight provenance.</p><h2 id="frequently-asked-questions">Frequently Asked Questions</h2><h3 id="how-do-you-prevent-ai-hallucinations-in-clinical-trial-document-reviews">How do you prevent AI hallucinations in clinical trial document reviews?</h3><p>Require structured outputs containing verbatim quotes and page/bounding-box coordinates, then run a deterministic post-processor that verifies every quote exists inside the extracted document page before presenting the finding. Unverified claims are dropped automatically.</p><h3 id="does-fda-21-cfr-part-11-allow-ai-assisted-clinical-document-review">Does FDA 21 CFR Part 11 allow AI-assisted clinical document review?</h3><p>Yes, when the system operates under validated GxP change controls, preserves immutable audit trails linking model/prompt versions to outputs, enforces attributable human reviewer sign-off with mandatory override rationales, and maintains documented IQ/OQ/PQ validation evidence.</p><h3 id="why-not-use-standard-chunk-based-rag-for-protocol-and-icf-comparison">Why not use standard chunk-based RAG for Protocol and ICF comparison?</h3><p>Naive fixed-token chunking splits Schedules of Assessments across boundaries, detaches table footnotes from cells, and misses omissions—because vector similarity cannot easily detect what is missing from an ICF unless structured clauses are systematically enumerated and cross-checked.</p>
+              <div class="article-tags"><span class="badge badge--navy">Clinical Trials</span><span class="badge badge--navy">GxP Compliance</span><span class="badge badge--navy">Document AI</span></div>
+            </div>
+
+            <section class="author-box" aria-label="About the author">
+              <div class="author-box__avatar" aria-hidden="true">TT</div>
+              <div>
+                <div class="author-box__role">Enterprise Industry &amp; Field Deployment Desk</div>
+                <h2 class="author-box__name">Think Tech Editorial</h2>
+                <p class="author-box__bio">Production engineering playbooks on regulated enterprise AI deployment, zero-trust network architecture, OT/clinical integration, and field reliability.</p>
+              </div>
+            </section>
+
+            <nav class="prev-next-grid" aria-label="Article navigation">
+              <a class="prev-next-card" href="deploy-ai-utility-grid-inspection-under-regulatory-constraints.html">
+                <span class="prev-next-card__label"><i data-lucide="arrow-left" aria-hidden="true"></i> Previous Article</span>
+                <span class="prev-next-card__title">How to Deploy AI for Utility Grid Inspection Under Regulatory Constraints</span>
+              </a>
+              <a class="prev-next-card prev-next-card--next" href="deploy-ai-assistant-field-service-technicians-low-connectivity.html"><span class="prev-next-card__label">Next Article <i data-lucide="arrow-right" aria-hidden="true"></i></span><span class="prev-next-card__title">How to Deploy an AI Assistant for Field Service Technicians in Low-Connectivity Areas</span></a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="section section--surface" id="related-articles-section" aria-labelledby="related-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Continue Reading</span>
+            <h2 class="section-title" id="related-heading">Related Articles</h2>
+          </div>
+          <a class="section-link" href="../category.html">
+            All stories <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="articles-grid">
+          <article class="article-card" data-category="artificial-intelligence"><a class="article-card__media" href="integrate-ai-automotive-manufacturing-line-without-halting-production.html" aria-label="Read How to Integrate AI Into an Automotive Manufacturing Line Without Halting Production"><img src="https://www.bing.com/th?id=OIF.PtaYHSoy3ULOvInq9nu%2Btw&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Automated automotive body-in-white robotic welding assembly line running continuous production" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="integrate-ai-automotive-manufacturing-line-without-halting-production.html">How to Integrate AI Into an Automotive Manufacturing Line Without Halting Production</a></h3><p class="article-card__excerpt">In high-volume automotive assembly, a single unscheduled line stop costs tens of thousands of dollars per minute. By decoupling AI inference from deterministic PLC scan cycles through optical TAPs, read-only OPC UA sidecars, multi-shift shadow validation, and hardware fail-open relays, engineering teams deploy weld, paint, and torque AI safely.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="integrate-ai-automotive-manufacturing-line-without-halting-production.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="artificial-intelligence"><a class="article-card__media" href="deploy-ai-port-terminal-operations-scheduling.html" aria-label="Read How to Deploy AI for Port and Terminal Operations Scheduling"><img src="https://www.bing.com/th?id=OIF.AEl8T6lSI9lcx/8ivo5vAw&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Container shipping port terminal with ship-to-shore gantry cranes and stacked intermodal containers" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="deploy-ai-port-terminal-operations-scheduling.html">How to Deploy AI for Port and Terminal Operations Scheduling</a></h3><p class="article-card__excerpt">Container terminals fail when isolated ML models predict arrival delays without respecting quay crane clash limits, yard block density, and truck gate appointments. Production port AI scheduling pairs calibrated forecasts with deterministic constraint solvers and rolling-horizon re-optimization.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="deploy-ai-port-terminal-operations-scheduling.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="artificial-intelligence"><a class="article-card__media" href="build-ai-workflow-insurance-underwriting-human-sign-off.html" aria-label="Read How to Build an AI Workflow for Insurance Underwriting With Human Sign-Off"><img src="https://www.bing.com/th?id=OIP.t9U3d-bmcmC-hmP7pgO48wHaM9&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Insurance underwriting analyst reviewing financial risk assessment and policy documentation" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="build-ai-workflow-insurance-underwriting-human-sign-off.html">How to Build an AI Workflow for Insurance Underwriting With Human Sign-Off</a></h3><p class="article-card__excerpt">Commercial underwriters reject black-box risk scores because state regulators, reinsurers, and binding authorities require traceable evidence. Production insurance underwriting AI combines document bounding-box citations, deterministic appetite rules, and durable human sign-off gates before any quote binds.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="build-ai-workflow-insurance-underwriting-human-sign-off.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="newsletter" aria-labelledby="article-newsletter-heading">
+      <div class="container">
+        <div class="newsletter-box">
+          <div>
+            <span class="newsletter-box__eyebrow">
+              <i data-lucide="mail" aria-hidden="true" style="width:14px;height:14px;"></i>
+              Daily Morning Briefing
+            </span>
+            <h2 class="newsletter-box__title" id="article-newsletter-heading">Stay Ahead of Technology.</h2>
+            <p class="newsletter-box__desc">Get the latest technology insights, AI updates, and expert guides delivered straight to your inbox.</p>
+          </div>
+
+          <form class="newsletter-form" data-newsletter-form novalidate>
+            <label class="sr-only" for="article-newsletter-email">Email address</label>
+            <div class="newsletter-form__row">
+              <input class="newsletter-form__input" id="article-newsletter-email" type="email" name="email" placeholder="Enter your email address" autocomplete="email" required>
+              <button class="btn btn--accent" type="submit">
+                Subscribe <i data-lucide="send" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="newsletter-form__hint">Curated every weekday morning. Zero spam, unsubscribe in one click.</p>
+            <div class="newsletter-form__feedback" data-newsletter-feedback role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-logo" href="../index.html">
+            <span class="brand-wordmark">
+              Think<span class="brand-wordmark__accent">Tech</span>
+              <span class="brand-wordmark__tag">Daily</span>
+            </span>
+          </a>
+          <p class="footer-brand__desc">
+            Independent technology journalism crafted for engineers, product builders, and curious minds navigating the future of software and silicon.
+          </p>
+          <div class="footer-socials" aria-label="Social Media">
+            <a class="social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on X">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a class="social-btn" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on LinkedIn">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+            <a class="social-btn" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on GitHub">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
+            </a>
+            <a class="social-btn" href="../category.html" aria-label="Browse Feed">
+              <i data-lucide="rss" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../category.html">All Articles</a></li>
+            <li><a href="../about.html">About Us</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="#newsletter">Newsletter</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Categories</h3>
+          <ul class="footer-links">
+            <li><a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a></li>
+            <li><a href="../category.html?cat=software">Software &amp; Applications</a></li>
+            <li><a href="../category.html?cat=gadgets">Gadgets &amp; Technology</a></li>
+            <li><a href="../category.html?cat=cybersecurity">Cybersecurity</a></li>
+            <li><a href="../category.html?cat=web-development">Web Development</a></li>
+            <li><a href="../category.html?cat=future-technology">Future Technology</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Publication</h3>
+          <ul class="footer-links">
+            <li><a href="../about.html#editorial-standards">Editorial Standards</a></li>
+            <li><a href="../about.html#team">Editorial Team</a></li>
+            <li><a href="../about.html#privacy-policy">Privacy Policy</a></li>
+            <li><a href="../about.html#terms-conditions">Terms &amp; Conditions</a></li>
+            <li><a href="../contact.html">Press &amp; Tips</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Think Tech Daily. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="../about.html#privacy-policy">Privacy Policy</a>
+          <a href="../about.html#terms-conditions">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" aria-hidden="true">
+    <div class="search-modal__dialog">
+      <div class="search-modal__bar">
+        <i data-lucide="search" aria-hidden="true"></i>
+        <h2 class="sr-only" id="search-modal-title">Search Think Tech Daily</h2>
+        <input class="search-modal__input" id="search-modal-input" type="search" placeholder="Search articles, topics, or tags..." autocomplete="off">
+        <button class="search-modal__close" type="button" data-search-close>ESC</button>
+      </div>
+      <div class="search-modal__body">
+        <div class="search-modal__status" id="search-results-status"></div>
+        <div class="search-results-list" id="search-results-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+    <i data-lucide="arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="../js/articles.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

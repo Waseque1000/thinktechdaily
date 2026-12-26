@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="IsaPakhNut5acW6xMLNEn-YHvqFS-6qQelJmlymGHYg">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MLC58JGV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <title>How to Deploy AI for Port and Terminal Operations Scheduling | Think Tech Daily</title>
+  <meta name="description" content="Deploy port AI scheduling with ML dwell forecasts, CP-SAT berth and quay crane optimization, rolling-horizon replanning, and safe TOS integration fallbacks.">
+  <meta name="keywords" content="port AI scheduling, berth allocation optimization, quay crane scheduling, container terminal TOS Navis N4, CP-SAT rolling horizon, drayage gate appointments">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://thinktechdaily.com/articles/deploy-ai-port-terminal-operations-scheduling.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Think Tech Daily">
+  <meta property="og:title" content="How to Deploy AI for Port and Terminal Operations Scheduling">
+  <meta property="og:description" content="Deploy port AI scheduling with ML dwell forecasts, CP-SAT berth and quay crane optimization, rolling-horizon replanning, and safe TOS integration fallbacks.">
+  <meta property="og:url" content="https://thinktechdaily.com/articles/deploy-ai-port-terminal-operations-scheduling.html">
+  <meta property="og:image" content="https://www.bing.com/th?id=OIF.AEl8T6lSI9lcx/8ivo5vAw&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+  <meta property="article:published_time" content="2026-12-26">
+  <meta property="article:section" content="Artificial Intelligence">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Deploy AI for Port and Terminal Operations Scheduling">
+  <meta name="twitter:description" content="Deploy port AI scheduling with ML dwell forecasts, CP-SAT berth and quay crane optimization, rolling-horizon replanning, and safe TOS integration fallbacks.">
+  <meta name="twitter:image" content="https://www.bing.com/th?id=OIF.AEl8T6lSI9lcx/8ivo5vAw&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "How to Deploy AI for Port and Terminal Operations Scheduling",
+  "description": "Deploy port AI scheduling with ML dwell forecasts, CP-SAT berth and quay crane optimization, rolling-horizon replanning, and safe TOS integration fallbacks.",
+  "keywords": "port AI scheduling, berth allocation optimization, quay crane scheduling, container terminal TOS Navis N4, CP-SAT rolling horizon, drayage gate appointments",
+  "image": [
+    "https://www.bing.com/th?id=OIF.AEl8T6lSI9lcx/8ivo5vAw&w=948&h=548&c=7&rs=1"
+  ],
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "wordCount": 1772,
+  "articleSection": "Artificial Intelligence",
+  "author": {
+    "@type": "Organization",
+    "name": "Think Tech Editorial"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Think Tech Daily",
+    "url": "https://thinktechdaily.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://thinktechdaily.com/articles/deploy-ai-port-terminal-operations-scheduling.html"
+  }
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://thinktechdaily.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Artificial Intelligence",
+      "item": "https://thinktechdaily.com/category.html?cat=artificial-intelligence"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to Deploy AI for Port and Terminal Operations Scheduling",
+      "item": "https://thinktechdaily.com/articles/deploy-ai-port-terminal-operations-scheduling.html"
+    }
+  ]
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Should port scheduling use reinforcement learning or constraint solvers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use calibrated ML models for uncertain parameters (vessel ETA, container dwell time, crane moves per hour) paired with deterministic MILP or CP-SAT constraint solvers for berth and crane assignment. Pure reinforcement learning struggles to guarantee hard physical clearances such as non-crossing crane rails and tide-draft limits."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How often should a terminal AI scheduler re-optimize live plans?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Run berth and quay crane solvers on a 15-to-30-minute rolling cadence while freezing commitments inside the next 4 to 6 hours unless an equipment outage or major ETA breach occurs. Frequent replanning without freeze windows creates operational churn for crane gangs and drayage dispatchers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do you connect an AI scheduler to Navis N4 without risking outages?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Consume vessel visits, container moves, and crane telemetry from a read-only database replica or event bridge, run optimization externally, and push approved recommendations into tentative/draft TOS views. Retaining native TOS rules as an automatic fallback ensures zero disruption if the AI service restarts."
+      }
+    }
+  ]
+}
+</script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/article.css">
+
+  <!-- Lucide Icons -->
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-static-article="true">
+  <a class="skip-link" href="#article-page-root">Skip to article</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../index.html" aria-label="Think Tech Daily Home">
+        <span class="brand-wordmark">
+          Think<span class="brand-wordmark__accent">Tech</span>
+          <span class="brand-wordmark__tag">Daily</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link is-active" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="nav-link" href="../category.html?cat=software">Software</a>
+        <a class="nav-link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="nav-link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="nav-link" href="../category.html?cat=tech-news">Tech News</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-search-open aria-label="Search articles">
+          <i data-lucide="search" aria-hidden="true"></i>
+          <span class="search-trigger__label">Search</span>
+          <span class="search-trigger__kbd" aria-hidden="true">/</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+      <div class="mobile-nav__list">
+        <a class="mobile-nav__link" href="../index.html">Home</a>
+        <a class="mobile-nav__link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="mobile-nav__link" href="../category.html?cat=software">Software</a>
+        <a class="mobile-nav__link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="mobile-nav__link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="mobile-nav__link" href="../category.html?cat=tech-news">Tech News</a>
+      </div>
+      <div class="mobile-nav__footer">
+        <a class="btn btn--secondary" style="flex: 1;" href="../about.html">About Us</a>
+        <a class="btn btn--primary" style="flex: 1;" href="../contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" id="reading-progress-bar"></div>
+  </div>
+
+  <main id="article-page-root">
+    <article id="article-reading-area">
+      <header class="article-header">
+        <div class="container">
+          <div class="article-header__inner">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              <a href="../index.html">Home</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <span aria-current="page">How to Deploy AI for Port and Terminal Operations Scheduling</span>
+            </nav>
+
+            <a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+            <h1 class="article-header__headline">How to Deploy AI for Port and Terminal Operations Scheduling</h1>
+            <p class="article-header__subtitle">Combining ML dwell-time and crane-productivity forecasts with MILP/CP-SAT constraint solvers and rolling-horizon rescheduling on top of Navis N4 and legacy Terminal Operating Systems.</p>
+
+            <div class="article-byline">
+              <div class="article-byline__author">
+                <div class="article-byline__avatar" aria-hidden="true">TT</div>
+                <div>
+                  <div class="article-byline__name">Think Tech Editorial</div>
+                  <div class="article-byline__role">Enterprise Industry &amp; Field Deployment Desk</div>
+                </div>
+              </div>
+
+              <div class="article-byline__meta">
+                <time datetime="2026-12-26">Dec 26, 2026</time>
+                <span aria-hidden="true">•</span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>9 min read</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <figure class="article-hero-figure" id="article-hero-figure">
+        <div class="article-hero-figure__frame">
+          <img src="https://www.bing.com/th?id=OIF.AEl8T6lSI9lcx/8ivo5vAw&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Container shipping port terminal with ship-to-shore gantry cranes and stacked intermodal containers" width="948" height="548" fetchpriority="high" referrerpolicy="no-referrer">
+          <figcaption>Effective port scheduling coordinates berth windows, non-crossing quay cranes, yard RTG blocks, and external drayage gates as a single coupled system.</figcaption>
+        </div>
+      </figure>
+
+      <div class="container">
+        <div class="article-layout">
+          <aside class="article-sidebar" aria-label="Article outline and sharing">
+            <div class="article-toc-card">
+              <h2 class="article-toc__title">Table of Contents</h2>
+              <ul class="toc-list" id="article-toc-list">
+                <li class="toc-item toc-item--h2"><a href="#why-pure-machine-learning-fails-terminal-scheduling" data-toc-link="why-pure-machine-learning-fails-terminal-scheduling">Why Pure Machine Learning Fails Terminal Scheduling</a></li>
+                <li class="toc-item toc-item--h2"><a href="#hybrid-architecture-ml-predictors-plus-constraint-solvers" data-toc-link="hybrid-architecture-ml-predictors-plus-constraint-solvers">Hybrid Architecture: ML Predictors Plus Constraint Solvers</a></li>
+                <li class="toc-item toc-item--h2"><a href="#modeling-berth-and-crane-constraints-with-cpsat" data-toc-link="modeling-berth-and-crane-constraints-with-cpsat">Modeling Berth and Crane Constraints With CP-SAT</a></li>
+                <li class="toc-item toc-item--h2"><a href="#modeling-yard-rehandling-and-drayage-gate-windows" data-toc-link="modeling-yard-rehandling-and-drayage-gate-windows">Coordinating Yard Rehandling and Drayage Gate Windows</a></li>
+                <li class="toc-item toc-item--h2"><a href="#rolling-horizon-rescheduling-and-plan-stability-penalties" data-toc-link="rolling-horizon-rescheduling-and-plan-stability-penalties">Rolling-Horizon Rescheduling and Plan Stability Penalties</a></li>
+                <li class="toc-item toc-item--h2"><a href="#integrating-safely-with-navis-n4-and-legacy-tos-workflows" data-toc-link="integrating-safely-with-navis-n4-and-legacy-tos-workflows">Integrating Safely With Navis N4 and Legacy TOS Workflows</a></li>
+                <li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
+                <li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
+                <li class="toc-item toc-item--h3"><a href="#should-port-scheduling-use-reinforcement-learning-or-constraint-solvers" data-toc-link="should-port-scheduling-use-reinforcement-learning-or-constraint-solvers">Should port scheduling use reinforcement learning or constraint solvers?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#how-often-should-a-terminal-ai-scheduler-re-optimize-live-plans" data-toc-link="how-often-should-a-terminal-ai-scheduler-re-optimize-live-plans">How often should a terminal AI scheduler re-optimize live plans?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#how-do-you-connect-an-ai-scheduler-to-navis-n4-without-risking-outages" data-toc-link="how-do-you-connect-an-ai-scheduler-to-navis-n4-without-risking-outages">How do you connect an AI scheduler to Navis N4 without risking outages?</a></li>
+              </ul>
+
+              <div class="article-share-box">
+                <span class="article-share-box__label">Share this guide</span>
+                <div class="share-buttons">
+                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=How%20to%20Deploy%20AI%20for%20Port%20and%20Terminal%20Operations%20Scheduling&amp;url=https%3A//thinktechdaily.com/articles/deploy-ai-port-terminal-operations-scheduling.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X
+                  </a>
+                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//thinktechdaily.com/articles/deploy-ai-port-terminal-operations-scheduling.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg> LinkedIn
+                  </a>
+                  <button class="share-btn" id="share-copy-link" type="button">
+                    <i data-lucide="link" aria-hidden="true"></i> Copy Link
+                  </button>
+                </div>
+                <span class="share-copy-status" id="share-copy-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </aside>
+
+          <div>
+            <div class="article-prose" id="article-prose">
+<p class="article-lead">At a busy container terminal, a thirty-minute delay on an inbound feeder vessel ripples across every asset on the quay. Three ship-to-shore (STS) cranes sit idle, yard tractor queues back up inside container blocks, and four hundred drayage trucks arrive at the in-gate during the wrong appointment window. Deploying <strong>port AI scheduling</strong> in this environment requires far more than predicting vessel arrival times—it demands coupling machine learning forecasts with deterministic mathematical solvers that honor hard physical constraints inside the Terminal Operating System (TOS).</p><h2 id="why-pure-machine-learning-fails-terminal-scheduling">Why Pure Machine Learning Fails Terminal Scheduling</h2><p>Teams new to maritime operations often try to train an end-to-end reinforcement learning or sequence-to-sequence model to output berth plans and crane assignments directly. In live container terminals, pure neural schedulers break down immediately because terminal feasibility is governed by rigid physical geometry and union shift rules.</p><p>Consider four non-negotiable operational constraints:</p><ul><li><strong>Quay crane non-crossing and safety clearance:</strong> Multiple STS cranes riding on the same wharf rail cannot pass each other and must maintain a minimum safe buffer (typically one to two 40-foot bay widths) during simultaneous twin-lift operations.</li><li><strong>Draft, tide, and bollard geometry:</strong> Deep-draft ultra-large container vessels can berth only at reinforced quay sections during high-tide windows, regardless of how attractive an adjacent slot looks in a cost function.</li><li><strong>Yard rehandling physics:</strong> Placing import boxes onto high-density rubber-tired gantry (RTG) stacks without factoring in predicted customs release times forces unproductive &ldquo;digging&rdquo; moves later, collapsing net moves per hour (MPH).</li><li><strong>Deterministic explainability:</strong> Marine planners and berth coordinators will reject any schedule change they cannot trace to explicit vessel priority, crane hours, and yard travel penalties.</li></ul><aside class="article-callout article-callout--warn" data-highlight-box="true"><div class="article-callout__title">Never Let a Neural Network Directly Emit Berth Coordinates</div><p>A neural scheduler that violates bollard clearance or crane rail separation by even two meters produces an illegal plan that operators must manually rebuild from scratch under time pressure. Keep ML strictly in the prediction layer (estimating crane productivity, vessel ETA, and container dwell time) and delegate feasibility to a constraint solver.</p></aside><h2 id="hybrid-architecture-ml-predictors-plus-constraint-solvers">Hybrid Architecture: ML Predictors Plus Constraint Solvers</h2><p>Production terminal deployments separate uncertainty estimation from combinatorial optimization. First, gradient-boosted or temporal models consume AIS vessel tracks, historical berth call logs, weather/swell feeds, and customs clearance telemetry to predict distributions for arrival times, container dwell duration, and crane moves per hour under specific bay stowage profiles.</p><p>Second, a Mixed-Integer Linear Programming (MILP) or Constraint Programming (CP-SAT) solver ingests those point estimates and quantiles to compute globally feasible schedules across three coupled horizons:</p><div class="table-wrap"><table><thead><tr><th>Planning Horizon</th><th>Decision Variables</th><th>Primary ML Inputs</th><th>Solver Cadence</th><th>TOS Target Interface</th></tr></thead><tbody><tr><td>Berth &amp; Quay Allocation (7&ndash;14 days)</td><td>Berth bollard position, ETA/ETD window, crane count</td><td>AIS-adjusted ETA quantiles, berth productivity forecast</td><td>Every 30&ndash;60 min or on vessel notice</td><td>Navis N4 / OPUS Berth Plan draft</td></tr><tr><td>Quay Crane &amp; Yard Block Split (24&ndash;48 hr)</td><td>Crane-to-bay sequence, RTG block assignment</td><td>Predicted import dwell time, reefer plug demand</td><td>Every 15 min rolling horizon</td><td>TOS Work Queue &amp; Yard Allocation rules</td></tr><tr><td>Gate &amp; Drayage Dispatch (1&ndash;4 hr)</td><td>Truck appointment capacity, prime mover pooling</td><td>Gate turn-time forecast, drayage no-show rate</td><td>Every 5&ndash;10 min</td><td>Terminal Gate Appointment System (TAS)</td></tr></tbody></table></div><p>Separating prediction from optimization delivers two decisive engineering advantages: planners can inspect exact penalty weights when adjusting priorities for an alliance carrier, and swapping a better dwell-time model never risks breaking physical crane safety rules.</p><figure class="article-inline-figure"><img src="https://www.bing.com/th?id=OIP.C8P1TOgxMGT2unTw6IrjQwHaDt&amp;w=624&amp;h=352&amp;c=7&amp;rs=1" alt="Berth allocation, quay crane non-crossing rules, and truck appointment optimization constraints" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Separating ML uncertainty prediction from CP-SAT constraint solving ensures every proposed berth and crane schedule satisfies physical rail and bollard clearances.</figcaption></figure><aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="deploy-ai-telecom-network-fault-triage.html" data-interlink="true">How to Deploy AI for Telecom Network Fault Triage</a></li>
+  <li><a href="deploy-ai-retail-store-back-office-limited-it-support.html" data-interlink="true">How to Deploy AI in a Retail Store Back Office With Limited IT Support</a></li>
+</ul>
+</aside>
+<h2 id="modeling-berth-and-crane-constraints-with-cpsat">Modeling Berth and Crane Constraints With CP-SAT</h2><p>In terminals running 300 to 1,200 linear meters of continuous quay, discretizing wharf length into 10-meter bollard segments and time into 15-minute buckets keeps exact solvers fast enough for real-time replanning. Below is a compact OR-Tools CP-SAT formulation that assigns vessels to non-overlapping 2D time-space berth rectangles while bounding simultaneous quay crane demand against terminal crane capacity.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">berth_cpsat_solver.py — 2D Time-Space Berth &amp; Crane Capacity Optimization</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-python">from ortools.sat.python import cp_model
+
+def solve_berth_schedule(vessels: list[dict], quay_units: int, horizon_slots: int, max_cranes: int):
+    model = cp_model.CpModel()
+    x_intervals, y_intervals = [], []
+    starts, ends, positions, crane_demands = {}, {}, {}, []
+
+    for v in vessels:
+        vid = v["id"]
+        # ML-calibrated crane productivity determines minimum handling slots
+        duration = v["predicted_work_slots"]
+        length_units = v["loa_units"]
+        earliest_arrival = v["ml_eta_slot"]
+        preferred_bollard = v["yard_center_unit"]
+
+        start = model.NewIntVar(earliest_arrival, horizon_slots - duration, f"start_{vid}")
+        end = model.NewIntVar(earliest_arrival + duration, horizon_slots, f"end_{vid}")
+        berth_pos = model.NewIntVar(0, quay_units - length_units, f"pos_{vid}")
+        berth_end = model.NewIntVar(length_units, quay_units, f"pos_end_{vid}")
+
+        t_int = model.NewIntervalVar(start, duration, end, f"time_{vid}")
+        s_int = model.NewIntervalVar(berth_pos, length_units, berth_end, f"space_{vid}")
+        x_intervals.append(t_int)
+        y_intervals.append(s_int)
+
+        starts[vid], ends[vid], positions[vid] = start, end, berth_pos
+        crane_demands.append((t_int, v["assigned_cranes"]))
+
+    # No two vessels may occupy overlapping quay space and time
+    model.AddNoOverlap2D(x_intervals, y_intervals)
+    # Enforce terminal-wide quay crane limit across every time bucket
+    model.AddCumulative([item[0] for item in crane_demands], [item[1] for item in crane_demands], max_cranes)
+
+    # Minimize weighted turnaround delay + yard haul distance from preferred bollard
+    objective_terms = []
+    for v in vessels:
+        vid = v["id"]
+        delay = ends[vid] - (v["ml_eta_slot"] + v["predicted_work_slots"])
+        dist = model.NewIntVar(0, quay_units, f"dist_{vid}")
+        model.AddAbsEquality(dist, positions[vid] - v["yard_center_unit"])
+        objective_terms.append(v["priority_weight"] * delay + 2 * dist)
+
+    model.Minimize(sum(objective_terms))
+    solver = cp_model.CpSolver()
+    solver.parameters.max_time_in_seconds = 10.0
+    status = solver.Solve(model)
+
+    if status not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+        return None
+    return {
+        v["id"]: {
+            "start_slot": solver.Value(starts[v["id"]]),
+            "bollard_unit": solver.Value(positions[v["id"]]),
+        }
+        for v in vessels
+    }</code></pre></div><p>Notice two production refinements in this structure: first, <code>yard_center_unit</code> anchors each vessel near the yard blocks holding its export containers, directly reducing internal prime-mover haul distances; second, capping solver runtime at 10 seconds guarantees predictable response times inside automated replanning loops.</p><h2 id="modeling-yard-rehandling-and-drayage-gate-windows">Coordinating Yard Rehandling and Drayage Gate Windows</h2><p>Optimizing berth and quay crane schedules in isolation often shifts congestion two hundred meters inland into container stacks and truck gates. If an accelerated STS crane sequence discharges 900 import containers onto a block without coordinating rubber-tired gantry (RTG) allocation or customs release predictions, stack density crosses 85% and yard tractors stall waiting for rehandles.</p><p>Feed dwell-time quantile predictions directly into yard slot selection so short-dwell cleared boxes land in accessible top tiers while long-dwell hold boxes (customs exam, agricultural inspection, or uncleared rail transfers) are segregated away from active export runs. Simultaneously, tie predicted yard crane utilization into the Terminal Appointment System (TAS): when forecasted block moves exceed 80% of available RTG hours in a two-hour window, throttle incoming drayage appointment capacity automatically before truck queues spill onto public port access roads.</p><h2 id="rolling-horizon-rescheduling-and-plan-stability-penalties">Rolling-Horizon Rescheduling and Plan Stability Penalties</h2><p>A subtle failure mode in terminal AI deployments is schedule nervousness. If your optimizer runs every 15 minutes and shifts a vessel&rsquo;s berth allocation by sixty meters because an AIS ping drifted by four minutes, crane gangs and yard reefer technicians waste hours relocating equipment. Worse, drayage dispatchers lose trust in the Terminal Appointment System.</p><p>Prevent plan thrashing by incorporating explicit stability constraints into the rolling horizon:</p><ul><li><strong>Freeze window:</strong> Lock all berth positions, crane assignments, and truck appointments inside the next 4 to 6 hours unless an explicit disruption trigger fires (such as crane mechanical downtime or vessel speed drop exceeding 20%).</li><li><strong>Change-penalty term:</strong> Beyond the freeze window, add a steep solver penalty whenever a vessel&rsquo;s newly assigned bollard position or crane split deviates from the previously published plan. Only move a call when the expected turnaround gain exceeds the switching threshold.</li><li><strong>Dual-scenario stress check:</strong> Before publishing an updated berth plan, validate feasibility against the P80 late-arrival quantile from the ETA model so a single 30-minute tide miss does not cascade across the entire quay.</li></ul><div class="code-block"><div class="code-block__header"><span class="code-block__title">stability_gate.py — Disruption Trigger &amp; Churn Filter Before Publishing Plan Diffs</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-python">def should_publish_reschedule(current_plan: dict, candidate_plan: dict, disruption_active: bool) -&gt; tuple[bool, list[str]]:
+    if disruption_active:
+        return True, ["Forced replan due to active crane outage or vessel ETA breach"]
+
+    reasons = []
+    total_turnaround_saved_min = candidate_plan["expected_wait_min"] - current_plan["expected_wait_min"]
+    berth_moves = sum(
+        1 for vid, alloc in candidate_plan["vessels"].items()
+        if vid in current_plan["vessels"] and alloc["bollard_unit"] != current_plan["vessels"][vid]["bollard_unit"]
+    )
+
+    # Reject minor shifts that introduce physical yard churn for negligible savings
+    if berth_moves &gt; 0 and total_turnaround_saved_min &gt; -45:
+        reasons.append(f"Rejected: {berth_moves} berth shifts save under 45 min total wait")
+        return False, reasons
+
+    reasons.append(f"Approved: saves {-total_turnaround_saved_min} min across {berth_moves} berth adjustments")
+    return True, reasons</code></pre></div><h2 id="integrating-safely-with-navis-n4-and-legacy-tos-workflows">Integrating Safely With Navis N4 and Legacy TOS Workflows</h2><p>Terminal Operating Systems like Navis N4, Tideworks, and CyberLogitec OPUS are transactional engines tuned for container moves, EDI BAPLIE/MOVINS messages, and equipment control—not heavy optimization math. Deploy the AI scheduler as an external sidecar communicating through asynchronous read-only views or Kafka/MQ mirrors alongside a staged advisory API.</p><p>In field rollouts, enforce a strict human-in-the-loop governance contract during the first 60 days:</p><ol><li><strong>Shadow comparison mode:</strong> Score the AI schedule against the marine planner&rsquo;s baseline plan on every shift, tracking predicted vs. actual vessel turnaround time, crane idle gaps, and RTG rehandle counts.</li><li><strong>Draft-only TOS push:</strong> Write approved berth and crane splits into a &ldquo;Proposed&rdquo; or &ldquo;Tentative&rdquo; TOS scenario rather than overwriting live active work queues. Chief planners review side-by-side KPI diffs and commit with one click.</li><li><strong>Deterministic fallback mode:</strong> If the optimization sidecar misses two consecutive heartbeats or returns infeasible status under unexpected equipment outages, the TOS continues operating seamlessly on its native static berth template and FIFO crane rules.</li></ol><aside class="article-callout article-callout--tip" data-highlight-box="true"><div class="article-callout__title">Clean Up AIS &amp; EDI Timestamp Skew First</div><p>Before tuning solver weights, audit how your TOS logs crane start/stop events versus AIS berth-arrival timestamps. Crane operators frequently log &ldquo;first lift&rdquo; manually twenty minutes after gangway down, creating systematic bias that makes ML turnaround predictors appear inaccurately optimistic.</p></aside><aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="deploy-ai-agent-hospital-environment-strict-network-segmentation.html" data-interlink="true">How to Deploy an AI Agent in a Hospital Environment With Strict Network Segmentation</a></li>
+  <li><a href="integrate-ai-cold-chain-logistics-monitoring-system.html" data-interlink="true">How to Integrate AI With a Cold Chain Logistics Monitoring System</a></li>
+</ul>
+</aside>
+<h2 id="conclusion">Conclusion</h2><p>Production <strong>port AI scheduling</strong> succeeds when machine learning forecasts and mathematical optimization respect the physical boundaries of the terminal floor. By feeding calibrated ETA and dwell-time distributions into a fast CP-SAT constraint solver, dampening schedule churn with rolling freeze windows, and integrating via draft TOS workflows with deterministic fallbacks, engineering teams cut vessel turnaround delays and yard rehandles without disrupting live quay operations.</p><h2 id="frequently-asked-questions">Frequently Asked Questions</h2><h3 id="should-port-scheduling-use-reinforcement-learning-or-constraint-solvers">Should port scheduling use reinforcement learning or constraint solvers?</h3><p>Use calibrated ML models for uncertain parameters (vessel ETA, container dwell time, crane moves per hour) paired with deterministic MILP or CP-SAT constraint solvers for berth and crane assignment. Pure reinforcement learning struggles to guarantee hard physical clearances such as non-crossing crane rails and tide-draft limits.</p><h3 id="how-often-should-a-terminal-ai-scheduler-re-optimize-live-plans">How often should a terminal AI scheduler re-optimize live plans?</h3><p>Run berth and quay crane solvers on a 15-to-30-minute rolling cadence while freezing commitments inside the next 4 to 6 hours unless an equipment outage or major ETA breach occurs. Frequent replanning without freeze windows creates operational churn for crane gangs and drayage dispatchers.</p><h3 id="how-do-you-connect-an-ai-scheduler-to-navis-n4-without-risking-outages">How do you connect an AI scheduler to Navis N4 without risking outages?</h3><p>Consume vessel visits, container moves, and crane telemetry from a read-only database replica or event bridge, run optimization externally, and push approved recommendations into tentative/draft TOS views. Retaining native TOS rules as an automatic fallback ensures zero disruption if the AI service restarts.</p>
+              <div class="article-tags"><span class="badge badge--navy">Maritime Logistics</span><span class="badge badge--navy">Operations Research</span><span class="badge badge--navy">Scheduling AI</span></div>
+            </div>
+
+            <section class="author-box" aria-label="About the author">
+              <div class="author-box__avatar" aria-hidden="true">TT</div>
+              <div>
+                <div class="author-box__role">Enterprise Industry &amp; Field Deployment Desk</div>
+                <h2 class="author-box__name">Think Tech Editorial</h2>
+                <p class="author-box__bio">Production engineering playbooks for enterprise AI deployments across industrial operations, regulated workflows, legacy infrastructure, and field environments.</p>
+              </div>
+            </section>
+
+            <nav class="prev-next-grid" aria-label="Article navigation">
+              <a class="prev-next-card" href="integrate-ai-legacy-warehouse-management-system.html">
+                <span class="prev-next-card__label"><i data-lucide="arrow-left" aria-hidden="true"></i> Previous Article</span>
+                <span class="prev-next-card__title">How to Integrate AI With a Legacy Warehouse Management System</span>
+              </a>
+              <a class="prev-next-card prev-next-card--next" href="build-ai-workflow-insurance-underwriting-human-sign-off.html"><span class="prev-next-card__label">Next Article <i data-lucide="arrow-right" aria-hidden="true"></i></span><span class="prev-next-card__title">How to Build an AI Workflow for Insurance Underwriting With Human Sign-Off</span></a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="section section--surface" id="related-articles-section" aria-labelledby="related-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Continue Reading</span>
+            <h2 class="section-title" id="related-heading">Related Articles</h2>
+          </div>
+          <a class="section-link" href="../category.html">
+            All stories <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="articles-grid">
+          <article class="article-card" data-category="artificial-intelligence"><a class="article-card__media" href="build-ai-workflow-insurance-underwriting-human-sign-off.html" aria-label="Read How to Build an AI Workflow for Insurance Underwriting With Human Sign-Off"><img src="https://www.bing.com/th?id=OIP.t9U3d-bmcmC-hmP7pgO48wHaM9&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Insurance underwriting analyst reviewing financial risk assessment and policy documentation" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="build-ai-workflow-insurance-underwriting-human-sign-off.html">How to Build an AI Workflow for Insurance Underwriting With Human Sign-Off</a></h3><p class="article-card__excerpt">Commercial underwriters reject black-box risk scores because state regulators, reinsurers, and binding authorities require traceable evidence. Production insurance underwriting AI combines document bounding-box citations, deterministic appetite rules, and durable human sign-off gates before any quote binds.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="build-ai-workflow-insurance-underwriting-human-sign-off.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="artificial-intelligence"><a class="article-card__media" href="build-ai-workflow-clinical-trial-document-review.html" aria-label="Read How to Build an AI Workflow for Clinical Trial Document Review"><img src="https://www.bing.com/th?id=OIP.4M02rn17E822DvHhWMOCjAHaEK&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Clinical trial regulatory documentation and electronic Trial Master File review workstation" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="build-ai-workflow-clinical-trial-document-review.html">How to Build an AI Workflow for Clinical Trial Document Review</a></h3><p class="article-card__excerpt">Clinical trial teams drown in thousands of pages across evolving Protocols, Informed Consent Forms, Investigator Brochures, and Serious Adverse Event narratives. Building an AI workflow that passes regulatory scrutiny requires deterministic bounding-box citations, cross-document consistency assertions, tamper-evident 21 CFR Part 11 audit logs, and automated OQ validation gates.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="build-ai-workflow-clinical-trial-document-review.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="artificial-intelligence"><a class="article-card__media" href="deploy-ai-telecom-network-fault-triage.html" aria-label="Read How to Deploy AI for Telecom Network Fault Triage"><img src="https://www.bing.com/th?id=OIP.RZb_m5YaWdSAEVXyvhNBTQHaE5&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Telecommunications 5G cell tower and network operations center fault monitoring display" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>10 min read</span></div><h3 class="article-card__title"><a href="deploy-ai-telecom-network-fault-triage.html">How to Deploy AI for Telecom Network Fault Triage</a></h3><p class="article-card__excerpt">When a regional metro fiber ring cuts, a single physical break triggers tens of thousands of cascading BGP, DWDM, and 5G gNodeB alarms within seconds. By pairing deterministic topology-graph compression with grounded LLM incident briefs and strict change-window guardrails, telecom operators cut mean time to isolate without risking autonomous radio resets.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="deploy-ai-telecom-network-fault-triage.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="newsletter" aria-labelledby="article-newsletter-heading">
+      <div class="container">
+        <div class="newsletter-box">
+          <div>
+            <span class="newsletter-box__eyebrow">
+              <i data-lucide="mail" aria-hidden="true" style="width:14px;height:14px;"></i>
+              Daily Morning Briefing
+            </span>
+            <h2 class="newsletter-box__title" id="article-newsletter-heading">Stay Ahead of Technology.</h2>
+            <p class="newsletter-box__desc">Get the latest technology insights, AI updates, and expert guides delivered straight to your inbox.</p>
+          </div>
+
+          <form class="newsletter-form" data-newsletter-form novalidate>
+            <label class="sr-only" for="article-newsletter-email">Email address</label>
+            <div class="newsletter-form__row">
+              <input class="newsletter-form__input" id="article-newsletter-email" type="email" name="email" placeholder="Enter your email address" autocomplete="email" required>
+              <button class="btn btn--accent" type="submit">
+                Subscribe <i data-lucide="send" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="newsletter-form__hint">Curated every weekday morning. Zero spam, unsubscribe in one click.</p>
+            <div class="newsletter-form__feedback" data-newsletter-feedback role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-logo" href="../index.html">
+            <span class="brand-wordmark">
+              Think<span class="brand-wordmark__accent">Tech</span>
+              <span class="brand-wordmark__tag">Daily</span>
+            </span>
+          </a>
+          <p class="footer-brand__desc">
+            Independent technology journalism crafted for engineers, product builders, and curious minds navigating the future of software and silicon.
+          </p>
+          <div class="footer-socials" aria-label="Social Media">
+            <a class="social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on X">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a class="social-btn" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on LinkedIn">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+            <a class="social-btn" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on GitHub">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
+            </a>
+            <a class="social-btn" href="../category.html" aria-label="Browse Feed">
+              <i data-lucide="rss" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../category.html">All Articles</a></li>
+            <li><a href="../about.html">About Us</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="#newsletter">Newsletter</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Categories</h3>
+          <ul class="footer-links">
+            <li><a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a></li>
+            <li><a href="../category.html?cat=software">Software &amp; Applications</a></li>
+            <li><a href="../category.html?cat=gadgets">Gadgets &amp; Technology</a></li>
+            <li><a href="../category.html?cat=cybersecurity">Cybersecurity</a></li>
+            <li><a href="../category.html?cat=web-development">Web Development</a></li>
+            <li><a href="../category.html?cat=future-technology">Future Technology</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Publication</h3>
+          <ul class="footer-links">
+            <li><a href="../about.html#editorial-standards">Editorial Standards</a></li>
+            <li><a href="../about.html#team">Editorial Team</a></li>
+            <li><a href="../about.html#privacy-policy">Privacy Policy</a></li>
+            <li><a href="../about.html#terms-conditions">Terms &amp; Conditions</a></li>
+            <li><a href="../contact.html">Press &amp; Tips</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Think Tech Daily. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="../about.html#privacy-policy">Privacy Policy</a>
+          <a href="../about.html#terms-conditions">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" aria-hidden="true">
+    <div class="search-modal__dialog">
+      <div class="search-modal__bar">
+        <i data-lucide="search" aria-hidden="true"></i>
+        <h2 class="sr-only" id="search-modal-title">Search Think Tech Daily</h2>
+        <input class="search-modal__input" id="search-modal-input" type="search" placeholder="Search articles, topics, or tags..." autocomplete="off">
+        <button class="search-modal__close" type="button" data-search-close>ESC</button>
+      </div>
+      <div class="search-modal__body">
+        <div class="search-modal__status" id="search-results-status"></div>
+        <div class="search-results-list" id="search-results-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+    <i data-lucide="arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="../js/articles.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

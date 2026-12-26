@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="IsaPakhNut5acW6xMLNEn-YHvqFS-6qQelJmlymGHYg">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MLC58JGV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <title>How to Test an MCP Server Against Real Customer Workflows Before Rollout | Think Tech Daily</title>
+  <meta name="description" content="Learn MCP server testing strategies before rollout: unit schema checks, MCP Inspector smoke tests, golden-workflow replay, and 429/timeout fault injection.">
+  <meta name="keywords" content="MCP server testing, Model Context Protocol test harness, MCP Inspector CI, Vitest MCP client test, golden workflow replay, agent fault injection">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://thinktechdaily.com/articles/test-mcp-server-real-customer-workflows-before-rollout.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Think Tech Daily">
+  <meta property="og:title" content="How to Test an MCP Server Against Real Customer Workflows Before Rollout">
+  <meta property="og:description" content="Learn MCP server testing strategies before rollout: unit schema checks, MCP Inspector smoke tests, golden-workflow replay, and 429/timeout fault injection.">
+  <meta property="og:url" content="https://thinktechdaily.com/articles/test-mcp-server-real-customer-workflows-before-rollout.html">
+  <meta property="og:image" content="https://www.bing.com/th?id=OIP.Pw7DgbQLyRE_oL_cYt9GeQHaCf&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+  <meta property="article:published_time" content="2026-12-26">
+  <meta property="article:section" content="Artificial Intelligence">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Test an MCP Server Against Real Customer Workflows Before Rollout">
+  <meta name="twitter:description" content="Learn MCP server testing strategies before rollout: unit schema checks, MCP Inspector smoke tests, golden-workflow replay, and 429/timeout fault injection.">
+  <meta name="twitter:image" content="https://www.bing.com/th?id=OIP.Pw7DgbQLyRE_oL_cYt9GeQHaCf&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "How to Test an MCP Server Against Real Customer Workflows Before Rollout",
+  "description": "Learn MCP server testing strategies before rollout: unit schema checks, MCP Inspector smoke tests, golden-workflow replay, and 429/timeout fault injection.",
+  "keywords": "MCP server testing, Model Context Protocol test harness, MCP Inspector CI, Vitest MCP client test, golden workflow replay, agent fault injection",
+  "image": [
+    "https://www.bing.com/th?id=OIP.Pw7DgbQLyRE_oL_cYt9GeQHaCf&w=948&h=548&c=7&rs=1"
+  ],
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "wordCount": 1710,
+  "articleSection": "Artificial Intelligence",
+  "author": {
+    "@type": "Organization",
+    "name": "Think Tech Editorial"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Think Tech Daily",
+    "url": "https://thinktechdaily.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://thinktechdaily.com/articles/test-mcp-server-real-customer-workflows-before-rollout.html"
+  }
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://thinktechdaily.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Artificial Intelligence",
+      "item": "https://thinktechdaily.com/category.html?cat=artificial-intelligence"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to Test an MCP Server Against Real Customer Workflows Before Rollout",
+      "item": "https://thinktechdaily.com/articles/test-mcp-server-real-customer-workflows-before-rollout.html"
+    }
+  ]
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do I need to call a live LLM in every CI test run?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Keep 90% of your CI suite completely deterministic using Vitest or pytest against InMemoryTransport MCP clients and seeded sandbox fixtures. Reserve live LLM tool-selection evals for pull requests that alter tool names, descriptions, or Zod schemas, or run them on nightly release candidates."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can I test an MCP server with the MCP Inspector in CI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can run the MCP Inspector CLI mode (npx @modelcontextprotocol/inspector --cli node dist/index.js --method tools/list) inside GitHub Actions to verify startup, handshake, and exported tool schemas, or use the official MCP TypeScript/Python SDK Client directly inside your unit test runner for deeper assertions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What faults are most important to inject before enterprise rollout?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Always inject upstream HTTP 429 rate limits with Retry-After headers, HTTP 401 stale downstream tokens, 504 network timeouts, truncated or malformed JSON responses, and partial failures in multi-backend fan-out tools to confirm the server degrades safely without triggering infinite agent retry loops."
+      }
+    }
+  ]
+}
+</script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/article.css">
+
+  <!-- Lucide Icons -->
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-static-article="true">
+  <a class="skip-link" href="#article-page-root">Skip to article</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../index.html" aria-label="Think Tech Daily Home">
+        <span class="brand-wordmark">
+          Think<span class="brand-wordmark__accent">Tech</span>
+          <span class="brand-wordmark__tag">Daily</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link is-active" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="nav-link" href="../category.html?cat=software">Software</a>
+        <a class="nav-link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="nav-link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="nav-link" href="../category.html?cat=tech-news">Tech News</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-search-open aria-label="Search articles">
+          <i data-lucide="search" aria-hidden="true"></i>
+          <span class="search-trigger__label">Search</span>
+          <span class="search-trigger__kbd" aria-hidden="true">/</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+      <div class="mobile-nav__list">
+        <a class="mobile-nav__link" href="../index.html">Home</a>
+        <a class="mobile-nav__link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="mobile-nav__link" href="../category.html?cat=software">Software</a>
+        <a class="mobile-nav__link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="mobile-nav__link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="mobile-nav__link" href="../category.html?cat=tech-news">Tech News</a>
+      </div>
+      <div class="mobile-nav__footer">
+        <a class="btn btn--secondary" style="flex: 1;" href="../about.html">About Us</a>
+        <a class="btn btn--primary" style="flex: 1;" href="../contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" id="reading-progress-bar"></div>
+  </div>
+
+  <main id="article-page-root">
+    <article id="article-reading-area">
+      <header class="article-header">
+        <div class="container">
+          <div class="article-header__inner">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              <a href="../index.html">Home</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <span aria-current="page">How to Test an MCP Server Against Real Customer Workflows Before Rollout</span>
+            </nav>
+
+            <a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+            <h1 class="article-header__headline">How to Test an MCP Server Against Real Customer Workflows Before Rollout</h1>
+            <p class="article-header__subtitle">Building a deterministic MCP testing pyramid with Zod schema validation, MCP Inspector smoke suites, anonymized golden-workflow replay harnesses, and fault injection.</p>
+
+            <div class="article-byline">
+              <div class="article-byline__author">
+                <div class="article-byline__avatar" aria-hidden="true">TT</div>
+                <div>
+                  <div class="article-byline__name">Think Tech Editorial</div>
+                  <div class="article-byline__role">AI Systems &amp; MCP Engineering Desk</div>
+                </div>
+              </div>
+
+              <div class="article-byline__meta">
+                <time datetime="2026-12-26">Dec 26, 2026</time>
+                <span aria-hidden="true">•</span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>9 min read</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <figure class="article-hero-figure" id="article-hero-figure">
+        <div class="article-hero-figure__frame">
+          <img src="https://www.bing.com/th?id=OIP.Pw7DgbQLyRE_oL_cYt9GeQHaCf&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Automated CI/CD testing pipeline verifying MCP server workflows before production rollout" width="948" height="548" fetchpriority="high" referrerpolicy="no-referrer">
+          <figcaption>Pre-rollout MCP server verification combines deterministic protocol assertions with multi-turn customer workflow replay and upstream fault injection.</figcaption>
+        </div>
+      </figure>
+
+      <div class="container">
+        <div class="article-layout">
+          <aside class="article-sidebar" aria-label="Article outline and sharing">
+            <div class="article-toc-card">
+              <h2 class="article-toc__title">Table of Contents</h2>
+              <ul class="toc-list" id="article-toc-list">
+                <li class="toc-item toc-item--h2"><a href="#why-manual-prompt-testing-misses-production-bugs" data-toc-link="why-manual-prompt-testing-misses-production-bugs">Why Manual Prompt Testing Misses Production Bugs</a></li>
+                <li class="toc-item toc-item--h2"><a href="#the-four-layer-mcp-testing-pyramid" data-toc-link="the-four-layer-mcp-testing-pyramid">The Four-Layer MCP Testing Pyramid</a></li>
+                <li class="toc-item toc-item--h2"><a href="#unit-schema-and-mcp-inspector-smoke-tests" data-toc-link="unit-schema-and-mcp-inspector-smoke-tests">Layer 1 &amp; 2: Schema Validation and MCP Inspector Smoke Tests</a></li>
+                <li class="toc-item toc-item--h2"><a href="#golden-workflow-replay-against-anonymized-fixtures" data-toc-link="golden-workflow-replay-against-anonymized-fixtures">Layer 3: Golden-Workflow Replay Against Anonymized Sandbox Fixtures</a></li>
+                <li class="toc-item toc-item--h2"><a href="#fault-injection-and-partial-failure-simulation" data-toc-link="fault-injection-and-partial-failure-simulation">Layer 4: Fault Injection (429s, Stale Tokens, Partial Failures)</a></li>
+                <li class="toc-item toc-item--h2"><a href="#live-llm-tool-selection-evals-and-shadow-rollouts" data-toc-link="live-llm-tool-selection-evals-and-shadow-rollouts">Live LLM Tool-Selection Evals and Canary Rollout</a></li>
+                <li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
+                <li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
+                <li class="toc-item toc-item--h3"><a href="#do-i-need-to-call-a-live-llm-in-every-ci-test-run" data-toc-link="do-i-need-to-call-a-live-llm-in-every-ci-test-run">Do I need to call a live LLM in every CI test run?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#how-can-i-test-an-mcp-server-with-the-mcp-inspector-in-ci" data-toc-link="how-can-i-test-an-mcp-server-with-the-mcp-inspector-in-ci">How can I test an MCP server with the MCP Inspector in CI?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#what-faults-are-most-important-to-inject-before-enterprise-rollout" data-toc-link="what-faults-are-most-important-to-inject-before-enterprise-rollout">What faults are most important to inject before enterprise rollout?</a></li>
+              </ul>
+
+              <div class="article-share-box">
+                <span class="article-share-box__label">Share this guide</span>
+                <div class="share-buttons">
+                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=How%20to%20Test%20an%20MCP%20Server%20Against%20Real%20Customer%20Workflows%20Before%20Rollout&amp;url=https%3A//thinktechdaily.com/articles/test-mcp-server-real-customer-workflows-before-rollout.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X
+                  </a>
+                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//thinktechdaily.com/articles/test-mcp-server-real-customer-workflows-before-rollout.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg> LinkedIn
+                  </a>
+                  <button class="share-btn" id="share-copy-link" type="button">
+                    <i data-lucide="link" aria-hidden="true"></i> Copy Link
+                  </button>
+                </div>
+                <span class="share-copy-status" id="share-copy-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </aside>
+
+          <div>
+            <div class="article-prose" id="article-prose">
+<p class="article-lead">Most engineering teams test a new MCP server by booting it locally, running two ad-hoc prompts inside Claude Desktop or Cursor, seeing a plausible answer, and calling it ready for production. The first week after customer rollout exposes everything those smoke chats missed: an ambiguous enum causes the model to loop on invalid dates, an unguarded 429 rate-limit error triggers infinite retries, or a subtle schema change breaks multi-turn state handoffs. Rigorous <strong>MCP server testing</strong> treats tool contracts and customer workflows as deterministic, replayable software artifacts verified in CI before every release.</p><h2 id="why-manual-prompt-testing-misses-production-bugs">Why Manual Prompt Testing Misses Production Bugs</h2><p>Testing an MCP server solely by chatting with an LLM in an interactive client suffers from three blind spots:</p><ul><li><strong>Zero reproducibility:</strong> Interactive chat depends on model temperature, client system prompts, and live staging database state that mutates after every test run.</li><li><strong>Happy-path bias:</strong> Engineers naturally test clean inputs (&ldquo;look up order ORD-100042&rdquo;) rather than messy enterprise edge cases like split shipments, partial refunds, expired OAuth refresh tokens, or 5,000-row search matches.</li><li><strong>Protocol drift blindness:</strong> Manual testing rarely inspects raw JSON-RPC frames to catch missing <code>isError: true</code> flags, malformed tool annotations, oversized token payloads, or leaked stack traces inside error strings.</li></ul><h2 id="the-four-layer-mcp-testing-pyramid">The Four-Layer MCP Testing Pyramid</h2><p>Reliable <strong>MCP server testing</strong> separates deterministic server verification from probabilistic LLM behavior across four distinct layers. Each layer catches a different class of regression at the lowest possible compute cost.</p><div class="table-wrap"><table><thead><tr><th>Testing Layer</th><th>What It Verifies</th><th>Execution Speed &amp; Cost</th><th>CI Gate Policy</th></tr></thead><tbody><tr><td>1. Unit &amp; Schema Validation</td><td>Zod/JSON Schema constraints, edge-case bounds, policy math, serialization</td><td>Milliseconds; zero network or LLM cost</td><td>Run on every commit; block merge on failure</td></tr><tr><td>2. Protocol &amp; Inspector Smoke</td><td>JSON-RPC handshake, <code>tools/list</code> schema export, capability flags, CLI/HTTP transport</td><td>1&ndash;3 seconds; in-memory or stdio MCP Client</td><td>Run on every PR; verify zero schema diffs</td></tr><tr><td>3. Golden-Workflow Replay</td><td>Multi-turn tool call sequences against anonymized customer sandbox fixtures</td><td>5&ndash;30 seconds; deterministic mock or seeded Postgres</td><td>Run on every PR touching tool handlers</td></tr><tr><td>4. Fault Injection &amp; Live Eval</td><td>Upstream 429/503/timeout recovery, stale tokens, and real LLM tool-selection accuracy</td><td>1&ndash;5 minutes; nightly or release candidate</td><td>Run pre-release; block rollout below 98% pass rate</td></tr></tbody></table></div>
+<aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="handle-mcp-server-failures-retries-customer-environments.html" data-interlink="true">How to Handle MCP Server Failures and Retries in Customer Environments</a></li>
+  <li><a href="monitor-mcp-tool-calls-production-enterprise-deployment.html" data-interlink="true">How to Monitor MCP Tool Calls in a Production Enterprise Deployment</a></li>
+</ul>
+</aside>
+<h2 id="unit-schema-and-mcp-inspector-smoke-tests">Layer 1 &amp; 2: Schema Validation and MCP Inspector Smoke Tests</h2><p>Start at the contract boundary. First, write unit tests that feed both valid boundary values and hostile payloads (SQL meta-characters, oversized arrays, negative quantities, malformed ISO timestamps) directly into your Zod input schemas and response normalizers. Assert not just that validation passes or fails, but that rejected inputs yield concise, non-leaky error messages.</p><p>Second, wire an automated protocol smoke test using the official <code>@modelcontextprotocol/sdk/client/index.js</code> (or <code>mcp-inspector --cli</code> in CI). Spinning up your actual server over <code>InMemoryTransport</code> or <code>StdioClientTransport</code> verifies that the server completes <code>initialize</code> cleanly, exports valid JSON Schema Draft 2020-12 definitions, populates <code>ToolAnnotations</code>, and rejects unknown tool names with standard JSON-RPC error codes.</p><figure class="article-inline-figure"><img src="https://www.bing.com/th?id=OIP.WU7FpxHiREn9ZPp-htk-iAHaEK&amp;w=624&amp;h=352&amp;c=7&amp;rs=1" alt="Automated integration testing terminal running API and MCP workflow assertions" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>In-memory MCP client harnesses replay real multi-turn tool sequences and assert exact response payloads and token budgets in milliseconds.</figcaption></figure><h2 id="golden-workflow-replay-against-anonymized-fixtures">Layer 3: Golden-Workflow Replay Against Anonymized Sandbox Fixtures</h2><p>Real customer incidents rarely happen in a single tool call—they unfold across three to six sequential calls where the output of <code>search_customer_accounts</code> feeds <code>get_contract_entitlements</code>, which then informs <code>create_rma_label</code>. To catch regressions in these sequences without touching live customer data, build a <strong>golden-workflow replay harness</strong>.</p><p>Capture anonymized, scrubbed transcripts of real customer support or ops workflows—replacing PII with deterministic synthetic tokens while preserving real structural edge cases (multi-currency invoices, archived parent accounts, null shipping addresses). Seed an ephemeral Dockerized Postgres or HTTP mock server (WireMock/MSW) with those fixtures, then replay the exact sequence of MCP <code>callTool</code> requests in Vitest or pytest.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">tests/golden-workflow.test.ts — Vitest Multi-Turn MCP Replay and Token-Budget Assertion</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-typescript">import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { Client } from "@modelcontextprotocol/sdk/client/index.js";
+import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
+import { createEnterpriseMcpServer } from "../src/server.js";
+import { seedAnonymizedCustomerFixture } from "./fixtures/acme-scrubbed.js";
+
+describe("Golden Workflow: Multi-turn RMA &amp; Credit Eligibility", () =&gt; {
+  let client: Client;
+  let cleanup: () =&gt; Promise&lt;void&gt;;
+
+  beforeAll(async () =&gt; {
+    const fixtureEnv = await seedAnonymizedCustomerFixture("tenant_acme_scrubbed");
+    const server = createEnterpriseMcpServer(fixtureEnv.config);
+    const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
+
+    await server.connect(serverTransport);
+    client = new Client({ name: "ci-replay-harness", version: "1.0.0" });
+    await client.connect(clientTransport);
+    cleanup = async () =&gt; {
+      await client.close();
+      await fixtureEnv.teardown();
+    };
+  });
+
+  afterAll(async () =&gt; cleanup());
+
+  it("enforces tool schema contract, multi-turn handoff, and payload size cap", async () =&gt; {
+    const { tools } = await client.listTools();
+    const rmaTool = tools.find((t) =&gt; t.name === "submit_customer_rma");
+    expect(rmaTool?.annotations?.destructiveHint).toBe(false);
+
+    // Turn 1: Lookup customer orders using anonymized fixture
+    const lookupRes = await client.callTool({
+      name: "list_tenant_orders",
+      arguments: { accountCode: "ACCT-SYNTH-904", statusFilter: "delivered" }
+    });
+    expect(lookupRes.isError).toBeFalsy();
+    const rawText = (lookupRes.content[0] as { type: "text"; text: string }).text;
+    expect(rawText.length).toBeLessThan(8_000); // Protect agent context window
+
+    const orders = JSON.parse(rawText);
+    expect(orders.items.length).toBeLessThanOrEqual(20);
+
+    // Turn 2: Chain returned orderNumber into eligibility check
+    const eligRes = await client.callTool({
+      name: "check_rma_eligibility",
+      arguments: { orderNumber: orders.items[0].orderNumber }
+    });
+    const elig = JSON.parse((eligRes.content[0] as { type: "text"; text: string }).text);
+    expect(elig).toMatchObject({ eligible: true, maxReturnWindowDays: 30 });
+  });
+});</code></pre></div><p>Notice the assertion <code>expect(rawText.length).toBeLessThan(8_000)</code>. Enforcing payload size ceilings inside automated tests prevents a well-meaning backend developer from later adding an unbounded nested array field that silently triples LLM latency and context consumption.</p><aside class="article-callout article-callout--tip" data-highlight-box="true"><div class="article-callout__title">Assert Context Budget Alongside Functional Correctness</div><p>Every MCP tool test suite should fail CI if a single tool response exceeds your token budget (for example, 2,000 tokens or ~8 KB of JSON) or if <code>tools/list</code> metadata grows past your prompt allocation. Payload bloat is a real production outage vector for autonomous agents.</p></aside><h2 id="fault-injection-and-partial-failure-simulation">Layer 4: Fault Injection (429s, Stale Tokens, Partial Failures)</h2><p>Customers rarely notice when your MCP server works against healthy staging APIs; they remember when a downstream SaaS hits a 429 rate limit or returns HTTP 502 mid-workflow and your agent freezes or duplicates a mutation. Build deliberate fault-injection cases into your test harness using MSW, WireMock, or a local fault proxy.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">tests/fault-injection.test.ts — Verifying 429 Rate Limits, Stale Tokens, and Partial Failures</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-typescript">import { http, HttpResponse } from "msw";
+import { setupServer } from "msw/node";
+import { describe, it, expect, beforeAll, afterAll, afterEach } from "vitest";
+
+const mockUpstream = setupServer();
+beforeAll(() =&gt; mockUpstream.listen({ onUnhandledRequest: "error" }));
+afterEach(() =&gt; mockUpstream.resetHandlers());
+afterAll(() =&gt; mockUpstream.close());
+
+it("maps upstream 429 Retry-After into bounded structured agent guidance", async () =&gt; {
+  mockUpstream.use(
+    http.get("https://erp.internal/v1/orders/:id", () =&gt;
+      HttpResponse.json(
+        { error: "rate_limited" },
+        { status: 429, headers: { "Retry-After": "12" } }
+      )
+    )
+  );
+
+  const res = await mcpTestClient.callTool({
+    name: "get_customer_order_summary",
+    arguments: { orderNumber: "ORD-100042" }
+  });
+
+  expect(res.isError).toBe(true);
+  const body = JSON.parse((res.content[0] as { type: "text"; text: string }).text);
+  expect(body).toMatchObject({
+    errorCode: "UPSTREAM_RATE_LIMITED",
+    retryable: true,
+    retryAfterSeconds: 12
+  });
+});
+
+it("returns partial_success summary rather than crashing when 1 of 3 downstream calls fails", async () =&gt; {
+  mockUpstream.use(
+    http.get("https://erp.internal/v1/orders/ORD-100042", () =&gt;
+      HttpResponse.json({ id: "ORD-100042", status: "shipped" })
+    ),
+    http.get("https://carrier.internal/track/ORD-100042", () =&gt;
+      new HttpResponse("Gateway Timeout", { status: 504 })
+    )
+  );
+
+  const res = await mcpTestClient.callTool({
+    name: "get_customer_order_summary",
+    arguments: { orderNumber: "ORD-100042", includeCarrierTracking: true }
+  });
+
+  expect(res.isError).toBeFalsy();
+  const body = JSON.parse((res.content[0] as { type: "text"; text: string }).text);
+  expect(body.orderStatus).toBe("shipped");
+  expect(body.carrierTracking).toEqual({ available: false, reason: "CARRIER_TIMEOUT" });
+});</code></pre></div><p>Three fault scenarios belong in every release checklist: HTTP <code>429</code> with <code>Retry-After</code> propagation, expired downstream OAuth tokens (asserting transparent single-retry refresh without leaking credentials), and partial aggregate failures where non-critical enrichment calls fail gracefully while core record data still returns.</p><h2 id="live-llm-tool-selection-evals-and-shadow-rollouts">Live LLM Tool-Selection Evals and Canary Rollout</h2><p>Deterministic client tests verify that your server obeys its contract, yet only an LLM evaluation confirms that real models reliably choose the right tool and arguments from your descriptions. Before rolling out to customers, run a small pinned eval suite (20 to 50 realistic user prompts paired with expected tool names and argument predicates) against your target production model with temperature set to <code>0</code>.</p><p>Track three evaluation metrics across every release candidate: <strong>tool-selection precision</strong> (did the model pick the intended workflow tool on the first turn?), <strong>argument validity rate</strong> (did generated JSON pass Zod validation without self-correction retries?), and <strong>turn-count efficiency</strong> (did the workflow complete within the expected step budget without redundant lookups?). When a prompt regression drops any metric below your release threshold, inspect the exact tool descriptions and parameter names that confused the model rather than blindly adding prose to the system prompt.</p><p>Once live evals exceed your threshold, roll out behind a tenant-scoped feature flag using a progressive canary schedule: first enable read-only tools for internal dogfooding accounts, inspect distributed OpenTelemetry traces for unexpected retry loops, high token payloads, or Zod validation errors, and graduate mutating workflows to pilot customer workspaces only after 48 hours of clean read telemetry.</p><aside class="article-callout article-callout--warn" data-highlight-box="true"><div class="article-callout__title">Never Replay Production Customer Data Without Deterministic Scrubbing</div><p>Copying raw production dumps into CI fixture files risks leaking customer PII, API keys, and email contents into developer laptops and CI logs. Run a deterministic anonymizer that hashes identifiers, replaces free-text fields with synthetic strings, and preserves only structural edge cases before committing fixtures.</p></aside>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="version-mcp-tools-without-breaking-customer-agents.html" data-interlink="true">How to Version MCP Tools Without Breaking Customer Agents</a></li>
+  <li><a href="build-read-only-mcp-server-sensitive-enterprise-data.html" data-interlink="true">How to Build a Read-Only MCP Server for Sensitive Enterprise Data</a></li>
+</ul>
+</aside>
+<h2 id="conclusion">Conclusion</h2><p>Shipping reliable AI integrations requires applying the same engineering rigor to <strong>MCP server testing</strong> that teams already apply to payment gateways and public APIs. By combining fast Zod contract tests, automated MCP Inspector protocol checks, anonymized golden-workflow replay harnesses, fault-injection simulations, and pinned LLM tool-selection evals, engineering teams catch schema ambiguity and resilience gaps in CI long before customer agents encounter them in production.</p><h2 id="frequently-asked-questions">Frequently Asked Questions</h2><h3 id="do-i-need-to-call-a-live-llm-in-every-ci-test-run">Do I need to call a live LLM in every CI test run?</h3><p>No. Keep 90% of your CI suite completely deterministic using Vitest or pytest against <code>InMemoryTransport</code> MCP clients and seeded sandbox fixtures. Reserve live LLM tool-selection evals for pull requests that alter tool names, descriptions, or Zod schemas, or run them on nightly release candidates.</p><h3 id="how-can-i-test-an-mcp-server-with-the-mcp-inspector-in-ci">How can I test an MCP server with the MCP Inspector in CI?</h3><p>You can run the MCP Inspector CLI mode (<code>npx @modelcontextprotocol/inspector --cli node dist/index.js --method tools/list</code>) inside GitHub Actions to verify startup, handshake, and exported tool schemas, or use the official MCP TypeScript/Python SDK <code>Client</code> directly inside your unit test runner for deeper assertions.</p><h3 id="what-faults-are-most-important-to-inject-before-enterprise-rollout">What faults are most important to inject before enterprise rollout?</h3><p>Always inject upstream HTTP 429 rate limits with <code>Retry-After</code> headers, HTTP 401 stale downstream tokens, 504 network timeouts, truncated or malformed JSON responses, and partial failures in multi-backend fan-out tools to confirm the server degrades safely without triggering infinite agent retry loops.</p>
+              <div class="article-tags"><span class="badge badge--navy">MCP Testing</span><span class="badge badge--navy">CI/CD</span><span class="badge badge--navy">Agent Reliability</span></div>
+            </div>
+
+            <section class="author-box" aria-label="About the author">
+              <div class="author-box__avatar" aria-hidden="true">TT</div>
+              <div>
+                <div class="author-box__role">AI Systems &amp; MCP Engineering Desk</div>
+                <h2 class="author-box__name">Think Tech Editorial</h2>
+                <p class="author-box__bio">Production engineering playbooks on Model Context Protocol servers, enterprise agent security, and AI systems integration.</p>
+              </div>
+            </section>
+
+            <nav class="prev-next-grid" aria-label="Article navigation">
+              <a class="prev-next-card" href="enforce-least-privilege-access-mcp-server-deployment.html">
+                <span class="prev-next-card__label"><i data-lucide="arrow-left" aria-hidden="true"></i> Previous Article</span>
+                <span class="prev-next-card__title">How to Enforce Least-Privilege Access in an MCP Server Deployment</span>
+              </a>
+              <a class="prev-next-card prev-next-card--next" href="version-mcp-tools-without-breaking-customer-agents.html"><span class="prev-next-card__label">Next Article <i data-lucide="arrow-right" aria-hidden="true"></i></span><span class="prev-next-card__title">How to Version MCP Tools Without Breaking Customer Agents</span></a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="section section--surface" id="related-articles-section" aria-labelledby="related-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Continue Reading</span>
+            <h2 class="section-title" id="related-heading">Related Articles</h2>
+          </div>
+          <a class="section-link" href="../category.html">
+            All stories <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="articles-grid">
+          <article class="article-card" data-category="artificial-intelligence"><a class="article-card__media" href="monitor-mcp-tool-calls-production-enterprise-deployment.html" aria-label="Read How to Monitor MCP Tool Calls in a Production Enterprise Deployment"><img src="https://www.bing.com/th?id=OIF.ZMEoEBu2XVPMHmhzWNz8Ow&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Enterprise production observability dashboard tracking distributed traces and MCP server metrics" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>10 min read</span></div><h3 class="article-card__title"><a href="monitor-mcp-tool-calls-production-enterprise-deployment.html">How to Monitor MCP Tool Calls in a Production Enterprise Deployment</a></h3><p class="article-card__excerpt">When an enterprise AI agent stalls or hallucinates in production, standard HTTP 200 status codes on your MCP endpoint hide the real failure. Effective MCP tool call monitoring connects the LLM turn, the MCP client, the MCP server, and downstream enterprise APIs in a single distributed trace while scrubbing sensitive payloads before they hit telemetry storage.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="monitor-mcp-tool-calls-production-enterprise-deployment.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="artificial-intelligence"><a class="article-card__media" href="design-mcp-tool-schemas-customer-business-logic.html" aria-label="Read How to Design MCP Tool Schemas for Customer-Specific Business Logic"><img src="https://www.bing.com/th?id=OIP.J-h5yJdXIKtIRJmw_fs_kwHaIM&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Developer designing structured JSON Schema definitions for MCP tools on screen" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="design-mcp-tool-schemas-customer-business-logic.html">How to Design MCP Tool Schemas for Customer-Specific Business Logic</a></h3><p class="article-card__excerpt">Exposing raw CRUD endpoints and open-ended JSON parameters forces an LLM to guess your customer-specific business logic on every turn. Strong MCP tool schema design combines coarse-grained workflow tools, tight enum constraints, and server-side policy injection so agents make accurate tool calls without trusting model arguments for business invariants.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="design-mcp-tool-schemas-customer-business-logic.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="artificial-intelligence"><a class="article-card__media" href="wrap-legacy-internal-api-mcp-server-enterprise-agents.html" aria-label="Read How to Wrap a Legacy Internal API as an MCP Server for Enterprise Agents"><img src="https://www.bing.com/th?id=OIP.KxPxB0U3kw56UGAwQlI6QQHaEK&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Enterprise systems architecture diagram connecting legacy backend services to an MCP server" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>10 min read</span></div><h3 class="article-card__title"><a href="wrap-legacy-internal-api-mcp-server-enterprise-agents.html">How to Wrap a Legacy Internal API as an MCP Server for Enterprise Agents</a></h3><p class="article-card__excerpt">Enterprise agents routinely fail when pointed at raw legacy SOAP or internal REST APIs burdened with stateful sessions, cryptic numeric error codes, and unbounded payloads. Wrapping those services behind a legacy API MCP server with an anti-corruption adapter layer gives LLM agents clean semantic tools without modifying fragile upstream monoliths.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="wrap-legacy-internal-api-mcp-server-enterprise-agents.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="newsletter" aria-labelledby="article-newsletter-heading">
+      <div class="container">
+        <div class="newsletter-box">
+          <div>
+            <span class="newsletter-box__eyebrow">
+              <i data-lucide="mail" aria-hidden="true" style="width:14px;height:14px;"></i>
+              Daily Morning Briefing
+            </span>
+            <h2 class="newsletter-box__title" id="article-newsletter-heading">Stay Ahead of Technology.</h2>
+            <p class="newsletter-box__desc">Get the latest technology insights, AI updates, and expert guides delivered straight to your inbox.</p>
+          </div>
+
+          <form class="newsletter-form" data-newsletter-form novalidate>
+            <label class="sr-only" for="article-newsletter-email">Email address</label>
+            <div class="newsletter-form__row">
+              <input class="newsletter-form__input" id="article-newsletter-email" type="email" name="email" placeholder="Enter your email address" autocomplete="email" required>
+              <button class="btn btn--accent" type="submit">
+                Subscribe <i data-lucide="send" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="newsletter-form__hint">Curated every weekday morning. Zero spam, unsubscribe in one click.</p>
+            <div class="newsletter-form__feedback" data-newsletter-feedback role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-logo" href="../index.html">
+            <span class="brand-wordmark">
+              Think<span class="brand-wordmark__accent">Tech</span>
+              <span class="brand-wordmark__tag">Daily</span>
+            </span>
+          </a>
+          <p class="footer-brand__desc">
+            Independent technology journalism crafted for engineers, product builders, and curious minds navigating the future of software and silicon.
+          </p>
+          <div class="footer-socials" aria-label="Social Media">
+            <a class="social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on X">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a class="social-btn" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on LinkedIn">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+            <a class="social-btn" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on GitHub">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
+            </a>
+            <a class="social-btn" href="../category.html" aria-label="Browse Feed">
+              <i data-lucide="rss" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../category.html">All Articles</a></li>
+            <li><a href="../about.html">About Us</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="#newsletter">Newsletter</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Categories</h3>
+          <ul class="footer-links">
+            <li><a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a></li>
+            <li><a href="../category.html?cat=software">Software &amp; Applications</a></li>
+            <li><a href="../category.html?cat=gadgets">Gadgets &amp; Technology</a></li>
+            <li><a href="../category.html?cat=cybersecurity">Cybersecurity</a></li>
+            <li><a href="../category.html?cat=web-development">Web Development</a></li>
+            <li><a href="../category.html?cat=future-technology">Future Technology</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Publication</h3>
+          <ul class="footer-links">
+            <li><a href="../about.html#editorial-standards">Editorial Standards</a></li>
+            <li><a href="../about.html#team">Editorial Team</a></li>
+            <li><a href="../about.html#privacy-policy">Privacy Policy</a></li>
+            <li><a href="../about.html#terms-conditions">Terms &amp; Conditions</a></li>
+            <li><a href="../contact.html">Press &amp; Tips</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Think Tech Daily. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="../about.html#privacy-policy">Privacy Policy</a>
+          <a href="../about.html#terms-conditions">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" aria-hidden="true">
+    <div class="search-modal__dialog">
+      <div class="search-modal__bar">
+        <i data-lucide="search" aria-hidden="true"></i>
+        <h2 class="sr-only" id="search-modal-title">Search Think Tech Daily</h2>
+        <input class="search-modal__input" id="search-modal-input" type="search" placeholder="Search articles, topics, or tags..." autocomplete="off">
+        <button class="search-modal__close" type="button" data-search-close>ESC</button>
+      </div>
+      <div class="search-modal__body">
+        <div class="search-modal__status" id="search-results-status"></div>
+        <div class="search-results-list" id="search-results-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+    <i data-lucide="arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="../js/articles.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

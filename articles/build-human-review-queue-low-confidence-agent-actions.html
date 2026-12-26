@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="IsaPakhNut5acW6xMLNEn-YHvqFS-6qQelJmlymGHYg">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MLC58JGV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <title>How to Build a “Human Review Queue” for Low-Confidence Agent Actions | Think Tech Daily</title>
+  <meta name="description" content="Design a human review AI agent queue using calibrated risk routing, durable pause-resume checkpoints, diff-focused review payloads, and fail-closed SLAs.">
+  <meta name="keywords" content="human review AI agent, human in the loop review queue, agent confidence calibration, durable workflow pause resume, blast radius action gating, fail-closed SLA timeout">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://thinktechdaily.com/articles/build-human-review-queue-low-confidence-agent-actions.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Think Tech Daily">
+  <meta property="og:title" content="How to Build a “Human Review Queue” for Low-Confidence Agent Actions">
+  <meta property="og:description" content="Design a human review AI agent queue using calibrated risk routing, durable pause-resume checkpoints, diff-focused review payloads, and fail-closed SLAs.">
+  <meta property="og:url" content="https://thinktechdaily.com/articles/build-human-review-queue-low-confidence-agent-actions.html">
+  <meta property="og:image" content="https://www.bing.com/th?id=OIP.R_Ph0Fx6eqhiqTsPX6pf2wHaEI&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+  <meta property="article:published_time" content="2026-12-26">
+  <meta property="article:section" content="Artificial Intelligence">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Build a “Human Review Queue” for Low-Confidence Agent Actions">
+  <meta name="twitter:description" content="Design a human review AI agent queue using calibrated risk routing, durable pause-resume checkpoints, diff-focused review payloads, and fail-closed SLAs.">
+  <meta name="twitter:image" content="https://www.bing.com/th?id=OIP.R_Ph0Fx6eqhiqTsPX6pf2wHaEI&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "How to Build a “Human Review Queue” for Low-Confidence Agent Actions",
+  "description": "Design a human review AI agent queue using calibrated risk routing, durable pause-resume checkpoints, diff-focused review payloads, and fail-closed SLAs.",
+  "keywords": "human review AI agent, human in the loop review queue, agent confidence calibration, durable workflow pause resume, blast radius action gating, fail-closed SLA timeout",
+  "image": [
+    "https://www.bing.com/th?id=OIP.R_Ph0Fx6eqhiqTsPX6pf2wHaEI&w=948&h=548&c=7&rs=1"
+  ],
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "wordCount": 1715,
+  "articleSection": "Artificial Intelligence",
+  "author": {
+    "@type": "Organization",
+    "name": "Think Tech Editorial"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Think Tech Daily",
+    "url": "https://thinktechdaily.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://thinktechdaily.com/articles/build-human-review-queue-low-confidence-agent-actions.html"
+  }
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://thinktechdaily.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Artificial Intelligence",
+      "item": "https://thinktechdaily.com/category.html?cat=artificial-intelligence"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to Build a “Human Review Queue” for Low-Confidence Agent Actions",
+      "item": "https://thinktechdaily.com/articles/build-human-review-queue-low-confidence-agent-actions.html"
+    }
+  ]
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What happens if underlying customer data changes while an action waits in the review queue?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Attach a record version tag or state hash from the time the proposal was generated. When a reviewer clicks Approve, re-verify the hash before executing the tool; if the customer record changed in the meantime, abort the stale proposal and re-run the planner on fresh state."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do we prevent review queues from becoming an approval rubber stamp?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Track per-reviewer decision latency and approval rates, cap queue volume so approval rates stay below roughly 80%, require concise rejection or edit tags, and inject periodic known-bad calibration audits to measure genuine reviewer vigilance."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should low-confidence read-only answers go into a blocking review queue?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usually no, because blocking a chat or search user for hours ruins the experience. For read-only queries with weak grounding, respond immediately with explicit uncertainty disclaimers or ask a clarifying question, while sampling low-confidence interactions asynchronously for offline review."
+      }
+    }
+  ]
+}
+</script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/article.css">
+
+  <!-- Lucide Icons -->
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-static-article="true">
+  <a class="skip-link" href="#article-page-root">Skip to article</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../index.html" aria-label="Think Tech Daily Home">
+        <span class="brand-wordmark">
+          Think<span class="brand-wordmark__accent">Tech</span>
+          <span class="brand-wordmark__tag">Daily</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link is-active" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="nav-link" href="../category.html?cat=software">Software</a>
+        <a class="nav-link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="nav-link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="nav-link" href="../category.html?cat=tech-news">Tech News</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-search-open aria-label="Search articles">
+          <i data-lucide="search" aria-hidden="true"></i>
+          <span class="search-trigger__label">Search</span>
+          <span class="search-trigger__kbd" aria-hidden="true">/</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+      <div class="mobile-nav__list">
+        <a class="mobile-nav__link" href="../index.html">Home</a>
+        <a class="mobile-nav__link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="mobile-nav__link" href="../category.html?cat=software">Software</a>
+        <a class="mobile-nav__link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="mobile-nav__link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="mobile-nav__link" href="../category.html?cat=tech-news">Tech News</a>
+      </div>
+      <div class="mobile-nav__footer">
+        <a class="btn btn--secondary" style="flex: 1;" href="../about.html">About Us</a>
+        <a class="btn btn--primary" style="flex: 1;" href="../contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" id="reading-progress-bar"></div>
+  </div>
+
+  <main id="article-page-root">
+    <article id="article-reading-area">
+      <header class="article-header">
+        <div class="container">
+          <div class="article-header__inner">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              <a href="../index.html">Home</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <span aria-current="page">How to Build a “Human Review Queue” for Low-Confidence Agent Actions</span>
+            </nav>
+
+            <a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+            <h1 class="article-header__headline">How to Build a “Human Review Queue” for Low-Confidence Agent Actions</h1>
+            <p class="article-header__subtitle">Engineering a calibrated confidence-and-risk router, durable pause-and-resume checkpoints, reviewer diff payloads, SLA fail-closed timeouts, and closed-loop eval capture.</p>
+
+            <div class="article-byline">
+              <div class="article-byline__author">
+                <div class="article-byline__avatar" aria-hidden="true">TT</div>
+                <div>
+                  <div class="article-byline__name">Think Tech Editorial</div>
+                  <div class="article-byline__role">Agent Observability &amp; Reliability Desk</div>
+                </div>
+              </div>
+
+              <div class="article-byline__meta">
+                <time datetime="2026-12-26">Dec 26, 2026</time>
+                <span aria-hidden="true">•</span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>9 min read</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <figure class="article-hero-figure" id="article-hero-figure">
+        <div class="article-hero-figure__frame">
+          <img src="https://www.bing.com/th?id=OIP.R_Ph0Fx6eqhiqTsPX6pf2wHaEI&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Human-in-the-loop review queue dashboard routing low-confidence AI agent actions for operator verification" width="948" height="548" fetchpriority="high" referrerpolicy="no-referrer">
+          <figcaption>Effective review queues route actions using both calibrated confidence signals and operation blast radius rather than uncalibrated LLM self-scores.</figcaption>
+        </div>
+      </figure>
+
+      <div class="container">
+        <div class="article-layout">
+          <aside class="article-sidebar" aria-label="Article outline and sharing">
+            <div class="article-toc-card">
+              <h2 class="article-toc__title">Table of Contents</h2>
+              <ul class="toc-list" id="article-toc-list">
+                <li class="toc-item toc-item--h2"><a href="#why-self-reported-llm-confidence-fails-in-production" data-toc-link="why-self-reported-llm-confidence-fails-in-production">Why Self-Reported LLM Confidence Fails Action Gating</a></li>
+                <li class="toc-item toc-item--h2"><a href="#action-risk-tiering-and-routing-matrix" data-toc-link="action-risk-tiering-and-routing-matrix">Action Risk Tiering and Confidence Routing Policy</a></li>
+                <li class="toc-item toc-item--h2"><a href="#implementing-a-calibrated-confidence-and-risk-router" data-toc-link="implementing-a-calibrated-confidence-and-risk-router">Implementing a Calibrated Confidence and Risk Router</a></li>
+                <li class="toc-item toc-item--h2"><a href="#durable-pause-resume-and-reviewer-payload-design" data-toc-link="durable-pause-resume-and-reviewer-payload-design">Durable Pause-Resume Architecture and Reviewer Payload Design</a></li>
+                <li class="toc-item toc-item--h2"><a href="#preventing-queue-fatigue-and-closing-the-calibration-loop" data-toc-link="preventing-queue-fatigue-and-closing-the-calibration-loop">Preventing Queue Fatigue and Closing the Calibration Loop</a></li>
+                <li class="toc-item toc-item--h2"><a href="#handling-concurrent-state-drift-and-audit-compliance" data-toc-link="handling-concurrent-state-drift-and-audit-compliance">Handling Concurrent State Drift and Audit Compliance</a></li>
+                <li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
+                <li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
+                <li class="toc-item toc-item--h3"><a href="#what-happens-if-underlying-customer-data-changes-while-an-action-waits-in-the-review-queue" data-toc-link="what-happens-if-underlying-customer-data-changes-while-an-action-waits-in-the-review-queue">What happens if underlying customer data changes while an action waits in the review queue?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#how-do-we-prevent-review-queues-from-becoming-an-approval-rubber-stamp" data-toc-link="how-do-we-prevent-review-queues-from-becoming-an-approval-rubber-stamp">How do we prevent review queues from becoming an approval rubber stamp?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#should-low-confidence-read-only-answers-go-into-a-blocking-review-queue" data-toc-link="should-low-confidence-read-only-answers-go-into-a-blocking-review-queue">Should low-confidence read-only answers go into a blocking review queue?</a></li>
+              </ul>
+
+              <div class="article-share-box">
+                <span class="article-share-box__label">Share this guide</span>
+                <div class="share-buttons">
+                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=How%20to%20Build%20a%20%E2%80%9CHuman%20Review%20Queue%E2%80%9D%20for%20Low-Confidence%20Agent%20Actions&amp;url=https%3A//thinktechdaily.com/articles/build-human-review-queue-low-confidence-agent-actions.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X
+                  </a>
+                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//thinktechdaily.com/articles/build-human-review-queue-low-confidence-agent-actions.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg> LinkedIn
+                  </a>
+                  <button class="share-btn" id="share-copy-link" type="button">
+                    <i data-lucide="link" aria-hidden="true"></i> Copy Link
+                  </button>
+                </div>
+                <span class="share-copy-status" id="share-copy-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </aside>
+
+          <div>
+            <div class="article-prose" id="article-prose">
+<p class="article-lead">Enterprise customers rarely reject AI automation because it asks for help occasionally; they reject it when an autonomous system executes an unverified high-impact mistake silently. Yet naive attempts to bolt a <strong>human review AI agent</strong> checkpoint onto an existing pipeline often fail from the opposite extreme: operators drown in hundreds of low-value approval requests caused by uncalibrated confidence thresholds, while genuine edge cases still slip past. Building an effective review queue requires treating human attention as a scarce, high-latency resource—routing only actions where calibrated uncertainty intersects meaningful business blast radius, pausing workflows durably without blocking compute, and feeding every operator decision back into automated evaluations.</p><h2 id="why-self-reported-llm-confidence-fails-in-production">Why Self-Reported LLM Confidence Fails Action Gating</h2><p>The fastest way to break a review queue is prompting a model to output <code>"confidence": 0.0–1.0</code> and gating anything under <code>0.85</code>. Modern instruction-tuned models exhibit severe overconfidence on out-of-distribution inputs, routinely emitting <code>0.95</code> alongside fabricated invoice numbers or misread contract clauses. Conversely, raw token logprobs reflect surface phrasing entropy rather than business correctness—a model can be 99% confident in token syntax while choosing the wrong customer refund tier.</p><p>Production routing therefore replaces raw self-reported scores with a <strong>composite confidence and blast-radius matrix</strong> built from verifiable runtime signals:</p><ul><li><strong>Retrieval grounding margin:</strong> Distance between top retrieved evidence chunks and minimum similarity floor, plus deterministic citation verification confirming every entity ID in the proposed payload appears in retrieved tool outputs.</li><li><strong>Cross-model or rule-engine disagreement:</strong> Whether a lightweight verifier model or deterministic policy check flags an anomaly against historical tenant baselines (such as refund amounts exceeding three standard deviations).</li><li><strong>Action reversibility and financial exposure:</strong> Read-only drafts rarely need human sign-off even at moderate uncertainty, whereas irreversible external mutations require higher certainty floors regardless of confidence score.</li></ul><aside class="article-callout article-callout--warn" data-highlight-box="true"><div class="article-callout__title">Never Gate Production Actions Solely on LLM Verbal Confidence</div><p>Self-reported confidence numbers fluctuate wildly across model versions and system prompt edits. Always anchor routing thresholds to objective signals—citation coverage, deterministic policy boundaries, monetary exposure, and empirical calibration curves measured against labeled production outcomes.</p></aside><h2 id="action-risk-tiering-and-routing-matrix">Action Risk Tiering and Confidence Routing Policy</h2><p>Separating actions into explicit risk tiers keeps review queues lean and focused on consequential decisions. Low-risk actions execute autonomously with audit logging; medium-risk actions escalate only when composite confidence dips or policy bounds warn; critical actions enforce mandatory review or dual-control thresholds.</p><div class="table-wrap"><table><thead><tr><th>Risk Tier</th><th>Representative Actions</th><th>Auto-Execute Threshold</th><th>Review Queue Behavior</th></tr></thead><tbody><tr><td>Tier 0: Read / Draft</td><td>Summarize ticket, draft reply in staging, tag intent</td><td>Always auto-execute (schema valid)</td><td>Bypass queue; sample asynchronously for QA evals</td></tr><tr><td>Tier 1: Reversible Write</td><td>Update CRM field, assign queue, schedule follow-up</td><td>Composite confidence &ge; 0.78 and zero policy flags</td><td>Route to standard queue with 4-hour SLA and pre-filled diff</td></tr><tr><td>Tier 2: Customer-Facing / Financial</td><td>Send external email, issue credit &lt; 500 units, modify contract term</td><td>Composite confidence &ge; 0.92 and deterministic rules pass</td><td>Route to priority queue with supporting citations and edit controls</td></tr><tr><td>Tier 3: High-Impact / Irreversible</td><td>Issue large payout, delete tenant data, bulk permission change</td><td>Never auto-execute (mandatory human gate)</td><td>Route to specialist escalation tier; fail closed on timeout</td></tr></tbody></table></div><figure class="article-inline-figure"><img src="https://www.bing.com/th?id=OIP.QCYenZRR2BWwmTXL0KwItgHaEC&amp;w=624&amp;h=352&amp;c=7&amp;rs=1" alt="Confidence calibration and risk tier routing flow into a human review queue" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Combining calibrated grounding, anomaly checks, and action risk tiers directs ambiguous or high-stakes proposals to human reviewers while allowing safe tasks to flow autonomously.</figcaption></figure><aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="set-autonomy-tiers-agent-actions-customer-deployment.html" data-interlink="true">How to Set Autonomy Tiers for Agent Actions in a Customer Deployment</a></li>
+  <li><a href="build-post-incident-review-template-ai-agent-failures.html" data-interlink="true">How to Build a Post-Incident Review Template for AI Agent Failures</a></li>
+</ul>
+</aside>
+<h2 id="implementing-a-calibrated-confidence-and-risk-router">Implementing a Calibrated Confidence and Risk Router</h2><p>In code, the router sits directly inside the tool-execution proxy—not inside the LLM prompt—so the agent cannot bypass approval logic even if <a href="test-prompt-injection-across-customer-tool-boundaries.html" data-interlink="true">prompt injection</a> alters its reasoning text. Below is a deterministic router combining grounding coverage, policy anomalies, and calibrated classifier probabilities.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">review_router.py — Composite Confidence and Blast-Radius Action Router</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-python">from dataclasses import dataclass
+from enum import Enum
+from typing import List
+
+class RouteDecision(str, Enum):
+    AUTO_EXECUTE = "auto_execute"
+    HUMAN_REVIEW = "human_review"
+    HARD_BLOCK = "hard_block"
+
+@dataclass
+class ActionProposal:
+    action_type: str
+    risk_tier: int                # 0=draft, 1=reversible, 2=customer/financial, 3=critical
+    calibrated_score: float       # Platt/isotonic calibrated score from verifier [0, 1]
+    citation_coverage: float      # Fraction of payload entities verified in tool context
+    policy_warnings: List[str]
+    monetary_value: float = 0.0
+
+def route_agent_action(proposal: ActionProposal) -&gt; dict:
+    if proposal.risk_tier &gt;= 3:
+        return {"decision": RouteDecision.HUMAN_REVIEW, "reason": "mandatory_tier3_gate"}
+
+    if "hard_policy_violation" in proposal.policy_warnings:
+        return {"decision": RouteDecision.HARD_BLOCK, "reason": "policy_violation"}
+
+    # Penalize calibrated confidence when entities lack verified grounding
+    effective_confidence = min(proposal.calibrated_score, proposal.citation_coverage)
+    if proposal.policy_warnings:
+        effective_confidence -= 0.15 * len(proposal.policy_warnings)
+
+    if proposal.risk_tier == 0:
+        return {"decision": RouteDecision.AUTO_EXECUTE, "reason": "tier0_low_risk"}
+
+    threshold = 0.78 if proposal.risk_tier == 1 else 0.92
+    if proposal.monetary_value &gt; 500.0:
+        threshold = max(threshold, 0.96)
+
+    if effective_confidence &gt;= threshold:
+        return {
+            "decision": RouteDecision.AUTO_EXECUTE,
+            "effective_confidence": round(effective_confidence, 3),
+        }
+
+    return {
+        "decision": RouteDecision.HUMAN_REVIEW,
+        "effective_confidence": round(effective_confidence, 3),
+        "reason": f"below_tier{proposal.risk_tier}_threshold_{threshold}",
+    }</code></pre></div><h2 id="durable-pause-resume-and-reviewer-payload-design">Durable Pause-Resume Architecture and Reviewer Payload Design</h2><p>Once an action routes to human review, the agent worker must release compute immediately by persisting a durable pause checkpoint and publishing a structured review ticket. Holding an open HTTP connection or sleeping inside a worker thread ties up memory and breaks during deployments. Equally important is what the reviewer sees: never force an operator to read raw 20-turn JSON trace logs to judge one action. Render a compact decision card containing:</p><ol><li><strong>Proposed mutation diff:</strong> Exact before-and-after values or outbound message draft, with inline editable fields so operators can fix a minor detail without rejecting the whole workflow.</li><li><strong>Evidence provenance:</strong> The specific source document snippets, timestamps, and customer account numbers supporting the proposal, plus explicit flags showing which signals triggered the review.</li><li><strong>Idempotent state token and expiry:</strong> A cryptographic resume token tied to the paused workflow step and an explicit SLA deadline so duplicate clicks or late approvals never double-execute.</li></ol><div class="code-block"><div class="code-block__header"><span class="code-block__title">review_queue_service.py — Durable Pause Ticket, Optimistic Lock, and Fail-Closed Expiry</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-python">import time
+import uuid
+from typing import Any, Dict, Optional
+
+class ReviewQueueService:
+    def __init__(self, store, workflow_bus, eval_sink):
+        self.store = store
+        self.workflow_bus = workflow_bus
+        self.eval_sink = eval_sink
+
+    def enqueue_for_review(
+        self,
+        tenant_id: str,
+        workflow_id: str,
+        step_seq: int,
+        proposed_payload: Dict[str, Any],
+        evidence_refs: list,
+        trigger_reasons: list,
+        sla_seconds: int = 14400,
+    ) -&gt; str:
+        ticket_id = f"rev_{uuid.uuid4().hex[:16]}"
+        now = int(time.time())
+        self.store.insert_ticket({
+            "ticket_id": ticket_id,
+            "tenant_id": tenant_id,
+            "workflow_id": workflow_id,
+            "step_seq": step_seq,
+            "proposed_payload": proposed_payload,
+            "evidence_refs": evidence_refs,
+            "trigger_reasons": trigger_reasons,
+            "status": "PENDING",
+            "expires_at": now + sla_seconds,
+        })
+        return ticket_id
+
+    def resolve_ticket(
+        self,
+        ticket_id: str,
+        reviewer_id: str,
+        decision: str,  # "approved", "edited", "rejected"
+        edited_payload: Optional[Dict[str, Any]] = None,
+        rejection_reason: str = "",
+    ) -&gt; Dict[str, Any]:
+        ticket = self.store.acquire_pending_lock(ticket_id)
+        if ticket is None:
+            raise ValueError("Ticket already resolved or missing.")
+        if int(time.time()) &gt; ticket["expires_at"]:
+            self.store.update_status(ticket_id, "EXPIRED_CLOSED", reviewer_id)
+            raise TimeoutError("Review SLA expired; action failed closed.")
+
+        final_payload = edited_payload if decision == "edited" and edited_payload else ticket["proposed_payload"]
+        self.store.update_status(ticket_id, decision.upper(), reviewer_id, final_payload)
+
+        # Capture human correction as a golden training/eval example
+        self.eval_sink.record_feedback(
+            ticket_id=ticket_id,
+            original=ticket["proposed_payload"],
+            final=final_payload,
+            decision=decision,
+            reason=rejection_reason,
+        )
+
+        self.workflow_bus.resume_step(
+            workflow_id=ticket["workflow_id"],
+            step_seq=ticket["step_seq"],
+            approved=(decision in {"approved", "edited"}),
+            payload=final_payload,
+        )
+        return {"ticket_id": ticket_id, "status": decision}</code></pre></div><aside class="article-callout article-callout--tip" data-highlight-box="true"><div class="article-callout__title">Always Fail Closed When Review SLA Timers Expire</div><p>Never configure a review queue timeout to auto-approve an unreviewed action after 24 hours. If reviewers miss an SLA window because of shift handoffs or queue spikes, escalate to an on-call supervisor or expire the ticket safely as cancelled and notify the requester.</p></aside><h2 id="preventing-queue-fatigue-and-closing-the-calibration-loop">Preventing Queue Fatigue and Closing the Calibration Loop</h2><p>Over time, even a well-tuned review queue degrades if no one tracks reviewer ergonomics and threshold drift. Monitor queue health with the same discipline as API latency:</p><div class="table-wrap"><table><thead><tr><th>Queue Health Metric</th><th>Healthy Target</th><th>Symptom When Violated</th><th>Corrective Engineering Action</th></tr></thead><tbody><tr><td>Human approval rate</td><td>55%&ndash;80% on escalated items</td><td>&gt; 95% suggests noisy over-escalation; &lt; 30% suggests broken agent upstream</td><td>Raise/lower calibrated threshold or fix upstream retrieval</td></tr><tr><td>Edit-without-reject rate</td><td>10%&ndash;25%</td><td>High edit rate on identical field (such as date format or tag)</td><td>Convert repeated reviewer edits into deterministic post-processing</td></tr><tr><td>Median queue dwell time</td><td>&lt; 25% of tier SLA</td><td>Reviewers overwhelmed or payload lacks context to decide quickly</td><td>Add pre-computed evidence diffs; tighten Tier 1 auto-execute rules</td></tr><tr><td>SLA expiration rate</td><td>&lt; 2%</td><td>Dead shifts, missing escalation routing, or queue backlog</td><td>Add secondary on-call group and priority aging alerts</td></tr></tbody></table></div><p>Crucially, every ticket marked <code>edited</code> or <code>rejected</code> is a high-signal golden evaluation example. Export sanitized reviewer corrections weekly into your CI evaluation suite and re-fit your confidence calibrator (such as isotonic regression or Platt scaling) on real production outcomes. As the agent improves on recurring edge cases, thresholds automatically adjust and human review volume shrinks organically without sacrificing safety.</p><h2 id="handling-concurrent-state-drift-and-audit-compliance">Handling Concurrent State Drift and Audit Compliance</h2><p>In regulated enterprise environments, human review queues also serve as legal and security audit boundaries. Because minutes or hours may elapse between when an agent proposes an action and when an operator approves it, the underlying customer record can change in the interim—a customer might cancel their order manually, or a billing agent might already apply a credit via another channel. To prevent stale-state execution, compute a deterministic cryptographic hash of every referenced record&rsquo;s current version at enqueue time and store it inside the review ticket.</p><p>When the durable workflow resumes upon approval, the tool-execution proxy re-fetches the target record&rsquo;s version hash and aborts cleanly if the state diverged, routing the workflow back through the planner to re-evaluate against live truth. Pairing this optimistic concurrency check with an immutable audit record—capturing the model bundle digest, supporting citations, confidence breakdown, reviewer identity, and exact payload diff—gives compliance and security teams complete end-to-end traceability for every human-gated action.</p><aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="measure-agent-task-completion-by-customer-workflow.html" data-interlink="true">How to Measure Agent Task Completion by Customer Workflow</a></li>
+  <li><a href="set-alerting-thresholds-agent-latency-error-rates.html" data-interlink="true">How to Set Alerting Thresholds for Agent Latency and Error Rates</a></li>
+</ul>
+</aside>
+<h2 id="conclusion">Conclusion</h2><p>A well-engineered <strong>human review AI agent</strong> queue transforms human oversight from a reactive bottleneck into a scalable reliability layer. By replacing uncalibrated LLM self-scores with composite grounding and risk-tier routing, persisting durable pause-resume checkpoints, failing closed on expired SLAs, and turning operator edits into continuous calibration data, teams achieve high automation rates while keeping consequential customer actions safely accountable.</p><h2 id="frequently-asked-questions">Frequently Asked Questions</h2><h3 id="what-happens-if-underlying-customer-data-changes-while-an-action-waits-in-the-review-queue">What happens if underlying customer data changes while an action waits in the review queue?</h3><p>Attach a record version tag or state hash from the time the proposal was generated. When a reviewer clicks Approve, re-verify the hash before executing the tool; if the customer record changed in the meantime, abort the stale proposal and re-run the planner on fresh state.</p><h3 id="how-do-we-prevent-review-queues-from-becoming-an-approval-rubber-stamp">How do we prevent review queues from becoming an approval rubber stamp?</h3><p>Track per-reviewer decision latency and approval rates, cap queue volume so approval rates stay below roughly 80%, require concise rejection or edit tags, and inject periodic known-bad calibration audits to measure genuine reviewer vigilance.</p><h3 id="should-low-confidence-read-only-answers-go-into-a-blocking-review-queue">Should low-confidence read-only answers go into a blocking review queue?</h3><p>Usually no, because blocking a chat or search user for hours ruins the experience. For read-only queries with weak grounding, respond immediately with explicit uncertainty disclaimers or ask a clarifying question, while sampling low-confidence interactions asynchronously for offline review.</p>
+              <div class="article-tags"><span class="badge badge--navy">Human-in-the-Loop</span><span class="badge badge--navy">Agent Safety</span><span class="badge badge--navy">Workflow Reliability</span></div>
+            </div>
+
+            <section class="author-box" aria-label="About the author">
+              <div class="author-box__avatar" aria-hidden="true">TT</div>
+              <div>
+                <div class="author-box__role">Agent Observability &amp; Reliability Desk</div>
+                <h2 class="author-box__name">Think Tech Editorial</h2>
+                <p class="author-box__bio">Production engineering playbooks on AI agent observability, reliability, safe rollouts, and multi-tenant operational resilience.</p>
+              </div>
+            </section>
+
+            <nav class="prev-next-grid" aria-label="Article navigation">
+              <a class="prev-next-card" href="detect-when-agent-relying-on-degraded-data-source.html">
+                <span class="prev-next-card__label"><i data-lucide="arrow-left" aria-hidden="true"></i> Previous Article</span>
+                <span class="prev-next-card__title">How to Detect When an Agent Starts Relying on a Degraded Data Source</span>
+              </a>
+              <a class="prev-next-card prev-next-card--next" href="trace-agent-reasoning-path-multi-tool-workflow.html"><span class="prev-next-card__label">Next Article <i data-lucide="arrow-right" aria-hidden="true"></i></span><span class="prev-next-card__title">How to Trace an Agent’s Reasoning Path in a Multi-Tool Workflow</span></a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="section section--surface" id="related-articles-section" aria-labelledby="related-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Continue Reading</span>
+            <h2 class="section-title" id="related-heading">Related Articles</h2>
+          </div>
+          <a class="section-link" href="../category.html">
+            All stories <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="articles-grid">
+          <article class="article-card" data-category="artificial-intelligence"><a class="article-card__media" href="trace-agent-reasoning-path-multi-tool-workflow.html" aria-label="Read How to Trace an Agent’s Reasoning Path in a Multi-Tool Workflow"><img src="https://www.bing.com/th?id=OIP.pKROsxEpYUk_Od7IDqWpOQHaEq&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Multi-tool AI agent reasoning trace graph showing causal span relationships across planner and tool nodes" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>10 min read</span></div><h3 class="article-card__title"><a href="trace-agent-reasoning-path-multi-tool-workflow.html">How to Trace an Agent’s Reasoning Path in a Multi-Tool Workflow</a></h3><p class="article-card__excerpt">Flat request logs break down as soon as an AI agent branches across parallel retrievers, conditional tool retries, and sub-agent delegations. By structuring execution as a causal OpenTelemetry span DAG, capturing bounded state diffs instead of raw unredacted prompts, and applying tail-based sampling, engineering teams can reconstruct every decision path in seconds.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="trace-agent-reasoning-path-multi-tool-workflow.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="artificial-intelligence"><a class="article-card__media" href="detect-when-agent-relying-on-degraded-data-source.html" aria-label="Read How to Detect When an Agent Starts Relying on a Degraded Data Source"><img src="https://www.bing.com/th?id=OIP.qpAsV9WgVjevcey-wYOvQAHaEC&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Data freshness and RAG index staleness monitoring dashboard tracking AI agent upstream pipeline health" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>8 min read</span></div><h3 class="article-card__title"><a href="detect-when-agent-relying-on-degraded-data-source.html">How to Detect When an Agent Starts Relying on a Degraded Data Source</a></h3><p class="article-card__excerpt">When a RAG pipeline stalls, an OAuth token silently returns empty arrays, or a warehouse sync drops join columns, most AI agents do not raise an error—they improvise from parametric memory or outdated records. Detecting a degraded data source requires combining ingestion freshness watermarks, retrieval distribution telemetry, and automated circuit breakers.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="detect-when-agent-relying-on-degraded-data-source.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="artificial-intelligence"><a class="article-card__media" href="measure-cost-per-agent-run-customer-deployment.html" aria-label="Read How to Measure the Cost per Agent Run in a Customer Deployment"><img src="https://www.bing.com/th?id=OIP.i_eXaVeAcyyo_-9ZYLMT0wHaEO&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="FinOps dashboard tracking LLM token spend, cache hit rates, and unit cost per agent workflow run" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="measure-cost-per-agent-run-customer-deployment.html">How to Measure the Cost per Agent Run in a Customer Deployment</a></h3><p class="article-card__excerpt">Looking solely at monthly LLM provider invoices hides how much each customer workflow actually costs—especially when multi-turn context accumulation, rerankers, external tool APIs, and silent retry loops multiply spend. By instrumenting a run-level cost ledger, pricing prompt cache hits accurately, and tracking cost per verified outcome, teams protect unit margins before scaling.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="measure-cost-per-agent-run-customer-deployment.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="newsletter" aria-labelledby="article-newsletter-heading">
+      <div class="container">
+        <div class="newsletter-box">
+          <div>
+            <span class="newsletter-box__eyebrow">
+              <i data-lucide="mail" aria-hidden="true" style="width:14px;height:14px;"></i>
+              Daily Morning Briefing
+            </span>
+            <h2 class="newsletter-box__title" id="article-newsletter-heading">Stay Ahead of Technology.</h2>
+            <p class="newsletter-box__desc">Get the latest technology insights, AI updates, and expert guides delivered straight to your inbox.</p>
+          </div>
+
+          <form class="newsletter-form" data-newsletter-form novalidate>
+            <label class="sr-only" for="article-newsletter-email">Email address</label>
+            <div class="newsletter-form__row">
+              <input class="newsletter-form__input" id="article-newsletter-email" type="email" name="email" placeholder="Enter your email address" autocomplete="email" required>
+              <button class="btn btn--accent" type="submit">
+                Subscribe <i data-lucide="send" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="newsletter-form__hint">Curated every weekday morning. Zero spam, unsubscribe in one click.</p>
+            <div class="newsletter-form__feedback" data-newsletter-feedback role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-logo" href="../index.html">
+            <span class="brand-wordmark">
+              Think<span class="brand-wordmark__accent">Tech</span>
+              <span class="brand-wordmark__tag">Daily</span>
+            </span>
+          </a>
+          <p class="footer-brand__desc">
+            Independent technology journalism crafted for engineers, product builders, and curious minds navigating the future of software and silicon.
+          </p>
+          <div class="footer-socials" aria-label="Social Media">
+            <a class="social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on X">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a class="social-btn" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on LinkedIn">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+            <a class="social-btn" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on GitHub">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
+            </a>
+            <a class="social-btn" href="../category.html" aria-label="Browse Feed">
+              <i data-lucide="rss" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../category.html">All Articles</a></li>
+            <li><a href="../about.html">About Us</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="#newsletter">Newsletter</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Categories</h3>
+          <ul class="footer-links">
+            <li><a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a></li>
+            <li><a href="../category.html?cat=software">Software &amp; Applications</a></li>
+            <li><a href="../category.html?cat=gadgets">Gadgets &amp; Technology</a></li>
+            <li><a href="../category.html?cat=cybersecurity">Cybersecurity</a></li>
+            <li><a href="../category.html?cat=web-development">Web Development</a></li>
+            <li><a href="../category.html?cat=future-technology">Future Technology</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Publication</h3>
+          <ul class="footer-links">
+            <li><a href="../about.html#editorial-standards">Editorial Standards</a></li>
+            <li><a href="../about.html#team">Editorial Team</a></li>
+            <li><a href="../about.html#privacy-policy">Privacy Policy</a></li>
+            <li><a href="../about.html#terms-conditions">Terms &amp; Conditions</a></li>
+            <li><a href="../contact.html">Press &amp; Tips</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Think Tech Daily. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="../about.html#privacy-policy">Privacy Policy</a>
+          <a href="../about.html#terms-conditions">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" aria-hidden="true">
+    <div class="search-modal__dialog">
+      <div class="search-modal__bar">
+        <i data-lucide="search" aria-hidden="true"></i>
+        <h2 class="sr-only" id="search-modal-title">Search Think Tech Daily</h2>
+        <input class="search-modal__input" id="search-modal-input" type="search" placeholder="Search articles, topics, or tags..." autocomplete="off">
+        <button class="search-modal__close" type="button" data-search-close>ESC</button>
+      </div>
+      <div class="search-modal__body">
+        <div class="search-modal__status" id="search-results-status"></div>
+        <div class="search-results-list" id="search-results-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+    <i data-lucide="arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="../js/articles.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

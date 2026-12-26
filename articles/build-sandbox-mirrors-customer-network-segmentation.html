@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="IsaPakhNut5acW6xMLNEn-YHvqFS-6qQelJmlymGHYg">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MLC58JGV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <title>How to Build a Sandbox That Mirrors a Customer’s Network Segmentation | Think Tech Daily</title>
+  <meta name="description" content="Build a customer network sandbox mirroring DMZ, app, and data segmentation using Docker internal networks, nftables, Squid proxies, and split-horizon DNS.">
+  <meta name="keywords" content="customer network sandbox, network segmentation testing, internal Docker bridge, nftables firewall rules, explicit HTTPS egress proxy, split-horizon DNS">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://thinktechdaily.com/articles/build-sandbox-mirrors-customer-network-segmentation.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Think Tech Daily">
+  <meta property="og:title" content="How to Build a Sandbox That Mirrors a Customer’s Network Segmentation">
+  <meta property="og:description" content="Build a customer network sandbox mirroring DMZ, app, and data segmentation using Docker internal networks, nftables, Squid proxies, and split-horizon DNS.">
+  <meta property="og:url" content="https://thinktechdaily.com/articles/build-sandbox-mirrors-customer-network-segmentation.html">
+  <meta property="og:image" content="https://www.bing.com/th?id=OIP.HWc3Po3r0H4U0n_1mu2iXAHaGU&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+  <meta property="article:published_time" content="2026-12-26">
+  <meta property="article:section" content="Cybersecurity">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Build a Sandbox That Mirrors a Customer’s Network Segmentation">
+  <meta name="twitter:description" content="Build a customer network sandbox mirroring DMZ, app, and data segmentation using Docker internal networks, nftables, Squid proxies, and split-horizon DNS.">
+  <meta name="twitter:image" content="https://www.bing.com/th?id=OIP.HWc3Po3r0H4U0n_1mu2iXAHaGU&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "How to Build a Sandbox That Mirrors a Customer’s Network Segmentation",
+  "description": "Build a customer network sandbox mirroring DMZ, app, and data segmentation using Docker internal networks, nftables, Squid proxies, and split-horizon DNS.",
+  "keywords": "customer network sandbox, network segmentation testing, internal Docker bridge, nftables firewall rules, explicit HTTPS egress proxy, split-horizon DNS",
+  "image": [
+    "https://www.bing.com/th?id=OIP.HWc3Po3r0H4U0n_1mu2iXAHaGU&w=948&h=548&c=7&rs=1"
+  ],
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "wordCount": 1661,
+  "articleSection": "Cybersecurity",
+  "author": {
+    "@type": "Organization",
+    "name": "Think Tech Editorial"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Think Tech Daily",
+    "url": "https://thinktechdaily.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://thinktechdaily.com/articles/build-sandbox-mirrors-customer-network-segmentation.html"
+  }
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://thinktechdaily.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Cybersecurity",
+      "item": "https://thinktechdaily.com/category.html?cat=cybersecurity"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to Build a Sandbox That Mirrors a Customer’s Network Segmentation",
+      "item": "https://thinktechdaily.com/articles/build-sandbox-mirrors-customer-network-segmentation.html"
+    }
+  ]
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I gather a customer’s network segmentation requirements quickly?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Send a concise six-question network preflight sheet before onboarding: outbound proxy host and TLS inspection CA status, exact allowed FQDN/IP egress list, internal DNS suffixes, stateful firewall idle timeouts, east-west port matrix between tiers, and whether mutual TLS is terminated at the ingress load balancer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can this segmented sandbox run inside standard GitHub Actions runners?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes for Docker internal bridges, CoreDNS, and Squid, which require no special kernel capabilities beyond standard Docker Compose. Rules using nftables conntrack manipulation require NET_ADMIN inside a privileged container or a dedicated self-hosted Linux runner."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do idle database connections hang behind enterprise firewalls?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Stateful firewalls expire idle NAT and session table entries silently after 60 to 300 seconds without notifying either endpoint. When an application later reuses a pooled socket, packets vanish silently until OS TCP retransmission timers expire—often 15 minutes later—unless application-level validation queries and short TCP keepalives are enabled."
+      }
+    }
+  ]
+}
+</script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/article.css">
+
+  <!-- Lucide Icons -->
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-static-article="true">
+  <a class="skip-link" href="#article-page-root">Skip to article</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../index.html" aria-label="Think Tech Daily Home">
+        <span class="brand-wordmark">
+          Think<span class="brand-wordmark__accent">Tech</span>
+          <span class="brand-wordmark__tag">Daily</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="nav-link" href="../category.html?cat=software">Software</a>
+        <a class="nav-link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="nav-link is-active" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="nav-link" href="../category.html?cat=tech-news">Tech News</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-search-open aria-label="Search articles">
+          <i data-lucide="search" aria-hidden="true"></i>
+          <span class="search-trigger__label">Search</span>
+          <span class="search-trigger__kbd" aria-hidden="true">/</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+      <div class="mobile-nav__list">
+        <a class="mobile-nav__link" href="../index.html">Home</a>
+        <a class="mobile-nav__link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="mobile-nav__link" href="../category.html?cat=software">Software</a>
+        <a class="mobile-nav__link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="mobile-nav__link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="mobile-nav__link" href="../category.html?cat=tech-news">Tech News</a>
+      </div>
+      <div class="mobile-nav__footer">
+        <a class="btn btn--secondary" style="flex: 1;" href="../about.html">About Us</a>
+        <a class="btn btn--primary" style="flex: 1;" href="../contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" id="reading-progress-bar"></div>
+  </div>
+
+  <main id="article-page-root">
+    <article id="article-reading-area">
+      <header class="article-header">
+        <div class="container">
+          <div class="article-header__inner">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              <a href="../index.html">Home</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <a href="../category.html?cat=cybersecurity">Cybersecurity</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <span aria-current="page">How to Build a Sandbox That Mirrors a Customer’s Network Segmentation</span>
+            </nav>
+
+            <a class="badge" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+            <h1 class="article-header__headline">How to Build a Sandbox That Mirrors a Customer’s Network Segmentation</h1>
+            <p class="article-header__subtitle">Replicating DMZ boundaries, internal-only subnets, explicit SNI egress proxies, split-horizon DNS, and stateful firewall timeouts locally so deployment blockers surface before site cutover.</p>
+
+            <div class="article-byline">
+              <div class="article-byline__author">
+                <div class="article-byline__avatar" aria-hidden="true">TT</div>
+                <div>
+                  <div class="article-byline__name">Think Tech Editorial</div>
+                  <div class="article-byline__role">Forward Deployed Testing &amp; Simulation Desk</div>
+                </div>
+              </div>
+
+              <div class="article-byline__meta">
+                <time datetime="2026-12-26">Dec 26, 2026</time>
+                <span aria-hidden="true">•</span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>8 min read</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <figure class="article-hero-figure" id="article-hero-figure">
+        <div class="article-hero-figure__frame">
+          <img src="https://www.bing.com/th?id=OIP.HWc3Po3r0H4U0n_1mu2iXAHaGU&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Segmented enterprise network sandbox topology showing isolated DMZ, application, and data zones separated by stateful firewalls" width="948" height="548" fetchpriority="high" referrerpolicy="no-referrer">
+          <figcaption>Enforcing strict zone boundaries, explicit egress proxies, and split-horizon DNS inside a sandbox uncovers connectivity assumptions before customer deployment.</figcaption>
+        </div>
+      </figure>
+
+      <div class="container">
+        <div class="article-layout">
+          <aside class="article-sidebar" aria-label="Article outline and sharing">
+            <div class="article-toc-card">
+              <h2 class="article-toc__title">Table of Contents</h2>
+              <ul class="toc-list" id="article-toc-list">
+                <li class="toc-item toc-item--h2"><a href="#why-flat-staging-environments-hide-deployment-blockers" data-toc-link="why-flat-staging-environments-hide-deployment-blockers">Why Flat Staging Environments Hide Deployment Blockers</a></li>
+                <li class="toc-item toc-item--h2"><a href="#mapping-customer-trust-zones-to-sandbox-primitives" data-toc-link="mapping-customer-trust-zones-to-sandbox-primitives">Mapping Customer Trust Zones to Sandbox Primitives</a></li>
+                <li class="toc-item toc-item--h2"><a href="#building-a-multi-zone-docker-compose-topology" data-toc-link="building-a-multi-zone-docker-compose-topology">Building a Multi-Zone Topology with Docker Internal Bridges</a></li>
+                <li class="toc-item toc-item--h2"><a href="#enforcing-stateful-firewall-policies-and-idle-drops" data-toc-link="enforcing-stateful-firewall-policies-and-idle-drops">Enforcing Stateful Firewall Policies and Idle Timeouts</a></li>
+                <li class="toc-item toc-item--h2"><a href="#automating-negative-path-and-egress-verification" data-toc-link="automating-negative-path-and-egress-verification">Automating Negative-Path and Egress Verification</a></li>
+                <li class="toc-item toc-item--h2"><a href="#selecting-the-right-sandbox-fidelity-tier" data-toc-link="selecting-the-right-sandbox-fidelity-tier">Selecting the Right Sandbox Fidelity Tier</a></li>
+                <li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
+                <li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
+                <li class="toc-item toc-item--h3"><a href="#how-do-i-gather-a-customers-network-segmentation-requirements-quickly" data-toc-link="how-do-i-gather-a-customers-network-segmentation-requirements-quickly">How do I gather a customer’s network segmentation requirements quickly?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#can-this-segmented-sandbox-run-inside-standard-github-actions-runners" data-toc-link="can-this-segmented-sandbox-run-inside-standard-github-actions-runners">Can this segmented sandbox run inside standard GitHub Actions runners?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#why-do-idle-database-connections-hang-behind-enterprise-firewalls" data-toc-link="why-do-idle-database-connections-hang-behind-enterprise-firewalls">Why do idle database connections hang behind enterprise firewalls?</a></li>
+              </ul>
+
+              <div class="article-share-box">
+                <span class="article-share-box__label">Share this guide</span>
+                <div class="share-buttons">
+                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=How%20to%20Build%20a%20Sandbox%20That%20Mirrors%20a%20Customer%E2%80%99s%20Network%20Segmentation&amp;url=https%3A//thinktechdaily.com/articles/build-sandbox-mirrors-customer-network-segmentation.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X
+                  </a>
+                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//thinktechdaily.com/articles/build-sandbox-mirrors-customer-network-segmentation.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg> LinkedIn
+                  </a>
+                  <button class="share-btn" id="share-copy-link" type="button">
+                    <i data-lucide="link" aria-hidden="true"></i> Copy Link
+                  </button>
+                </div>
+                <span class="share-copy-status" id="share-copy-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </aside>
+
+          <div>
+            <div class="article-prose" id="article-prose">
+<p class="article-lead">Enterprise customers almost never run workloads inside a flat, internet-routable subnet. Instead, production environments enforce layered trust zones—an external DMZ, an <a href="package-model-for-air-gapped-customer-environment.html" data-interlink="true">air-gapped</a> application tier, a restricted database enclave, and mandatory outbound HTTP proxies with strict SNI allowlists. Building a high-fidelity <strong>customer network sandbox</strong> lets engineering teams test their software against those exact routing, firewall, and DNS constraints long before a site-reliability engineer opens a change-control ticket.</p><h2 id="why-flat-staging-environments-hide-deployment-blockers">Why Flat Staging Environments Hide Deployment Blockers</h2><p>Most development and staging clusters share a single permissive VPC or Kubernetes namespace where every pod can resolve public DNS, pull container images, reach external OAuth endpoints, and hold long-lived TCP connections to databases. When you deploy that same application stack into a bank, hospital, or manufacturing plant, four hidden assumptions break immediately:</p><ul><li><strong>Direct outbound internet access:</strong> Background telemetry SDKs, license checks, JWKS key fetchers, or LLM client libraries attempt direct TLS connections to external hosts instead of honoring <code>HTTPS_PROXY</code> and <code>NO_PROXY</code> variables—or fail when the proxy inspects TLS using a corporate root CA.</li><li><strong>Split-horizon DNS discrepancies:</strong> An internal hostname such as <code>erp.corp.internal</code> resolves differently inside the application VLAN than in the DMZ, or fails entirely when a container hardcodes <code>8.8.8.8</code> instead of the local resolver.</li><li><strong>Stateful firewall idle timeouts:</strong> Palo Alto, Fortinet, or cloud NAT gateways silently reap idle TCP connections after 60 to 300 seconds without sending a <code>FIN</code> or <code>RST</code> packet. Database pools and gRPC streams without aggressive TCP keepalives hang on their next query.</li><li><strong>Asymmetric zone traversal:</strong> The application tier can initiate calls to an ingestion broker, but webhook callbacks from the broker back to the app tier are dropped by default-deny east-west rules.</li></ul><aside class="article-callout article-callout--warn" data-highlight-box="true"><div class="article-callout__title">Never Disable TLS Verification to Bypass Egress Proxy Errors</div><p>When a sandboxed service fails behind a corporate TLS-intercepting proxy, disabling certificate verification masks a real production bug. Always bundle a synthetic corporate CA into your sandbox trust store and verify every runtime—Python, Node.js, Go, and JVM—respects custom CA bundles alongside <code>HTTPS_PROXY</code>.</p></aside><h2 id="mapping-customer-trust-zones-to-sandbox-primitives">Mapping Customer Trust Zones to Sandbox Primitives</h2><p>You do not need physical hardware appliances to replicate a customer’s security posture accurately. Linux network namespaces, isolated Docker bridge networks with <code>internal: true</code>, CoreDNS, Squid, and <code>nftables</code> reproduce nearly every enterprise L3/L4/L7 control on a single CI runner or engineering VM.</p><div class="table-wrap"><table><thead><tr><th>Customer Network Control</th><th>Production Enforcement</th><th>Sandbox Mirror Component</th><th>Failure Mode Caught Early</th></tr></thead><tbody><tr><td>Air-gapped app subnet</td><td>No default route to internet gateway</td><td>Docker bridge with <code>internal: true</code></td><td>Hidden outbound SDK calls, hardcoded public DNS</td></tr><tr><td>Explicit egress proxy</td><td>Squid / Zscaler allowlisting SNI domains</td><td>Squid container bridging internal &amp; egress nets</td><td>Libraries ignoring <code>HTTPS_PROXY</code> or missing corporate CA</td></tr><tr><td>East-west micro-segmentation</td><td>Firewall allowing only explicit port pairs</td><td><code>nftables</code> rules on router namespace</td><td>Undocumented health ports, metrics scrapers, DB admin calls</td></tr><tr><td>Split-horizon internal DNS</td><td>Private Infoblox / Route53 zones</td><td>CoreDNS serving internal A/SRV records</td><td>Hardcoded IPs, public DNS leaks, search-domain bugs</td></tr><tr><td>Aggressive NAT idle drop</td><td>60s conntrack timeout without TCP RST</td><td><code>nftables</code> conntrack timeout + drop</td><td>Stale database connections, hung long-poll workers</td></tr></tbody></table></div><figure class="article-inline-figure"><img src="https://www.bing.com/th?id=OIP.rDmPca36cs-nWi89cEk10AHaFR&amp;w=624&amp;h=352&amp;c=7&amp;rs=1" alt="Multi-tier VPC and subnet segmentation diagram showing DMZ, application, and data firewall boundaries" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Isolating the application tier on an internal-only bridge while forcing all outbound calls through a dual-homed proxy replicates enterprise zero-egress topologies.</figcaption></figure><aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="simulate-customer-multi-step-approval-process-sandbox.html" data-interlink="true">How to Simulate a Customer’s Multi-Step Approval Process in a Sandbox</a></li>
+  <li><a href="test-agent-recovery-after-customer-database-failover.html" data-interlink="true">How to Test Agent Recovery After a Customer Database Failover</a></li>
+</ul>
+</aside>
+<h2 id="building-a-multi-zone-docker-compose-topology">Building a Multi-Zone Topology with Docker Internal Bridges</h2><p>The cornerstone of a lightweight segmented sandbox is Docker’s <code>internal: true</code> network flag, which strips default internet gateways from a bridge network so containers inside that zone cannot route packets to external IP addresses directly. Dual-homing a proxy or ingress gateway across two bridges creates controlled choke points that mirror customer DMZ and egress architectures.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">docker-compose.segmentation.yml — Four-Zone Segmented Sandbox Topology</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-yaml">networks:
+  dmz_net:
+    driver: bridge
+    ipam:
+      config: [{ subnet: "10.40.1.0/24" }]
+  app_net:
+    driver: bridge
+    internal: true
+    ipam:
+      config: [{ subnet: "10.40.2.0/24" }]
+  data_net:
+    driver: bridge
+    internal: true
+    ipam:
+      config: [{ subnet: "10.40.3.0/24" }]
+  egress_net:
+    driver: bridge
+    ipam:
+      config: [{ subnet: "10.40.99.0/24" }]
+
+services:
+  ingress_gw:
+    image: nginx:1.27-alpine
+    networks:
+      dmz_net: { ipv4_address: "10.40.1.10" }
+      app_net: { ipv4_address: "10.40.2.10" }
+    ports: ["8443:443"]
+
+  egress_proxy:
+    image: ubuntu/squid:6.6-24.04_beta
+    networks:
+      app_net: { ipv4_address: "10.40.2.254" }
+      egress_net: { ipv4_address: "10.40.99.254" }
+    volumes:
+      - ./squid-allowlist.conf:/etc/squid/squid.conf:ro
+
+  internal_dns:
+    image: coredns/coredns:1.11.3
+    networks:
+      app_net: { ipv4_address: "10.40.2.53" }
+    volumes:
+      - ./Corefile:/Corefile:ro
+
+  app_service:
+    build: ./app
+    dns: ["10.40.2.53"]
+    environment:
+      HTTPS_PROXY: "http://10.40.2.254:3128"
+      NO_PROXY: "localhost,127.0.0.1,.corp.internal,10.40.0.0/16"
+      SSL_CERT_FILE: "/etc/ssl/certs/sandbox-corp-ca.pem"
+    networks:
+      app_net: { ipv4_address: "10.40.2.20" }
+      data_net: { ipv4_address: "10.40.3.20" }
+
+  postgres_db:
+    image: postgres:16-alpine
+    networks:
+      data_net: { ipv4_address: "10.40.3.50" }</code></pre></div><p>Look closely at how traffic flows in this layout: <code>postgres_db</code> sits exclusively on <code>data_net</code> with zero path to <code>dmz_net</code> or <code>egress_net</code>. Meanwhile, <code>app_service</code> receives inbound requests only through <code>ingress_gw</code>, resolves names exclusively through <code>internal_dns</code>, and can only reach approved external APIs through <code>egress_proxy</code>.</p><h2 id="enforcing-stateful-firewall-policies-and-idle-drops">Enforcing Stateful Firewall Policies and Idle Timeouts</h2><p>Bridge isolation prevents unauthorized cross-subnet routing, yet it still allows unrestricted port access between containers sharing a zone unless you add packet-level filtering. Mounting an <code>nftables</code> policy inside a Linux router namespace or host forward chain gives you true stateful firewall semantics—including explicit port allowlists, default-deny logging, and short connection-tracking timeouts that mimic enterprise perimeter appliances.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">zone_firewall.nft — Stateful East-West Firewall and 60s Idle Drop Policy</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-nftables">#!/usr/sbin/nft -f
+flush ruleset
+
+table inet sandbox_fw {
+  # Shorten established TCP timeout to 60s to expose missing keepalives
+  ct timeout aggressive_tcp {
+    protocol tcp;
+    l3proto ip;
+    policy = { established : 60, close_wait : 10 }
+  }
+
+  chain forward {
+    type filter hook forward priority 0; policy drop;
+
+    ct state established,related ct timeout set "aggressive_tcp" accept
+    ct state invalid drop
+
+    # Allow DMZ ingress gateway -&gt; App tier HTTPS only
+    ip saddr 10.40.1.10 ip daddr 10.40.2.20 tcp dport 8443 accept
+
+    # Allow App tier -&gt; Internal CoreDNS (UDP/TCP 53)
+    ip saddr 10.40.2.0/24 ip daddr 10.40.2.53 meta l4proto { tcp, udp } th dport 53 accept
+
+    # Allow App tier -&gt; Squid egress proxy port 3128 only
+    ip saddr 10.40.2.20 ip daddr 10.40.2.254 tcp dport 3128 accept
+
+    # Allow App tier -&gt; Data tier Postgres 5432 only
+    ip saddr 10.40.2.20 ip daddr 10.40.3.50 tcp dport 5432 accept
+
+    # Log and drop every undocumented lateral or egress probe
+    log prefix "SANDBOX_FW_DROP: " counter drop
+  }
+}</code></pre></div><p>That <code>SANDBOX_FW_DROP</code> counter is one of the highest-signal diagnostics during pre-deployment testing. Running your full integration suite and inspecting dropped packet logs immediately reveals every undocumented gRPC port, Redis health check, or telemetry beacon your customer’s security team would otherwise block on cutover night.</p><aside class="article-callout article-callout--tip" data-highlight-box="true"><div class="article-callout__title">Always Test Both Allowed Paths and Denied Lateral Paths</div><p>A segmented sandbox only proves isolation if negative assertions run automatically in CI. Verify not only that the application reaches approved endpoints, but also that direct internet connections bypass-fail, unauthorized DMZ-to-database probes drop, and blocked SNI domains receive HTTP 403 from the egress proxy.</p></aside><h2 id="automating-negative-path-and-egress-verification">Automating Negative-Path and Egress Verification</h2><p>Before declaring a build ready for an enterprise customer deployment, run an automated boundary check inside the application container itself. Testing from inside <code>app_service</code> confirms that your runtime environment variables, trust store, DNS configuration, and firewall rules interact as designed.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">verify_segmentation.sh — Automated Sandbox Boundary and Proxy Enforcement Check</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">#!/usr/bin/env bash
+set -euo pipefail
+
+APP_CTR="sandbox-app_service-1"
+
+# 1. Confirm direct public egress (bypassing Squid) fails on internal bridge
+if docker exec "$APP_CTR" sh -c 'curl --noproxy "*" -s --max-time 3 https://1.1.1.1' &gt;/dev/null 2&gt;&amp;1; then
+  echo "FAIL: app_service bypassed egress proxy and reached internet directly"
+  exit 1
+fi
+
+# 2. Confirm non-allowlisted domain is rejected by Squid with 403
+HTTP_CODE=$(docker exec "$APP_CTR" curl -s -o /dev/null -w "%{http_code}" https://unapproved.example.org || true)
+if [[ "$HTTP_CODE" != "403" &amp;&amp; "$HTTP_CODE" != "000" ]]; then
+  echo "FAIL: expected egress proxy block for unapproved domain, got $HTTP_CODE"
+  exit 1
+fi
+
+# 3. Confirm split-horizon internal DNS resolves corporate endpoint
+docker exec "$APP_CTR" getent hosts erp.corp.internal | grep -q "10.40."
+
+# 4. Confirm DMZ gateway cannot directly connect to Postgres data tier
+if docker exec sandbox-ingress_gw-1 sh -c 'nc -z -w 2 10.40.3.50 5432' &gt;/dev/null 2&gt;&amp;1; then
+  echo "FAIL: DMZ container reached data tier directly"
+  exit 1
+fi
+
+echo "PASS: All segmentation, proxy allowlist, and split-horizon DNS invariants hold."</code></pre></div><h2 id="selecting-the-right-sandbox-fidelity-tier">Selecting the Right Sandbox Fidelity Tier</h2><p>Not every customer engagement requires a full multi-VM BGP or Containerlab topology. Match the sandbox tooling to the complexity of the customer’s perimeter and the deployment model:</p><div class="table-wrap"><table><thead><tr><th>Sandbox Platform</th><th>Fidelity Scope</th><th>Provisioning Time</th><th>Ideal Customer Scenario</th></tr></thead><tbody><tr><td>Docker <code>internal</code> bridges + Squid + CoreDNS</td><td>L3 subnet isolation, L7 proxy allowlist, DNS</td><td>10&ndash;20 seconds</td><td>SaaS connectors, containerized enterprise agents, CI merge gates</td></tr><tr><td>Linux network namespaces + <code>nftables</code></td><td>Stateful conntrack, NAT timeouts, asymmetric routing</td><td>30&ndash;60 seconds</td><td>Database pool keepalive tuning, custom firewall rule validation</td></tr><tr><td>Containerlab + FRR / virtual firewalls</td><td>BGP/OSPF, VRF routing, multi-router DMZ inspection</td><td>2&ndash;4 minutes</td><td>Telco, industrial OT/IT air-gapped gateways, multi-site appliances</td></tr><tr><td>Ephemeral Cloud VPC + AWS/Azure Firewall</td><td>Exact cloud PrivateLink, IAM endpoint policies, KMS</td><td>5&ndash;12 minutes</td><td>Customer-hosted cloud VPC deployments and regulated dress rehearsals</td></tr></tbody></table></div><aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="build-reproducible-customer-bug-report-sanitized-logs.html" data-interlink="true">How to Build a Reproducible Customer Bug Report From Sanitized Logs</a></li>
+  <li><a href="create-customer-environment-scorecard-before-deployment.html" data-interlink="true">How to Create a “Customer Environment Scorecard” Before Deployment</a></li>
+</ul>
+</aside>
+<h2 id="conclusion">Conclusion</h2><p>A production-grade <strong>customer network sandbox</strong> eliminates deployment surprises by forcing your application to live inside the customer’s real connectivity constraints during development and CI. When internal-only bridges cut off accidental public egress, explicit Squid proxies enforce SNI allowlists and corporate CAs, split-horizon DNS mirrors internal zones, and stateful <code>nftables</code> rules drop idle sockets, integration defects surface on your own laptop rather than during a high-stakes production cutover.</p><h2 id="frequently-asked-questions">Frequently Asked Questions</h2><h3 id="how-do-i-gather-a-customers-network-segmentation-requirements-quickly">How do I gather a customer’s network segmentation requirements quickly?</h3><p>Send a concise six-question network preflight sheet before onboarding: outbound proxy host and TLS inspection CA status, exact allowed FQDN/IP egress list, internal DNS suffixes, stateful firewall idle timeouts, east-west port matrix between tiers, and whether mutual TLS is terminated at the ingress load balancer.</p><h3 id="can-this-segmented-sandbox-run-inside-standard-github-actions-runners">Can this segmented sandbox run inside standard GitHub Actions runners?</h3><p>Yes for Docker internal bridges, CoreDNS, and Squid, which require no special kernel capabilities beyond standard <a href="docker-compose-beginners-safe-template.html" data-interlink="true">Docker Compose</a>. Rules using nftables conntrack manipulation require NET_ADMIN inside a privileged container or a dedicated self-hosted Linux runner.</p><h3 id="why-do-idle-database-connections-hang-behind-enterprise-firewalls">Why do idle database connections hang behind enterprise firewalls?</h3><p>Stateful firewalls expire idle NAT and session table entries silently after 60 to 300 seconds without notifying either endpoint. When an application later reuses a pooled socket, packets vanish silently until OS TCP retransmission timers expire—often 15 minutes later—unless application-level validation queries and short TCP keepalives are enabled.</p>
+              <div class="article-tags"><span class="badge badge--navy">Network Segmentation</span><span class="badge badge--navy">Enterprise Security</span><span class="badge badge--navy">Sandbox Architecture</span></div>
+            </div>
+
+            <section class="author-box" aria-label="About the author">
+              <div class="author-box__avatar" aria-hidden="true">TT</div>
+              <div>
+                <div class="author-box__role">Forward Deployed Testing &amp; Simulation Desk</div>
+                <h2 class="author-box__name">Think Tech Editorial</h2>
+                <p class="author-box__bio">Production engineering playbooks on customer integration testing, fault injection, sandbox topology replication, and release readiness.</p>
+              </div>
+            </section>
+
+            <nav class="prev-next-grid" aria-label="Article navigation">
+              <a class="prev-next-card" href="simulate-unstable-customer-api-integration-testing.html">
+                <span class="prev-next-card__label"><i data-lucide="arrow-left" aria-hidden="true"></i> Previous Article</span>
+                <span class="prev-next-card__title">How to Simulate an Unstable Customer API for Integration Testing</span>
+              </a>
+              <a class="prev-next-card prev-next-card--next" href="test-ai-workflow-against-customer-rate-limits.html"><span class="prev-next-card__label">Next Article <i data-lucide="arrow-right" aria-hidden="true"></i></span><span class="prev-next-card__title">How to Test an AI Workflow Against Customer-Specific Rate Limits</span></a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="section section--surface" id="related-articles-section" aria-labelledby="related-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Continue Reading</span>
+            <h2 class="section-title" id="related-heading">Related Articles</h2>
+          </div>
+          <a class="section-link" href="../category.html">
+            All stories <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="articles-grid">
+          <article class="article-card" data-category="cybersecurity"><a class="article-card__media" href="replicate-customer-sso-permission-model-test-environment.html" aria-label="Read How to Replicate a Customer’s SSO and Permission Model in a Test Environment"><img src="https://www.bing.com/th?id=OIP.2loZAne4AkpNpcmaFKKW4QHaEK&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Enterprise SSO identity provider and RBAC permission mapping test architecture" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=cybersecurity">Cybersecurity</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>8 min read</span></div><h3 class="article-card__title"><a href="replicate-customer-sso-permission-model-test-environment.html">How to Replicate a Customer’s SSO and Permission Model in a Test Environment</a></h3><p class="article-card__excerpt">Most authentication bugs during enterprise onboarding are not login failures—they are authorization mismatches caused by nested Active Directory groups, SAML NameID formatting quirks, token claim overages, and stale SCIM roles. Replicating the customer’s exact IdP claim shape and policy engine in a local test harness stops cross-tenant leaks and broken roles before deployment.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="replicate-customer-sso-permission-model-test-environment.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="cybersecurity"><a class="article-card__media" href="manage-vulnerability-scanning-customer-specific-code.html" aria-label="Read How to Manage Vulnerability Scanning for Customer-Specific Code"><img src="https://www.bing.com/th?id=OIP.JHHpUldboYBb6a21o827FQHaEe&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="DevSecOps CI/CD vulnerability scanning pipeline monitoring SAST, SCA, and container images for customer deployments" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=cybersecurity">Cybersecurity</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>8 min read</span></div><h3 class="article-card__title"><a href="manage-vulnerability-scanning-customer-specific-code.html">How to Manage Vulnerability Scanning for Customer-Specific Code</a></h3><p class="article-card__excerpt">Integrate Semgrep, Trivy, and dependency gates into customer CI pipelines to manage CVEs, license risk, and remediation SLAs on forked FDE integration code.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="manage-vulnerability-scanning-customer-specific-code.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="artificial-intelligence"><a class="article-card__media" href="test-ai-workflow-against-customer-rate-limits.html" aria-label="Read How to Test an AI Workflow Against Customer-Specific Rate Limits"><img src="https://www.bing.com/th?id=OIP.TzZKx5Uno67Yii9dKswnMwHaHa&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="API rate limit throttling and HTTP 429 token bucket enforcement diagram for AI workflow testing" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="test-ai-workflow-against-customer-rate-limits.html">How to Test an AI Workflow Against Customer-Specific Rate Limits</a></h3><p class="article-card__excerpt">Multi-step AI agents fail unpredictably when customer LLM quotas and downstream REST limits collide. By testing workflows against an atomic dual-bucket Redis rate-limit proxy emitting realistic Retry-After and token-remaining headers, teams validate token estimation, priority queuing, and backpressure before onboarding.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="test-ai-workflow-against-customer-rate-limits.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="newsletter" aria-labelledby="article-newsletter-heading">
+      <div class="container">
+        <div class="newsletter-box">
+          <div>
+            <span class="newsletter-box__eyebrow">
+              <i data-lucide="mail" aria-hidden="true" style="width:14px;height:14px;"></i>
+              Daily Morning Briefing
+            </span>
+            <h2 class="newsletter-box__title" id="article-newsletter-heading">Stay Ahead of Technology.</h2>
+            <p class="newsletter-box__desc">Get the latest technology insights, AI updates, and expert guides delivered straight to your inbox.</p>
+          </div>
+
+          <form class="newsletter-form" data-newsletter-form novalidate>
+            <label class="sr-only" for="article-newsletter-email">Email address</label>
+            <div class="newsletter-form__row">
+              <input class="newsletter-form__input" id="article-newsletter-email" type="email" name="email" placeholder="Enter your email address" autocomplete="email" required>
+              <button class="btn btn--accent" type="submit">
+                Subscribe <i data-lucide="send" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="newsletter-form__hint">Curated every weekday morning. Zero spam, unsubscribe in one click.</p>
+            <div class="newsletter-form__feedback" data-newsletter-feedback role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-logo" href="../index.html">
+            <span class="brand-wordmark">
+              Think<span class="brand-wordmark__accent">Tech</span>
+              <span class="brand-wordmark__tag">Daily</span>
+            </span>
+          </a>
+          <p class="footer-brand__desc">
+            Independent technology journalism crafted for engineers, product builders, and curious minds navigating the future of software and silicon.
+          </p>
+          <div class="footer-socials" aria-label="Social Media">
+            <a class="social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on X">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a class="social-btn" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on LinkedIn">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+            <a class="social-btn" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on GitHub">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
+            </a>
+            <a class="social-btn" href="../category.html" aria-label="Browse Feed">
+              <i data-lucide="rss" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../category.html">All Articles</a></li>
+            <li><a href="../about.html">About Us</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="#newsletter">Newsletter</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Categories</h3>
+          <ul class="footer-links">
+            <li><a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a></li>
+            <li><a href="../category.html?cat=software">Software &amp; Applications</a></li>
+            <li><a href="../category.html?cat=gadgets">Gadgets &amp; Technology</a></li>
+            <li><a href="../category.html?cat=cybersecurity">Cybersecurity</a></li>
+            <li><a href="../category.html?cat=web-development">Web Development</a></li>
+            <li><a href="../category.html?cat=future-technology">Future Technology</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Publication</h3>
+          <ul class="footer-links">
+            <li><a href="../about.html#editorial-standards">Editorial Standards</a></li>
+            <li><a href="../about.html#team">Editorial Team</a></li>
+            <li><a href="../about.html#privacy-policy">Privacy Policy</a></li>
+            <li><a href="../about.html#terms-conditions">Terms &amp; Conditions</a></li>
+            <li><a href="../contact.html">Press &amp; Tips</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Think Tech Daily. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="../about.html#privacy-policy">Privacy Policy</a>
+          <a href="../about.html#terms-conditions">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" aria-hidden="true">
+    <div class="search-modal__dialog">
+      <div class="search-modal__bar">
+        <i data-lucide="search" aria-hidden="true"></i>
+        <h2 class="sr-only" id="search-modal-title">Search Think Tech Daily</h2>
+        <input class="search-modal__input" id="search-modal-input" type="search" placeholder="Search articles, topics, or tags..." autocomplete="off">
+        <button class="search-modal__close" type="button" data-search-close>ESC</button>
+      </div>
+      <div class="search-modal__body">
+        <div class="search-modal__status" id="search-results-status"></div>
+        <div class="search-results-list" id="search-results-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+    <i data-lucide="arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="../js/articles.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

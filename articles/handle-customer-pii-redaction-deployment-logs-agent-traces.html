@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="IsaPakhNut5acW6xMLNEn-YHvqFS-6qQelJmlymGHYg">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MLC58JGV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <title>How to Handle Customer PII Redaction in Deployment Logs and Agent Traces | Think Tech Daily</title>
+  <meta name="description" content="Implement AI deployment PII redaction in logs and agent traces using OpenTelemetry processors, keyed HMAC pseudonyms, and collector-level DLP controls.">
+  <meta name="keywords" content="AI deployment PII redaction, OpenTelemetry PII redaction, LLM agent trace scrubbing, HMAC pseudonymization logs, Presidio trace redaction, AI observability compliance">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://thinktechdaily.com/articles/handle-customer-pii-redaction-deployment-logs-agent-traces.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Think Tech Daily">
+  <meta property="og:title" content="How to Handle Customer PII Redaction in Deployment Logs and Agent Traces">
+  <meta property="og:description" content="Implement AI deployment PII redaction in logs and agent traces using OpenTelemetry processors, keyed HMAC pseudonyms, and collector-level DLP controls.">
+  <meta property="og:url" content="https://thinktechdaily.com/articles/handle-customer-pii-redaction-deployment-logs-agent-traces.html">
+  <meta property="og:image" content="https://www.bing.com/th?id=OIP.eQ77o98UMPmS7hzeAqlKswHaEg&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+  <meta property="article:published_time" content="2026-12-26">
+  <meta property="article:section" content="Cybersecurity">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Handle Customer PII Redaction in Deployment Logs and Agent Traces">
+  <meta name="twitter:description" content="Implement AI deployment PII redaction in logs and agent traces using OpenTelemetry processors, keyed HMAC pseudonyms, and collector-level DLP controls.">
+  <meta name="twitter:image" content="https://www.bing.com/th?id=OIP.eQ77o98UMPmS7hzeAqlKswHaEg&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "How to Handle Customer PII Redaction in Deployment Logs and Agent Traces",
+  "description": "Implement AI deployment PII redaction in logs and agent traces using OpenTelemetry processors, keyed HMAC pseudonyms, and collector-level DLP controls.",
+  "keywords": "AI deployment PII redaction, OpenTelemetry PII redaction, LLM agent trace scrubbing, HMAC pseudonymization logs, Presidio trace redaction, AI observability compliance",
+  "image": [
+    "https://www.bing.com/th?id=OIP.eQ77o98UMPmS7hzeAqlKswHaEg&w=948&h=548&c=7&rs=1"
+  ],
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "wordCount": 1703,
+  "articleSection": "Cybersecurity",
+  "author": {
+    "@type": "Organization",
+    "name": "Think Tech Editorial"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Think Tech Daily",
+    "url": "https://thinktechdaily.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://thinktechdaily.com/articles/handle-customer-pii-redaction-deployment-logs-agent-traces.html"
+  }
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://thinktechdaily.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Cybersecurity",
+      "item": "https://thinktechdaily.com/category.html?cat=cybersecurity"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to Handle Customer PII Redaction in Deployment Logs and Agent Traces",
+      "item": "https://thinktechdaily.com/articles/handle-customer-pii-redaction-deployment-logs-agent-traces.html"
+    }
+  ]
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Should we log full LLM prompts and responses in production?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. In regulated enterprise environments, full prompts and completions routinely contain customer PII, proprietary financial figures, and authentication artifacts. Emit structural metadata—model name, prompt version hash, token counts, latency, and error codes—by default, and reserve full payload capture strictly for scrubbed staging or customer-approved enclave workflows."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is keyed HMAC better than plain SHA-256 for pseudonymizing user IDs in logs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Plain SHA-256 hashes over low-entropy inputs like email addresses or phone numbers can be reversed quickly using precomputed dictionaries or brute-force GPU cracking. Keyed HMAC-SHA256 requires possession of a secret key stored in KMS or Vault, making reversal infeasible for anyone reading the logs while still producing consistent correlation IDs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does PII redaction slow down real-time agent inference?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Synchronous allowlisting, compiled regex checks, and HMAC hashing inside an OpenTelemetry BatchSpanProcessor execute asynchronously off the request critical path and add sub-millisecond overhead. Heavyweight ML-based NER redaction should run asynchronously in an offline evaluation ingestion worker rather than blocking user-facing inference."
+      }
+    }
+  ]
+}
+</script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/article.css">
+
+  <!-- Lucide Icons -->
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-static-article="true">
+  <a class="skip-link" href="#article-page-root">Skip to article</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../index.html" aria-label="Think Tech Daily Home">
+        <span class="brand-wordmark">
+          Think<span class="brand-wordmark__accent">Tech</span>
+          <span class="brand-wordmark__tag">Daily</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="nav-link" href="../category.html?cat=software">Software</a>
+        <a class="nav-link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="nav-link is-active" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="nav-link" href="../category.html?cat=tech-news">Tech News</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-search-open aria-label="Search articles">
+          <i data-lucide="search" aria-hidden="true"></i>
+          <span class="search-trigger__label">Search</span>
+          <span class="search-trigger__kbd" aria-hidden="true">/</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+      <div class="mobile-nav__list">
+        <a class="mobile-nav__link" href="../index.html">Home</a>
+        <a class="mobile-nav__link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="mobile-nav__link" href="../category.html?cat=software">Software</a>
+        <a class="mobile-nav__link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="mobile-nav__link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="mobile-nav__link" href="../category.html?cat=tech-news">Tech News</a>
+      </div>
+      <div class="mobile-nav__footer">
+        <a class="btn btn--secondary" style="flex: 1;" href="../about.html">About Us</a>
+        <a class="btn btn--primary" style="flex: 1;" href="../contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" id="reading-progress-bar"></div>
+  </div>
+
+  <main id="article-page-root">
+    <article id="article-reading-area">
+      <header class="article-header">
+        <div class="container">
+          <div class="article-header__inner">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              <a href="../index.html">Home</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <a href="../category.html?cat=cybersecurity">Cybersecurity</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <span aria-current="page">How to Handle Customer PII Redaction in Deployment Logs and Agent Traces</span>
+            </nav>
+
+            <a class="badge" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+            <h1 class="article-header__headline">How to Handle Customer PII Redaction in Deployment Logs and Agent Traces</h1>
+            <p class="article-header__subtitle">Engineering defense-in-depth telemetry pipelines using attribute allowlisting, OpenTelemetry span processors, keyed HMAC pseudonymization, and collector-level DLP scrubbing without blinding incident response.</p>
+
+            <div class="article-byline">
+              <div class="article-byline__author">
+                <div class="article-byline__avatar" aria-hidden="true">TT</div>
+                <div>
+                  <div class="article-byline__name">Think Tech Editorial</div>
+                  <div class="article-byline__role">Enterprise AI Security &amp; Compliance Desk</div>
+                </div>
+              </div>
+
+              <div class="article-byline__meta">
+                <time datetime="2026-12-26">Dec 26, 2026</time>
+                <span aria-hidden="true">•</span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>9 min read</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <figure class="article-hero-figure" id="article-hero-figure">
+        <div class="article-hero-figure__frame">
+          <img src="https://www.bing.com/th?id=OIP.eQ77o98UMPmS7hzeAqlKswHaEg&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Telemetry pipeline scrubbing customer PII from OpenTelemetry agent traces before log storage" width="948" height="548" fetchpriority="high" referrerpolicy="no-referrer">
+          <figcaption>Redacting sensitive payloads before telemetry leaves the application boundary prevents observability backends from accumulating regulated customer data.</figcaption>
+        </div>
+      </figure>
+
+      <div class="container">
+        <div class="article-layout">
+          <aside class="article-sidebar" aria-label="Article outline and sharing">
+            <div class="article-toc-card">
+              <h2 class="article-toc__title">Table of Contents</h2>
+              <ul class="toc-list" id="article-toc-list">
+                <li class="toc-item toc-item--h2"><a href="#why-ai-telemetry-leaks-more-pii-than-traditional-apps" data-toc-link="why-ai-telemetry-leaks-more-pii-than-traditional-apps">Why AI Telemetry Leaks More PII Than Traditional Apps</a></li>
+                <li class="toc-item toc-item--h2"><a href="#defense-in-depth-redaction-architecture" data-toc-link="defense-in-depth-redaction-architecture">Designing a Defense-in-Depth Redaction Architecture</a></li>
+                <li class="toc-item toc-item--h2"><a href="#preserving-debuggability-with-keyed-pseudonymization" data-toc-link="preserving-debuggability-with-keyed-pseudonymization">Preserving Debuggability with Keyed Pseudonymization</a></li>
+                <li class="toc-item toc-item--h2"><a href="#implementing-an-opentelemetry-pii-span-processor" data-toc-link="implementing-an-opentelemetry-pii-span-processor">Implementing an OpenTelemetry PII Span Processor</a></li>
+                <li class="toc-item toc-item--h2"><a href="#collector-level-redaction-and-allowlisting-config" data-toc-link="collector-level-redaction-and-allowlisting-config">Collector-Level Redaction and Allowlisting Config</a></li>
+                <li class="toc-item toc-item--h2"><a href="#handling-ner-redaction-and-gdpr-right-to-erasure" data-toc-link="handling-ner-redaction-and-gdpr-right-to-erasure">Handling NER Redaction and Right-to-Erasure Workflows</a></li>
+                <li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
+                <li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
+                <li class="toc-item toc-item--h3"><a href="#should-we-log-full-llm-prompts-and-responses-in-production" data-toc-link="should-we-log-full-llm-prompts-and-responses-in-production">Should we log full LLM prompts and responses in production?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#why-is-keyed-hmac-better-than-sha256-for-pseudonymizing-user-ids-in-logs" data-toc-link="why-is-keyed-hmac-better-than-sha256-for-pseudonymizing-user-ids-in-logs">Why is keyed HMAC better than plain SHA-256 for pseudonymizing user IDs in logs?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#does-pii-redaction-slow-down-real-time-agent-inference" data-toc-link="does-pii-redaction-slow-down-real-time-agent-inference">Does PII redaction slow down real-time agent inference?</a></li>
+              </ul>
+
+              <div class="article-share-box">
+                <span class="article-share-box__label">Share this guide</span>
+                <div class="share-buttons">
+                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=How%20to%20Handle%20Customer%20PII%20Redaction%20in%20Deployment%20Logs%20and%20Agent%20Traces&amp;url=https%3A//thinktechdaily.com/articles/handle-customer-pii-redaction-deployment-logs-agent-traces.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X
+                  </a>
+                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//thinktechdaily.com/articles/handle-customer-pii-redaction-deployment-logs-agent-traces.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg> LinkedIn
+                  </a>
+                  <button class="share-btn" id="share-copy-link" type="button">
+                    <i data-lucide="link" aria-hidden="true"></i> Copy Link
+                  </button>
+                </div>
+                <span class="share-copy-status" id="share-copy-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </aside>
+
+          <div>
+            <div class="article-prose" id="article-prose">
+<p class="article-lead">When an enterprise AI agent misfires in production, engineers naturally want rich observability: full prompt payloads, retrieved RAG chunks, tool arguments, and HTTP headers inside OpenTelemetry traces. Yet enabling verbose tracing out of the box immediately turns Datadog, Grafana Tempo, or cloud log buckets into an unindexed warehouse of Social Security numbers, medical record IDs, API keys, and customer emails. Robust <strong>AI deployment PII redaction</strong> ensures sensitive customer data never hits persistent telemetry stores while still preserving the structural signals engineers need to debug latency, hallucinations, and failed tool calls.</p><h2 id="why-ai-telemetry-leaks-more-pii-than-traditional-apps">Why AI Telemetry Leaks More PII Than Traditional Apps</h2><p>In conventional web backends, PII typically lives in predictable request fields like <code>user.email</code> or <code>billing.ssn</code>, making field-level log filtering straightforward. AI deployments invert that assumption because sensitive customer data arrives embedded inside arbitrary natural-language prose, OCR transcriptions, email threads, and SQL tool results that flow directly into LLM trace attributes.</p><p>Three telemetry paths routinely violate customer data-retention policies when left unguarded:</p><ul><li><strong>OpenTelemetry GenAI Span Attributes:</strong> Default LLM instrumentation libraries attach <code>gen_ai.prompt</code>, <code>gen_ai.completion</code>, and tool input/output JSON blobs straight onto spans. Even if the primary database purges deleted user records under GDPR, 30-day trace retention keeps them alive in observability storage.</li><li><strong>Unstructured Exception Stack Traces:</strong> When a JSON parser or Pydantic validator fails on an LLM response, Python exception formatters and HTTP client debug logs often dump the entire raw payload—including customer names and account numbers—into stderr.</li><li><strong>Dead-Letter Queues and Eval Exports:</strong> Engineers exporting production traces to build regression datasets frequently copy raw customer transcripts into shared evaluation buckets without automated scrubbing gates.</li></ul><aside class="article-callout article-callout--warn" data-highlight-box="true"><div class="article-callout__title">Regex-Only Redaction Misses Unstructured Contextual PII</div><p>Simple regular expressions catch well-formatted credit cards and emails, but they completely miss person names, home addresses, and patient diagnoses inside conversational prompts—or worse, corrupt UUIDs and trace IDs with false-positive masking. Production pipelines must combine structural attribute allowlisting, checksum-validated pattern matching, and NER detection.</p></aside><h2 id="defense-in-depth-redaction-architecture">Designing a Defense-in-Depth Redaction Architecture</h2><p>Relying on a single redaction point creates a brittle single point of failure: one newly added logging call or third-party SDK upgrade can bypass your scrubber overnight. Instead, enforce redaction at three sequential layers so sensitive strings are stripped before leaving memory, verified at the collector boundary, and audited at storage.</p><ol><li><strong>Layer 1 — Application SDK Allowlisting and Pseudonymization:</strong> Configure loggers and OpenTelemetry <code>SpanProcessor</code> hooks inside the service process to drop raw prompt bodies by default in production and replace stable identifiers with keyed HMAC tokens.</li><li><strong>Layer 2 — Edge OTel Collector Scrubbing:</strong> Route all containers through a dedicated OpenTelemetry Collector sidecar or gateway running <code>redaction</code> and <code>transform</code> processors as a mandatory safety net before export.</li><li><strong>Layer 3 — Storage-Level DLP and Canary Alerts:</strong> Run scheduled DLP scans (or vendor-native sensitive data scanners) across log indexes to alert immediately if a new field accidentally emits raw secrets or national IDs.</li></ol><figure class="article-inline-figure"><img src="https://www.bing.com/th?id=OIP.pCZNqyXFTMuMC7-hw6Z-zwHaEC&amp;w=624&amp;h=352&amp;c=7&amp;rs=1" alt="Three-layer PII redaction architecture across application SDK, OpenTelemetry Collector, and encrypted telemetry storage" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Combining in-process OpenTelemetry span scrubbing with collector-side attribute allowlisting blocks unredacted customer payloads from ever reaching external observability backends.</figcaption></figure>
+<aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="produce-audit-trail-satisfies-customer-compliance-teams.html" data-interlink="true">How to Produce an Audit Trail That Satisfies Customer Compliance Teams</a></li>
+  <li><a href="build-threat-model-ai-agent-business-actions.html" data-interlink="true">How to Build a Threat Model for an AI Agent That Takes Business Actions</a></li>
+</ul>
+</aside>
+<h2 id="preserving-debuggability-with-keyed-pseudonymization">Preserving Debuggability with Keyed Pseudonymization</h2><p>Security teams sometimes overcorrect by blanking out every identifier with static strings like <code>[REDACTED]</code>. While compliant, static masking destroys incident triage: if every user email and account ID becomes <code>[REDACTED]</code>, on-call engineers cannot tell whether 400 errors hit one broken customer account or 400 different tenants.</p><p>Choose the right transformation technique per field sensitivity and operational need:</p><div class="table-wrap"><table><thead><tr><th>Transformation Method</th><th>Output Example</th><th>Supports Cross-Trace Correlation?</th><th>Reversible by Ops?</th><th>Best Telemetry Use Case</th></tr></thead><tbody><tr><td>Attribute Drop / Allowlist</td><td>Field omitted completely</td><td>No</td><td>No</td><td>Raw prompts, LLM completions, document chunks in production</td></tr><tr><td>Static Masking</td><td><code>[EMAIL_REDACTED]</code></td><td>No</td><td>No</td><td>Unstructured PII inside error messages and free-text comments</td></tr><tr><td>Keyed HMAC-SHA256 Pseudonym</td><td><code>usr_9f3c2a81d4e0</code></td><td>Yes (within key window)</td><td>No (one-way)</td><td><code>user_id</code>, <code>customer_email</code>, <code>order_id</code> for debugging flows</td></tr><tr><td>Vault Tokenization</td><td><code>tok_live_847291</code></td><td>Yes</td><td>Yes (with Vault ACL)</td><td>Support workflows requiring authorized re-identification</td></tr></tbody></table></div><p>Always use <strong>keyed HMAC-SHA256</strong> with a secret stored in your KMS/Vault rather than bare SHA-256. Unsalted SHA-256 hashes of phone numbers or emails are trivially reversible via rainbow tables in seconds, whereas rotating an HMAC secret per customer environment defeats precomputation attacks while preserving session correlation.</p><h2 id="implementing-an-opentelemetry-pii-span-processor">Implementing an OpenTelemetry PII Span Processor</h2><p>Below is a production-ready Python OpenTelemetry <code>SpanProcessor</code> that intercepts every finished span before export. It enforces an explicit attribute allowlist for GenAI spans, applies Luhn-checked credit card and email/SSN/bearer-token scrubbing on error strings, and converts sensitive correlation keys into truncated HMAC-SHA256 pseudonyms.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">otel_pii_processor.py — In-Process OpenTelemetry Redaction and HMAC Pseudonymization</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-python">import hashlib
+import hmac
+import re
+from typing import Any
+from opentelemetry.sdk.trace import ReadableSpan, SpanProcessor
+
+EMAIL_RE = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")
+SSN_RE = re.compile(r"\b(?!000|666|9\d{2})\d{3}-(?!00)\d{2}-(?!0000)\d{4}\b")
+BEARER_RE = re.compile(r"(?i)(bearer\s+|sk-[a-z0-9]{10,}|xox[baprs]-)[A-Za-z0-9._-]+")
+CARD_RE = re.compile(r"\b(?:\d[ -]*?){13,19}\b")
+
+DROP_ATTRIBUTE_KEYS = frozenset({
+    "gen_ai.prompt",
+    "gen_ai.completion",
+    "input.value",
+    "output.value",
+    "http.request.body",
+    "db.statement.params",
+})
+
+PSEUDONYMIZE_KEYS = frozenset({"enduser.id", "customer.email", "tenant.account_ref"})
+
+def _luhn_valid(digits: str) -&gt; bool:
+    nums = [int(c) for c in digits if c.isdigit()]
+    if not 13 &lt;= len(nums) &lt;= 19:
+        return False
+    checksum = 0
+    for idx, val in enumerate(reversed(nums)):
+        if idx % 2 == 1:
+            val *= 2
+            if val &gt; 9:
+                val -= 9
+        checksum += val
+    return checksum % 10 == 0
+
+def scrub_text(value: str) -&gt; str:
+    value = BEARER_RE.sub("[SECRET_REDACTED]", value)
+    value = EMAIL_RE.sub("[EMAIL_REDACTED]", value)
+    value = SSN_RE.sub("[SSN_REDACTED]", value)
+    return CARD_RE.sub(
+        lambda m: "[CARD_REDACTED]" if _luhn_valid(m.group(0)) else m.group(0),
+        value,
+    )
+
+class PiiRedactingSpanProcessor(SpanProcessor):
+    def __init__(self, hmac_key: bytes, allow_raw_prompts: bool = False):
+        self._hmac_key = hmac_key
+        self._allow_raw_prompts = allow_raw_prompts
+
+    def _pseudonymize(self, raw_val: Any) -&gt; str:
+        digest = hmac.new(self._hmac_key, str(raw_val).encode("utf-8"), hashlib.sha256).hexdigest()
+        return f"hmac_{digest[:16]}"
+
+    def on_end(self, span: ReadableSpan) -&gt; None:
+        if not span.attributes:
+            return
+        cleaned = {}
+        for key, val in span.attributes.items():
+            if not self._allow_raw_prompts and key in DROP_ATTRIBUTE_KEYS:
+                cleaned[f"{key}.length"] = len(str(val))
+                continue
+            if key in PSEUDONYMIZE_KEYS:
+                cleaned[key] = self._pseudonymize(val)
+            elif isinstance(val, str):
+                cleaned[key] = scrub_text(val)
+            else:
+                cleaned[key] = val
+        # Mutate underlying attributes dict prior to BatchSpanProcessor export
+        span._attributes = cleaned</code></pre></div><p>Notice two subtle engineering details in that implementation: first, dropping raw prompts still records <code>gen_ai.prompt.length</code> so engineers can spot context-bloat regressions without storing a single word of customer text. Second, Luhn validation on 13-to-19-digit matches prevents false-positive redaction of epoch millisecond timestamps or internal invoice IDs.</p><h2 id="collector-level-redaction-and-allowlisting-config">Collector-Level Redaction and Allowlisting Config</h2><p>Even with a hardened SDK processor, polyglot microservices—say a Go gateway, a Rust embedding service, and a Python agent runner—inevitably drift over time. Deploying an OpenTelemetry Collector Contrib gateway with the <code>redaction</code> processor enforces a central schema allowlist across every container in the deployment.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">otel-collector-redaction.yaml — Collector Attribute Allowlist and Pattern Scrubbing</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-yaml">receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+
+processors:
+  redaction/strict:
+    allow_all_keys: false
+    allowed_keys:
+      - service.name
+      - deployment.environment
+      - gen_ai.system
+      - gen_ai.request.model
+      - gen_ai.usage.input_tokens
+      - gen_ai.usage.output_tokens
+      - gen_ai.prompt.length
+      - enduser.id
+      - http.response.status_code
+      - error.type
+    blocked_values:
+      - "(?i)bearer\\s+[a-z0-9._-]+"
+      - "\\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}\\b"
+      - "\\b\\d{3}-\\d{2}-\\d{4}\\b"
+    summary: info
+
+  batch:
+    timeout: 2s
+    send_batch_size: 512
+
+exporters:
+  otlphttp/customer_siem:
+    endpoint: https://siem.internal.customer.local:4318
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [redaction/strict, batch]
+      exporters: [otlphttp/customer_siem]</code></pre></div><p>Setting <code>allow_all_keys: false</code> flips telemetry from permissive blocklisting to fail-closed allowlisting: if an engineer accidentally enables a verbose debug flag on a third-party LangChain or LlamaIndex library, unknown span attributes are automatically stripped at the collector before leaving the VPC.</p><p>Do not overlook standard application logging alongside distributed tracing. Structured JSON loggers (such as <code>structlog</code> or Python&rsquo;s <code>logging.Filter</code>) should run the exact same <code>scrub_text()</code> helper across log messages and formatted exception tracebacks before writing to stdout. When an upstream HTTP client raises an authentication or schema-validation error, sanitizing exception strings prevents raw bearer headers, database connection strings, and user-submitted prompts from spilling into container stderr logs that bypass OpenTelemetry span processors.</p><aside class="article-callout article-callout--tip" data-highlight-box="true"><div class="article-callout__title">Provide an Audited Break-Glass Debug Mode Only on Synthetic Staging Data</div><p>When engineers truly need full prompt visibility to diagnose a complex multi-turn failure, reproduce the bug in a staging environment seeded with synthetic fixtures—or require a time-bounded, customer-approved local capture inside the customer&rsquo;s own ephemeral enclave with a strict 24-hour TTL.</p></aside><h2 id="handling-ner-redaction-and-gdpr-right-to-erasure">Handling NER Redaction and Right-to-Erasure Workflows</h2><p>In domains like healthcare or legal tech where debug payloads must occasionally be retained for quality evaluation inside the customer&rsquo;s enclave, regex alone cannot catch person names, street addresses, or free-text clinical notes. Run Microsoft Presidio or a lightweight local transformer NER model (such as DeBERTa-v3-small PII) asynchronously on an isolated evaluation ingestion queue rather than inside the synchronous inference hot path, where NER adds 15 to 40 milliseconds per turn.</p><div class="table-wrap"><table><thead><tr><th>Redaction Stage</th><th>Latency Budget</th><th>Recommended Engine</th><th>Primary Responsibility</th></tr></thead><tbody><tr><td>Hot-Path Logs &amp; OTel Spans</td><td>&lt; 0.5 ms per span</td><td>Allowlist + Regex/Luhn + HMAC</td><td>Strip raw prompts, secrets, emails, cards, and IDs synchronously</td></tr><tr><td>Collector Sidecar / Gateway</td><td>&lt; 2 ms per batch</td><td>OTel Collector <code>redaction</code> + <code>transform</code></td><td>Drop unauthorized keys across polyglot services before export</td></tr><tr><td>Async Eval Dataset Curation</td><td>50 &ndash; 200 ms async</td><td>Presidio + local NER + human spot-check</td><td>De-identify transcripts exported to offline golden evaluation sets</td></tr></tbody></table></div><p>Finally, wire customer deletion requests (GDPR Article 17 / CCPA) into your telemetry lifecycle: keep log and trace TTLs short (typically 14 to 30 days), store HMAC keys per tenant so crypto-shredding a tenant key immediately orphans any historical pseudonymized correlations, and document exact retention windows inside your customer trust dossier.</p>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="handle-customer-requested-data-deletion-deployed-ai-system.html" data-interlink="true">How to Handle Customer-Requested Data Deletion in a Deployed AI System</a></li>
+  <li><a href="document-data-flows-customer-security-questionnaire.html" data-interlink="true">How to Document Data Flows for a Customer Security Questionnaire</a></li>
+</ul>
+</aside>
+<h2 id="conclusion">Conclusion</h2><p>Effective <strong>AI deployment PII redaction</strong> treats observability pipelines with the same security rigor as primary databases. By combining attribute allowlisting, Luhn-verified pattern scrubbing, keyed HMAC pseudonymization, and fail-closed OpenTelemetry Collector policies, engineering teams gain full visibility into model latency, token budgets, and error patterns without exposing customer PII to unauthorized log stores.</p><h2 id="frequently-asked-questions">Frequently Asked Questions</h2><h3 id="should-we-log-full-llm-prompts-and-responses-in-production">Should we log full LLM prompts and responses in production?</h3><p>No. In regulated enterprise environments, full prompts and completions routinely contain customer PII, proprietary financial figures, and authentication artifacts. Emit structural metadata—model name, prompt version hash, token counts, latency, and error codes—by default, and reserve full payload capture strictly for scrubbed staging or customer-approved enclave workflows.</p><h3 id="why-is-keyed-hmac-better-than-sha256-for-pseudonymizing-user-ids-in-logs">Why is keyed HMAC better than plain SHA-256 for pseudonymizing user IDs in logs?</h3><p>Plain SHA-256 hashes over low-entropy inputs like email addresses or phone numbers can be reversed quickly using precomputed dictionaries or brute-force GPU cracking. Keyed HMAC-SHA256 requires possession of a secret key stored in KMS or Vault, making reversal infeasible for anyone reading the logs while still producing consistent correlation IDs.</p><h3 id="does-pii-redaction-slow-down-real-time-agent-inference">Does PII redaction slow down real-time agent inference?</h3><p>Synchronous allowlisting, compiled regex checks, and HMAC hashing inside an OpenTelemetry BatchSpanProcessor execute asynchronously off the request critical path and add sub-millisecond overhead. Heavyweight ML-based NER redaction should run asynchronously in an offline evaluation ingestion worker rather than blocking user-facing inference.</p>
+              <div class="article-tags"><span class="badge badge--navy">PII Redaction</span><span class="badge badge--navy">Observability</span><span class="badge badge--navy">OpenTelemetry</span></div>
+            </div>
+
+            <section class="author-box" aria-label="About the author">
+              <div class="author-box__avatar" aria-hidden="true">TT</div>
+              <div>
+                <div class="author-box__role">Enterprise AI Security &amp; Compliance Desk</div>
+                <h2 class="author-box__name">Think Tech Editorial</h2>
+                <p class="author-box__bio">Production engineering playbooks on enterprise AI security reviews, agent threat modeling, PII redaction, data-layer authorization, and zero-downtime secret management.</p>
+              </div>
+            </section>
+
+            <nav class="prev-next-grid" aria-label="Article navigation">
+              <a class="prev-next-card" href="build-threat-model-ai-agent-business-actions.html">
+                <span class="prev-next-card__label"><i data-lucide="arrow-left" aria-hidden="true"></i> Previous Article</span>
+                <span class="prev-next-card__title">How to Build a Threat Model for an AI Agent That Takes Business Actions</span>
+              </a>
+              <a class="prev-next-card prev-next-card--next" href="implement-deny-by-default-authorization-data-layer-ai.html"><span class="prev-next-card__label">Next Article <i data-lucide="arrow-right" aria-hidden="true"></i></span><span class="prev-next-card__title">How to Implement Deny-by-Default Authorization at the Data Layer</span></a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="section section--surface" id="related-articles-section" aria-labelledby="related-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Continue Reading</span>
+            <h2 class="section-title" id="related-heading">Related Articles</h2>
+          </div>
+          <a class="section-link" href="../category.html">
+            All stories <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="articles-grid">
+          <article class="article-card" data-category="cybersecurity"><a class="article-card__media" href="implement-deny-by-default-authorization-data-layer-ai.html" aria-label="Read How to Implement Deny-by-Default Authorization at the Data Layer"><img src="https://www.bing.com/th?id=OIP.Mp_PWjuMpKktAUmxV4LNyAHaDl&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Database and vector index enforcing deny-by-default row-level security before returning chunks to an AI model" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=cybersecurity">Cybersecurity</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="implement-deny-by-default-authorization-data-layer-ai.html">How to Implement Deny-by-Default Authorization at the Data Layer</a></h3><p class="article-card__excerpt">Filtering AI retrieval results in Python middleware or instructing an LLM to ignore restricted rows leaves enterprise data exposed to prompt injection and post-filter recall collapse. Enforcing deny-by-default authorization directly inside PostgreSQL RLS and pre-filtered vector indexes guarantees zero unauthorized rows ever reach the model context.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="implement-deny-by-default-authorization-data-layer-ai.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="cybersecurity"><a class="article-card__media" href="rotate-customer-secrets-without-downtime-fde-deployment.html" aria-label="Read How to Rotate Customer Secrets Without Downtime in an FDE Deployment"><img src="https://www.bing.com/th?id=OIP.6TifSPW1vb2HiMLv9gMQ_QHaEF&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Zero-downtime dual-slot secret rotation lifecycle showing overlapping primary and secondary credential validity" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=cybersecurity">Cybersecurity</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>8 min read</span></div><h3 class="article-card__title"><a href="rotate-customer-secrets-without-downtime-fde-deployment.html">How to Rotate Customer Secrets Without Downtime in an FDE Deployment</a></h3><p class="article-card__excerpt">Restarting GPU-heavy inference pods to pick up rotated environment variables causes multi-minute cold-start outages and dropped customer traffic. Implementing dual-slot credential overlap, dynamic short-lived leases, and lock-free in-memory credential hot-reloading lets forward-deployed teams rotate secrets mid-flight with zero failed requests.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="rotate-customer-secrets-without-downtime-fde-deployment.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="cybersecurity"><a class="article-card__media" href="complete-customer-security-review-embedded-ai-deployment.html" aria-label="Read How to Complete a Customer Security Review for an Embedded AI Deployment"><img src="https://www.bing.com/th?id=OIP.DBhChiqJgi80NncTUKljuQAAAA&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Enterprise security architecture review diagram showing encrypted VPC boundaries for embedded AI inference" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=cybersecurity">Cybersecurity</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="complete-customer-security-review-embedded-ai-deployment.html">How to Complete a Customer Security Review for an Embedded AI Deployment</a></h3><p class="article-card__excerpt">Enterprise AI deals stall in security review when forward-deployed engineers treat CISO questionnaires as paperwork rather than an engineering deliverable. By packaging pre-verified architecture dossiers, enforcing deterministic egress boundaries, and automating cryptographic evidence collection, teams compress multi-month reviews into days.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="complete-customer-security-review-embedded-ai-deployment.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="newsletter" aria-labelledby="article-newsletter-heading">
+      <div class="container">
+        <div class="newsletter-box">
+          <div>
+            <span class="newsletter-box__eyebrow">
+              <i data-lucide="mail" aria-hidden="true" style="width:14px;height:14px;"></i>
+              Daily Morning Briefing
+            </span>
+            <h2 class="newsletter-box__title" id="article-newsletter-heading">Stay Ahead of Technology.</h2>
+            <p class="newsletter-box__desc">Get the latest technology insights, AI updates, and expert guides delivered straight to your inbox.</p>
+          </div>
+
+          <form class="newsletter-form" data-newsletter-form novalidate>
+            <label class="sr-only" for="article-newsletter-email">Email address</label>
+            <div class="newsletter-form__row">
+              <input class="newsletter-form__input" id="article-newsletter-email" type="email" name="email" placeholder="Enter your email address" autocomplete="email" required>
+              <button class="btn btn--accent" type="submit">
+                Subscribe <i data-lucide="send" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="newsletter-form__hint">Curated every weekday morning. Zero spam, unsubscribe in one click.</p>
+            <div class="newsletter-form__feedback" data-newsletter-feedback role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-logo" href="../index.html">
+            <span class="brand-wordmark">
+              Think<span class="brand-wordmark__accent">Tech</span>
+              <span class="brand-wordmark__tag">Daily</span>
+            </span>
+          </a>
+          <p class="footer-brand__desc">
+            Independent technology journalism crafted for engineers, product builders, and curious minds navigating the future of software and silicon.
+          </p>
+          <div class="footer-socials" aria-label="Social Media">
+            <a class="social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on X">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a class="social-btn" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on LinkedIn">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+            <a class="social-btn" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on GitHub">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
+            </a>
+            <a class="social-btn" href="../category.html" aria-label="Browse Feed">
+              <i data-lucide="rss" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../category.html">All Articles</a></li>
+            <li><a href="../about.html">About Us</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="#newsletter">Newsletter</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Categories</h3>
+          <ul class="footer-links">
+            <li><a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a></li>
+            <li><a href="../category.html?cat=software">Software &amp; Applications</a></li>
+            <li><a href="../category.html?cat=gadgets">Gadgets &amp; Technology</a></li>
+            <li><a href="../category.html?cat=cybersecurity">Cybersecurity</a></li>
+            <li><a href="../category.html?cat=web-development">Web Development</a></li>
+            <li><a href="../category.html?cat=future-technology">Future Technology</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Publication</h3>
+          <ul class="footer-links">
+            <li><a href="../about.html#editorial-standards">Editorial Standards</a></li>
+            <li><a href="../about.html#team">Editorial Team</a></li>
+            <li><a href="../about.html#privacy-policy">Privacy Policy</a></li>
+            <li><a href="../about.html#terms-conditions">Terms &amp; Conditions</a></li>
+            <li><a href="../contact.html">Press &amp; Tips</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Think Tech Daily. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="../about.html#privacy-policy">Privacy Policy</a>
+          <a href="../about.html#terms-conditions">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" aria-hidden="true">
+    <div class="search-modal__dialog">
+      <div class="search-modal__bar">
+        <i data-lucide="search" aria-hidden="true"></i>
+        <h2 class="sr-only" id="search-modal-title">Search Think Tech Daily</h2>
+        <input class="search-modal__input" id="search-modal-input" type="search" placeholder="Search articles, topics, or tags..." autocomplete="off">
+        <button class="search-modal__close" type="button" data-search-close>ESC</button>
+      </div>
+      <div class="search-modal__body">
+        <div class="search-modal__status" id="search-results-status"></div>
+        <div class="search-results-list" id="search-results-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+    <i data-lucide="arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="../js/articles.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

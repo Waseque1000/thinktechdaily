@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="IsaPakhNut5acW6xMLNEn-YHvqFS-6qQelJmlymGHYg">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MLC58JGV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <title>How to Integrate AI With a Customer’s Existing ERP Without a Middleware Vendor | Think Tech Daily</title>
+  <meta name="description" content="Achieve ERP AI direct integration without middleware vendors using SAP OData and BAPI, NetSuite SuiteQL, schema introspection, and idempotent write gates.">
+  <meta name="keywords" content="ERP AI direct integration, SAP OData BAPI connector, NetSuite SuiteQL integration, bypass iPaaS middleware, custom Z-table schema mapping, ERP idempotency">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://thinktechdaily.com/articles/integrate-ai-customer-existing-erp-without-middleware-vendor.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Think Tech Daily">
+  <meta property="og:title" content="How to Integrate AI With a Customer’s Existing ERP Without a Middleware Vendor">
+  <meta property="og:description" content="Achieve ERP AI direct integration without middleware vendors using SAP OData and BAPI, NetSuite SuiteQL, schema introspection, and idempotent write gates.">
+  <meta property="og:url" content="https://thinktechdaily.com/articles/integrate-ai-customer-existing-erp-without-middleware-vendor.html">
+  <meta property="og:image" content="https://www.bing.com/th?id=OIP.fk5JCt-JWGkgHJQiD34q0wHaEK&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+  <meta property="article:published_time" content="2026-12-26">
+  <meta property="article:section" content="Software &amp; Applications">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Integrate AI With a Customer’s Existing ERP Without a Middleware Vendor">
+  <meta name="twitter:description" content="Achieve ERP AI direct integration without middleware vendors using SAP OData and BAPI, NetSuite SuiteQL, schema introspection, and idempotent write gates.">
+  <meta name="twitter:image" content="https://www.bing.com/th?id=OIP.fk5JCt-JWGkgHJQiD34q0wHaEK&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "How to Integrate AI With a Customer’s Existing ERP Without a Middleware Vendor",
+  "description": "Achieve ERP AI direct integration without middleware vendors using SAP OData and BAPI, NetSuite SuiteQL, schema introspection, and idempotent write gates.",
+  "keywords": "ERP AI direct integration, SAP OData BAPI connector, NetSuite SuiteQL integration, bypass iPaaS middleware, custom Z-table schema mapping, ERP idempotency",
+  "image": [
+    "https://www.bing.com/th?id=OIP.fk5JCt-JWGkgHJQiD34q0wHaEK&w=948&h=548&c=7&rs=1"
+  ],
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "wordCount": 1738,
+  "articleSection": "Software & Applications",
+  "author": {
+    "@type": "Organization",
+    "name": "Think Tech Editorial"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Think Tech Daily",
+    "url": "https://thinktechdaily.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://thinktechdaily.com/articles/integrate-ai-customer-existing-erp-without-middleware-vendor.html"
+  }
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://thinktechdaily.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Software & Applications",
+      "item": "https://thinktechdaily.com/category.html?cat=software"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to Integrate AI With a Customer’s Existing ERP Without a Middleware Vendor",
+      "item": "https://thinktechdaily.com/articles/integrate-ai-customer-existing-erp-without-middleware-vendor.html"
+    }
+  ]
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why skip an iPaaS middleware vendor when integrating AI with an ERP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Middleware platforms add extra licensing, external data hops, and rigid connector schemas that struggle with custom SAP Z-tables or NetSuite custom segments. Direct native connectors give engineering teams full control over batching, lock avoidance, idempotent commits, and customer-hosted credentials."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do you prevent duplicate invoices or orders on ERP API retries?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Assign a deterministic external reference key (such as DocumentReferenceID or externalId) to every AI-generated payload and query the ERP for that key before retrying any timed-out POST request. Combining pre-write checks with partitioned single-writer queues eliminates duplicate postings."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it safe to read directly from the ERP database instead of using APIs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Avoid direct database writes entirely, and prefer native query APIs like SuiteQL or SAP CDS OData views whenever possible because they enforce authorization and row-level security. Only use dedicated read replicas or materialized views when high-volume historical analytics would exceed API quotas."
+      }
+    }
+  ]
+}
+</script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/article.css">
+
+  <!-- Lucide Icons -->
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-static-article="true">
+  <a class="skip-link" href="#article-page-root">Skip to article</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../index.html" aria-label="Think Tech Daily Home">
+        <span class="brand-wordmark">
+          Think<span class="brand-wordmark__accent">Tech</span>
+          <span class="brand-wordmark__tag">Daily</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="nav-link is-active" href="../category.html?cat=software">Software</a>
+        <a class="nav-link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="nav-link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="nav-link" href="../category.html?cat=tech-news">Tech News</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-search-open aria-label="Search articles">
+          <i data-lucide="search" aria-hidden="true"></i>
+          <span class="search-trigger__label">Search</span>
+          <span class="search-trigger__kbd" aria-hidden="true">/</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+      <div class="mobile-nav__list">
+        <a class="mobile-nav__link" href="../index.html">Home</a>
+        <a class="mobile-nav__link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="mobile-nav__link" href="../category.html?cat=software">Software</a>
+        <a class="mobile-nav__link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="mobile-nav__link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="mobile-nav__link" href="../category.html?cat=tech-news">Tech News</a>
+      </div>
+      <div class="mobile-nav__footer">
+        <a class="btn btn--secondary" style="flex: 1;" href="../about.html">About Us</a>
+        <a class="btn btn--primary" style="flex: 1;" href="../contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" id="reading-progress-bar"></div>
+  </div>
+
+  <main id="article-page-root">
+    <article id="article-reading-area">
+      <header class="article-header">
+        <div class="container">
+          <div class="article-header__inner">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              <a href="../index.html">Home</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <a href="../category.html?cat=software">Software &amp; Applications</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <span aria-current="page">How to Integrate AI With a Customer’s Existing ERP Without a Middleware Vendor</span>
+            </nav>
+
+            <a class="badge" href="../category.html?cat=software">Software &amp; Applications</a>
+            <h1 class="article-header__headline">How to Integrate AI With a Customer’s Existing ERP Without a Middleware Vendor</h1>
+            <p class="article-header__subtitle">Building direct, idempotent connectors for SAP S/4HANA OData/BAPI, NetSuite RESTlets, and Dynamics 365 with custom Z-table introspection, lock-safe batching, and zero third-party iPaaS bloat.</p>
+
+            <div class="article-byline">
+              <div class="article-byline__author">
+                <div class="article-byline__avatar" aria-hidden="true">TT</div>
+                <div>
+                  <div class="article-byline__name">Think Tech Editorial</div>
+                  <div class="article-byline__role">Enterprise Industry &amp; Field Deployment Desk</div>
+                </div>
+              </div>
+
+              <div class="article-byline__meta">
+                <time datetime="2026-12-26">Dec 26, 2026</time>
+                <span aria-hidden="true">•</span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>9 min read</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <figure class="article-hero-figure" id="article-hero-figure">
+        <div class="article-hero-figure__frame">
+          <img src="https://www.bing.com/th?id=OIP.fk5JCt-JWGkgHJQiD34q0wHaEK&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Enterprise ERP database schema integration across SAP, Oracle NetSuite, and financial systems" width="948" height="548" fetchpriority="high" referrerpolicy="no-referrer">
+          <figcaption>Direct ERP connectors bypass iPaaS bottlenecks by translating AI tool calls straight into native OData, BAPI, or SuiteQL contracts.</figcaption>
+        </div>
+      </figure>
+
+      <div class="container">
+        <div class="article-layout">
+          <aside class="article-sidebar" aria-label="Article outline and sharing">
+            <div class="article-toc-card">
+              <h2 class="article-toc__title">Table of Contents</h2>
+              <ul class="toc-list" id="article-toc-list">
+                <li class="toc-item toc-item--h2"><a href="#when-skipping-middleware-vendors-wins-in-production" data-toc-link="when-skipping-middleware-vendors-wins-in-production">When Skipping Middleware Vendors Wins in Production</a></li>
+                <li class="toc-item toc-item--h2"><a href="#native-protocol-map-across-major-erp-platforms" data-toc-link="native-protocol-map-across-major-erp-platforms">Native Protocol Map Across Major ERP Platforms</a></li>
+                <li class="toc-item toc-item--h2"><a href="#automated-schema-introspection-and-field-mapping" data-toc-link="automated-schema-introspection-and-field-mapping">Automated Schema Introspection and Custom Field Mapping</a></li>
+                <li class="toc-item toc-item--h2"><a href="#handling-multi-entity-bapi-commits-and-validation-errors" data-toc-link="handling-multi-entity-bapi-commits-and-validation-errors">Handling Multi-Entity BAPI Commits and ERP Validation Errors</a></li>
+                <li class="toc-item toc-item--h2"><a href="#preventing-lock-contention-and-rate-limit-storms" data-toc-link="preventing-lock-contention-and-rate-limit-storms">Preventing Lock Contention and Rate-Limit Storms</a></li>
+                <li class="toc-item toc-item--h2"><a href="#keeping-credentials-and-audit-logs-under-customer-control" data-toc-link="keeping-credentials-and-audit-logs-under-customer-control">Keeping Credentials and Audit Logs Under Customer Control</a></li>
+                <li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
+                <li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
+                <li class="toc-item toc-item--h3"><a href="#why-skip-an-ipaas-middleware-vendor-when-integrating-ai-with-an-erp" data-toc-link="why-skip-an-ipaas-middleware-vendor-when-integrating-ai-with-an-erp">Why skip an iPaaS middleware vendor when integrating AI with an ERP?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#how-do-you-prevent-duplicate-invoices-or-orders-on-erp-api-retries" data-toc-link="how-do-you-prevent-duplicate-invoices-or-orders-on-erp-api-retries">How do you prevent duplicate invoices or orders on ERP API retries?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#is-it-safe-to-read-directly-from-the-erp-database-instead-of-using-apis" data-toc-link="is-it-safe-to-read-directly-from-the-erp-database-instead-of-using-apis">Is it safe to read directly from the ERP database instead of using APIs?</a></li>
+              </ul>
+
+              <div class="article-share-box">
+                <span class="article-share-box__label">Share this guide</span>
+                <div class="share-buttons">
+                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=How%20to%20Integrate%20AI%20With%20a%20Customer%E2%80%99s%20Existing%20ERP%20Without%20a%20Middleware%20Vendor&amp;url=https%3A//thinktechdaily.com/articles/integrate-ai-customer-existing-erp-without-middleware-vendor.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X
+                  </a>
+                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//thinktechdaily.com/articles/integrate-ai-customer-existing-erp-without-middleware-vendor.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg> LinkedIn
+                  </a>
+                  <button class="share-btn" id="share-copy-link" type="button">
+                    <i data-lucide="link" aria-hidden="true"></i> Copy Link
+                  </button>
+                </div>
+                <span class="share-copy-status" id="share-copy-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </aside>
+
+          <div>
+            <div class="article-prose" id="article-prose">
+<p class="article-lead">When an enterprise AI team proposes automating invoice matching, purchase-order exception triage, or quote-to-cash workflows, the reflex response from corporate IT is often: &ldquo;Put it through our iPaaS middleware vendor.&rdquo; Six months later, the project is still stalled waiting on custom connector licenses, per-task billing disputes, and rigid SaaS mappings that choke on custom <code>Z</code>-tables. Shipping <strong>ERP AI direct integration</strong> lets your engineering team control latency, authentication, error semantics, and transactional safety directly against the customer&rsquo;s native ERP interfaces.</p><h2 id="when-skipping-middleware-vendors-wins-in-production">When Skipping Middleware Vendors Wins in Production</h2><p>General-purpose iPaaS platforms excel at simple webhook plumbing—copying a new CRM lead into a Slack channel. They perform poorly when an AI agent or inference pipeline needs stateful context retrieval, transactional boundary control, and custom field introspection inside an ERP core.</p><p>Three structural problems arise when routing AI through generic middleware:</p><ul><li><strong>Custom schema blindness:</strong> Real SAP ECC, S/4HANA, and NetSuite tenants carry years of bespoke customizations—<code>ZZ_APPROVAL_LVL</code> fields, custom pricing condition types, and subsidiary-specific validation exits. Middleware templates map standard objects cleanly but force fragile pass-through scripts for everything custom.</li><li><strong>OAuth &amp; secret custody resistance:</strong> Security teams increasingly reject handing root ERP service accounts to yet another multi-tenant middleware SaaS vendor. Deploying your direct connector inside the customer&rsquo;s VPC or via scoped API gateways shrinks the compliance boundary.</li><li><strong>Transactional atomicity loss:</strong> Posting a three-way invoice match or sales order adjustment often requires reading open PO lines, validating tolerance thresholds, and committing header + item rows atomically. Middleware task chains split these into uncoordinated HTTP steps that leave orphaned half-posted documents on failure.</li></ul><aside class="article-callout article-callout--warn" data-highlight-box="true"><div class="article-callout__title">Never Connect Directly to Underlying ERP Database Tables for Writes</div><p>Building a direct integration means using the ERP&rsquo;s official application-layer APIs (OData, BAPI/RFC, SuiteQL/RESTlet, Dynamics Dataverse)—never issuing raw SQL <code>INSERT</code> or <code>UPDATE</code> statements against SAP HANA or Oracle EBS base tables. Bypassing the application server violates vendor support agreements and skips general-ledger posting invariants.</p></aside><h2 id="native-protocol-map-across-major-erp-platforms">Native Protocol Map Across Major ERP Platforms</h2><p>Every major enterprise ERP exposes well-documented, battle-tested native interfaces that require zero third-party middleware licensing. Selecting the right protocol per workload avoids both N+1 REST chatter and RFC connection exhaustion.</p><div class="table-wrap"><table><thead><tr><th>ERP Platform</th><th>Best Read / Context Interface</th><th>Best Transactional Write Interface</th><th>Auth &amp; CSRF Mechanism</th><th>Primary Production Gotcha</th></tr></thead><tbody><tr><td>SAP S/4HANA &amp; ECC</td><td>OData v2/v4 (<code>$metadata</code> + <code>$filter</code>) or CDS Views</td><td>Released OData APIs or <code>BAPI_*</code> via RFC + <code>BAPI_TRANSACTION_COMMIT</code></td><td>OAuth2 / Basic + mandatory <code>X-CSRF-Token</code> fetch</td><td>SAP enqueue table locks if parallel workers hit same PO/vendor</td></tr><tr><td>Oracle NetSuite</td><td>SuiteQL REST endpoint (batched analytical queries)</td><td>REST Record API or custom SuiteScript RESTlet</td><td>OAuth 2.0 M2M client credentials (or TBA)</td><td>Strict concurrency limits tied to SuiteCloud Plus licenses</td></tr><tr><td>Microsoft Dynamics 365 F&amp;O</td><td>OData v4 Entities + DMF Data Packages (bulk)</td><td>OData Actions / Composite Data Entities</td><td>Microsoft Entra ID OAuth2 service principal</td><td>429 throttling bursts during month-end close batch jobs</td></tr><tr><td>Legacy On-Prem (EBS / JD Edwards)</td><td>Oracle ORDS REST / Read-Only Materialized Views</td><td>PL/SQL APIs or AIS Server Orchestrator</td><td>mTLS + VPC VPN / PrivateLink</td><td>Stateful session pools timing out behind corporate firewalls</td></tr></tbody></table></div><figure class="article-inline-figure"><img src="https://www.bing.com/th?id=OIP.fCCjxXzzA5XINYqUPHW3HQHaFz&amp;w=624&amp;h=352&amp;c=7&amp;rs=1" alt="SAP OData and BAPI direct connector with CSRF token handling and idempotent sync" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>A thin, customer-scoped ERP adapter translates AI workflow intents into native OData or SuiteQL calls while enforcing CSRF tokens, backoff, and idempotency.</figcaption></figure><aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="integrate-ai-legacy-warehouse-management-system.html" data-interlink="true">How to Integrate AI With a Legacy Warehouse Management System</a></li>
+  <li><a href="integrate-ai-automotive-manufacturing-line-without-halting-production.html" data-interlink="true">How to Integrate AI Into an Automotive Manufacturing Line Without Halting Production</a></li>
+</ul>
+</aside>
+<h2 id="automated-schema-introspection-and-field-mapping">Automated Schema Introspection and Custom Field Mapping</h2><p>Because no two customer ERP instances share identical field definitions, hardcoding payload schemas guarantees rework at every kickoff. Instead, run an automated metadata introspection step during onboarding to discover available entities, required flags, max field lengths, and custom <code>Z</code> or <code>custbody_</code> extensions directly from the tenant.</p><p>In SAP S/4HANA, fetching the service <code>/$metadata</code> EDMX document yields every property type, precision scale, and updatable annotation. In NetSuite, querying metadata-catalog endpoints reveals custom segment IDs and mandatory subsidiary references. Store the resulting tenant capability profile as a versioned JSON contract that validates AI outputs before any write attempt leaves your service.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">sap_odata_client.py — Direct SAP OData Connector With CSRF &amp; Idempotent Retry</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-python">import time
+import requests
+
+class SapODataDirectClient:
+    def __init__(self, base_url: str, token_provider, timeout_sec: float = 12.0):
+        self.base_url = base_url.rstrip("/")
+        self.token_provider = token_provider
+        self.timeout_sec = timeout_sec
+        self.session = requests.Session()
+        self._csrf_token: str | None = None
+
+    def _auth_headers(self) -&gt; dict:
+        return {
+            "Authorization": f"Bearer {self.token_provider()}",
+            "Accept": "application/json",
+        }
+
+    def _refresh_csrf(self, service_path: str) -&gt; str:
+        resp = self.session.get(
+            f"{self.base_url}/{service_path}/",
+            headers={**self._auth_headers(), "X-CSRF-Token": "Fetch"},
+            timeout=self.timeout_sec,
+        )
+        resp.raise_for_status()
+        self._csrf_token = resp.headers.get("X-CSRF-Token", "")
+        return self._csrf_token
+
+    def post_with_idempotency(self, service_path: str, entity_set: str, payload: dict, ext_doc_ref: str) -&gt; dict:
+        # Pre-check prevents duplicate posting when a previous HTTP timeout actually committed
+        check = self.session.get(
+            f"{self.base_url}/{service_path}/{entity_set}",
+            headers=self._auth_headers(),
+            params={"$filter": f"DocumentReferenceID eq '{ext_doc_ref}'", "$top": "1"},
+            timeout=self.timeout_sec,
+        )
+        check.raise_for_status()
+        existing = check.json().get("d", {}).get("results", [])
+        if existing:
+            return {"status": "ALREADY_POSTED", "record": existing[0]}
+
+        if not self._csrf_token:
+            self._refresh_csrf(service_path)
+
+        for attempt in range(3):
+            headers = {
+                **self._auth_headers(),
+                "Content-Type": "application/json",
+                "X-CSRF-Token": self._csrf_token,
+            }
+            resp = self.session.post(
+                f"{self.base_url}/{service_path}/{entity_set}",
+                headers=headers,
+                json=payload,
+                timeout=self.timeout_sec,
+            )
+            if resp.status_code == 403 and "CSRF" in resp.text.upper():
+                self._refresh_csrf(service_path)
+                continue
+            if resp.status_code in (429, 503):
+                time.sleep(2 ** attempt)
+                continue
+            resp.raise_for_status()
+            return {"status": "CREATED", "record": resp.json().get("d", {})}
+
+        raise RuntimeError(f"SAP OData write failed after retries for ref {ext_doc_ref}")</code></pre></div><p>Notice the pre-write lookup on <code>DocumentReferenceID</code>: ERP APIs frequently commit a supplier invoice or sales order internally before a slow gateway proxy drops the TCP socket after 30 seconds. Checking the natural business reference prior to every retry eliminates double-posted financial documents without needing a middleware transaction log.</p><h2 id="handling-multi-entity-bapi-commits-and-validation-errors">Handling Multi-Entity BAPI Commits and ERP Validation Errors</h2><p>Not every ERP workflow maps cleanly to a single REST POST. In older SAP ECC environments or complex manufacturing tenants, creating a goods receipt, updating a purchase order schedule line, or reversing a parked invoice requires calling classic Remote Function Calls (RFCs) such as <code>BAPI_GOODSMVT_CREATE</code> or <code>BAPI_INCOMINGINVOICE_PARK</code>. Unlike stateless HTTP services, SAP BAPIs execute inside a stateful LUW (Logical Unit of Work) and persist nothing until <code>BAPI_TRANSACTION_COMMIT</code> (with <code>WAIT = 'X'</code>) executes on the exact same RFC connection.</p><p>Two deterministic engineering rules prevent silent partial failures across BAPI and OData workflows:</p><ul><li><strong>Inspect the <code>RETURN</code> BAPIRET2 table explicitly:</strong> An RFC call can return HTTP/network success while embedding type <code>E</code> (Error) or <code>A</code> (Abort) messages inside the structured <code>RETURN</code> array. Always parse every row of <code>RETURN</code>, execute <code>BAPI_TRANSACTION_ROLLBACK</code> on any error code, and surface the exact SAP message class/number (for example, <code>M8 081</code> for price-variance holds) back to the AI exception agent so it can route accurately rather than retrying blindly.</li><li><strong>Enforce semantic dry-run checks before commit:</strong> Most SAP BAPIs accept a <code>TESTRUN = 'X'</code> parameter and NetSuite supports pre-commit workflow validation flags. Run dry-run validation prior to human approval or live posting so missing cost centers, closed fiscal posting periods, or blocked vendor master flags are caught before touching production ledgers.</li></ul><h2 id="preventing-lock-contention-and-rate-limit-storms">Preventing Lock Contention and Rate-Limit Storms</h2><p>Direct ERP integration shifts responsibility for concurrency control directly onto your engineering team. Unlike stateless microservices, ERPs enforce strict pessimistic locks on business objects: two concurrent threads updating lines on the same SAP Purchase Order or NetSuite Sales Order trigger <code>OBJECT_LOCKED</code> or <code>RCRD_DSNT_EXIST</code> errors that corrupt retry budgets.</p><p>Enforce three runtime protections inside your connector worker pool:</p><ul><li><strong>Partitioned work queues by business object key:</strong> Route all updates targeting the same Vendor ID, PO Number, or Subsidiary through a single-writer queue partition (via Redis lock or Postgres <code>SELECT ... FOR UPDATE SKIP LOCKED</code>) so parallel workers never collide on SAP enqueue locks.</li><li><strong>Adaptive token-bucket concurrency caps:</strong> Honor NetSuite concurrency headers (<code>X-NetSuite-Concurrency-Remaining</code>) and Dynamics <code>Retry-After</code> directives dynamically rather than firing static thread pools.</li><li><strong>Read-batching over chatty N+1 queries:</strong> Replace per-line lookups with SuiteQL <code>IN (...)</code> queries or OData <code>$batch</code> / <code>$expand</code> calls to keep daily API quota consumption under 15% of tenant limits.</li></ul><div class="code-block"><div class="code-block__header"><span class="code-block__title">netsuite_suiteql_batch.py — Batched Context Retrieval Avoiding N+1 Concurrency Exhaustion</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-python">def fetch_open_po_context(session, account_url: str, po_numbers: list[str], token: str) -&gt; list[dict]:
+    if not po_numbers:
+        return []
+    # Sanitize and batch up to 100 POs into a single SuiteQL call instead of 100 REST GETs
+    quoted = ", ".join(f"'{p.replace(chr(39), '')}'" for p in po_numbers[:100])
+    query = f"""
+        SELECT t.id, t.tranid, t.entity, tl.item, tl.quantity, tl.rate
+        FROM transaction t
+        JOIN transactionline tl ON tl.transaction = t.id
+        WHERE t.type = 'PurchOrd'
+          AND t.tranid IN ({quoted})
+          AND tl.mainline = 'F'
+    """
+    resp = session.post(
+        f"{account_url}/services/rest/query/v1/suiteql",
+        headers={
+            "Authorization": f"Bearer {token}",
+            "Prefer": "transient",
+            "Content-Type": "application/json",
+        },
+        json={"q": query},
+        timeout=15.0,
+    )
+    resp.raise_for_status()
+    return resp.json().get("items", [])</code></pre></div><h2 id="keeping-credentials-and-audit-logs-under-customer-control">Keeping Credentials and Audit Logs Under Customer Control</h2><p>Enterprise security reviews move dramatically faster when you eliminate external middleware hops. Package the ERP connector as a lightweight, stateless container image or customer-VPC agent that reads OAuth client secrets or mTLS certificates from the customer&rsquo;s own AWS Secrets Manager, Azure Key Vault, or HashiCorp Vault.</p><p>Tag every ERP write with a dedicated technical service user (for instance, <code>SVC_AI_AP_BOT</code>) and embed your internal trace ID into an ERP header text or correlation field. When an accounting controller asks why an invoice holds status &ldquo;Parked for Variance,&rdquo; they can trace directly from the ERP document number back to the exact AI extraction trace and human sign-off timestamp.</p><aside class="article-callout article-callout--tip" data-highlight-box="true"><div class="article-callout__title">Start With Read-Only Context + Parked Draft Documents</div><p>In financial ERPs, never start a rollout with posted general-ledger journals. Configure the direct connector to create &ldquo;Parked&rdquo; AP invoices or &ldquo;Pending Approval&rdquo; journal drafts first; accounting teams verify GL coding natively inside SAP or NetSuite until automated match accuracy exceeds 99%.</p></aside><aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="build-ai-workflow-mining-equipment-maintenance-logs.html" data-interlink="true">How to Build an AI Workflow for Mining Equipment Maintenance Logs</a></li>
+  <li><a href="build-ai-workflow-insurance-underwriting-human-sign-off.html" data-interlink="true">How to Build an AI Workflow for Insurance Underwriting With Human Sign-Off</a></li>
+</ul>
+</aside>
+<h2 id="conclusion">Conclusion</h2><p>Disciplined <strong>ERP AI direct integration</strong> removes months of middleware procurement friction while delivering deeper schema fidelity and tighter security boundaries. By connecting straight to native OData, BAPI, and SuiteQL endpoints with automated metadata introspection, idempotent reference checks, lock-aware queueing, and parked-draft rollouts, engineering teams ship reliable enterprise AI workflows directly inside existing financial systems.</p><h2 id="frequently-asked-questions">Frequently Asked Questions</h2><h3 id="why-skip-an-ipaas-middleware-vendor-when-integrating-ai-with-an-erp">Why skip an iPaaS middleware vendor when integrating AI with an ERP?</h3><p>Middleware platforms add extra licensing, external data hops, and rigid connector schemas that struggle with custom SAP Z-tables or NetSuite custom segments. Direct native connectors give engineering teams full control over batching, lock avoidance, idempotent commits, and customer-hosted credentials.</p><h3 id="how-do-you-prevent-duplicate-invoices-or-orders-on-erp-api-retries">How do you prevent duplicate invoices or orders on ERP API retries?</h3><p>Assign a deterministic external reference key (such as <code>DocumentReferenceID</code> or <code>externalId</code>) to every AI-generated payload and query the ERP for that key before retrying any timed-out POST request. Combining pre-write checks with partitioned single-writer queues eliminates duplicate postings.</p><h3 id="is-it-safe-to-read-directly-from-the-erp-database-instead-of-using-apis">Is it safe to read directly from the ERP database instead of using APIs?</h3><p>Avoid direct database writes entirely, and prefer native query APIs like SuiteQL or SAP CDS OData views whenever possible because they enforce authorization and <a href="implement-deny-by-default-authorization-data-layer-ai.html" data-interlink="true">row-level security</a>. Only use dedicated read replicas or materialized views when high-volume historical analytics would exceed API quotas.</p>
+              <div class="article-tags"><span class="badge badge--navy">ERP Integration</span><span class="badge badge--navy">Enterprise Architecture</span><span class="badge badge--navy">API Design</span></div>
+            </div>
+
+            <section class="author-box" aria-label="About the author">
+              <div class="author-box__avatar" aria-hidden="true">TT</div>
+              <div>
+                <div class="author-box__role">Enterprise Industry &amp; Field Deployment Desk</div>
+                <h2 class="author-box__name">Think Tech Editorial</h2>
+                <p class="author-box__bio">Production engineering playbooks for enterprise AI deployments across industrial operations, regulated workflows, legacy infrastructure, and field environments.</p>
+              </div>
+            </section>
+
+            <nav class="prev-next-grid" aria-label="Article navigation">
+              <a class="prev-next-card" href="deploy-ai-construction-site-office-unreliable-power.html">
+                <span class="prev-next-card__label"><i data-lucide="arrow-left" aria-hidden="true"></i> Previous Article</span>
+                <span class="prev-next-card__title">How to Deploy AI in a Construction Site Office With Unreliable Power</span>
+              </a>
+              <a class="prev-next-card prev-next-card--next" href="deploy-ai-telecom-network-fault-triage.html"><span class="prev-next-card__label">Next Article <i data-lucide="arrow-right" aria-hidden="true"></i></span><span class="prev-next-card__title">How to Deploy AI for Telecom Network Fault Triage</span></a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="section section--surface" id="related-articles-section" aria-labelledby="related-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Continue Reading</span>
+            <h2 class="section-title" id="related-heading">Related Articles</h2>
+          </div>
+          <a class="section-link" href="../category.html">
+            All stories <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="articles-grid">
+          <article class="article-card" data-category="software"><a class="article-card__media" href="deploy-ai-construction-site-office-unreliable-power.html" aria-label="Read How to Deploy AI in a Construction Site Office With Unreliable Power"><img src="https://www.bing.com/th?id=OIP.QSfDMpua_jG99B4MpnoSlQHaEK&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Construction site trailer office with civil engineering blueprints and field tablets" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="deploy-ai-construction-site-office-unreliable-power.html">How to Deploy AI in a Construction Site Office With Unreliable Power</a></h3><p class="article-card__excerpt">Construction trailers run on temporary generators, experience frequent brownouts and dust thermal stress, and rely on spotty cellular or satellite backhaul. Resilient construction AI deployment pairs fanless industrial compute and online UPS protection with crash-safe SQLite/PostgreSQL storage and store-and-forward sync.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="deploy-ai-construction-site-office-unreliable-power.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="software"><a class="article-card__media" href="deploy-ai-retail-store-back-office-limited-it-support.html" aria-label="Read How to Deploy AI in a Retail Store Back Office With Limited IT Support"><img src="https://www.bing.com/th?id=OIP.gzmakaIpYLg2XbonhlHQHQHaEe&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Retail store back office workstation managing inventory, receiving, and point-of-sale data" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="deploy-ai-retail-store-back-office-limited-it-support.html">How to Deploy AI in a Retail Store Back Office With Limited IT Support</a></h3><p class="article-card__excerpt">Deploying AI into hundreds of retail back offices fails when software assumes on-site sysadmins, open firewall ports, or clean ERP APIs. By shipping zero-touch MDM-provisioned appliances over outbound mTLS, reading local POS data via immutable views, and enforcing self-healing rollbacks, engineering teams run reliable store AI without overwhelming central helpdesks.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="deploy-ai-retail-store-back-office-limited-it-support.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="software"><a class="article-card__media" href="integrate-ai-cold-chain-logistics-monitoring-system.html" aria-label="Read How to Integrate AI With a Cold Chain Logistics Monitoring System"><img src="https://www.bing.com/th?id=OIP.vwJQwvwpA93B1AgerMI2kQHaEJ&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Refrigerated cold chain logistics truck and pharmaceutical temperature-controlled warehouse" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="integrate-ai-cold-chain-logistics-monitoring-system.html">How to Integrate AI With a Cold Chain Logistics Monitoring System</a></h3><p class="article-card__excerpt">Alerting cold-chain dispatchers on every raw temperature threshold breach floods operations with false alarms during normal trailer defrost cycles and loading-dock door openings. By separating genuine refrigeration degradation from benign thermal transients, predicting time-to-excursion early, and preserving immutable 21 CFR Part 11 audit logs, teams protect high-value biologics and perishables before spoilage occurs.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="integrate-ai-cold-chain-logistics-monitoring-system.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="newsletter" aria-labelledby="article-newsletter-heading">
+      <div class="container">
+        <div class="newsletter-box">
+          <div>
+            <span class="newsletter-box__eyebrow">
+              <i data-lucide="mail" aria-hidden="true" style="width:14px;height:14px;"></i>
+              Daily Morning Briefing
+            </span>
+            <h2 class="newsletter-box__title" id="article-newsletter-heading">Stay Ahead of Technology.</h2>
+            <p class="newsletter-box__desc">Get the latest technology insights, AI updates, and expert guides delivered straight to your inbox.</p>
+          </div>
+
+          <form class="newsletter-form" data-newsletter-form novalidate>
+            <label class="sr-only" for="article-newsletter-email">Email address</label>
+            <div class="newsletter-form__row">
+              <input class="newsletter-form__input" id="article-newsletter-email" type="email" name="email" placeholder="Enter your email address" autocomplete="email" required>
+              <button class="btn btn--accent" type="submit">
+                Subscribe <i data-lucide="send" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="newsletter-form__hint">Curated every weekday morning. Zero spam, unsubscribe in one click.</p>
+            <div class="newsletter-form__feedback" data-newsletter-feedback role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-logo" href="../index.html">
+            <span class="brand-wordmark">
+              Think<span class="brand-wordmark__accent">Tech</span>
+              <span class="brand-wordmark__tag">Daily</span>
+            </span>
+          </a>
+          <p class="footer-brand__desc">
+            Independent technology journalism crafted for engineers, product builders, and curious minds navigating the future of software and silicon.
+          </p>
+          <div class="footer-socials" aria-label="Social Media">
+            <a class="social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on X">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a class="social-btn" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on LinkedIn">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+            <a class="social-btn" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on GitHub">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
+            </a>
+            <a class="social-btn" href="../category.html" aria-label="Browse Feed">
+              <i data-lucide="rss" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../category.html">All Articles</a></li>
+            <li><a href="../about.html">About Us</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="#newsletter">Newsletter</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Categories</h3>
+          <ul class="footer-links">
+            <li><a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a></li>
+            <li><a href="../category.html?cat=software">Software &amp; Applications</a></li>
+            <li><a href="../category.html?cat=gadgets">Gadgets &amp; Technology</a></li>
+            <li><a href="../category.html?cat=cybersecurity">Cybersecurity</a></li>
+            <li><a href="../category.html?cat=web-development">Web Development</a></li>
+            <li><a href="../category.html?cat=future-technology">Future Technology</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Publication</h3>
+          <ul class="footer-links">
+            <li><a href="../about.html#editorial-standards">Editorial Standards</a></li>
+            <li><a href="../about.html#team">Editorial Team</a></li>
+            <li><a href="../about.html#privacy-policy">Privacy Policy</a></li>
+            <li><a href="../about.html#terms-conditions">Terms &amp; Conditions</a></li>
+            <li><a href="../contact.html">Press &amp; Tips</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Think Tech Daily. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="../about.html#privacy-policy">Privacy Policy</a>
+          <a href="../about.html#terms-conditions">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" aria-hidden="true">
+    <div class="search-modal__dialog">
+      <div class="search-modal__bar">
+        <i data-lucide="search" aria-hidden="true"></i>
+        <h2 class="sr-only" id="search-modal-title">Search Think Tech Daily</h2>
+        <input class="search-modal__input" id="search-modal-input" type="search" placeholder="Search articles, topics, or tags..." autocomplete="off">
+        <button class="search-modal__close" type="button" data-search-close>ESC</button>
+      </div>
+      <div class="search-modal__body">
+        <div class="search-modal__status" id="search-results-status"></div>
+        <div class="search-results-list" id="search-results-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+    <i data-lucide="arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="../js/articles.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="IsaPakhNut5acW6xMLNEn-YHvqFS-6qQelJmlymGHYg">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MLC58JGV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <title>How to Wrap a Legacy Internal API as an MCP Server for Enterprise Agents | Think Tech Daily</title>
+  <meta name="description" content="Learn how to build a legacy API MCP server using an anti-corruption adapter, TypeScript MCP SDK, Zod schemas, error mapping, and timeout guardrails.">
+  <meta name="keywords" content="legacy API MCP server, Model Context Protocol legacy integration, SOAP to MCP adapter, enterprise AI agents, MCP TypeScript SDK, anti-corruption layer">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://thinktechdaily.com/articles/wrap-legacy-internal-api-mcp-server-enterprise-agents.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Think Tech Daily">
+  <meta property="og:title" content="How to Wrap a Legacy Internal API as an MCP Server for Enterprise Agents">
+  <meta property="og:description" content="Learn how to build a legacy API MCP server using an anti-corruption adapter, TypeScript MCP SDK, Zod schemas, error mapping, and timeout guardrails.">
+  <meta property="og:url" content="https://thinktechdaily.com/articles/wrap-legacy-internal-api-mcp-server-enterprise-agents.html">
+  <meta property="og:image" content="https://www.bing.com/th?id=OIP.KxPxB0U3kw56UGAwQlI6QQHaEK&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+  <meta property="article:published_time" content="2026-12-26">
+  <meta property="article:section" content="Artificial Intelligence">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Wrap a Legacy Internal API as an MCP Server for Enterprise Agents">
+  <meta name="twitter:description" content="Learn how to build a legacy API MCP server using an anti-corruption adapter, TypeScript MCP SDK, Zod schemas, error mapping, and timeout guardrails.">
+  <meta name="twitter:image" content="https://www.bing.com/th?id=OIP.KxPxB0U3kw56UGAwQlI6QQHaEK&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "How to Wrap a Legacy Internal API as an MCP Server for Enterprise Agents",
+  "description": "Learn how to build a legacy API MCP server using an anti-corruption adapter, TypeScript MCP SDK, Zod schemas, error mapping, and timeout guardrails.",
+  "keywords": "legacy API MCP server, Model Context Protocol legacy integration, SOAP to MCP adapter, enterprise AI agents, MCP TypeScript SDK, anti-corruption layer",
+  "image": [
+    "https://www.bing.com/th?id=OIP.KxPxB0U3kw56UGAwQlI6QQHaEK&w=948&h=548&c=7&rs=1"
+  ],
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "wordCount": 1967,
+  "articleSection": "Artificial Intelligence",
+  "author": {
+    "@type": "Organization",
+    "name": "Think Tech Editorial"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Think Tech Daily",
+    "url": "https://thinktechdaily.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://thinktechdaily.com/articles/wrap-legacy-internal-api-mcp-server-enterprise-agents.html"
+  }
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://thinktechdaily.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Artificial Intelligence",
+      "item": "https://thinktechdaily.com/category.html?cat=artificial-intelligence"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to Wrap a Legacy Internal API as an MCP Server for Enterprise Agents",
+      "item": "https://thinktechdaily.com/articles/wrap-legacy-internal-api-mcp-server-enterprise-agents.html"
+    }
+  ]
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Should I rewrite a legacy API before building an MCP server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. A well-designed anti-corruption MCP adapter lets you ship agent capabilities in days without touching fragile upstream monoliths. Once agent usage patterns stabilize, you can gradually replace individual legacy adapter calls with modernized backend endpoints behind the exact same MCP tool contract."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many items should a wrapped legacy search tool return?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cap list responses at 15 to 25 normalized records per tool invocation and provide an opaque cursor for additional pages. Returning hundreds of raw legacy rows bloats the model’s context window, increases latency and token cost, and sharply degrades tool-reasoning accuracy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I handle legacy APIs that only accept mTLS or Kerberos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Terminate mTLS or Kerberos inside the MCP server process using dedicated workload identities stored in a secrets manager or sidecar proxy, while authenticating the calling agent or user via OAuth 2.1 at the MCP transport boundary and forwarding user identity headers for downstream auditability."
+      }
+    }
+  ]
+}
+</script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/article.css">
+
+  <!-- Lucide Icons -->
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-static-article="true">
+  <a class="skip-link" href="#article-page-root">Skip to article</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../index.html" aria-label="Think Tech Daily Home">
+        <span class="brand-wordmark">
+          Think<span class="brand-wordmark__accent">Tech</span>
+          <span class="brand-wordmark__tag">Daily</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link is-active" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="nav-link" href="../category.html?cat=software">Software</a>
+        <a class="nav-link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="nav-link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="nav-link" href="../category.html?cat=tech-news">Tech News</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-search-open aria-label="Search articles">
+          <i data-lucide="search" aria-hidden="true"></i>
+          <span class="search-trigger__label">Search</span>
+          <span class="search-trigger__kbd" aria-hidden="true">/</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+      <div class="mobile-nav__list">
+        <a class="mobile-nav__link" href="../index.html">Home</a>
+        <a class="mobile-nav__link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="mobile-nav__link" href="../category.html?cat=software">Software</a>
+        <a class="mobile-nav__link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="mobile-nav__link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="mobile-nav__link" href="../category.html?cat=tech-news">Tech News</a>
+      </div>
+      <div class="mobile-nav__footer">
+        <a class="btn btn--secondary" style="flex: 1;" href="../about.html">About Us</a>
+        <a class="btn btn--primary" style="flex: 1;" href="../contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" id="reading-progress-bar"></div>
+  </div>
+
+  <main id="article-page-root">
+    <article id="article-reading-area">
+      <header class="article-header">
+        <div class="container">
+          <div class="article-header__inner">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              <a href="../index.html">Home</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <span aria-current="page">How to Wrap a Legacy Internal API as an MCP Server for Enterprise Agents</span>
+            </nav>
+
+            <a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+            <h1 class="article-header__headline">How to Wrap a Legacy Internal API as an MCP Server for Enterprise Agents</h1>
+            <p class="article-header__subtitle">Architectural patterns for translating brittle SOAP, XML, and undocumented internal REST services into deterministic Model Context Protocol tools with bounded timeouts and safe error semantics.</p>
+
+            <div class="article-byline">
+              <div class="article-byline__author">
+                <div class="article-byline__avatar" aria-hidden="true">TT</div>
+                <div>
+                  <div class="article-byline__name">Think Tech Editorial</div>
+                  <div class="article-byline__role">AI Systems &amp; MCP Engineering Desk</div>
+                </div>
+              </div>
+
+              <div class="article-byline__meta">
+                <time datetime="2026-12-26">Dec 26, 2026</time>
+                <span aria-hidden="true">•</span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>10 min read</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <figure class="article-hero-figure" id="article-hero-figure">
+        <div class="article-hero-figure__frame">
+          <img src="https://www.bing.com/th?id=OIP.KxPxB0U3kw56UGAwQlI6QQHaEK&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Enterprise systems architecture diagram connecting legacy backend services to an MCP server" width="948" height="548" fetchpriority="high" referrerpolicy="no-referrer">
+          <figcaption>An anti-corruption MCP adapter isolates enterprise AI agents from brittle legacy transport quirks, XML envelopes, and stateful pagination.</figcaption>
+        </div>
+      </figure>
+
+      <div class="container">
+        <div class="article-layout">
+          <aside class="article-sidebar" aria-label="Article outline and sharing">
+            <div class="article-toc-card">
+              <h2 class="article-toc__title">Table of Contents</h2>
+              <ul class="toc-list" id="article-toc-list">
+                <li class="toc-item toc-item--h2"><a href="#why-raw-legacy-apis-break-enterprise-agents" data-toc-link="why-raw-legacy-apis-break-enterprise-agents">Why Raw Legacy APIs Break Enterprise Agents</a></li>
+                <li class="toc-item toc-item--h2"><a href="#designing-the-anti-corruption-adapter-layer" data-toc-link="designing-the-anti-corruption-adapter-layer">Designing the Anti-Corruption Adapter Layer</a></li>
+                <li class="toc-item toc-item--h3"><a href="#protocol-and-payload-translation" data-toc-link="protocol-and-payload-translation">1. Protocol and Payload Translation</a></li>
+                <li class="toc-item toc-item--h3"><a href="#semantic-tool-consolidation" data-toc-link="semantic-tool-consolidation">2. Semantic Tool Consolidation</a></li>
+                <li class="toc-item toc-item--h2"><a href="#mapping-legacy-quirks-to-agent-friendly-mcp-contracts" data-toc-link="mapping-legacy-quirks-to-agent-friendly-mcp-contracts">Mapping Legacy Quirks to Agent-Friendly MCP Contracts</a></li>
+                <li class="toc-item toc-item--h2"><a href="#typescript-mcp-adapter-implementation" data-toc-link="typescript-mcp-adapter-implementation">Implementing the Adapter with TypeScript MCP SDK and Zod</a></li>
+                <li class="toc-item toc-item--h2"><a href="#error-mapping-and-pagination-for-agent-loops" data-toc-link="error-mapping-and-pagination-for-agent-loops">Error Mapping and Pagination Without Context Bloat</a></li>
+                <li class="toc-item toc-item--h2"><a href="#auth-timeouts-and-circuit-breaker-guardrails" data-toc-link="auth-timeouts-and-circuit-breaker-guardrails">Authentication, Timeouts, and Circuit Breaker Guardrails</a></li>
+                <li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
+                <li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
+                <li class="toc-item toc-item--h3"><a href="#should-i-rewrite-a-legacy-api-before-building-an-mcp-server" data-toc-link="should-i-rewrite-a-legacy-api-before-building-an-mcp-server">Should I rewrite a legacy API before building an MCP server?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#how-many-items-should-a-wrapped-legacy-search-tool-return" data-toc-link="how-many-items-should-a-wrapped-legacy-search-tool-return">How many items should a wrapped legacy search tool return?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#how-do-i-handle-legacy-apis-that-only-accept-mtls-or-kerberos" data-toc-link="how-do-i-handle-legacy-apis-that-only-accept-mtls-or-kerberos">How do I handle legacy APIs that only accept mTLS or Kerberos?</a></li>
+              </ul>
+
+              <div class="article-share-box">
+                <span class="article-share-box__label">Share this guide</span>
+                <div class="share-buttons">
+                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=How%20to%20Wrap%20a%20Legacy%20Internal%20API%20as%20an%20MCP%20Server%20for%20Enterprise%20Agents&amp;url=https%3A//thinktechdaily.com/articles/wrap-legacy-internal-api-mcp-server-enterprise-agents.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X
+                  </a>
+                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//thinktechdaily.com/articles/wrap-legacy-internal-api-mcp-server-enterprise-agents.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg> LinkedIn
+                  </a>
+                  <button class="share-btn" id="share-copy-link" type="button">
+                    <i data-lucide="link" aria-hidden="true"></i> Copy Link
+                  </button>
+                </div>
+                <span class="share-copy-status" id="share-copy-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </aside>
+
+          <div>
+            <div class="article-prose" id="article-prose">
+<p class="article-lead">Most enterprise AI agent pilots stall at the same boundary: the core business data lives inside a fifteen-year-old ERP, an AS/400 gateway, or an undocumented internal REST service that was never designed for autonomous callers. Pointing an LLM directly at generated OpenAPI specs or raw WSDL stubs from those systems guarantees hallucinated parameters, blown context windows, and silent retry loops. Building a dedicated <strong>legacy API MCP server</strong> introduces an explicit anti-corruption layer that translates brittle upstream transports into clean, bounded, semantic tools that agents can invoke reliably.</p><h2 id="why-raw-legacy-apis-break-enterprise-agents">Why Raw Legacy APIs Break Enterprise Agents</h2><p>Human developers absorb legacy API hostility through tribal knowledge, internal wiki pages, and defensive boilerplate. Autonomous agents have none of that context; they reason exclusively from tool names, JSON Schema descriptions, and the payload returned in the tool result.</p><p>When an enterprise exposes a raw SOAP endpoint or legacy REST controller directly as an MCP tool, four failure modes emerge almost immediately:</p><ul><li><strong>Transport and envelope verbosity:</strong> SOAP XML envelopes, deep nested namespaces, and legacy Java RPC wrappers burn thousands of input tokens on boilerplate tags before the agent reads a single business field.</li><li><strong>Cryptic status semantics:</strong> Many older internal APIs return HTTP <code>200 OK</code> for every call while burying failures inside an XML body like <code>&lt;StatusCode&gt;-4012&lt;/StatusCode&gt;</code> or <code>&lt;err&gt;E_CUST_LOCK&lt;/err&gt;</code>. An LLM seeing HTTP 200 assumes success or retries identical bad inputs indefinitely.</li><li><strong>Unbounded payload dumps:</strong> Legacy search endpoints frequently omit server-side pagination caps, returning 4,500 line-item rows in a single response that overflows the agent&rsquo;s context window or triggers rate limits.</li><li><strong>Implicit session state and multi-step rituals:</strong> Older order-management services often require calling <code>InitSession</code>, passing a mutable cookie jar, fetching a CSRF token, and then committing a two-phase update—an ordering invariant LLMs routinely violate under multi-turn reasoning.</li></ul><aside class="article-callout article-callout--warn" data-highlight-box="true"><div class="article-callout__title">Never Auto-Generate MCP Tools Straight From WSDL or Swagger 2.0</div><p>Mechanical 1:1 WSDL-to-MCP or Swagger-to-MCP code generators mirror every legacy quirk—including 60-field DTOs, cryptic <code>flag_ind_3</code> booleans, and internal database surrogate keys—directly into the model&rsquo;s context. Treat the legacy API strictly as a private downstream dependency and author narrow, intent-driven MCP tools from scratch.</p></aside><h2 id="designing-the-anti-corruption-adapter-layer">Designing the Anti-Corruption Adapter Layer</h2><p>In Domain-Driven Design, an <strong>anti-corruption layer (ACL)</strong> sits between a modern domain model and an aging upstream system so legacy concepts never leak across the boundary. In a legacy API MCP server, your ACL owns four responsibilities: protocol translation, canonical schema projection, workflow consolidation, and deterministic failure normalization.</p><h3 id="protocol-and-payload-translation">1. Protocol and Payload Translation</h3><p>The MCP server speaks JSON-RPC 2.0 over stdio or Streamable HTTP to the agent host, while speaking whatever wire format the legacy system demands on the backend—SOAP 1.1/1.2 XML, form-encoded RPC, mutual-TLS REST, or fixed-width socket messages. The agent never sees XML namespaces, SOAPAction headers, or Windows-1252 encoding issues. Every inbound tool argument is validated with Zod before the adapter constructs the upstream payload, and every upstream XML or legacy JSON response is parsed, stripped of internal routing metadata, and projected into a compact JSON object.</p><h3 id="semantic-tool-consolidation">2. Semantic Tool Consolidation</h3><p>Suppose checking whether an invoice can be credited requires three sequential calls to a legacy ERP: <code>GetCustomerByExtId</code> to resolve an internal integer <code>CUST_SEQ</code>, <code>FetchLedgerBalance</code> to read open AR items, and <code>CheckCreditHoldFlag</code>. Exposing three separate MCP tools forces the LLM to orchestrate three round-trips and hold intermediate surrogate keys in working memory. Instead, collapse that sequence into one deterministic MCP tool—<code>get_invoice_credit_eligibility</code>—that accepts a canonical <code>invoiceNumber</code>, executes the three internal hops inside the adapter, and returns a single decision payload.</p><figure class="article-inline-figure"><img src="https://www.bing.com/th?id=OIP.gXIQVTqA--MSDH3znLOi1QHaIL&amp;w=624&amp;h=352&amp;c=7&amp;rs=1" alt="REST API wrapper middleware architecture connecting legacy backend to MCP tools" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>The MCP anti-corruption adapter consolidates multi-hop legacy calls, strips internal XML noise, and enforces strict response budgets before returning data to the model.</figcaption></figure>
+<aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="monitor-mcp-tool-calls-production-enterprise-deployment.html" data-interlink="true">How to Monitor MCP Tool Calls in a Production Enterprise Deployment</a></li>
+  <li><a href="migrate-custom-agent-integration-to-mcp-server.html" data-interlink="true">How to Migrate a Custom Agent Integration to an MCP Server</a></li>
+</ul>
+</aside>
+<h2 id="mapping-legacy-quirks-to-agent-friendly-mcp-contracts">Mapping Legacy Quirks to Agent-Friendly MCP Contracts</h2><p>Translating an old enterprise interface for an LLM caller is fundamentally different from wrapping it for a web frontend. A web UI expects raw arrays and renders loading spinners; an agent needs explicit pagination cursors, normalized ISO timestamps, and actionable recovery hints when something fails.</p><div class="table-wrap"><table><thead><tr><th>Legacy API Characteristic</th><th>Why It Fails Autonomous Agents</th><th>MCP Anti-Corruption Adapter Mapping</th></tr></thead><tbody><tr><td>HTTP <code>200 OK</code> with nested <code>&lt;ErrCode&gt;-4012&lt;/ErrCode&gt;</code></td><td>Agent treats response as valid data or loops on unchanged args</td><td>Map internal code to MCP <code>isError: true</code> with structured <code>retryable</code> flag and human-readable next action</td></tr><tr><td>Stateful <code>JSESSIONID</code> + offset/page-number RPCs</td><td>Agents lose cookie context or double-read shifting offset pages</td><td>Hold upstream auth/session server-side; expose stateless opaque <code>cursor</code> capped at 25 records per call</td></tr><tr><td>40-field flat SOAP DTOs with cryptic abbreviations (<code>SLS_ORD_STAT_CD</code>)</td><td>Model hallucinates field meanings and wastes prompt tokens</td><td>Project to 6&ndash;10 snake_case semantic fields with self-explanatory names and ISO-8601 dates</td></tr><tr><td>Unbounded search returning 2,000+ rows</td><td>Exceeds LLM context limit and degrades reasoning accuracy</td><td>Enforce hard adapter-side <code>limit &lt;= 25</code>, return <code>totalCount</code> and <code>truncated: true</code></td></tr><tr><td>Non-idempotent POST endpoints with slow locks</td><td>Agent retries on transient timeout and creates duplicate orders</td><td>Generate deterministic <code>idempotencyKey</code> or pre-check existence in adapter before mutation</td></tr></tbody></table></div><h2 id="typescript-mcp-adapter-implementation">Implementing the Adapter with TypeScript MCP SDK and Zod</h2><p>Below is a production-structured TypeScript adapter using <code>@modelcontextprotocol/sdk</code> and <code>zod</code>. It wraps a legacy SOAP/XML order-lookup service behind a clean semantic MCP tool, translates XML responses with strict bounds, and maps upstream fault codes into structured agent-actionable errors.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">src/tools/legacy-order-adapter.ts — TypeScript MCP Server Wrapping Legacy SOAP Endpoint</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-typescript">import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { XMLParser } from "fast-xml-parser";
+import { z } from "zod";
+
+const xmlParser = new XMLParser({ ignoreAttributes: false, trimValues: true });
+
+const LegacyErrorMap: Record&lt;string, { message: string; retryable: boolean }&gt; = {
+  "E_ORD_404": { message: "Order number does not exist in ERP. Verify format ORD-XXXXXX.", retryable: false },
+  "E_DB_BUSY": { message: "ERP ledger lock contention. Safe to retry after 5 seconds.", retryable: true },
+  "E_AUTH_EXPIRED": { message: "Upstream service token rejected; server refreshing credentials.", retryable: true }
+};
+
+export function registerLegacyOrderTools(server: McpServer, legacyBaseUrl: string) {
+  server.registerTool(
+    "get_customer_order_summary",
+    {
+      title: "Get Customer Order Summary",
+      description:
+        "Fetches normalized order status, shipment tracking, and line-item totals (capped at 20 items) from the legacy ERP.",
+      inputSchema: {
+        orderNumber: z.string().regex(/^ORD-[0-9]{6,10}$/, "Must match ORD-XXXXXX"),
+        includeLineItems: z.boolean().default(false)
+      }
+    },
+    async ({ orderNumber, includeLineItems }, extra) =&gt; {
+      const controller = new AbortController();
+      const timeout = setTimeout(() =&gt; controller.abort(), 8_000);
+
+      // Link upstream cancellation to MCP request abort signal
+      extra.signal?.addEventListener("abort", () =&gt; controller.abort(), { once: true });
+
+      const soapEnvelope = `&lt;?xml version="1.0" encoding="utf-8"?&gt;
+        &lt;soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:erp="urn:corp:erp:orders"&gt;
+          &lt;soapenv:Body&gt;
+            &lt;erp:GetOrderReq&gt;&lt;erp:OrdNum&gt;${orderNumber}&lt;/erp:OrdNum&gt;&lt;/erp:GetOrderReq&gt;
+          &lt;/soapenv:Body&gt;
+        &lt;/soapenv:Envelope&gt;`;
+
+      try {
+        const res = await fetch(`${legacyBaseUrl}/soap/OrderService`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "text/xml; charset=utf-8",
+            "SOAPAction": "urn:corp:erp:orders/GetOrder",
+            "Authorization": `Basic ${process.env.ERP_SVC_CREDENTIALS}`
+          },
+          body: soapEnvelope,
+          signal: controller.signal
+        });
+
+        const rawXml = await res.text();
+        const parsed = xmlParser.parse(rawXml);
+        const body = parsed?.["soapenv:Envelope"]?.["soapenv:Body"]?.["erp:GetOrderResp"];
+
+        const errCode = body?.["erp:ErrCode"];
+        if (!res.ok || (errCode &amp;&amp; errCode !== "0")) {
+          const mapped = LegacyErrorMap[String(errCode)] ?? {
+            message: `Legacy ERP returned error code ${errCode ?? res.status}. Escalate to support.`,
+            retryable: res.status &gt;= 500
+          };
+          return {
+            isError: true,
+            content: [{ type: "text", text: JSON.stringify({ errorCode: errCode ?? res.status, ...mapped }) }]
+          };
+        }
+
+        const rawItems = Array.isArray(body?.["erp:Items"]?.["erp:Item"])
+          ? body["erp:Items"]["erp:Item"]
+          : body?.["erp:Items"]?.["erp:Item"] ? [body["erp:Items"]["erp:Item"]] : [];
+
+        const normalized = {
+          orderNumber: String(body["erp:OrdNum"]),
+          status: mapLegacyStatus(String(body["erp:StatCd"])),
+          totalAmountUsd: Number(body["erp:TotAmt"]),
+          placedAtIso: new Date(String(body["erp:CreateDt"])).toISOString(),
+          lineItemCount: rawItems.length,
+          lineItemsTruncated: rawItems.length &gt; 20,
+          lineItems: includeLineItems
+            ? rawItems.slice(0, 20).map((it: Record&lt;string, unknown&gt;) =&gt; ({
+                sku: String(it["erp:Sku"]),
+                qty: Number(it["erp:Qty"]),
+                unitPriceUsd: Number(it["erp:UnitPrc"])
+              }))
+            : undefined
+        };
+
+        return {
+          content: [{ type: "text", text: JSON.stringify(normalized) }]
+        };
+      } catch (err) {
+        const aborted = err instanceof Error &amp;&amp; err.name === "AbortError";
+        return {
+          isError: true,
+          content: [{
+            type: "text",
+            text: JSON.stringify({
+              errorCode: aborted ? "UPSTREAM_TIMEOUT" : "UPSTREAM_UNREACHABLE",
+              message: aborted ? "Legacy ERP timed out after 8s." : "Failed to reach internal ERP gateway.",
+              retryable: true
+            })
+          }]
+        };
+      } finally {
+        clearTimeout(timeout);
+      }
+    }
+  );
+}
+
+function mapLegacyStatus(code: string): string {
+  const table: Record&lt;string, string&gt; = { "10": "pending", "20": "allocated", "30": "shipped", "99": "cancelled" };
+  return table[code] ?? "unknown";
+}</code></pre></div><p>Notice three defensive details in that handler: XML injection is blocked upstream because <code>orderNumber</code> must pass a strict regex before interpolation; single-element XML arrays are normalized because <code>fast-xml-parser</code> collapses one-item lists into objects by default; and <code>includeLineItems</code> defaults to <code>false</code> so summary lookups never flood the agent&rsquo;s context unless line-level detail is explicitly requested.</p><h2 id="error-mapping-and-pagination-for-agent-loops">Error Mapping and Pagination Without Context Bloat</h2><p>Legacy backends often throw multi-kilobyte Java or .NET stack traces when validation fails. Stripping stack traces and returning a concise JSON error object with <code>isError: true</code> prevents the model from hallucinating fixes for internal class names. Pair every error code with two fields: <code>retryable</code> and <code>guidance</code>—telling the model whether to adjust input syntax, pause, or escalate to a human.</p><p>For endpoints that only accept integer page numbers or mainframe continuation keys, maintain an HMAC-signed cursor token inside the adapter. Expose an optional <code>cursor</code> string on the tool input, cap results at 20&ndash;25 items, and return <code>nextCursor</code> alongside <code>remainingEstimate</code>.</p><h2 id="auth-timeouts-and-circuit-breaker-guardrails">Authentication, Timeouts, and Circuit Breaker Guardrails</h2><p>Enterprise legacy services frequently run on undersized single-instance app servers or mainframe gateways with tight connection pools. Letting ten concurrent <a href="ai-agents-vs-traditional-automation-businesses.html" data-interlink="true">AI agents</a> fire unbounded retries against a slow ERP can cause a full production outage for human employees using the same system.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">src/middleware/legacy-guardrails.ts — Bounded Concurrency and Circuit Breaker</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-typescript">export class LegacyCircuitBreaker {
+  private failures = 0;
+  private openedAt = 0;
+  private inFlight = 0;
+
+  constructor(
+    private readonly maxConcurrent = 8,
+    private readonly failureThreshold = 5,
+    private readonly cooldownMs = 30_000
+  ) {}
+
+  async execute&lt;T&gt;(fn: () =&gt; Promise&lt;T&gt;): Promise&lt;T&gt; {
+    if (this.openedAt &amp;&amp; Date.now() - this.openedAt &lt; this.cooldownMs) {
+      throw new Error("CIRCUIT_OPEN: Legacy ERP is cooling down; do not retry for 30s.");
+    }
+    if (this.inFlight &gt;= this.maxConcurrent) {
+      throw new Error("CONCURRENCY_CAP: Legacy gateway pool saturated; retry momentarily.");
+    }
+
+    this.inFlight++;
+    try {
+      const result = await fn();
+      this.failures = 0;
+      this.openedAt = 0;
+      return result;
+    } catch (err) {
+      this.failures++;
+      if (this.failures &gt;= this.failureThreshold) {
+        this.openedAt = Date.now();
+      }
+      throw err;
+    } finally {
+      this.inFlight--;
+    }
+  }
+}</code></pre></div><p>In addition to concurrency caps and circuit breakers, enforce credential separation. Never embed a superuser service password if the legacy system supports scoped keys or token exchange. Where an upstream API only accepts mTLS or static service accounts, isolate those credentials in a secret store, authorize callers inside the MCP adapter first, and forward an audit correlation header to legacy logs.</p><aside class="article-callout article-callout--tip" data-highlight-box="true"><div class="article-callout__title">Always Propagate Abort Signals to Legacy Sockets</div><p>When a user cancels an agent turn or an LLM client hits its tool-call timeout, the MCP runtime fires <code>extra.signal</code>. Wiring that <code>AbortSignal</code> directly into your downstream <code>fetch</code> or gRPC deadline stops zombie legacy queries from holding database locks long after the agent moved on.</p></aside>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="enforce-least-privilege-access-mcp-server-deployment.html" data-interlink="true">How to Enforce Least-Privilege Access in an MCP Server Deployment</a></li>
+  <li><a href="handle-mcp-server-failures-retries-customer-environments.html" data-interlink="true">How to Handle MCP Server Failures and Retries in Customer Environments</a></li>
+</ul>
+</aside>
+<h2 id="conclusion">Conclusion</h2><p>Wrapping an older enterprise service in a <strong>legacy API MCP server</strong> is not about writing thin HTTP pass-throughs—it is about building a disciplined anti-corruption boundary. By collapsing multi-step legacy sessions into semantic tools, normalizing cryptic XML or status codes into structured MCP errors, capping response sizes, and guarding fragile upstream pools with tight timeouts and circuit breakers, engineering teams can unlock fifteen years of enterprise system-of-record data for AI agents without putting core operations at risk.</p><h2 id="frequently-asked-questions">Frequently Asked Questions</h2><h3 id="should-i-rewrite-a-legacy-api-before-building-an-mcp-server">Should I rewrite a legacy API before building an MCP server?</h3><p>No. A well-designed anti-corruption MCP adapter lets you ship agent capabilities in days without touching fragile upstream monoliths. Once agent usage patterns stabilize, you can gradually replace individual legacy adapter calls with modernized backend endpoints behind the exact same MCP tool contract.</p><h3 id="how-many-items-should-a-wrapped-legacy-search-tool-return">How many items should a wrapped legacy search tool return?</h3><p>Cap list responses at 15 to 25 normalized records per tool invocation and provide an opaque cursor for additional pages. Returning hundreds of raw legacy rows bloats the model&rsquo;s context window, increases latency and token cost, and sharply degrades tool-reasoning accuracy.</p><h3 id="how-do-i-handle-legacy-apis-that-only-accept-mtls-or-kerberos">How do I handle legacy APIs that only accept mTLS or Kerberos?</h3><p>Terminate mTLS or Kerberos inside the MCP server process using dedicated workload identities stored in a secrets manager or sidecar proxy, while authenticating the calling agent or user via OAuth 2.1 at the MCP transport boundary and forwarding user identity headers for downstream auditability.</p>
+              <div class="article-tags"><span class="badge badge--navy">MCP Server</span><span class="badge badge--navy">Legacy Integration</span><span class="badge badge--navy">Enterprise AI</span></div>
+            </div>
+
+            <section class="author-box" aria-label="About the author">
+              <div class="author-box__avatar" aria-hidden="true">TT</div>
+              <div>
+                <div class="author-box__role">AI Systems &amp; MCP Engineering Desk</div>
+                <h2 class="author-box__name">Think Tech Editorial</h2>
+                <p class="author-box__bio">Production engineering playbooks on Model Context Protocol servers, enterprise agent security, and AI systems integration.</p>
+              </div>
+            </section>
+
+            <nav class="prev-next-grid" aria-label="Article navigation">
+              <a class="prev-next-card" href="how-to-build-simple-crm-pipeline-small-business.html">
+                <span class="prev-next-card__label"><i data-lucide="arrow-left" aria-hidden="true"></i> Previous Article</span>
+                <span class="prev-next-card__title">How to Build a Simple CRM Pipeline for a Small Business</span>
+              </a>
+              <a class="prev-next-card prev-next-card--next" href="design-mcp-tool-schemas-customer-business-logic.html"><span class="prev-next-card__label">Next Article <i data-lucide="arrow-right" aria-hidden="true"></i></span><span class="prev-next-card__title">How to Design MCP Tool Schemas for Customer-Specific Business Logic</span></a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="section section--surface" id="related-articles-section" aria-labelledby="related-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Continue Reading</span>
+            <h2 class="section-title" id="related-heading">Related Articles</h2>
+          </div>
+          <a class="section-link" href="../category.html">
+            All stories <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="articles-grid">
+          <article class="article-card" data-category="artificial-intelligence"><a class="article-card__media" href="design-mcp-tool-schemas-customer-business-logic.html" aria-label="Read How to Design MCP Tool Schemas for Customer-Specific Business Logic"><img src="https://www.bing.com/th?id=OIP.J-h5yJdXIKtIRJmw_fs_kwHaIM&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Developer designing structured JSON Schema definitions for MCP tools on screen" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="design-mcp-tool-schemas-customer-business-logic.html">How to Design MCP Tool Schemas for Customer-Specific Business Logic</a></h3><p class="article-card__excerpt">Exposing raw CRUD endpoints and open-ended JSON parameters forces an LLM to guess your customer-specific business logic on every turn. Strong MCP tool schema design combines coarse-grained workflow tools, tight enum constraints, and server-side policy injection so agents make accurate tool calls without trusting model arguments for business invariants.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="design-mcp-tool-schemas-customer-business-logic.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="artificial-intelligence"><a class="article-card__media" href="migrate-custom-agent-integration-to-mcp-server.html" aria-label="Read How to Migrate a Custom Agent Integration to an MCP Server"><img src="https://www.bing.com/th?id=OIP.PL-bgRbhTF3fXpaulFheUQHaEe&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Strangler-fig software migration from a custom agent integration to a standardized MCP server" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="migrate-custom-agent-integration-to-mcp-server.html">How to Migrate a Custom Agent Integration to an MCP Server</a></h3><p class="article-card__excerpt">Rewriting a production agent’s custom function-calling layer from scratch risks prompt drift, broken auth propagation, and silent payload regressions. A strangler-fig migration wraps your existing domain services in an MCP server, dual-runs both registries side-by-side, and verifies parity with shadow evaluations before cutting over traffic.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="migrate-custom-agent-integration-to-mcp-server.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="artificial-intelligence"><a class="article-card__media" href="test-mcp-server-real-customer-workflows-before-rollout.html" aria-label="Read How to Test an MCP Server Against Real Customer Workflows Before Rollout"><img src="https://www.bing.com/th?id=OIP.Pw7DgbQLyRE_oL_cYt9GeQHaCf&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Automated CI/CD testing pipeline verifying MCP server workflows before production rollout" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="test-mcp-server-real-customer-workflows-before-rollout.html">How to Test an MCP Server Against Real Customer Workflows Before Rollout</a></h3><p class="article-card__excerpt">Unit testing individual handler functions leaves the hardest MCP production bugs uncovered: schema ambiguity, multi-turn state drift, and brittle upstream error handling. Effective MCP server testing pairs protocol contract checks with anonymized golden-workflow replay harnesses and deliberate fault injection before any customer agent goes live.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="test-mcp-server-real-customer-workflows-before-rollout.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="newsletter" aria-labelledby="article-newsletter-heading">
+      <div class="container">
+        <div class="newsletter-box">
+          <div>
+            <span class="newsletter-box__eyebrow">
+              <i data-lucide="mail" aria-hidden="true" style="width:14px;height:14px;"></i>
+              Daily Morning Briefing
+            </span>
+            <h2 class="newsletter-box__title" id="article-newsletter-heading">Stay Ahead of Technology.</h2>
+            <p class="newsletter-box__desc">Get the latest technology insights, AI updates, and expert guides delivered straight to your inbox.</p>
+          </div>
+
+          <form class="newsletter-form" data-newsletter-form novalidate>
+            <label class="sr-only" for="article-newsletter-email">Email address</label>
+            <div class="newsletter-form__row">
+              <input class="newsletter-form__input" id="article-newsletter-email" type="email" name="email" placeholder="Enter your email address" autocomplete="email" required>
+              <button class="btn btn--accent" type="submit">
+                Subscribe <i data-lucide="send" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="newsletter-form__hint">Curated every weekday morning. Zero spam, unsubscribe in one click.</p>
+            <div class="newsletter-form__feedback" data-newsletter-feedback role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-logo" href="../index.html">
+            <span class="brand-wordmark">
+              Think<span class="brand-wordmark__accent">Tech</span>
+              <span class="brand-wordmark__tag">Daily</span>
+            </span>
+          </a>
+          <p class="footer-brand__desc">
+            Independent technology journalism crafted for engineers, product builders, and curious minds navigating the future of software and silicon.
+          </p>
+          <div class="footer-socials" aria-label="Social Media">
+            <a class="social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on X">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a class="social-btn" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on LinkedIn">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+            <a class="social-btn" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on GitHub">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
+            </a>
+            <a class="social-btn" href="../category.html" aria-label="Browse Feed">
+              <i data-lucide="rss" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../category.html">All Articles</a></li>
+            <li><a href="../about.html">About Us</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="#newsletter">Newsletter</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Categories</h3>
+          <ul class="footer-links">
+            <li><a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a></li>
+            <li><a href="../category.html?cat=software">Software &amp; Applications</a></li>
+            <li><a href="../category.html?cat=gadgets">Gadgets &amp; Technology</a></li>
+            <li><a href="../category.html?cat=cybersecurity">Cybersecurity</a></li>
+            <li><a href="../category.html?cat=web-development">Web Development</a></li>
+            <li><a href="../category.html?cat=future-technology">Future Technology</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Publication</h3>
+          <ul class="footer-links">
+            <li><a href="../about.html#editorial-standards">Editorial Standards</a></li>
+            <li><a href="../about.html#team">Editorial Team</a></li>
+            <li><a href="../about.html#privacy-policy">Privacy Policy</a></li>
+            <li><a href="../about.html#terms-conditions">Terms &amp; Conditions</a></li>
+            <li><a href="../contact.html">Press &amp; Tips</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Think Tech Daily. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="../about.html#privacy-policy">Privacy Policy</a>
+          <a href="../about.html#terms-conditions">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" aria-hidden="true">
+    <div class="search-modal__dialog">
+      <div class="search-modal__bar">
+        <i data-lucide="search" aria-hidden="true"></i>
+        <h2 class="sr-only" id="search-modal-title">Search Think Tech Daily</h2>
+        <input class="search-modal__input" id="search-modal-input" type="search" placeholder="Search articles, topics, or tags..." autocomplete="off">
+        <button class="search-modal__close" type="button" data-search-close>ESC</button>
+      </div>
+      <div class="search-modal__body">
+        <div class="search-modal__status" id="search-results-status"></div>
+        <div class="search-results-list" id="search-results-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+    <i data-lucide="arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="../js/articles.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

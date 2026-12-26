@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="IsaPakhNut5acW6xMLNEn-YHvqFS-6qQelJmlymGHYg">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MLC58JGV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <title>How to Set Alerting Thresholds for Agent Latency and Error Rates | Think Tech Daily</title>
+  <meta name="description" content="Configure agent latency alerting and error-rate thresholds using multi-window SLO burn rates, TTFT vs. tool I/O splits, and complexity-normalized baselines.">
+  <meta name="keywords" content="agent latency alerting, AI agent SLO burn rate, TTFT latency thresholds, Prometheus agent error budget, adaptive latency baseline, multi-hop agent monitoring">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://thinktechdaily.com/articles/set-alerting-thresholds-agent-latency-error-rates.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Think Tech Daily">
+  <meta property="og:title" content="How to Set Alerting Thresholds for Agent Latency and Error Rates">
+  <meta property="og:description" content="Configure agent latency alerting and error-rate thresholds using multi-window SLO burn rates, TTFT vs. tool I/O splits, and complexity-normalized baselines.">
+  <meta property="og:url" content="https://thinktechdaily.com/articles/set-alerting-thresholds-agent-latency-error-rates.html">
+  <meta property="og:image" content="https://www.bing.com/th?id=OIP.ay5jCXnUXJxwQsoXTjXikgHaEC&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+  <meta property="article:published_time" content="2026-12-26">
+  <meta property="article:section" content="Software &amp; Applications">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Set Alerting Thresholds for Agent Latency and Error Rates">
+  <meta name="twitter:description" content="Configure agent latency alerting and error-rate thresholds using multi-window SLO burn rates, TTFT vs. tool I/O splits, and complexity-normalized baselines.">
+  <meta name="twitter:image" content="https://www.bing.com/th?id=OIP.ay5jCXnUXJxwQsoXTjXikgHaEC&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "How to Set Alerting Thresholds for Agent Latency and Error Rates",
+  "description": "Configure agent latency alerting and error-rate thresholds using multi-window SLO burn rates, TTFT vs. tool I/O splits, and complexity-normalized baselines.",
+  "keywords": "agent latency alerting, AI agent SLO burn rate, TTFT latency thresholds, Prometheus agent error budget, adaptive latency baseline, multi-hop agent monitoring",
+  "image": [
+    "https://www.bing.com/th?id=OIP.ay5jCXnUXJxwQsoXTjXikgHaEC&w=948&h=548&c=7&rs=1"
+  ],
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "wordCount": 1742,
+  "articleSection": "Software & Applications",
+  "author": {
+    "@type": "Organization",
+    "name": "Think Tech Editorial"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Think Tech Daily",
+    "url": "https://thinktechdaily.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://thinktechdaily.com/articles/set-alerting-thresholds-agent-latency-error-rates.html"
+  }
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://thinktechdaily.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Software & Applications",
+      "item": "https://thinktechdaily.com/category.html?cat=software"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to Set Alerting Thresholds for Agent Latency and Error Rates",
+      "item": "https://thinktechdaily.com/articles/set-alerting-thresholds-agent-latency-error-rates.html"
+    }
+  ]
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a realistic SLO target for production AI agents?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For interactive customer-facing agents, teams typically start with 99.0% to 99.5% technical completion reliability (excluding valid user cancellations) and a 95th-percentile TTFT under 2.0 seconds, while granting 15 to 30 seconds for full multi-tool completion. Back-office asynchronous agents often target 99.5% completion within 2 to 5 minutes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should upstream LLM provider rate limits trigger a page?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only if automatic fallback routing fails to absorb them. If your orchestrator seamlessly fails over from primary region or provider A to backup provider B within your latency SLO, log the 429 spike as a capacity warning ticket. Page immediately if fallback routes also saturate or error budgets burn above 14.4x."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How often should we recalibrate agent alerting thresholds?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Review thresholds monthly and after any major model upgrade, prompt rewrite, or new tool addition. New reasoning models often alter output length and TTFT profiles, while adding an extra tool hop shifts end-to-end latency distributions—re-baselining prevents alert drift after planned feature launches."
+      }
+    }
+  ]
+}
+</script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/article.css">
+
+  <!-- Lucide Icons -->
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-static-article="true">
+  <a class="skip-link" href="#article-page-root">Skip to article</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../index.html" aria-label="Think Tech Daily Home">
+        <span class="brand-wordmark">
+          Think<span class="brand-wordmark__accent">Tech</span>
+          <span class="brand-wordmark__tag">Daily</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="nav-link is-active" href="../category.html?cat=software">Software</a>
+        <a class="nav-link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="nav-link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="nav-link" href="../category.html?cat=tech-news">Tech News</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-search-open aria-label="Search articles">
+          <i data-lucide="search" aria-hidden="true"></i>
+          <span class="search-trigger__label">Search</span>
+          <span class="search-trigger__kbd" aria-hidden="true">/</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+      <div class="mobile-nav__list">
+        <a class="mobile-nav__link" href="../index.html">Home</a>
+        <a class="mobile-nav__link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="mobile-nav__link" href="../category.html?cat=software">Software</a>
+        <a class="mobile-nav__link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="mobile-nav__link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="mobile-nav__link" href="../category.html?cat=tech-news">Tech News</a>
+      </div>
+      <div class="mobile-nav__footer">
+        <a class="btn btn--secondary" style="flex: 1;" href="../about.html">About Us</a>
+        <a class="btn btn--primary" style="flex: 1;" href="../contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" id="reading-progress-bar"></div>
+  </div>
+
+  <main id="article-page-root">
+    <article id="article-reading-area">
+      <header class="article-header">
+        <div class="container">
+          <div class="article-header__inner">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              <a href="../index.html">Home</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <a href="../category.html?cat=software">Software &amp; Applications</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <span aria-current="page">How to Set Alerting Thresholds for Agent Latency and Error Rates</span>
+            </nav>
+
+            <a class="badge" href="../category.html?cat=software">Software &amp; Applications</a>
+            <h1 class="article-header__headline">How to Set Alerting Thresholds for Agent Latency and Error Rates</h1>
+            <p class="article-header__subtitle">How to replace noisy static microservice thresholds with multi-window SLO burn-rate alerts, TTFT vs. tool-execution SLI splits, minimum traffic floors, and complexity-normalized latency baselines.</p>
+
+            <div class="article-byline">
+              <div class="article-byline__author">
+                <div class="article-byline__avatar" aria-hidden="true">TT</div>
+                <div>
+                  <div class="article-byline__name">Think Tech Editorial</div>
+                  <div class="article-byline__role">Agent Observability &amp; Reliability Desk</div>
+                </div>
+              </div>
+
+              <div class="article-byline__meta">
+                <time datetime="2026-12-26">Dec 26, 2026</time>
+                <span aria-hidden="true">•</span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>9 min read</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <figure class="article-hero-figure" id="article-hero-figure">
+        <div class="article-hero-figure__frame">
+          <img src="https://www.bing.com/th?id=OIP.ay5jCXnUXJxwQsoXTjXikgHaEC&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="SLO burn-rate alerting dashboard displaying multi-window latency and error budget metrics in Prometheus" width="948" height="548" fetchpriority="high" referrerpolicy="no-referrer">
+          <figcaption>Multi-window error-budget burn alerts catch sudden availability drops fast while ignoring brief upstream model jitter or low-traffic off-peak spikes.</figcaption>
+        </div>
+      </figure>
+
+      <div class="container">
+        <div class="article-layout">
+          <aside class="article-sidebar" aria-label="Article outline and sharing">
+            <div class="article-toc-card">
+              <h2 class="article-toc__title">Table of Contents</h2>
+              <ul class="toc-list" id="article-toc-list">
+                <li class="toc-item toc-item--h2"><a href="#why-static-microservice-thresholds-trigger-alert-fatigue-on-ai-agents" data-toc-link="why-static-microservice-thresholds-trigger-alert-fatigue-on-ai-agents">Why Static Microservice Thresholds Trigger Alert Fatigue on AI Agents</a></li>
+                <li class="toc-item toc-item--h2"><a href="#decomposing-agent-latency-into-meaningful-sli-buckets" data-toc-link="decomposing-agent-latency-into-meaningful-sli-buckets">Decomposing Agent Latency into Meaningful SLI Buckets</a></li>
+                <li class="toc-item toc-item--h2"><a href="#distinguishing-hard-errors-recoverable-retries-and-semantic-failures" data-toc-link="distinguishing-hard-errors-recoverable-retries-and-semantic-failures">Distinguishing Hard Errors, Recoverable Tool Retries, and Semantic Failures</a></li>
+                <li class="toc-item toc-item--h2"><a href="#implementing-multi-window-slo-burn-rate-alerting" data-toc-link="implementing-multi-window-slo-burn-rate-alerting">Implementing Multi-Window SLO Burn-Rate Alerting</a></li>
+                <li class="toc-item toc-item--h2"><a href="#dynamic-baselines-and-complexity-normalized-latency-thresholds" data-toc-link="dynamic-baselines-and-complexity-normalized-latency-thresholds">Dynamic Baselines and Complexity-Normalized Latency Thresholds</a></li>
+                <li class="toc-item toc-item--h2"><a href="#routing-alerts-with-actionable-runbooks-and-upstream-correlation" data-toc-link="routing-alerts-with-actionable-runbooks-and-upstream-correlation">Routing Alerts with Actionable Runbooks and Upstream Correlation</a></li>
+                <li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
+                <li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
+                <li class="toc-item toc-item--h3"><a href="#what-is-a-realistic-slo-target-for-production-ai-agents" data-toc-link="what-is-a-realistic-slo-target-for-production-ai-agents">What is a realistic SLO target for production AI agents?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#should-upstream-llm-provider-rate-limits-trigger-a-page" data-toc-link="should-upstream-llm-provider-rate-limits-trigger-a-page">Should upstream LLM provider rate limits trigger a page?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#how-often-should-we-recalibrate-agent-alerting-thresholds" data-toc-link="how-often-should-we-recalibrate-agent-alerting-thresholds">How often should we recalibrate agent alerting thresholds?</a></li>
+              </ul>
+
+              <div class="article-share-box">
+                <span class="article-share-box__label">Share this guide</span>
+                <div class="share-buttons">
+                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=How%20to%20Set%20Alerting%20Thresholds%20for%20Agent%20Latency%20and%20Error%20Rates&amp;url=https%3A//thinktechdaily.com/articles/set-alerting-thresholds-agent-latency-error-rates.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X
+                  </a>
+                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//thinktechdaily.com/articles/set-alerting-thresholds-agent-latency-error-rates.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg> LinkedIn
+                  </a>
+                  <button class="share-btn" id="share-copy-link" type="button">
+                    <i data-lucide="link" aria-hidden="true"></i> Copy Link
+                  </button>
+                </div>
+                <span class="share-copy-status" id="share-copy-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </aside>
+
+          <div>
+            <div class="article-prose" id="article-prose">
+<p class="article-lead">Setting an alert rule on a traditional CRUD API is straightforward because a database read that takes two seconds is almost always broken. Autonomous <a href="ai-agents-vs-traditional-automation-businesses.html" data-interlink="true">AI agents</a> violate that assumption completely. A legitimate single-hop FAQ response might stream its first token in 600 ms, while a five-step document synthesis or code-execution run legitimately takes 22 seconds. Teams that copy static microservice limits into <strong>agent latency alerting</strong> either desensitize on-call engineers with constant false pages or widen thresholds so far that real customer degradations go undetected for hours.</p><h2 id="why-static-microservice-thresholds-trigger-alert-fatigue-on-ai-agents">Why Static Microservice Thresholds Trigger Alert Fatigue on AI Agents</h2><p>Agent pipelines exhibit heavy-tailed, multi-modal latency and non-binary failure behavior. Three operational properties break naive threshold rules:</p><ul><li><strong>Variable hop depth per request:</strong> Total execution time scales linearly with the number of tool iterations chosen dynamically by the planner. A sudden shift in customer query complexity shifts p95 end-to-end latency upward even when every model call and tool endpoint is healthy.</li><li><strong>Upstream provider variance:</strong> External foundation-model APIs experience periodic 15-to-60-second throughput wobbles and token-generation rate changes outside your direct cluster control. Paging immediately on a two-minute p99 blip wakes engineers up for transient spikes that self-heal before anyone opens a laptop.</li><li><strong>Low-volume tenant math:</strong> Enterprise B2B deployments often process 30 requests per minute during business hours and two requests per hour overnight. A single slow request at 2:00 AM flips a naive five-minute error or latency percentage to 50% and fires a critical page.</li></ul><aside class="article-callout article-callout--warn" data-highlight-box="true"><div class="article-callout__title">Never Page On-Call on Percentage Thresholds Without a Minimum Sample Floor</div><p>In low-RPS customer deployments, percentage-based rules like <code>error_rate &gt; 5% over 5m</code> trigger false pages whenever one or two requests fail during off-peak hours. Always pair rate or burn-rate alerts with an explicit minimum request volume gate (for example, at least 20 completed runs in the evaluation window) before routing to a pager.</p></aside><h2 id="decomposing-agent-latency-into-meaningful-sli-buckets">Decomposing Agent Latency into Meaningful SLI Buckets</h2><p>Alerting on a single undifferentiated <code>agent_duration_seconds</code> metric forces responders to guess which subsystem stalled. Split latency into four orthogonal Service Level Indicators (SLIs) aligned with how users perceive responsiveness and how engineers isolate bottlenecks.</p><div class="table-wrap"><table><thead><tr><th>Latency SLI</th><th>What It Measures</th><th>User Perception Impact</th><th>Typical Interactive Target (p95)</th></tr></thead><tbody><tr><td>Stream Time to First Token (TTFT)</td><td>Request receipt to first visible token or status event</td><td>Perceived responsiveness; prevents abandoned sessions</td><td>&le; 1.8 s (chat) / &le; 3.5 s (rag+tool)</td></tr><tr><td>Step-Normalized LLM Latency</td><td>Inference duration per planner turn (<code>turn_ms / output_tokens</code> or per-hop p95)</td><td>Exposes upstream model throttling or bloated prompts</td><td>&le; 4.0 s per non-reasoning hop</td></tr><tr><td>Tool Execution Latency</td><td>Time spent inside external APIs, SQL, or sandboxes</td><td>Identifies third-party outages and rate-limit backoffs</td><td>&le; 2.5 s per synchronous tool call</td></tr><tr><td>End-to-End Workflow Completion</td><td>Total wall-clock time until final verified response</td><td>Governs async SLA contracts and timeout budgets</td><td>&le; 18 s (interactive) / &le; 120 s (async)</td></tr></tbody></table></div><p>Interactive chat interfaces should anchor primary paging alerts on <strong>TTFT</strong> and <strong>intermediate progress heartbeat latency</strong>, because users tolerate a 15-second workflow when they see streaming tool progress within two seconds, whereas three seconds of blank silence causes immediate refreshes and duplicate submissions. For asynchronous batch or webhook-driven agents, monitor queue wait time separately from worker execution time so autoscaling lag does not masquerade as model degradation.</p><aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="compare-agent-performance-across-customer-environments.html" data-interlink="true">How to Compare Agent Performance Across Customer Environments</a></li>
+  <li><a href="instrument-ai-agent-log-every-tool-call-decision.html" data-interlink="true">How to Instrument an AI Agent to Log Every Tool Call and Decision</a></li>
+</ul>
+</aside>
+<h2 id="distinguishing-hard-errors-recoverable-retries-and-semantic-failures">Distinguishing Hard Errors, Recoverable Tool Retries, and Semantic Failures</h2><p>Not every exception warrants a pager. An agent that automatically recovers from a transient 429 rate limit on a secondary CRM tool via exponential backoff or fallback data preserves the user outcome—that belongs in a warning ticket, not a critical incident. Conversely, an agent returning HTTP 200 with an empty string, a JSON schema violation, or a safety loop termination is a high-severity reliability failure. Tag every terminal run span with an explicit <code>outcome</code> enum and track recovered retries separately as latency and cost pressure indicators.</p><div class="table-wrap"><table><thead><tr><th>Failure Class</th><th>Telemetry Label</th><th>Error Budget Impact</th><th>Alert Routing Tier</th></tr></thead><tbody><tr><td>Hard Infrastructure / Unhandled 5xx</td><td><code>outcome="system_error"</code></td><td>100% counted against availability SLO</td><td>Immediate page (multi-window fast burn)</td></tr><tr><td>Tool Timeout Recovered by Fallback</td><td><code>tool_retry_recovered="true"</code></td><td>Excluded from availability; tracked in latency/cost budget</td><td>Ticket / Slack warning if retry rate &gt; 10%</td></tr><tr><td>Exhausted Hop / Budget Cap</td><td><code>outcome="max_hops_exceeded"</code></td><td>100% counted against completion SLO</td><td>Page if spike &gt; 3% over baseline</td></tr><tr><td>Semantic / Guardrail Rejection</td><td><code>outcome="guardrail_blocked"</code> or <code>schema_fail</code></td><td>Counted against quality SLO</td><td>Urgent page if caused by recent release</td></tr></tbody></table></div><h2 id="implementing-multi-window-slo-burn-rate-alerting">Implementing Multi-Window SLO Burn-Rate Alerting</h2><p>Borrowed from site reliability engineering, <strong>multi-window, multi-burn-rate alerting</strong> solves both slow detection and alert flapping. Instead of firing when a raw error count crosses an arbitrary constant, you define a 30-day Service Level Objective—for instance, 99.5% successful non-errored runs (a 0.5% error budget) and 95% of interactive turns achieving TTFT under 2.0 seconds—and alert on how fast the service consumes that monthly budget.</p><p>A 14.4x burn rate consumes 2% of the entire 30-day error budget in one hour, warranting an immediate page, provided both a 1-hour window and a 5-minute confirmation window remain above threshold (ensuring the outage has not already resolved). A slower 3x burn rate consumes 5% of the budget over 6 hours and routes to a daytime engineering ticket.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">agent_slo_alerts.yaml — Prometheus Multi-Window Burn Rate Rules with Volume Guard</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-yaml">groups:
+  - name: agent_reliability_slo
+    rules:
+      - record: agent:run_error_ratio:rate5m
+        expr: |
+          sum(rate(agent_runs_total{outcome=~"system_error|max_hops_exceeded|schema_fail"}[5m])) by (service, env)
+          /
+          clamp_min(sum(rate(agent_runs_total[5m])) by (service, env), 0.001)
+
+      - record: agent:run_error_ratio:rate1h
+        expr: |
+          sum(rate(agent_runs_total{outcome=~"system_error|max_hops_exceeded|schema_fail"}[1h])) by (service, env)
+          /
+          clamp_min(sum(rate(agent_runs_total[1h])) by (service, env), 0.001)
+
+      - record: agent:ttft_bad_ratio:rate5m
+        expr: |
+          1 - (
+            sum(rate(agent_ttft_seconds_bucket{le="2.0"}[5m])) by (service, env)
+            /
+            clamp_min(sum(rate(agent_ttft_seconds_count[5m])) by (service, env), 0.001)
+          )
+
+      - alert: AgentErrorBudgetFastBurn
+        expr: |
+          (
+            agent:run_error_ratio:rate1h &gt; (14.4 * 0.005)
+            and
+            agent:run_error_ratio:rate5m &gt; (14.4 * 0.005)
+          )
+          and
+          sum(increase(agent_runs_total[1h])) by (service, env) &gt;= 30
+        for: 2m
+        labels:
+          severity: page
+        annotations:
+          summary: "Fast error budget burn on {{ $labels.service }} ({{ $labels.env }})"
+          runbook: "Check upstream LLM provider status, recent prompt version, and top failing tool spans."
+
+      - alert: AgentTTFTLatencySlowBurn
+        expr: |
+          (
+            agent:ttft_bad_ratio:rate5m &gt; (6 * 0.05)
+            and
+            sum(rate(agent_ttft_seconds_count[30m])) by (service, env) * 1800 &gt;= 50
+          )
+        for: 10m
+        labels:
+          severity: ticket
+        annotations:
+          summary: "TTFT exceeding 2.0s budget on {{ $labels.service }}"</code></pre></div><p>Notice the explicit volume guard (<code>sum(increase(agent_runs_total[1h])) &gt;= 30</code>) and the separate TTFT recording rule. During quiet midnight hours, low-traffic spikes never trigger false pages, while a genuine morning traffic outage exceeding 7.2% failures triggers a page within seven minutes.</p><figure class="article-inline-figure"><img src="https://www.bing.com/th?id=OIP.JoCkCG_FBmRWig7nZ377AgHaEI&amp;w=624&amp;h=352&amp;c=7&amp;rs=1" alt="Dynamic baseline anomaly alerting compared against static threshold spikes" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Comparing rolling median-and-MAD anomaly bands against fixed ceilings adapts naturally to seasonal traffic shifts and multi-hop complexity.</figcaption></figure><h2 id="dynamic-baselines-and-complexity-normalized-latency-thresholds">Dynamic Baselines and Complexity-Normalized Latency Thresholds</h2><p>Even with TTFT separated from total duration, raw end-to-end latency shifts legitimately when customers adopt complex workflows. A customer onboarding team running five-tool document verification naturally observes higher latency than a support queue running one-tool FAQ lookup. Two refinements make latency anomaly detection dramatically sharper:</p><ol><li><strong>Segment by hop-count tier or workflow class:</strong> Compute separate latency distributions for <code>tier=single_hop</code>, <code>tier=multi_hop_2_5</code>, and <code>tier=deep_research</code> rather than mixing them into one histogram.</li><li><strong>Use robust Median Absolute Deviation (MAD) baselines:</strong> Because agent latencies are heavily right-skewed, mean and standard deviation get distorted by single 90-second outliers. Comparing the current 15-minute median against the trailing 7-day same-hour median plus scaled MAD detects sustained model slowdowns cleanly.</li></ol><div class="code-block"><div class="code-block__header"><span class="code-block__title">adaptive_baseline.py — Complexity-Segmented MAD Latency Anomaly Detector</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-python">import statistics
+
+def check_latency_anomaly(
+    historical_samples_ms: list[float],
+    current_window_ms: list[float],
+    min_samples: int = 25,
+    z_threshold: float = 3.5,
+) -&gt; dict:
+    if len(current_window_ms) &lt; min_samples or len(historical_samples_ms) &lt; 100:
+        return {"alert": False, "reason": "insufficient_volume"}
+
+    baseline_median = statistics.median(historical_samples_ms)
+    abs_devs = [abs(x - baseline_median) for x in historical_samples_ms]
+    mad = statistics.median(abs_devs)
+    # 1.4826 scales MAD to match normal standard deviation; floor avoids zero-division
+    robust_sigma = max(1.4826 * mad, baseline_median * 0.08, 50.0)
+
+    current_median = statistics.median(current_window_ms)
+    robust_z = (current_median - baseline_median) / robust_sigma
+
+    return {
+        "alert": robust_z &gt; z_threshold,
+        "baseline_median_ms": round(baseline_median, 1),
+        "current_median_ms": round(current_median, 1),
+        "robust_z_score": round(robust_z, 2),
+    }</code></pre></div><h2 id="routing-alerts-with-actionable-runbooks-and-upstream-correlation">Routing Alerts with Actionable Runbooks and Upstream Correlation</h2><p>An alert without context wastes the first ten minutes of incident response while the on-call engineer hunts through logs. Enrich every alert payload with three diagnostic dimensions computed at query time or attached via webhook middleware: the active <code>model_provider</code> and <code>prompt_version</code>, the top failing or slowest <code>tool_name</code>, and whether failures are isolated to a single <code>tenant_id</code> or distributed globally across customers.</p><p>Single-tenant error spikes typically indicate customer-side credential expiry, malformed enterprise webhooks, or sudden data growth—best routed to the customer solutions channel with a pre-filled diagnostic link rather than waking core platform engineers. Furthermore, correlate alert timestamps automatically against recent prompt releases, model routing changes, and tool schema deployments in your incident Slack notification so responders can initiate a rollback within the first two minutes instead of manually grepping CI pipelines.</p><p>Finally, maintain a separate <strong>canary and shadow-traffic alert channel</strong> with tighter sensitivity than production paging rules. Catching a 15% p95 latency regression or a 2% schema failure spike during a 5% canary rollout prevents the full fleet from ever burning its monthly error budget.</p><aside class="article-callout article-callout--tip" data-highlight-box="true"><div class="article-callout__title">Alert Separately on LLM Inference vs. External Tool I/O</div><p>Always maintain independent latency and 5xx alerts for the LLM gateway and each critical external tool connector. Knowing within ten seconds whether <code>gen_ai.chat</code> or <code>tool.salesforce_query</code> is burning your error budget tells responders immediately whether to fail over model providers or open a downstream API circuit breaker.</p></aside><aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="build-live-evaluation-dashboard-customer-facing-agents.html" data-interlink="true">How to Build a Live Evaluation Dashboard for Customer-Facing Agents</a></li>
+  <li><a href="measure-cost-per-agent-run-customer-deployment.html" data-interlink="true">How to Measure the Cost per Agent Run in a Customer Deployment</a></li>
+</ul>
+</aside>
+<h2 id="conclusion">Conclusion</h2><p>Effective <strong>agent latency alerting</strong> balances rapid outage detection against the inherent variability of multi-step reasoning systems. By splitting TTFT from step-normalized inference and tool execution latencies, separating recoverable retries from broken outcomes, gating multi-window SLO burn-rate alerts with minimum volume floors, and segmenting adaptive MAD baselines by workflow tier, engineering teams catch real degradations early while preserving on-call sanity.</p><h2 id="frequently-asked-questions">Frequently Asked Questions</h2><h3 id="what-is-a-realistic-slo-target-for-production-ai-agents">What is a realistic SLO target for production AI agents?</h3><p>For interactive customer-facing agents, teams typically start with 99.0% to 99.5% technical completion reliability (excluding valid user cancellations) and a 95th-percentile TTFT under 2.0 seconds, while granting 15 to 30 seconds for full multi-tool completion. Back-office asynchronous agents often target 99.5% completion within 2 to 5 minutes.</p><h3 id="should-upstream-llm-provider-rate-limits-trigger-a-page">Should upstream LLM provider rate limits trigger a page?</h3><p>Only if automatic fallback routing fails to absorb them. If your orchestrator seamlessly fails over from primary region or provider A to backup provider B within your latency SLO, log the 429 spike as a capacity warning ticket. Page immediately if fallback routes also saturate or error budgets burn above 14.4x.</p><h3 id="how-often-should-we-recalibrate-agent-alerting-thresholds">How often should we recalibrate agent alerting thresholds?</h3><p>Review thresholds monthly and after any major model upgrade, prompt rewrite, or new tool addition. New reasoning models often alter output length and TTFT profiles, while adding an extra tool hop shifts end-to-end latency distributions—re-baselining prevents alert drift after planned feature launches.</p>
+              <div class="article-tags"><span class="badge badge--navy">SRE &amp; Alerting</span><span class="badge badge--navy">SLO Burn Rate</span><span class="badge badge--navy">Agent Reliability</span></div>
+            </div>
+
+            <section class="author-box" aria-label="About the author">
+              <div class="author-box__avatar" aria-hidden="true">TT</div>
+              <div>
+                <div class="author-box__role">Agent Observability &amp; Reliability Desk</div>
+                <h2 class="author-box__name">Think Tech Editorial</h2>
+                <p class="author-box__bio">Production engineering playbooks on AI agent observability, distributed tracing, cost telemetry, SLO alerting, and field incident reliability.</p>
+              </div>
+            </section>
+
+            <nav class="prev-next-grid" aria-label="Article navigation">
+              <a class="prev-next-card" href="measure-cost-per-agent-run-customer-deployment.html">
+                <span class="prev-next-card__label"><i data-lucide="arrow-left" aria-hidden="true"></i> Previous Article</span>
+                <span class="prev-next-card__title">How to Measure the Cost per Agent Run in a Customer Deployment</span>
+              </a>
+              <a class="prev-next-card prev-next-card--next" href="build-post-incident-review-template-ai-agent-failures.html"><span class="prev-next-card__label">Next Article <i data-lucide="arrow-right" aria-hidden="true"></i></span><span class="prev-next-card__title">How to Build a Post-Incident Review Template for AI Agent Failures</span></a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="section section--surface" id="related-articles-section" aria-labelledby="related-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Continue Reading</span>
+            <h2 class="section-title" id="related-heading">Related Articles</h2>
+          </div>
+          <a class="section-link" href="../category.html">
+            All stories <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="articles-grid">
+          <article class="article-card" data-category="software"><a class="article-card__media" href="decide-when-disable-agent-feature-in-production.html" aria-label="Read How to Decide When to Disable an Agent Feature in Production"><img src="https://www.bing.com/th?id=OIP.OvsEHsehbA9w1pt0W1oZMgHaHa&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Production feature flag kill switch control panel showing automated circuit breaker states" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="decide-when-disable-agent-feature-in-production.html">How to Decide When to Disable an Agent Feature in Production</a></h3><p class="article-card__excerpt">Autonomous agents can corrupt downstream records, leak unverified claims, or burn thousands of dollars in retry loops within minutes—making hesitation far costlier than a clean shutdown. By defining objective disable thresholds upfront, decoupling granular kill switches from deploys, and routing traffic to deterministic fallbacks, teams protect customers without losing service availability.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="decide-when-disable-agent-feature-in-production.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="artificial-intelligence"><a class="article-card__media" href="build-post-incident-review-template-ai-agent-failures.html" aria-label="Read How to Build a Post-Incident Review Template for AI Agent Failures"><img src="https://www.bing.com/th?id=OIP.ZxehxsnfZ8KaXRj6WWSezgHaJ4&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Engineering team conducting a structured blameless post-incident review for an AI agent production failure" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="build-post-incident-review-template-ai-agent-failures.html">How to Build a Post-Incident Review Template for AI Agent Failures</a></h3><p class="article-card__excerpt">Standard software postmortems break down when an AI agent returns HTTP 200 while issuing wrong refunds or silently drifting after a model snapshot change. By capturing exact prompt hashes, tool schemas, retrieved chunks, and system fingerprints—and refusing to close any review without an automated CI regression eval—teams turn every failure into permanent defense.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="build-post-incident-review-template-ai-agent-failures.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="artificial-intelligence"><a class="article-card__media" href="measure-cost-per-agent-run-customer-deployment.html" aria-label="Read How to Measure the Cost per Agent Run in a Customer Deployment"><img src="https://www.bing.com/th?id=OIP.i_eXaVeAcyyo_-9ZYLMT0wHaEO&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="FinOps dashboard tracking LLM token spend, cache hit rates, and unit cost per agent workflow run" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="measure-cost-per-agent-run-customer-deployment.html">How to Measure the Cost per Agent Run in a Customer Deployment</a></h3><p class="article-card__excerpt">Looking solely at monthly LLM provider invoices hides how much each customer workflow actually costs—especially when multi-turn context accumulation, rerankers, external tool APIs, and silent retry loops multiply spend. By instrumenting a run-level cost ledger, pricing prompt cache hits accurately, and tracking cost per verified outcome, teams protect unit margins before scaling.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="measure-cost-per-agent-run-customer-deployment.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="newsletter" aria-labelledby="article-newsletter-heading">
+      <div class="container">
+        <div class="newsletter-box">
+          <div>
+            <span class="newsletter-box__eyebrow">
+              <i data-lucide="mail" aria-hidden="true" style="width:14px;height:14px;"></i>
+              Daily Morning Briefing
+            </span>
+            <h2 class="newsletter-box__title" id="article-newsletter-heading">Stay Ahead of Technology.</h2>
+            <p class="newsletter-box__desc">Get the latest technology insights, AI updates, and expert guides delivered straight to your inbox.</p>
+          </div>
+
+          <form class="newsletter-form" data-newsletter-form novalidate>
+            <label class="sr-only" for="article-newsletter-email">Email address</label>
+            <div class="newsletter-form__row">
+              <input class="newsletter-form__input" id="article-newsletter-email" type="email" name="email" placeholder="Enter your email address" autocomplete="email" required>
+              <button class="btn btn--accent" type="submit">
+                Subscribe <i data-lucide="send" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="newsletter-form__hint">Curated every weekday morning. Zero spam, unsubscribe in one click.</p>
+            <div class="newsletter-form__feedback" data-newsletter-feedback role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-logo" href="../index.html">
+            <span class="brand-wordmark">
+              Think<span class="brand-wordmark__accent">Tech</span>
+              <span class="brand-wordmark__tag">Daily</span>
+            </span>
+          </a>
+          <p class="footer-brand__desc">
+            Independent technology journalism crafted for engineers, product builders, and curious minds navigating the future of software and silicon.
+          </p>
+          <div class="footer-socials" aria-label="Social Media">
+            <a class="social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on X">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a class="social-btn" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on LinkedIn">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+            <a class="social-btn" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on GitHub">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
+            </a>
+            <a class="social-btn" href="../category.html" aria-label="Browse Feed">
+              <i data-lucide="rss" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../category.html">All Articles</a></li>
+            <li><a href="../about.html">About Us</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="#newsletter">Newsletter</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Categories</h3>
+          <ul class="footer-links">
+            <li><a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a></li>
+            <li><a href="../category.html?cat=software">Software &amp; Applications</a></li>
+            <li><a href="../category.html?cat=gadgets">Gadgets &amp; Technology</a></li>
+            <li><a href="../category.html?cat=cybersecurity">Cybersecurity</a></li>
+            <li><a href="../category.html?cat=web-development">Web Development</a></li>
+            <li><a href="../category.html?cat=future-technology">Future Technology</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Publication</h3>
+          <ul class="footer-links">
+            <li><a href="../about.html#editorial-standards">Editorial Standards</a></li>
+            <li><a href="../about.html#team">Editorial Team</a></li>
+            <li><a href="../about.html#privacy-policy">Privacy Policy</a></li>
+            <li><a href="../about.html#terms-conditions">Terms &amp; Conditions</a></li>
+            <li><a href="../contact.html">Press &amp; Tips</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Think Tech Daily. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="../about.html#privacy-policy">Privacy Policy</a>
+          <a href="../about.html#terms-conditions">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" aria-hidden="true">
+    <div class="search-modal__dialog">
+      <div class="search-modal__bar">
+        <i data-lucide="search" aria-hidden="true"></i>
+        <h2 class="sr-only" id="search-modal-title">Search Think Tech Daily</h2>
+        <input class="search-modal__input" id="search-modal-input" type="search" placeholder="Search articles, topics, or tags..." autocomplete="off">
+        <button class="search-modal__close" type="button" data-search-close>ESC</button>
+      </div>
+      <div class="search-modal__body">
+        <div class="search-modal__status" id="search-results-status"></div>
+        <div class="search-results-list" id="search-results-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+    <i data-lucide="arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="../js/articles.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="IsaPakhNut5acW6xMLNEn-YHvqFS-6qQelJmlymGHYg">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MLC58JGV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <title>How to Decide What Runs on Edge vs. Cloud in a Customer Deployment | Think Tech Daily</title>
+  <meta name="description" content="Use a structured edge vs cloud inference framework to balance latency SLAs, uplink bandwidth costs, data residency, hardware TCO, and hybrid VLM routing.">
+  <meta name="keywords" content="edge vs cloud inference, hybrid edge cloud computer vision, RTSP uplink bandwidth cost, edge AI TCO, VLM cloud escalation, data residency edge AI">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://thinktechdaily.com/articles/decide-what-runs-edge-vs-cloud-customer-deployment.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Think Tech Daily">
+  <meta property="og:title" content="How to Decide What Runs on Edge vs. Cloud in a Customer Deployment">
+  <meta property="og:description" content="Use a structured edge vs cloud inference framework to balance latency SLAs, uplink bandwidth costs, data residency, hardware TCO, and hybrid VLM routing.">
+  <meta property="og:url" content="https://thinktechdaily.com/articles/decide-what-runs-edge-vs-cloud-customer-deployment.html">
+  <meta property="og:image" content="https://www.bing.com/th?id=OIP.GUkJgItdDIyK-mQ7uXXQ3AHaEC&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+  <meta property="article:published_time" content="2026-12-26">
+  <meta property="article:section" content="Artificial Intelligence">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Decide What Runs on Edge vs. Cloud in a Customer Deployment">
+  <meta name="twitter:description" content="Use a structured edge vs cloud inference framework to balance latency SLAs, uplink bandwidth costs, data residency, hardware TCO, and hybrid VLM routing.">
+  <meta name="twitter:image" content="https://www.bing.com/th?id=OIP.GUkJgItdDIyK-mQ7uXXQ3AHaEC&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "How to Decide What Runs on Edge vs. Cloud in a Customer Deployment",
+  "description": "Use a structured edge vs cloud inference framework to balance latency SLAs, uplink bandwidth costs, data residency, hardware TCO, and hybrid VLM routing.",
+  "keywords": "edge vs cloud inference, hybrid edge cloud computer vision, RTSP uplink bandwidth cost, edge AI TCO, VLM cloud escalation, data residency edge AI",
+  "image": [
+    "https://www.bing.com/th?id=OIP.GUkJgItdDIyK-mQ7uXXQ3AHaEC&w=948&h=548&c=7&rs=1"
+  ],
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "wordCount": 1744,
+  "articleSection": "Artificial Intelligence",
+  "author": {
+    "@type": "Organization",
+    "name": "Think Tech Editorial"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Think Tech Daily",
+    "url": "https://thinktechdaily.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://thinktechdaily.com/articles/decide-what-runs-edge-vs-cloud-customer-deployment.html"
+  }
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://thinktechdaily.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Artificial Intelligence",
+      "item": "https://thinktechdaily.com/category.html?cat=artificial-intelligence"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to Decide What Runs on Edge vs. Cloud in a Customer Deployment",
+      "item": "https://thinktechdaily.com/articles/decide-what-runs-edge-vs-cloud-customer-deployment.html"
+    }
+  ]
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "When is pure cloud video inference actually better than edge?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pure cloud inference makes sense when camera counts are very small (one or two feeds per site), frame rates are low (one snapshot every 5–10 seconds), latency SLAs exceed several seconds, and the customer already has symmetrical enterprise fiber with zero data-residency restrictions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much bandwidth does a hybrid edge-cloud vision pipeline save?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In typical warehouse and manufacturing deployments, running a lightweight local object detector drops WAN traffic by 95% to 99%. Instead of pushing 4 Mbps of continuous H.264 video per camera, the edge box transmits tiny JSON events plus occasional 100–250 KB cropped keyframes only when anomalies occur."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens to the hybrid pipeline if the internet goes down?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "All time-critical local detections, PLC or alarm triggers, and local video ring buffers continue operating uninterrupted on the edge node. Cropped events intended for cloud VLM verification or dashboard sync accumulate in a bounded local disk spool and drain automatically once WAN connectivity returns."
+      }
+    }
+  ]
+}
+</script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/article.css">
+
+  <!-- Lucide Icons -->
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-static-article="true">
+  <a class="skip-link" href="#article-page-root">Skip to article</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../index.html" aria-label="Think Tech Daily Home">
+        <span class="brand-wordmark">
+          Think<span class="brand-wordmark__accent">Tech</span>
+          <span class="brand-wordmark__tag">Daily</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link is-active" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="nav-link" href="../category.html?cat=software">Software</a>
+        <a class="nav-link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="nav-link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="nav-link" href="../category.html?cat=tech-news">Tech News</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-search-open aria-label="Search articles">
+          <i data-lucide="search" aria-hidden="true"></i>
+          <span class="search-trigger__label">Search</span>
+          <span class="search-trigger__kbd" aria-hidden="true">/</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+      <div class="mobile-nav__list">
+        <a class="mobile-nav__link" href="../index.html">Home</a>
+        <a class="mobile-nav__link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="mobile-nav__link" href="../category.html?cat=software">Software</a>
+        <a class="mobile-nav__link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="mobile-nav__link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="mobile-nav__link" href="../category.html?cat=tech-news">Tech News</a>
+      </div>
+      <div class="mobile-nav__footer">
+        <a class="btn btn--secondary" style="flex: 1;" href="../about.html">About Us</a>
+        <a class="btn btn--primary" style="flex: 1;" href="../contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" id="reading-progress-bar"></div>
+  </div>
+
+  <main id="article-page-root">
+    <article id="article-reading-area">
+      <header class="article-header">
+        <div class="container">
+          <div class="article-header__inner">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              <a href="../index.html">Home</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <span aria-current="page">How to Decide What Runs on Edge vs. Cloud in a Customer Deployment</span>
+            </nav>
+
+            <a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+            <h1 class="article-header__headline">How to Decide What Runs on Edge vs. Cloud in a Customer Deployment</h1>
+            <p class="article-header__subtitle">A quantitative framework balancing latency SLAs, raw RTSP uplink economics, data residency rules, model iteration velocity, and hybrid detector-plus-VLM split architectures.</p>
+
+            <div class="article-byline">
+              <div class="article-byline__author">
+                <div class="article-byline__avatar" aria-hidden="true">TT</div>
+                <div>
+                  <div class="article-byline__name">Think Tech Editorial</div>
+                  <div class="article-byline__role">Edge AI &amp; Field Engineering Desk</div>
+                </div>
+              </div>
+
+              <div class="article-byline__meta">
+                <time datetime="2026-12-26">Dec 26, 2026</time>
+                <span aria-hidden="true">•</span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>9 min read</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <figure class="article-hero-figure" id="article-hero-figure">
+        <div class="article-hero-figure__frame">
+          <img src="https://www.bing.com/th?id=OIP.GUkJgItdDIyK-mQ7uXXQ3AHaEC&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Architectural diagram contrasting local edge inference nodes with centralized cloud GPU reasoning" width="948" height="548" fetchpriority="high" referrerpolicy="no-referrer">
+          <figcaption>Optimal customer deployments rarely choose pure edge or pure cloud—they run continuous frame triage locally and escalate sparse keyframe events upstream.</figcaption>
+        </div>
+      </figure>
+
+      <div class="container">
+        <div class="article-layout">
+          <aside class="article-sidebar" aria-label="Article outline and sharing">
+            <div class="article-toc-card">
+              <h2 class="article-toc__title">Table of Contents</h2>
+              <ul class="toc-list" id="article-toc-list">
+                <li class="toc-item toc-item--h2"><a href="#five-dimensions-of-edge-vs-cloud-placement" data-toc-link="five-dimensions-of-edge-vs-cloud-placement">The Five Dimensions of Workload Placement</a></li>
+                <li class="toc-item toc-item--h2"><a href="#decision-scoring-matrix-for-vision-workloads" data-toc-link="decision-scoring-matrix-for-vision-workloads">Edge vs. Cloud Decision-Scoring Matrix</a></li>
+                <li class="toc-item toc-item--h2"><a href="#the-hybrid-split-pattern-in-production" data-toc-link="the-hybrid-split-pattern-in-production">The Hybrid Split Pattern: Fast Edge Triage + Heavy Cloud Reasoning</a></li>
+                <li class="toc-item toc-item--h3"><a href="#confidence-gating-and-semantic-escalation" data-toc-link="confidence-gating-and-semantic-escalation">Confidence Gating and Semantic Escalation</a></li>
+                <li class="toc-item toc-item--h2"><a href="#bounded-spool-drain-and-cloud-vlm-adjudication" data-toc-link="bounded-spool-drain-and-cloud-vlm-adjudication">Bounded Spool Drain and Cloud VLM Adjudication</a></li>
+                <li class="toc-item toc-item--h2"><a href="#quantifying-tco-and-avoiding-architecture-drift" data-toc-link="quantifying-tco-and-avoiding-architecture-drift">Quantifying TCO and Avoiding Edge/Cloud Drift</a></li>
+                <li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
+                <li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
+                <li class="toc-item toc-item--h3"><a href="#when-is-pure-cloud-video-inference-actually-better-than-edge" data-toc-link="when-is-pure-cloud-video-inference-actually-better-than-edge">When is pure cloud video inference actually better than edge?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#how-much-bandwidth-does-a-hybrid-edge-cloud-vision-pipeline-save" data-toc-link="how-much-bandwidth-does-a-hybrid-edge-cloud-vision-pipeline-save">How much bandwidth does a hybrid edge-cloud vision pipeline save?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#what-happens-to-the-hybrid-pipeline-if-the-internet-goes-down" data-toc-link="what-happens-to-the-hybrid-pipeline-if-the-internet-goes-down">What happens to the hybrid pipeline if the internet goes down?</a></li>
+              </ul>
+
+              <div class="article-share-box">
+                <span class="article-share-box__label">Share this guide</span>
+                <div class="share-buttons">
+                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=How%20to%20Decide%20What%20Runs%20on%20Edge%20vs.%20Cloud%20in%20a%20Customer%20Deployment&amp;url=https%3A//thinktechdaily.com/articles/decide-what-runs-edge-vs-cloud-customer-deployment.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X
+                  </a>
+                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//thinktechdaily.com/articles/decide-what-runs-edge-vs-cloud-customer-deployment.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg> LinkedIn
+                  </a>
+                  <button class="share-btn" id="share-copy-link" type="button">
+                    <i data-lucide="link" aria-hidden="true"></i> Copy Link
+                  </button>
+                </div>
+                <span class="share-copy-status" id="share-copy-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </aside>
+
+          <div>
+            <div class="article-prose" id="article-prose">
+<p class="article-lead">In customer architecture reviews, the debate over <strong>edge vs cloud inference</strong> often gets reduced to ideology: hardware enthusiasts push to run every model locally on a Jetson box, while cloud-first teams want to stream every IP camera directly into an AWS or GCP GPU cluster. Both extremes fail quickly under real customer economics. Streaming sixteen 1080p cameras over a warehouse WAN saturates uplink circuits before the first frame reaches inference, while running a 7B Vision-Language Model (VLM) on a fanless edge box forces a $3,500 hardware bill per aisle. Sound architecture treats workload placement as a quantitative split across five constraints.</p><h2 id="five-dimensions-of-edge-vs-cloud-placement">The Five Dimensions of Workload Placement</h2><p>Every model or post-processing stage in a customer pipeline should be scored independently across five physical and business constraints rather than lumping the entire application into one bucket.</p><ol><li><strong>End-to-end latency SLA (&lt; 50 ms vs. &gt; 2 s):</strong> Safety interlocks, PLC diverter triggers, and robotic pick-and-place loops require deterministic sub-50 ms response that fails if a WAN round-trip spikes to 350 ms. Conversely, shift-end inventory reconciliation or incident compliance audits tolerate 2&ndash;10 seconds of cloud latency effortlessly.</li><li><strong>Raw video uplink bandwidth and egress cost:</strong> A single 1080p H.264 stream at 4 Mbps consumes 1.3 TB of outbound bandwidth per month. Ten cameras per plant push 40 Mbps continuously—exceeding the entire asymmetric upload budget of many rural factories and costing thousands per site in cellular or cloud ingress/egress fees.</li><li><strong><a href="meet-data-residency-requirements-multi-region-ai-deployment.html" data-interlink="true">Data residency</a> and privacy boundaries:</strong> Healthcare, defense contractors, and European works councils frequently prohibit raw video containing employee faces or license plates from ever leaving facility premises. Edge execution lets you redact faces or emit anonymized bounding-box telemetry before packets touch the WAN.</li><li><strong>Model update velocity and A/B experimentation:</strong> Updating a prompt or fine-tuned 8B VLM in a centralized cloud cluster takes 30 seconds across all customers. Rolling a quantized TensorRT model across 150 heterogeneous edge boxes requires staged OTA rings, maintenance windows, and hardware re-compilation.</li><li><strong>Hardware CapEx vs. Cloud OpEx (TCO):</strong> High-throughput, low-complexity tasks running 24/7 (like continuous person/forklift detection at 15 FPS) are far cheaper on a amortized $700 edge appliance than renting continuous cloud GPUs. Sparse, high-compute tasks triggered 50 times a day are far cheaper on serverless or batched cloud GPUs.</li></ol><aside class="article-callout article-callout--info" data-highlight-box="true"><div class="article-callout__title">Do the Bandwidth Math Before Proposing Cloud-Only Video</div><p>Ten cameras at 4 Mbps equals 40 Mbps of continuous upstream traffic—roughly 13 TB per month per site. Even if cloud GPUs seem convenient during a pilot, upgrading dedicated fiber uplinks across 30 customer warehouses almost always costs more than placing a local edge compute box on the camera LAN.</p></aside><h2 id="decision-scoring-matrix-for-vision-workloads">Edge vs. Cloud Decision-Scoring Matrix</h2><p>Use the matrix below during solution design workshops with customer IT and OT stakeholders to assign each pipeline component objectively.</p><div class="table-wrap"><table><thead><tr><th>Decision Criterion</th><th>Strong Edge Placement (&ge; 3 Signals)</th><th>Hybrid Split Pattern</th><th>Strong Cloud Placement</th></tr></thead><tbody><tr><td>Action Latency Budget</td><td>&lt; 100 ms (PLC stop, conveyor eject, real-time hazard alarm)</td><td>&lt; 100 ms local trigger + 2&ndash;5 s async verification</td><td>&gt; 2 seconds (daily audit, supervisor alert, BI dashboard)</td></tr><tr><td>Input Data Rate</td><td>Continuous 5&ndash;30 FPS RTSP/GigE across 4+ cameras</td><td>Local detector discards 97% idle frames; uploads sparse crops</td><td>Triggered still images or short 3-second clips (&lt; 50/hour)</td></tr><tr><td>Model Compute Profile</td><td>Compact CNN/ViT (&lt; 50M params, INT8/FP16 on Jetson/NPU)</td><td>Lightweight edge filter + 7B&ndash;72B cloud VLM/LLM reasoner</td><td>Heavy multi-frame VLM, OCR-reasoning, or cross-site RAG</td></tr><tr><td>Connectivity &amp; Privacy</td><td>Must survive WAN outages or keep raw PII video on-site</td><td>Anonymized crops/metadata synced; raw video retained locally 7 days</td><td>Always-on enterprise fiber with signed cloud data-processing agreement</td></tr><tr><td>Iteration Cadence</td><td>Stable geometry/classes updated quarterly</td><td>Edge detector frozen; cloud classifier prompts updated weekly</td><td>Rapidly evolving business rules, new SKUs, or prompt engineering</td></tr></tbody></table></div>
+<aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="manage-edge-device-fleets-across-multiple-customer-sites.html" data-interlink="true">How to Manage Edge Device Fleets Across Multiple Customer Sites</a></li>
+  <li><a href="test-edge-ai-under-realistic-network-interruptions.html" data-interlink="true">How to Test Edge AI Under Realistic Network Interruptions</a></li>
+</ul>
+</aside>
+<h2 id="the-hybrid-split-pattern-in-production">The Hybrid Split Pattern: Fast Edge Triage + Heavy Cloud Reasoning</h2><p>In commercial computer vision, the winning architecture for roughly 80% of customer deployments is neither pure edge nor pure cloud—it is an <strong>asymmetric hybrid split</strong>.</p><p>On the local appliance (e.g., an Orin Nano or Orin NX sitting directly on the PoE camera switch), a deterministic, quantized detector runs at 10&ndash;20 FPS across all camera feeds. Its job is twofold: execute time-critical local actions (such as triggering a beacon or logging zone occupancy) and act as a <em>semantic bandwidth filter</em>. Over 95% of industrial video frames contain nothing actionable—an empty aisle, a parked pallet, or steady-state machinery.</p><figure class="article-inline-figure"><img src="https://www.bing.com/th?id=OIP.UtpgsQRQTVQHuINQdySIYQAAAA&amp;w=624&amp;h=352&amp;c=7&amp;rs=1" alt="Hybrid edge vs cloud inference architecture splitting fast local detection from cloud VLM verification" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>A local edge detector filters 95%+ of idle frames on the plant LAN and escalates only uncertain or high-value keyframes to cloud reasoning models.</figcaption></figure><h3 id="confidence-gating-and-semantic-escalation">Confidence Gating and Semantic Escalation</h3><p>Suppose a logistics customer wants to detect damaged cardboard cartons and read damaged shipping labels across 12 conveyor lanes. Running a large VLM locally on every frame at 15 FPS is economically impossible. Instead, the edge box runs a fast YOLOv11-small INT8 detector at 15 FPS across all 12 lanes:</p><ul><li><strong>High-confidence normal (&ge; 0.85 undamaged):</strong> Increment local Redis/SQLite throughput counter; discard frame immediately. Zero bytes leave the plant.</li><li><strong>High-confidence defect or ambiguous zone (0.35&ndash;0.84 damage score, or damaged SKU flagged):</strong> Crop the tightly bounded parcel ROI (180 KB JPEG instead of a 4 MB 4K frame or 4 Mbps continuous video), strip background worker faces if needed, and enqueue an asynchronous HTTPS upload to the cloud reasoning tier.</li><li><strong>Cloud verification &amp; root-cause reasoning:</strong> A cloud VLM inspects the high-resolution crop, reads the waybill barcode/label, classifies crush severity against customer SOP prompts, and either suppresses false alarms or dispatches a structured WMS exception ticket.</li></ul><div class="code-block"><div class="code-block__header"><span class="code-block__title">hybrid_router.py — Edge Confidence Gate With Cloud VLM Escalation &amp; Offline Spool</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-python">import json, time, uuid
+from pathlib import Path
+
+LOW_CONF, HIGH_CONF = 0.35, 0.82
+SPOOL_DIR = Path("/var/spool/edge-escalations")
+
+def route_detection(det: dict, jpeg_crop: bytes, plc_client) -&gt; str:
+    """Place sub-50ms physical trigger on edge; escalate ambiguous/critical crops to cloud."""
+    score = float(det["defect_score"])
+
+    # 1. Hard real-time path: never wait for WAN on physical line protection
+    if score &gt;= HIGH_CONF:
+        plc_client.trigger_diverter(lane=det["lane"], pulse_ms=40)
+        enqueue_cloud_audit(det, jpeg_crop, priority="audit_high")
+        return "edge_acted_and_audited"
+
+    # 2. Uncertain / semantic verification path: cloud VLM adjudicates &amp; feeds active learning
+    if LOW_CONF &lt;= score &lt; HIGH_CONF:
+        enqueue_cloud_audit(det, jpeg_crop, priority="vlm_verify")
+        return "escalated_to_cloud_vlm"
+
+    # 3. Normal baseline: emit telemetry counter only, zero image egress
+    return "discarded_locally"
+
+def enqueue_cloud_audit(det: dict, jpeg_crop: bytes, priority: str) -&gt; None:
+    SPOOL_DIR.mkdir(parents=True, exist_ok=True)
+    event_id = f"{int(time.time() * 1000)}_{uuid.uuid4().hex[:8]}"
+    meta = {"eventId": event_id, "priority": priority, **det}
+    (SPOOL_DIR / f"{event_id}.json").write_text(json.dumps(meta))
+    (SPOOL_DIR / f"{event_id}.jpg").write_bytes(jpeg_crop)</code></pre></div><p>Notice two operational properties of that 25-line router: first, deterministic physical actions never block on cloud HTTP calls; second, cloud escalations write to a bounded local disk spool (<code>SPOOL_DIR</code>) drained by an asynchronous uploader with exponential backoff. If the warehouse WAN goes dark for four hours, local defect diversion keeps running at 100% speed while cropped evidence queues safely for later upload.</p><h2 id="bounded-spool-drain-and-cloud-vlm-adjudication">Bounded Spool Drain and Cloud VLM Adjudication</h2><p>An unbounded escalation queue can silently fill a 128 GB edge NVMe drive during an extended ISP outage or camera glare storm. Pair the local confidence gate with a strict spool-drain worker that enforces both a maximum disk quota (for example, 4 GB or 20,000 events) and priority eviction—dropping low-priority <code>audit_high</code> evidence first while retaining critical safety exceptions. On the cloud side, keep the VLM verification contract deterministic with structured JSON output and strict SLA timeouts so downstream WMS or ERP webhooks receive clean, typed verdicts.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">spool_drain_worker.py — Quota-Bounded Async Uploader With Backoff</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-python">import json, os, time, urllib.request
+from pathlib import Path
+
+SPOOL_DIR = Path("/var/spool/edge-escalations")
+CLOUD_VLM_URL = "https://api.vision.example.com/v1/adjudicate"
+MAX_SPOOL_BYTES = 2 * 1024 * 1024 * 1024  # 2 GB ceiling protects OS partition
+
+def enforce_spool_quota() -&gt; None:
+    files = sorted(SPOOL_DIR.glob("*.json"), key=lambda p: p.stat().st_mtime)
+    total = sum(p.stat().st_size for p in SPOOL_DIR.glob("*"))
+    for meta_path in files:
+        if total &lt;= MAX_SPOOL_BYTES:
+            break
+        img_path = meta_path.with_suffix(".jpg")
+        for target in (meta_path, img_path):
+            if target.exists():
+                total -= target.stat().st_size
+                target.unlink()
+
+def drain_once() -&gt; int:
+    enforce_spool_quota()
+    uploaded = 0
+    for meta_path in sorted(SPOOL_DIR.glob("*.json"))[:25]:
+        img_path = meta_path.with_suffix(".jpg")
+        if not img_path.exists():
+            meta_path.unlink(missing_ok=True)
+            continue
+        payload = json.loads(meta_path.read_text())
+        req = urllib.request.Request(
+            CLOUD_VLM_URL,
+            data=img_path.read_bytes(),
+            headers={"Content-Type": "image/jpeg", "X-Edge-Meta": json.dumps(payload)}
+        )
+        with urllib.request.urlopen(req, timeout=8) as resp:
+            if resp.status in (200, 202):
+                meta_path.unlink(); img_path.unlink(); uploaded += 1
+    return uploaded</code></pre></div><h2 id="quantifying-tco-and-avoiding-architecture-drift">Quantifying TCO and Avoiding Edge/Cloud Drift</h2><p>Whenever you split a workload across edge and cloud, build an explicit cost-per-camera-month worksheet during architecture review. Include hardware amortization (typically 36 months including ruggedized chassis and PoE installation), LTE/WAN egress cost per gigabyte, cloud GPU inference seconds per 1,000 escalated crops, and field support truck-roll overhead. Do not overlook indirect network engineering costs: forcing a customer&rsquo;s IT team to provision dedicated SD-WAN QoS rules or secondary fiber circuits across 40 regional depots often delays deployment timelines by four to six months.</p><p>In practice, pushing 98% of frame filtering onto a $650&ndash;$1,200 edge node while escalating only 2% of cropped keyframes to serverless cloud VLMs cuts total 3-year deployment TCO by 60%&ndash;80% compared to streaming raw video to the cloud—while preserving the ability to iterate rapidly on complex business logic and multimodal classification in the cloud.</p><aside class="article-callout article-callout--tip" data-highlight-box="true"><div class="article-callout__title">Use Cloud Escalations as Your Automated Active-Learning Flywheel</div><p>Every uncertain detection (<code>0.35 &lt;= score &lt; 0.82</code>) escalated to a cloud VLM generates high-value edge-case crops automatically. Feed those cloud-verified labels back into monthly edge model fine-tuning so your local detector steadily absorbs new packaging formats and lighting conditions without manual data harvesting.</p></aside>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="design-degradation-strategy-edge-ai-compute-exhausted.html" data-interlink="true">How to Design a Degradation Strategy for Edge AI When Compute Is Exhausted</a></li>
+  <li><a href="build-customer-reproducible-edge-ai-acceptance-test.html" data-interlink="true">How to Build a Customer-Reproducible Edge AI Acceptance Test</a></li>
+</ul>
+</aside>
+<h2 id="conclusion">Conclusion</h2><p>The smartest <strong>edge vs cloud inference</strong> architecture is rarely an either/or choice—it is a deliberate division of labor. Keep sub-100 ms physical triggers, high-bitrate camera decoding, privacy redaction, and continuous frame filtering anchored on local edge silicon, and reserve centralized cloud GPUs for sparse multimodal reasoning, cross-site analytics, and rapid prompt or business-rule iteration.</p><h2 id="frequently-asked-questions">Frequently Asked Questions</h2><h3 id="when-is-pure-cloud-video-inference-actually-better-than-edge">When is pure cloud video inference actually better than edge?</h3><p>Pure cloud inference makes sense when camera counts are very small (one or two feeds per site), frame rates are low (one snapshot every 5&ndash;10 seconds), latency SLAs exceed several seconds, and the customer already has symmetrical enterprise fiber with zero data-residency restrictions.</p><h3 id="how-much-bandwidth-does-a-hybrid-edge-cloud-vision-pipeline-save">How much bandwidth does a hybrid edge-cloud vision pipeline save?</h3><p>In typical warehouse and manufacturing deployments, running a lightweight local object detector drops WAN traffic by 95% to 99%. Instead of pushing 4 Mbps of continuous H.264 video per camera, the edge box transmits tiny JSON events plus occasional 100&ndash;250 KB cropped keyframes only when anomalies occur.</p><h3 id="what-happens-to-the-hybrid-pipeline-if-the-internet-goes-down">What happens to the hybrid pipeline if the internet goes down?</h3><p>All time-critical local detections, PLC or alarm triggers, and local video ring buffers continue operating uninterrupted on the edge node. Cropped events intended for cloud VLM verification or dashboard sync accumulate in a bounded local disk spool and drain automatically once WAN connectivity returns.</p>
+              <div class="article-tags"><span class="badge badge--navy">Architecture</span><span class="badge badge--navy">Edge vs Cloud</span><span class="badge badge--navy">Computer Vision</span></div>
+            </div>
+
+            <section class="author-box" aria-label="About the author">
+              <div class="author-box__avatar" aria-hidden="true">TT</div>
+              <div>
+                <div class="author-box__role">Edge AI &amp; Field Engineering Desk</div>
+                <h2 class="author-box__name">Think Tech Editorial</h2>
+                <p class="author-box__bio">Production engineering playbooks on edge AI deployment, computer vision pipelines, NVIDIA Jetson operations, and field reliability.</p>
+              </div>
+            </section>
+
+            <nav class="prev-next-grid" aria-label="Article navigation">
+              <a class="prev-next-card" href="debug-model-works-dev-box-fails-target-device.html">
+                <span class="prev-next-card__label"><i data-lucide="arrow-left" aria-hidden="true"></i> Previous Article</span>
+                <span class="prev-next-card__title">How to Debug a Model That Works on the Dev Box but Fails on the Target Device</span>
+              </a>
+              <a class="prev-next-card prev-next-card--next" href="build-customer-reproducible-edge-ai-acceptance-test.html"><span class="prev-next-card__label">Next Article <i data-lucide="arrow-right" aria-hidden="true"></i></span><span class="prev-next-card__title">How to Build a Customer-Reproducible Edge AI Acceptance Test</span></a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="section section--surface" id="related-articles-section" aria-labelledby="related-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Continue Reading</span>
+            <h2 class="section-title" id="related-heading">Related Articles</h2>
+          </div>
+          <a class="section-link" href="../category.html">
+            All stories <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="articles-grid">
+          <article class="article-card" data-category="artificial-intelligence"><a class="article-card__media" href="migrate-custom-agent-integration-to-mcp-server.html" aria-label="Read How to Migrate a Custom Agent Integration to an MCP Server"><img src="https://www.bing.com/th?id=OIP.PL-bgRbhTF3fXpaulFheUQHaEe&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Engineering migration from custom agent integration to an MCP server" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="migrate-custom-agent-integration-to-mcp-server.html">How to Migrate a Custom Agent Integration to an MCP Server</a></h3><p class="article-card__excerpt">Migrate bespoke AI agent tool integrations to a standardized MCP server using a strangler-fig rollout, domain-service wrappers, dual-run shadow evals, and cutover checks.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="migrate-custom-agent-integration-to-mcp-server.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="artificial-intelligence"><a class="article-card__media" href="quantize-vision-model-edge-device-without-losing-recall.html" aria-label="Read How to Quantize a Vision Model for a Customer’s Edge Device Without Losing Recall"><img src="https://www.bing.com/th?id=OIP.8bNEB1NreyCW3SbaDYNxcQHaD4&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="INT8 neural network quantization pipeline reducing floating point weights for edge computer vision inference" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>10 min read</span></div><h3 class="article-card__title"><a href="quantize-vision-model-edge-device-without-losing-recall.html">How to Quantize a Vision Model for a Customer’s Edge Device Without Losing Recall</a></h3><p class="article-card__excerpt">Naive INT8 post-training quantization routinely cuts edge inference latency in half while quietly dropping recall on small defects, occluded workers, or low-contrast pallets. By calibrating on real facility footage, keeping sensitive detection heads in FP16, and gating builds on IoU-specific recall rather than mAP alone, engineering teams ship quantized vision models that hold production SLAs.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="quantize-vision-model-edge-device-without-losing-recall.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="software"><a class="article-card__media" href="build-customer-reproducible-edge-ai-acceptance-test.html" aria-label="Read How to Build a Customer-Reproducible Edge AI Acceptance Test"><img src="https://www.bing.com/th?id=OIP.p1FMCfi1da_8Lr8TiAulTgHaFu&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Automated hardware and software Site Acceptance Test verification checklist for edge AI appliances" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>8 min read</span></div><h3 class="article-card__title"><a href="build-customer-reproducible-edge-ai-acceptance-test.html">How to Build a Customer-Reproducible Edge AI Acceptance Test</a></h3><p class="article-card__excerpt">Enterprise edge AI deployments frequently stall in endless pilot limbo because neither vendor nor customer agrees on what &#x27;working in production&#x27; means. A reproducible edge AI acceptance test lets the customer&#x27;s own IT or OT engineer verify accuracy, sustained throughput, thermal stability, and power-loss recovery in 15 minutes with an auditable pass/fail report.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="build-customer-reproducible-edge-ai-acceptance-test.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="newsletter" aria-labelledby="article-newsletter-heading">
+      <div class="container">
+        <div class="newsletter-box">
+          <div>
+            <span class="newsletter-box__eyebrow">
+              <i data-lucide="mail" aria-hidden="true" style="width:14px;height:14px;"></i>
+              Daily Morning Briefing
+            </span>
+            <h2 class="newsletter-box__title" id="article-newsletter-heading">Stay Ahead of Technology.</h2>
+            <p class="newsletter-box__desc">Get the latest technology insights, AI updates, and expert guides delivered straight to your inbox.</p>
+          </div>
+
+          <form class="newsletter-form" data-newsletter-form novalidate>
+            <label class="sr-only" for="article-newsletter-email">Email address</label>
+            <div class="newsletter-form__row">
+              <input class="newsletter-form__input" id="article-newsletter-email" type="email" name="email" placeholder="Enter your email address" autocomplete="email" required>
+              <button class="btn btn--accent" type="submit">
+                Subscribe <i data-lucide="send" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="newsletter-form__hint">Curated every weekday morning. Zero spam, unsubscribe in one click.</p>
+            <div class="newsletter-form__feedback" data-newsletter-feedback role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-logo" href="../index.html">
+            <span class="brand-wordmark">
+              Think<span class="brand-wordmark__accent">Tech</span>
+              <span class="brand-wordmark__tag">Daily</span>
+            </span>
+          </a>
+          <p class="footer-brand__desc">
+            Independent technology journalism crafted for engineers, product builders, and curious minds navigating the future of software and silicon.
+          </p>
+          <div class="footer-socials" aria-label="Social Media">
+            <a class="social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on X">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a class="social-btn" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on LinkedIn">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+            <a class="social-btn" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on GitHub">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
+            </a>
+            <a class="social-btn" href="../category.html" aria-label="Browse Feed">
+              <i data-lucide="rss" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../category.html">All Articles</a></li>
+            <li><a href="../about.html">About Us</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="#newsletter">Newsletter</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Categories</h3>
+          <ul class="footer-links">
+            <li><a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a></li>
+            <li><a href="../category.html?cat=software">Software &amp; Applications</a></li>
+            <li><a href="../category.html?cat=gadgets">Gadgets &amp; Technology</a></li>
+            <li><a href="../category.html?cat=cybersecurity">Cybersecurity</a></li>
+            <li><a href="../category.html?cat=web-development">Web Development</a></li>
+            <li><a href="../category.html?cat=future-technology">Future Technology</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Publication</h3>
+          <ul class="footer-links">
+            <li><a href="../about.html#editorial-standards">Editorial Standards</a></li>
+            <li><a href="../about.html#team">Editorial Team</a></li>
+            <li><a href="../about.html#privacy-policy">Privacy Policy</a></li>
+            <li><a href="../about.html#terms-conditions">Terms &amp; Conditions</a></li>
+            <li><a href="../contact.html">Press &amp; Tips</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Think Tech Daily. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="../about.html#privacy-policy">Privacy Policy</a>
+          <a href="../about.html#terms-conditions">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" aria-hidden="true">
+    <div class="search-modal__dialog">
+      <div class="search-modal__bar">
+        <i data-lucide="search" aria-hidden="true"></i>
+        <h2 class="sr-only" id="search-modal-title">Search Think Tech Daily</h2>
+        <input class="search-modal__input" id="search-modal-input" type="search" placeholder="Search articles, topics, or tags..." autocomplete="off">
+        <button class="search-modal__close" type="button" data-search-close>ESC</button>
+      </div>
+      <div class="search-modal__body">
+        <div class="search-modal__status" id="search-results-status"></div>
+        <div class="search-results-list" id="search-results-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+    <i data-lucide="arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="../js/articles.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

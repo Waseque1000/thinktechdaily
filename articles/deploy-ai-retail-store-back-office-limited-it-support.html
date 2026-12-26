@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="IsaPakhNut5acW6xMLNEn-YHvqFS-6qQelJmlymGHYg">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MLC58JGV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <title>How to Deploy AI in a Retail Store Back Office With Limited IT Support | Think Tech Daily</title>
+  <meta name="description" content="Deploy retail back office AI across distributed stores with zero-touch MDM provisioning, outbound-only mTLS, and self-healing POS integrations.">
+  <meta name="keywords" content="retail back office AI, zero touch MDM retail edge, store back office automation, outbound mTLS retail firewall, POS read only AI integration, self healing edge watchdog">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://thinktechdaily.com/articles/deploy-ai-retail-store-back-office-limited-it-support.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Think Tech Daily">
+  <meta property="og:title" content="How to Deploy AI in a Retail Store Back Office With Limited IT Support">
+  <meta property="og:description" content="Deploy retail back office AI across distributed stores with zero-touch MDM provisioning, outbound-only mTLS, and self-healing POS integrations.">
+  <meta property="og:url" content="https://thinktechdaily.com/articles/deploy-ai-retail-store-back-office-limited-it-support.html">
+  <meta property="og:image" content="https://www.bing.com/th?id=OIP.gzmakaIpYLg2XbonhlHQHQHaEe&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+  <meta property="article:published_time" content="2026-12-26">
+  <meta property="article:section" content="Software &amp; Applications">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Deploy AI in a Retail Store Back Office With Limited IT Support">
+  <meta name="twitter:description" content="Deploy retail back office AI across distributed stores with zero-touch MDM provisioning, outbound-only mTLS, and self-healing POS integrations.">
+  <meta name="twitter:image" content="https://www.bing.com/th?id=OIP.gzmakaIpYLg2XbonhlHQHQHaEe&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "How to Deploy AI in a Retail Store Back Office With Limited IT Support",
+  "description": "Deploy retail back office AI across distributed stores with zero-touch MDM provisioning, outbound-only mTLS, and self-healing POS integrations.",
+  "keywords": "retail back office AI, zero touch MDM retail edge, store back office automation, outbound mTLS retail firewall, POS read only AI integration, self healing edge watchdog",
+  "image": [
+    "https://www.bing.com/th?id=OIP.gzmakaIpYLg2XbonhlHQHQHaEe&w=948&h=548&c=7&rs=1"
+  ],
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "wordCount": 1804,
+  "articleSection": "Software & Applications",
+  "author": {
+    "@type": "Organization",
+    "name": "Think Tech Editorial"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Think Tech Daily",
+    "url": "https://thinktechdaily.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://thinktechdaily.com/articles/deploy-ai-retail-store-back-office-limited-it-support.html"
+  }
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://thinktechdaily.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Software & Applications",
+      "item": "https://thinktechdaily.com/category.html?cat=software"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to Deploy AI in a Retail Store Back Office With Limited IT Support",
+      "item": "https://thinktechdaily.com/articles/deploy-ai-retail-store-back-office-limited-it-support.html"
+    }
+  ]
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Should we run LLM inference locally in each store or in the cloud?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For most retail back-office tasks, keep large language model inference in your central cloud VPC and run lightweight deterministic rules, barcode/OCR preprocessing, and local SQLite caching on the store edge box. Only deploy local quantized models in stores where broadband drops routinely exceed several hours or local video/audio privacy prohibits upstream transmission."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do we handle stores running different POS software versions?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Decouple the AI application from POS internals using a thin adapter layer backed by versioned read-only SQL views or flat-file nightly exports. Map every POS schema variant into one canonical inventory and receiving JSON contract before the data reaches your workflows."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if a store unplugs the edge appliance for a week?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Design the enrollment token and local WAL queue to tolerate extended offline gaps gracefully. Upon reconnection, the agent refreshes its mTLS session, replays queued receiving discrepancies idempotently, fetches missed policy updates during the next off-hours maintenance window, and flags a stale-heartbeat recovery event to central fleet monitoring."
+      }
+    }
+  ]
+}
+</script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/article.css">
+
+  <!-- Lucide Icons -->
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-static-article="true">
+  <a class="skip-link" href="#article-page-root">Skip to article</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../index.html" aria-label="Think Tech Daily Home">
+        <span class="brand-wordmark">
+          Think<span class="brand-wordmark__accent">Tech</span>
+          <span class="brand-wordmark__tag">Daily</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="nav-link is-active" href="../category.html?cat=software">Software</a>
+        <a class="nav-link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="nav-link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="nav-link" href="../category.html?cat=tech-news">Tech News</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-search-open aria-label="Search articles">
+          <i data-lucide="search" aria-hidden="true"></i>
+          <span class="search-trigger__label">Search</span>
+          <span class="search-trigger__kbd" aria-hidden="true">/</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+      <div class="mobile-nav__list">
+        <a class="mobile-nav__link" href="../index.html">Home</a>
+        <a class="mobile-nav__link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="mobile-nav__link" href="../category.html?cat=software">Software</a>
+        <a class="mobile-nav__link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="mobile-nav__link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="mobile-nav__link" href="../category.html?cat=tech-news">Tech News</a>
+      </div>
+      <div class="mobile-nav__footer">
+        <a class="btn btn--secondary" style="flex: 1;" href="../about.html">About Us</a>
+        <a class="btn btn--primary" style="flex: 1;" href="../contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" id="reading-progress-bar"></div>
+  </div>
+
+  <main id="article-page-root">
+    <article id="article-reading-area">
+      <header class="article-header">
+        <div class="container">
+          <div class="article-header__inner">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              <a href="../index.html">Home</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <a href="../category.html?cat=software">Software &amp; Applications</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <span aria-current="page">How to Deploy AI in a Retail Store Back Office With Limited IT Support</span>
+            </nav>
+
+            <a class="badge" href="../category.html?cat=software">Software &amp; Applications</a>
+            <h1 class="article-header__headline">How to Deploy AI in a Retail Store Back Office With Limited IT Support</h1>
+            <p class="article-header__subtitle">Field architecture for zero-touch retail edge appliances, outbound-only mTLS tunnels, read-only POS database adapters, self-healing systemd watchdogs, and store-manager-proof failover.</p>
+
+            <div class="article-byline">
+              <div class="article-byline__author">
+                <div class="article-byline__avatar" aria-hidden="true">TT</div>
+                <div>
+                  <div class="article-byline__name">Think Tech Editorial</div>
+                  <div class="article-byline__role">Enterprise Industry &amp; Field Deployment Desk</div>
+                </div>
+              </div>
+
+              <div class="article-byline__meta">
+                <time datetime="2026-12-26">Dec 26, 2026</time>
+                <span aria-hidden="true">•</span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>9 min read</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <figure class="article-hero-figure" id="article-hero-figure">
+        <div class="article-hero-figure__frame">
+          <img src="https://www.bing.com/th?id=OIP.gzmakaIpYLg2XbonhlHQHQHaEe&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Retail store back office workstation managing inventory, receiving, and point-of-sale data" width="948" height="548" fetchpriority="high" referrerpolicy="no-referrer">
+          <figcaption>Zero-touch provisioning, outbound-only telemetry, and automatic health-gated rollbacks let central engineering operate back-office AI across hundreds of stores.</figcaption>
+        </div>
+      </figure>
+
+      <div class="container">
+        <div class="article-layout">
+          <aside class="article-sidebar" aria-label="Article outline and sharing">
+            <div class="article-toc-card">
+              <h2 class="article-toc__title">Table of Contents</h2>
+              <ul class="toc-list" id="article-toc-list">
+                <li class="toc-item toc-item--h2"><a href="#designing-for-zero-local-it-and-hostile-store-environments" data-toc-link="designing-for-zero-local-it-and-hostile-store-environments">Designing for Zero Local IT and Hostile Store Environments</a></li>
+                <li class="toc-item toc-item--h2"><a href="#zero-touch-provisioning-and-outbound-only-fleet-control" data-toc-link="zero-touch-provisioning-and-outbound-only-fleet-control">Zero-Touch Provisioning and Outbound-Only Fleet Control</a></li>
+                <li class="toc-item toc-item--h2"><a href="#connecting-safely-to-legacy-pos-and-receiving-systems" data-toc-link="connecting-safely-to-legacy-pos-and-receiving-systems">Connecting Safely to Legacy POS and Receiving Systems</a></li>
+                <li class="toc-item toc-item--h2"><a href="#self-healing-watchdogs-and-automated-rollback-on-store-nodes" data-toc-link="self-healing-watchdogs-and-automated-rollback-on-store-nodes">Self-Healing Watchdogs and Automated Rollback on Store Nodes</a></li>
+                <li class="toc-item toc-item--h2"><a href="#designing-a-zero-training-store-manager-experience" data-toc-link="designing-a-zero-training-store-manager-experience">Designing a Zero-Training Store Manager Experience and Escalation Path</a></li>
+                <li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
+                <li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
+                <li class="toc-item toc-item--h3"><a href="#should-we-run-llm-inference-locally-in-each-store-or-in-the-cloud" data-toc-link="should-we-run-llm-inference-locally-in-each-store-or-in-the-cloud">Should we run LLM inference locally in each store or in the cloud?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#how-do-we-handle-stores-running-different-pos-software-versions" data-toc-link="how-do-we-handle-stores-running-different-pos-software-versions">How do we handle stores running different POS software versions?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#what-happens-if-a-store-unplugs-the-edge-appliance-for-a-week" data-toc-link="what-happens-if-a-store-unplugs-the-edge-appliance-for-a-week">What happens if a store unplugs the edge appliance for a week?</a></li>
+              </ul>
+
+              <div class="article-share-box">
+                <span class="article-share-box__label">Share this guide</span>
+                <div class="share-buttons">
+                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=How%20to%20Deploy%20AI%20in%20a%20Retail%20Store%20Back%20Office%20With%20Limited%20IT%20Support&amp;url=https%3A//thinktechdaily.com/articles/deploy-ai-retail-store-back-office-limited-it-support.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X
+                  </a>
+                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//thinktechdaily.com/articles/deploy-ai-retail-store-back-office-limited-it-support.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg> LinkedIn
+                  </a>
+                  <button class="share-btn" id="share-copy-link" type="button">
+                    <i data-lucide="link" aria-hidden="true"></i> Copy Link
+                  </button>
+                </div>
+                <span class="share-copy-status" id="share-copy-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </aside>
+
+          <div>
+            <div class="article-prose" id="article-prose">
+<p class="article-lead">A modern retail store back office is one of the most unforgiving software environments on earth. Inside a cramped stockroom beside cardboard balers and thermal receipt printers sits a dusty Windows or Linux micro-server, tethered to an aging Point-of-Sale (POS) controller over a restricted store VLAN. There is no local IT administrator—only a shift supervisor juggling deliveries, shrink audits, and staff schedules. Shipping <strong>retail back office AI</strong> into hundreds or thousands of these locations succeeds only when installation is truly zero-touch, network traversal is outbound-only, and every failure heals or degrades automatically without generating a helpdesk ticket.</p><h2 id="designing-for-zero-local-it-and-hostile-store-environments">Designing for Zero Local IT and Hostile Store Environments</h2><p>Enterprise field engineers routinely underestimate how differently a 500-store retail rollout behaves compared to a single headquarters data center. Store associates unplug power strips to plug in floor scrubbers, store broadband drops during storms onto metered 4G/5G failover, and franchise firewalls block every inbound connection by default.</p><p>Build every architectural decision around four non-negotiable constraints:</p><ul><li><strong>Zero keyboard or CLI setup on site:</strong> If store managers must edit a config file, type an IP address, or run a PowerShell script, rollout stalls by months. Hardware or software packages must enroll automatically via Mobile Device Management (MDM) or hardware-backed provisioning tokens.</li><li><strong>Outbound-only network posture:</strong> Stores sit behind Carrier-Grade NAT or strict PCI-DSS segmented firewalls. Establish outbound mutual TLS (mTLS) or WireGuard-over-HTTPS connections to your control plane; never request inbound port forwards.</li><li><strong>PCI-DSS scope isolation:</strong> Never sniff cardholder networks or read raw payment tables. Keep the AI service in a dedicated back-office VLAN that communicates strictly with non-cardholder inventory, receiving, labor, and vendor-invoice tables.</li><li><strong>Graceful broadband-loss continuity:</strong> Store receiving and shift handovers cannot freeze when the WAN link blips. Cache daily SKU catalogs, supplier packing-slip templates, and store policies locally in SQLite or embedded <a href="postgresql-vs-mongodb-which-database-choose.html" data-interlink="true">PostgreSQL</a>.</li></ul><aside class="article-callout article-callout--warn" data-highlight-box="true"><div class="article-callout__title">Keep AI Workloads Strictly Out of the PCI Cardholder Data Environment</div><p>Co-locating an AI container or invoice-OCR agent on the same host or subnet that processes payment-terminal traffic pulls your entire inference pipeline and cloud telemetry endpoint into PCI-DSS audit scope. Isolate the back-office AI appliance on a non-CDE VLAN with read-only database credentials restricted exclusively to SKU, receiving, and schedule views.</p></aside><h2 id="zero-touch-provisioning-and-outbound-only-fleet-control">Zero-Touch Provisioning and Outbound-Only Fleet Control</h2><p>When deploying dedicated edge micro-PCs or pushing a containerized sidecar onto existing back-office servers, use hardware-bound identity certificates baked at the staging depot—never shared static API keys embedded in disk images. On first power-on in the stockroom, the agent obtains DHCP, validates NTP clock sync, dials the central fleet enrollment endpoint over outbound port 443 using its client certificate, and pulls its store-specific manifest (store ID, timezone, local POS adapter type, and active feature flags).</p><div class="table-wrap"><table><thead><tr><th>Store Environment Reality</th><th>Fragile Engineering Choice</th><th>Zero-Touch Production Pattern</th></tr></thead><tbody><tr><td>No local IT staff at store</td><td>Interactive installer wizard or manual <code>.env</code> setup</td><td>Depot-flashed OS image + MDM enrollment token auto-pulling store manifest</td></tr><tr><td>Strict PCI / franchise firewalls</td><td>SSH bastion or inbound webhook ports</td><td>Outbound-only mTLS control channel + pull-based desired-state config</td></tr><tr><td>Abrupt power pulls &amp; brownouts</td><td>Unflushed in-memory state on ext4 defaults</td><td>Read-only root filesystem + atomic A/B partitions + SQLite WAL</td></tr><tr><td>Bad software update at 2:00 AM</td><td>Manual store-manager reboot request</td><td>Systemd health-gated watchdog reverting to prior container digest in 90s</td></tr></tbody></table></div><p>Below is a declarative MDM and outbound-gateway policy manifest designed so a fleet of 1,200 stores stays observable without touching local firewalls.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">fleet_mdm_policy.yaml — Outbound-Only Retail Back-Office Fleet Profile</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-yaml">store_edge_profile:
+  enrollment:
+    mode: "tpm_mtls_zero_touch"
+    control_plane_url: "https://edge-ctrl.retailops.internal:443/v1/checkin"
+    outbound_only: true
+    wan_failover_bandwidth_cap_kbps: 256
+
+  security_boundaries:
+    vlan_zone: "BACKOFFICE_NON_PCI"
+    allowed_local_targets:
+      - "10.40.12.20:1433"  # Read-only POS inventory/receiving SQL view
+      - "10.40.12.25:9100"  # Receiving label printer
+    block_outbound_public_internet: true
+
+  updates:
+    maintenance_window_local: "02:00-04:00"
+    health_gate_timeout_sec: 90
+    auto_rollback_on_failure: true</code></pre></div><aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="deploy-ai-construction-site-office-unreliable-power.html" data-interlink="true">How to Deploy AI in a Construction Site Office With Unreliable Power</a></li>
+  <li><a href="deploy-ai-assistant-field-service-technicians-low-connectivity.html" data-interlink="true">How to Deploy an AI Assistant for Field Service Technicians in Low-Connectivity Areas</a></li>
+</ul>
+</aside>
+<h2 id="connecting-safely-to-legacy-pos-and-receiving-systems">Connecting Safely to Legacy POS and Receiving Systems</h2><p>In real retail back offices, high-value AI workflows solve mundane operational headaches: reconciling scanned paper DSD (Direct Store Delivery) invoices against purchase orders, flagging shrink anomalies on high-theft SKUs, and answering store-associate policy questions from current SOP binders. None of those workflows should ever issue direct <code>INSERT</code> or <code>UPDATE</code> SQL commands against a live POS database.</p><p>Create a dedicated read-only database user scoped strictly to materialized or indexed views for inventory on-hand, open POs, and shift schedules. Whenever the AI reconciles a delivery discrepancy or drafts a vendor credit memo, write the proposed adjustment into an idempotent local SQLite staging queue and push it to the central ERP integration tier (or display a simple approve/reject card to the store manager) rather than mutating store POS tables behind the register&rsquo;s back.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">receiving_reconciler.py — Offline-Safe DSD Invoice &amp; PO Reconciliation</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-python">import sqlite3
+import uuid
+from datetime import datetime, timezone
+
+class OfflineReceivingQueue:
+    def __init__(self, db_path: str = "/var/lib/retail_ai/spool.db"):
+        self.conn = sqlite3.connect(db_path)
+        self.conn.execute("PRAGMA journal_mode=WAL;")
+        self.conn.execute("""
+            CREATE TABLE IF NOT EXISTS staged_discrepancies (
+                id TEXT PRIMARY KEY,
+                store_id TEXT NOT NULL,
+                po_number TEXT NOT NULL,
+                sku TEXT NOT NULL,
+                expected_qty INTEGER NOT NULL,
+                invoiced_qty INTEGER NOT NULL,
+                status TEXT NOT NULL DEFAULT 'PENDING_SYNC',
+                created_utc TEXT NOT NULL
+            )
+        """)
+        self.conn.commit()
+
+    def stage_variance(self, store_id: str, po_number: str, sku: str, expected: int, invoiced: int) -&gt; str:
+        if expected == invoiced:
+            return ""
+        record_id = str(uuid.uuid5(uuid.NAMESPACE_DNS, f"{store_id}:{po_number}:{sku}"))
+        self.conn.execute(
+            """
+            INSERT OR IGNORE INTO staged_discrepancies
+            (id, store_id, po_number, sku, expected_qty, invoiced_qty, created_utc)
+            VALUES (?, ?, ?, ?, ?, ?, ?)
+            """,
+            (record_id, store_id, po_number, sku, expected, invoiced, datetime.now(timezone.utc).isoformat()),
+        )
+        self.conn.commit()
+        return record_id</code></pre></div><p>Notice how deterministic UUIDv5 keys prevent a store manager scanning the same wrinkled invoice twice during an internet outage from creating duplicate credit disputes once broadband reconnects. Furthermore, pair local invoice OCR with deterministic UPC/SKU check-digit verification and vendor-catalog range checks: if an OCR model misreads a quantity of <code>12</code> cases as <code>120</code> cases on a dairy delivery, a sanity check against the store&rsquo;s trailing 90-day order maximum catches the outlier immediately and highlights the field for one-tap human confirmation.</p><figure class="article-inline-figure"><img src="https://www.bing.com/th?id=OIP.aTApCW3amrCyYQqO2zZkJQHaE8&amp;w=624&amp;h=352&amp;c=7&amp;rs=1" alt="Zero-touch retail back-office appliance MDM provisioning and outbound mTLS architecture" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Hardware-backed mTLS enrollment, read-only POS database views, and local WAL spooling keep store operations resilient through WAN drops and reboot cycles.</figcaption></figure><h2 id="self-healing-watchdogs-and-automated-rollback-on-store-nodes">Self-Healing Watchdogs and Automated Rollback on Store Nodes</h2><p>If an overnight container update fails to bind its port or breaks the local OCR worker in 80 stores, central engineering cannot walk 80 store managers through reading Docker logs over the phone. Every edge deployment must pair atomic version swaps with a local health-gated watchdog that reverts to the last known-good artifact within ninety seconds of a failed post-update check.</p><p>The bash bootstrap and health-gate script below shows how a systemd service validates local runtime health after an update and automatically restores the previous container tag if the health endpoint fails three consecutive checks.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">store_agent_bootstrap.sh — Health-Gated Edge Update and Automatic Rollback</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">#!/usr/bin/env bash
+set -euo pipefail
+
+NEW_IMAGE="$1"
+PREV_IMAGE_FILE="/var/lib/retail_ai/last_good_image"
+HEALTH_URL="http://127.0.0.1:8085/healthz"
+
+PREV_IMAGE="$(cat "${PREV_IMAGE_FILE}" 2&gt;/dev/null || true)"
+docker pull --quiet "${NEW_IMAGE}"
+
+docker stop retail-backoffice-ai || true
+docker rm retail-backoffice-ai || true
+docker run -d --name retail-backoffice-ai --restart=unless-stopped \
+  --network=host -v /var/lib/retail_ai:/var/lib/retail_ai "${NEW_IMAGE}"
+
+for i in $(seq 1 18); do
+  if curl -fsS --max-time 3 "${HEALTH_URL}" &gt;/dev/null; then
+    echo "${NEW_IMAGE}" &gt; "${PREV_IMAGE_FILE}"
+    echo "Update verified healthy on attempt ${i}."
+    exit 0
+  fi
+  sleep 5
+done
+
+echo "Health gate failed; rolling back to ${PREV_IMAGE}"&gt;&amp;2
+docker stop retail-backoffice-ai || true
+docker rm retail-backoffice-ai || true
+if [ -n "${PREV_IMAGE}" ]; then
+  docker run -d --name retail-backoffice-ai --restart=unless-stopped \
+    --network=host -v /var/lib/retail_ai:/var/lib/retail_ai "${PREV_IMAGE}"
+fi
+exit 1</code></pre></div><p>Combine this local rollback hook with canary rings at the fleet control plane: roll out Monday night to 5 lab and flagship stores, Tuesday night to 5% of stores across diverse POS versions, and only widen to the remaining fleet after 48 hours of clean disk, memory, and inference telemetry.</p><p>In addition, instrument every edge container with lightweight watchdog metrics reported during its regular outbound check-in: SQLite queue depth, time since last successful POS view read, container restart count over the past 24 hours, and free root/var disk percentage. When three stores in the same region report rising POS view latency or elevated restart counts, central SREs spot emerging firmware or vendor database schema changes hours before store managers start calling the helpdesk.</p><h2 id="designing-a-zero-training-store-manager-experience">Designing a Zero-Training Store Manager Experience and Escalation Path</h2><p>In retail, software complexity directly translates into support call volume. Store associates experience high turnover, so any back-office AI interface must require under two minutes of onboarding. Present single-action cards—such as &ldquo;3 cases missing on Vendor Invoice #4812 &mdash; Submit Credit Request&rdquo;—with clear green/amber status indicators rather than chat boxes that force managers to invent prompts. Every card should link directly to the underlying delivery line item, scanned receipt thumbnail, or SOP paragraph so a busy assistant manager can verify the math in five seconds without trusting an opaque score.</p><div class="table-wrap"><table><thead><tr><th>Failure Scenario</th><th>Automated Edge Behavior</th><th>Store Manager UI State</th><th>Central Support Escalation</th></tr></thead><tbody><tr><td>Cloud LLM API unreachable / WAN down</td><td>Switch to cached SOP search + deterministic PO math</td><td>Amber badge: &ldquo;Offline Mode &mdash; Queueing Sync&rdquo;</td><td>None unless WAN offline &gt; 24 hours</td></tr><tr><td>POS read-only view connection refused</td><td>Retry with exponential backoff; serve last snapshot</td><td>Notice: &ldquo;Using 06:00 inventory snapshot&rdquo;</td><td>Auto-open L2 ticket with POS host IP &amp; error code</td></tr><tr><td>Disk usage exceeds 85% threshold</td><td>Prune processed invoice JPEGs &gt; 30 days automatically</td><td>No user disruption</td><td>Alert central SRE if pruning fails to clear space</td></tr></tbody></table></div><aside class="article-callout article-callout--tip" data-highlight-box="true"><div class="article-callout__title">Throttle Telemetry Over Metered Cellular Failover Links</div><p>When a store&rsquo;s primary broadband drops onto LTE backup, unbounded diagnostic log shipping or large model pulls can exhaust monthly cellular data caps across 400 stores overnight. Detect the active failover interface or gateway latency spike and pause non-critical uploads, leaving only tiny health heartbeats and high-priority discrepancy syncs active.</p></aside><aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="deploy-ai-port-terminal-operations-scheduling.html" data-interlink="true">How to Deploy AI for Port and Terminal Operations Scheduling</a></li>
+  <li><a href="integrate-ai-customer-existing-erp-without-middleware-vendor.html" data-interlink="true">How to Integrate AI With a Customer’s Existing ERP Without a Middleware Vendor</a></li>
+</ul>
+</aside>
+<h2 id="conclusion">Conclusion</h2><p>Successful <strong>retail back office AI</strong> is won in systems operations rather than prompt engineering. When field teams pair zero-touch hardware-bound enrollment, outbound-only mTLS tunnels, strict non-PCI network isolation, read-only POS adapters with offline SQLite spooling, and health-gated self-healing rollbacks, a lean central engineering team can reliably operate AI workflows across thousands of stores with virtually zero on-site IT intervention.</p><h2 id="frequently-asked-questions">Frequently Asked Questions</h2><h3 id="should-we-run-llm-inference-locally-in-each-store-or-in-the-cloud">Should we run LLM inference locally in each store or in the cloud?</h3><p>For most retail back-office tasks, keep large language model inference in your central cloud VPC and run lightweight deterministic rules, barcode/OCR preprocessing, and local SQLite caching on the store edge box. Only deploy local quantized models in stores where broadband drops routinely exceed several hours or local video/audio privacy prohibits upstream transmission.</p><h3 id="how-do-we-handle-stores-running-different-pos-software-versions">How do we handle stores running different POS software versions?</h3><p>Decouple the AI application from POS internals using a thin adapter layer backed by versioned read-only SQL views or flat-file nightly exports. Map every POS schema variant into one canonical inventory and receiving JSON contract before the data reaches your workflows.</p><h3 id="what-happens-if-a-store-unplugs-the-edge-appliance-for-a-week">What happens if a store unplugs the edge appliance for a week?</h3><p>Design the enrollment token and local WAL queue to tolerate extended offline gaps gracefully. Upon reconnection, the agent refreshes its mTLS session, replays queued receiving discrepancies idempotently, fetches missed policy updates during the next off-hours maintenance window, and flags a stale-heartbeat recovery event to central fleet monitoring.</p>
+              <div class="article-tags"><span class="badge badge--navy">Retail Edge</span><span class="badge badge--navy">Zero-Touch Ops</span><span class="badge badge--navy">Distributed Systems</span></div>
+            </div>
+
+            <section class="author-box" aria-label="About the author">
+              <div class="author-box__avatar" aria-hidden="true">TT</div>
+              <div>
+                <div class="author-box__role">Enterprise Industry &amp; Field Deployment Desk</div>
+                <h2 class="author-box__name">Think Tech Editorial</h2>
+                <p class="author-box__bio">Production engineering playbooks on deploying AI into regulated telecom, industrial, retail, logistics, and critical-infrastructure environments.</p>
+              </div>
+            </section>
+
+            <nav class="prev-next-grid" aria-label="Article navigation">
+              <a class="prev-next-card" href="build-ai-workflow-mining-equipment-maintenance-logs.html">
+                <span class="prev-next-card__label"><i data-lucide="arrow-left" aria-hidden="true"></i> Previous Article</span>
+                <span class="prev-next-card__title">How to Build an AI Workflow for Mining Equipment Maintenance Logs</span>
+              </a>
+              <a class="prev-next-card prev-next-card--next" href="integrate-ai-cold-chain-logistics-monitoring-system.html"><span class="prev-next-card__label">Next Article <i data-lucide="arrow-right" aria-hidden="true"></i></span><span class="prev-next-card__title">How to Integrate AI With a Cold Chain Logistics Monitoring System</span></a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="section section--surface" id="related-articles-section" aria-labelledby="related-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Continue Reading</span>
+            <h2 class="section-title" id="related-heading">Related Articles</h2>
+          </div>
+          <a class="section-link" href="../category.html">
+            All stories <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="articles-grid">
+          <article class="article-card" data-category="software"><a class="article-card__media" href="integrate-ai-cold-chain-logistics-monitoring-system.html" aria-label="Read How to Integrate AI With a Cold Chain Logistics Monitoring System"><img src="https://www.bing.com/th?id=OIP.vwJQwvwpA93B1AgerMI2kQHaEJ&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Refrigerated cold chain logistics truck and pharmaceutical temperature-controlled warehouse" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="integrate-ai-cold-chain-logistics-monitoring-system.html">How to Integrate AI With a Cold Chain Logistics Monitoring System</a></h3><p class="article-card__excerpt">Alerting cold-chain dispatchers on every raw temperature threshold breach floods operations with false alarms during normal trailer defrost cycles and loading-dock door openings. By separating genuine refrigeration degradation from benign thermal transients, predicting time-to-excursion early, and preserving immutable 21 CFR Part 11 audit logs, teams protect high-value biologics and perishables before spoilage occurs.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="integrate-ai-cold-chain-logistics-monitoring-system.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="software"><a class="article-card__media" href="write-customer-runbook-survives-employee-turnover.html" aria-label="Read How to Write a Customer Runbook That Survives Employee Turnover"><img src="https://www.bing.com/th?id=OIP.v4dh0f_sTRSn1zwcM_5tHAHaEK&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Structured Markdown operations runbook and incident response playbook for production AI systems" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="write-customer-runbook-survives-employee-turnover.html">How to Write a Customer Runbook That Survives Employee Turnover</a></h3><p class="article-card__excerpt">Most customer runbooks decay into obsolete prose within weeks of Forward Deployed Engineer roll-off or customer champion departure. By structuring every procedure around machine-verifiable pre-flight checks, idempotent recovery commands, role-based ownership, and CI staleness linting, teams ensure any on-call engineer can resolve AI production incidents safely.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="write-customer-runbook-survives-employee-turnover.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="software"><a class="article-card__media" href="integrate-ai-customer-existing-erp-without-middleware-vendor.html" aria-label="Read How to Integrate AI With a Customer’s Existing ERP Without a Middleware Vendor"><img src="https://www.bing.com/th?id=OIP.fk5JCt-JWGkgHJQiD34q0wHaEK&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Enterprise ERP database schema integration across SAP, Oracle NetSuite, and financial systems" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="integrate-ai-customer-existing-erp-without-middleware-vendor.html">How to Integrate AI With a Customer’s Existing ERP Without a Middleware Vendor</a></h3><p class="article-card__excerpt">Adding a third-party iPaaS vendor in the middle of an enterprise AI rollout adds six-figure licensing, multi-month procurement delays, and opaque rate-limit failures. Production ERP AI direct integration uses native OData, BAPI, and SuiteQL connectors engineered with explicit schema mapping and idempotent commit guards.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="integrate-ai-customer-existing-erp-without-middleware-vendor.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="newsletter" aria-labelledby="article-newsletter-heading">
+      <div class="container">
+        <div class="newsletter-box">
+          <div>
+            <span class="newsletter-box__eyebrow">
+              <i data-lucide="mail" aria-hidden="true" style="width:14px;height:14px;"></i>
+              Daily Morning Briefing
+            </span>
+            <h2 class="newsletter-box__title" id="article-newsletter-heading">Stay Ahead of Technology.</h2>
+            <p class="newsletter-box__desc">Get the latest technology insights, AI updates, and expert guides delivered straight to your inbox.</p>
+          </div>
+
+          <form class="newsletter-form" data-newsletter-form novalidate>
+            <label class="sr-only" for="article-newsletter-email">Email address</label>
+            <div class="newsletter-form__row">
+              <input class="newsletter-form__input" id="article-newsletter-email" type="email" name="email" placeholder="Enter your email address" autocomplete="email" required>
+              <button class="btn btn--accent" type="submit">
+                Subscribe <i data-lucide="send" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="newsletter-form__hint">Curated every weekday morning. Zero spam, unsubscribe in one click.</p>
+            <div class="newsletter-form__feedback" data-newsletter-feedback role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-logo" href="../index.html">
+            <span class="brand-wordmark">
+              Think<span class="brand-wordmark__accent">Tech</span>
+              <span class="brand-wordmark__tag">Daily</span>
+            </span>
+          </a>
+          <p class="footer-brand__desc">
+            Independent technology journalism crafted for engineers, product builders, and curious minds navigating the future of software and silicon.
+          </p>
+          <div class="footer-socials" aria-label="Social Media">
+            <a class="social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on X">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a class="social-btn" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on LinkedIn">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+            <a class="social-btn" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on GitHub">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
+            </a>
+            <a class="social-btn" href="../category.html" aria-label="Browse Feed">
+              <i data-lucide="rss" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../category.html">All Articles</a></li>
+            <li><a href="../about.html">About Us</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="#newsletter">Newsletter</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Categories</h3>
+          <ul class="footer-links">
+            <li><a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a></li>
+            <li><a href="../category.html?cat=software">Software &amp; Applications</a></li>
+            <li><a href="../category.html?cat=gadgets">Gadgets &amp; Technology</a></li>
+            <li><a href="../category.html?cat=cybersecurity">Cybersecurity</a></li>
+            <li><a href="../category.html?cat=web-development">Web Development</a></li>
+            <li><a href="../category.html?cat=future-technology">Future Technology</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Publication</h3>
+          <ul class="footer-links">
+            <li><a href="../about.html#editorial-standards">Editorial Standards</a></li>
+            <li><a href="../about.html#team">Editorial Team</a></li>
+            <li><a href="../about.html#privacy-policy">Privacy Policy</a></li>
+            <li><a href="../about.html#terms-conditions">Terms &amp; Conditions</a></li>
+            <li><a href="../contact.html">Press &amp; Tips</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Think Tech Daily. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="../about.html#privacy-policy">Privacy Policy</a>
+          <a href="../about.html#terms-conditions">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" aria-hidden="true">
+    <div class="search-modal__dialog">
+      <div class="search-modal__bar">
+        <i data-lucide="search" aria-hidden="true"></i>
+        <h2 class="sr-only" id="search-modal-title">Search Think Tech Daily</h2>
+        <input class="search-modal__input" id="search-modal-input" type="search" placeholder="Search articles, topics, or tags..." autocomplete="off">
+        <button class="search-modal__close" type="button" data-search-close>ESC</button>
+      </div>
+      <div class="search-modal__body">
+        <div class="search-modal__status" id="search-results-status"></div>
+        <div class="search-results-list" id="search-results-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+    <i data-lucide="arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="../js/articles.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

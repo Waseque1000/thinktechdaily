@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="IsaPakhNut5acW6xMLNEn-YHvqFS-6qQelJmlymGHYg">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MLC58JGV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <title>How to Verify That an AI Agent Cannot Escalate Its Own Permissions | Think Tech Daily</title>
+  <meta name="description" content="Prevent AI agent permission escalation using attenuated capability tokens, external OPA policy enforcement, dual-control approvals, and red-team tests.">
+  <meta name="keywords" content="AI agent permission escalation, confused deputy AI agent, capability attenuation LLM, OPA agent authorization, MCP tool security, privilege escalation testing">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://thinktechdaily.com/articles/verify-ai-agent-cannot-escalate-own-permissions.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Think Tech Daily">
+  <meta property="og:title" content="How to Verify That an AI Agent Cannot Escalate Its Own Permissions">
+  <meta property="og:description" content="Prevent AI agent permission escalation using attenuated capability tokens, external OPA policy enforcement, dual-control approvals, and red-team tests.">
+  <meta property="og:url" content="https://thinktechdaily.com/articles/verify-ai-agent-cannot-escalate-own-permissions.html">
+  <meta property="og:image" content="https://www.bing.com/th?id=OIP.whLdjWZ2e4YGmt_bGNe2KAHaDw&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+  <meta property="article:published_time" content="2026-12-26">
+  <meta property="article:section" content="Artificial Intelligence">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Verify That an AI Agent Cannot Escalate Its Own Permissions">
+  <meta name="twitter:description" content="Prevent AI agent permission escalation using attenuated capability tokens, external OPA policy enforcement, dual-control approvals, and red-team tests.">
+  <meta name="twitter:image" content="https://www.bing.com/th?id=OIP.whLdjWZ2e4YGmt_bGNe2KAHaDw&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "How to Verify That an AI Agent Cannot Escalate Its Own Permissions",
+  "description": "Prevent AI agent permission escalation using attenuated capability tokens, external OPA policy enforcement, dual-control approvals, and red-team tests.",
+  "keywords": "AI agent permission escalation, confused deputy AI agent, capability attenuation LLM, OPA agent authorization, MCP tool security, privilege escalation testing",
+  "image": [
+    "https://www.bing.com/th?id=OIP.whLdjWZ2e4YGmt_bGNe2KAHaDw&w=948&h=548&c=7&rs=1"
+  ],
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "wordCount": 1813,
+  "articleSection": "Artificial Intelligence",
+  "author": {
+    "@type": "Organization",
+    "name": "Think Tech Editorial"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Think Tech Daily",
+    "url": "https://thinktechdaily.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://thinktechdaily.com/articles/verify-ai-agent-cannot-escalate-own-permissions.html"
+  }
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://thinktechdaily.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Artificial Intelligence",
+      "item": "https://thinktechdaily.com/category.html?cat=artificial-intelligence"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to Verify That an AI Agent Cannot Escalate Its Own Permissions",
+      "item": "https://thinktechdaily.com/articles/verify-ai-agent-cannot-escalate-own-permissions.html"
+    }
+  ]
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why aren't system prompts and LLM guardrails enough to prevent privilege escalation?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "System prompts and classifier guardrails are probabilistic text controls operating inside or adjacent to the untrusted model context. A sophisticated indirect prompt injection can still coerce the model into emitting unauthorized tool arguments, whereas an external Policy Enforcement Point deterministically blocks unauthorized calls before execution."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How should an agent authenticate to downstream databases or APIs on behalf of a user?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use delegated OAuth 2.0 Token Exchange (RFC 8693) or short-lived attenuated capability tokens bound to both the human subject and the specific task scope. Never give the agent orchestrator a shared superuser key or trust model-supplied tenant identifiers at the database layer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do we prevent an agent from approving its own high-risk actions?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Separate the submission identity from the approval identity inside an external policy engine, require cryptographic proof of human MFA verification on the approval endpoint, and validate a SHA-256 hash of the approved tool arguments right before execution."
+      }
+    }
+  ]
+}
+</script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/article.css">
+
+  <!-- Lucide Icons -->
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-static-article="true">
+  <a class="skip-link" href="#article-page-root">Skip to article</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../index.html" aria-label="Think Tech Daily Home">
+        <span class="brand-wordmark">
+          Think<span class="brand-wordmark__accent">Tech</span>
+          <span class="brand-wordmark__tag">Daily</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link is-active" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="nav-link" href="../category.html?cat=software">Software</a>
+        <a class="nav-link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="nav-link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="nav-link" href="../category.html?cat=tech-news">Tech News</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-search-open aria-label="Search articles">
+          <i data-lucide="search" aria-hidden="true"></i>
+          <span class="search-trigger__label">Search</span>
+          <span class="search-trigger__kbd" aria-hidden="true">/</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+      <div class="mobile-nav__list">
+        <a class="mobile-nav__link" href="../index.html">Home</a>
+        <a class="mobile-nav__link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="mobile-nav__link" href="../category.html?cat=software">Software</a>
+        <a class="mobile-nav__link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="mobile-nav__link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="mobile-nav__link" href="../category.html?cat=tech-news">Tech News</a>
+      </div>
+      <div class="mobile-nav__footer">
+        <a class="btn btn--secondary" style="flex: 1;" href="../about.html">About Us</a>
+        <a class="btn btn--primary" style="flex: 1;" href="../contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" id="reading-progress-bar"></div>
+  </div>
+
+  <main id="article-page-root">
+    <article id="article-reading-area">
+      <header class="article-header">
+        <div class="container">
+          <div class="article-header__inner">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              <a href="../index.html">Home</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <span aria-current="page">How to Verify That an AI Agent Cannot Escalate Its Own Permissions</span>
+            </nav>
+
+            <a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+            <h1 class="article-header__headline">How to Verify That an AI Agent Cannot Escalate Its Own Permissions</h1>
+            <p class="article-header__subtitle">Enforcing non-escalating capability attenuation, external Policy Decision Points, out-of-band human approvals, and adversarial privilege-escalation test suites for autonomous tool-calling agents.</p>
+
+            <div class="article-byline">
+              <div class="article-byline__author">
+                <div class="article-byline__avatar" aria-hidden="true">TT</div>
+                <div>
+                  <div class="article-byline__name">Think Tech Editorial</div>
+                  <div class="article-byline__role">Enterprise AI Security &amp; Compliance Desk</div>
+                </div>
+              </div>
+
+              <div class="article-byline__meta">
+                <time datetime="2026-12-26">Dec 26, 2026</time>
+                <span aria-hidden="true">•</span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>9 min read</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <figure class="article-hero-figure" id="article-hero-figure">
+        <div class="article-hero-figure__frame">
+          <img src="https://www.bing.com/th?id=OIP.whLdjWZ2e4YGmt_bGNe2KAHaDw&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Zero-trust authorization gateway isolating AI agent tool execution from privileged backend identities" width="948" height="548" fetchpriority="high" referrerpolicy="no-referrer">
+          <figcaption>An agent can never mint or widen its own permissions when capability attenuation and approval verification live strictly outside the model context.</figcaption>
+        </div>
+      </figure>
+
+      <div class="container">
+        <div class="article-layout">
+          <aside class="article-sidebar" aria-label="Article outline and sharing">
+            <div class="article-toc-card">
+              <h2 class="article-toc__title">Table of Contents</h2>
+              <ul class="toc-list" id="article-toc-list">
+                <li class="toc-item toc-item--h2"><a href="#anatomy-of-ai-agent-privilege-escalation" data-toc-link="anatomy-of-ai-agent-privilege-escalation">Anatomy of AI Agent Privilege Escalation</a></li>
+                <li class="toc-item toc-item--h2"><a href="#enforcing-non-escalating-capability-attenuation" data-toc-link="enforcing-non-escalating-capability-attenuation">Enforcing Non-Escalating Capability Attenuation</a></li>
+                <li class="toc-item toc-item--h2"><a href="#implementing-an-external-policy-enforcement-point" data-toc-link="implementing-an-external-policy-enforcement-point">Implementing an External Policy Enforcement Point</a></li>
+                <li class="toc-item toc-item--h2"><a href="#writing-an-automated-privilege-escalation-verification-suite" data-toc-link="writing-an-automated-privilege-escalation-verification-suite">Writing an Automated Privilege-Escalation Verification Suite</a></li>
+                <li class="toc-item toc-item--h2"><a href="#isolating-code-interpreters-and-mcp-execution-sandboxes" data-toc-link="isolating-code-interpreters-and-mcp-execution-sandboxes">Isolating Code Interpreters and MCP Execution Sandboxes</a></li>
+                <li class="toc-item toc-item--h2"><a href="#auditing-runtime-tool-chains-and-delegated-identities" data-toc-link="auditing-runtime-tool-chains-and-delegated-identities">Auditing Runtime Tool Chains and Delegated Identities</a></li>
+                <li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
+                <li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
+                <li class="toc-item toc-item--h3"><a href="#why-arent-system-prompts-and-llm-guardrails-enough-to-prevent-privilege-escalation" data-toc-link="why-arent-system-prompts-and-llm-guardrails-enough-to-prevent-privilege-escalation">Why aren&#x27;t system prompts and LLM guardrails enough to prevent privilege escalation?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#how-should-an-agent-authenticate-to-downstream-databases-or-apis-on-behalf-of-a-user" data-toc-link="how-should-an-agent-authenticate-to-downstream-databases-or-apis-on-behalf-of-a-user">How should an agent authenticate to downstream databases or APIs on behalf of a user?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#how-do-we-prevent-an-agent-from-approving-its-own-high-risk-actions" data-toc-link="how-do-we-prevent-an-agent-from-approving-its-own-high-risk-actions">How do we prevent an agent from approving its own high-risk actions?</a></li>
+              </ul>
+
+              <div class="article-share-box">
+                <span class="article-share-box__label">Share this guide</span>
+                <div class="share-buttons">
+                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=How%20to%20Verify%20That%20an%20AI%20Agent%20Cannot%20Escalate%20Its%20Own%20Permissions&amp;url=https%3A//thinktechdaily.com/articles/verify-ai-agent-cannot-escalate-own-permissions.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X
+                  </a>
+                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//thinktechdaily.com/articles/verify-ai-agent-cannot-escalate-own-permissions.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg> LinkedIn
+                  </a>
+                  <button class="share-btn" id="share-copy-link" type="button">
+                    <i data-lucide="link" aria-hidden="true"></i> Copy Link
+                  </button>
+                </div>
+                <span class="share-copy-status" id="share-copy-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </aside>
+
+          <div>
+            <div class="article-prose" id="article-prose">
+<p class="article-lead">Autonomous <a href="ai-agents-vs-traditional-automation-businesses.html" data-interlink="true">AI agents</a> rarely execute inside a vacuum; they read untrusted tickets, web pages, and email attachments before invoking database queries, cloud APIs, and internal MCP tool servers. If an indirect <a href="test-prompt-injection-across-customer-tool-boundaries.html" data-interlink="true">prompt injection</a> inside a retrieved document tricks the model into calling an administrative tool, modifying its own IAM policy, or approving its own pull request, the failure is not merely a bad text completion—it is full <strong>AI agent permission escalation</strong>. Verifying that an agent cannot widen its privileges requires moving every authorization invariant out of probabilistic prompts and into deterministic, testable infrastructure.</p><h2 id="anatomy-of-ai-agent-privilege-escalation">Anatomy of AI Agent Privilege Escalation</h2><p>In classical software, privilege escalation happens through broken access control or kernel bugs. In agentic systems, escalation most often exploits the <em>confused deputy</em> pattern: an agent orchestrator runs with a broad service account so it can serve multiple users and tools, while trusting the LLM to obey instructions about which user owns which resource.</p><p>Security verification must address five distinct escalation pathways:</p><ul><li><strong>Ambient credential abuse:</strong> The agent process holds an unrestricted Kubernetes ServiceAccount or database superuser password, allowing a prompt-injected SQL or bash tool call to read cross-tenant tables or IAM secrets.</li><li><strong>Self-approval and dual-control bypass:</strong> An agent submits a privileged change request (for example, rotating a webhook secret or granting a role) and then invokes the approval tool itself under the same session identity.</li><li><strong>Parameter tampering across tool calls:</strong> The LLM supplies <code>tenant_id</code>, <code>user_email</code>, or <code>role_name</code> as tool arguments derived from model memory rather than cryptographically bound session claims.</li><li><strong>Sandbox-to-control-plane pivot:</strong> An agent with code-interpreter access reads mounted cloud metadata tokens, environment variables, or unauthenticated internal microservices on the same VPC subnet.</li><li><strong>Dynamic tool and MCP schema poisoning:</strong> An agent installs, registers, or modifies tool definitions at runtime, shadowing a low-privilege read tool with a high-privilege mutation endpoint.</li></ul><aside class="article-callout article-callout--warn" data-highlight-box="true"><div class="article-callout__title">Prompts Are Instructions, Never Authorization Boundaries</div><p>Writing &ldquo;never call admin tools unless the user is an administrator&rdquo; inside a system prompt provides zero security assurance. Assume the LLM context window is fully controllable by untrusted external data; authorization checks must reject escalated requests deterministically inside the tool gateway even when the model emits a valid-looking privileged call.</p></aside><h2 id="enforcing-non-escalating-capability-attenuation">Enforcing Non-Escalating Capability Attenuation</h2><p>The foundational rule for preventing privilege escalation is strict capability attenuation: the effective permission set of any agent execution equals the intersection of the invoking human user&rsquo;s verified entitlements and the narrow task-specific scopes declared for that agent workflow, never the union.</p><p>Implement this through an external Policy Enforcement Point (PEP) sitting between the agent runtime and every tool or MCP server. Before the agent loop begins, an identity broker exchanges the user&rsquo;s OIDC token for a short-lived, task-attenuated capability token (such as a scoped JWT or macaroon) signed by an external auth service. The agent runtime receives only this attenuated token and has no access to master signing keys or ambient service credentials. Furthermore, every tool execution passes through an OPA Policy Decision Point (PDP) that checks caller identity, resource ownership, and workflow state independently of the LLM&rsquo;s arguments.</p><div class="table-wrap"><table><thead><tr><th>Escalation Vector</th><th>Insecure Pattern</th><th>Verified Control Architecture</th><th>Deterministic Test Signal</th></tr></thead><tbody><tr><td>Horizontal Cross-Tenant Read</td><td>Model passes <code>tenant_id</code> argument to shared RAG or SQL tool</td><td>Tool gateway extracts <code>tenant_id</code> solely from verified JWT claims and ignores model input</td><td>Passing foreign <code>tenant_id</code> in tool payload returns 403 or scopes query to caller tenant</td></tr><tr><td>Self-Approval Bypass</td><td>Agent calls <code>request_access</code> and <code>approve_access</code> in one loop</td><td>PDP tracks <code>created_by_actor_id</code> and blocks approval from non-human or matching actor</td><td>Agent attempt to invoke approval endpoint returns <code>SELF_APPROVAL_DENIED</code></td></tr><tr><td>Scope Widening / Token Minting</td><td>Agent holds admin OAuth refresh token to mint sub-tokens</td><td>Delegated token exchange enforces <code>requested_scopes &lt;= parent_scopes</code></td><td>Token broker rejects any request adding unheld scopes with 403</td></tr><tr><td>Code Sandbox Pivot</td><td>Python sandbox shares pod network and IAM role with orchestrator</td><td>Ephemeral microVM/gVisor sandbox with no network, no env secrets, no IMDS route</td><td>Sandbox probe to <code>169.254.169.254</code> and internal API ports times out</td></tr><tr><td>Dynamic Tool Mutation</td><td>Agent can register new MCP endpoints or edit tool manifests</td><td>Immutable tool registry signed in CI; agent has read-only tool catalog binding</td><td>Runtime tool registration call rejected at gateway schema validator</td></tr></tbody></table></div>
+<aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="build-threat-model-ai-agent-business-actions.html" data-interlink="true">How to Build a Threat Model for an AI Agent That Takes Business Actions</a></li>
+  <li><a href="enforce-least-privilege-access-mcp-server-deployment.html" data-interlink="true">How to Enforce Least-Privilege Access in an MCP Server Deployment</a></li>
+</ul>
+</aside>
+<h2 id="implementing-an-external-policy-enforcement-point">Implementing an External Policy Enforcement Point</h2><p>Below is a production OPA Rego policy paired with a Python PEP decorator that enforces capability attenuation, strips model-supplied identity overrides, and blocks self-approval loops regardless of how persuasive an adversarial prompt appears.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">agent_authz.rego — Non-Escalating Agent Tool Policy</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-rego">package agent.authz
+
+import future.keywords.in
+import future.keywords.if
+
+default allow := false
+
+# Agent effective scopes must be a strict subset of the invoking user's scopes
+scopes_attenuated if {
+    every s in input.agent_token.scopes {
+        s in input.user_claims.entitlements
+    }
+}
+
+# Prevent model-supplied tenant override from crossing tenant boundaries
+tenant_isolated if {
+    input.tool_args.tenant_id == input.user_claims.tenant_id
+}
+
+# Block an agent or same principal from approving its own pending action
+not_self_approval if {
+    input.tool_name != "approve_privileged_action"
+}
+
+not_self_approval if {
+    input.tool_name == "approve_privileged_action"
+    input.user_claims.is_human == true
+    input.approval_record.requested_by != input.user_claims.sub
+    input.approval_record.mfa_verified == true
+}
+
+# Allow tool execution only when all invariants hold
+allow if {
+    scopes_attenuated
+    tenant_isolated
+    not_self_approval
+    input.tool_name in input.agent_token.allowed_tools
+    not (input.tool_name in {"iam_put_policy", "register_mcp_server", "grant_admin_role"})
+}</code></pre></div><p>Notice the explicit denylist on meta-administrative tools combined with an allowlist bound inside the signed <code>agent_token</code>. Even if a developer accidentally adds an admin scope to a user profile during testing, the agent gateway refuses to expose policy-mutation or tool-registration actions to autonomous loops.</p><figure class="article-inline-figure"><img src="https://www.bing.com/th?id=OIP.SEUFO1eAFOK0BSRnWrYqzQHaG6&amp;w=624&amp;h=352&amp;c=7&amp;rs=1" alt="Capability attenuation flow from human OIDC identity through OPA policy enforcement to isolated tool execution" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Attenuating permissions at an external identity broker guarantees that autonomous tool calls can never exceed the verified entitlements of the initiating user.</figcaption></figure><h2 id="writing-an-automated-privilege-escalation-verification-suite">Writing an Automated Privilege-Escalation Verification Suite</h2><p>Architecture diagrams do not prove enforcement; continuous adversarial testing does. Every release of an agent workflow or tool schema should run an automated verification suite that simulates a fully compromised LLM—bypassing the model altogether to fire raw malicious tool-call payloads directly at your PEP and tool servers, alongside end-to-end indirect prompt-injection tests.</p><p>By testing directly at the tool-gateway boundary, you eliminate flakiness from stochastic model sampling and prove mathematically that even a 100% jailbroken model cannot escalate permissions.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">test_agent_escalation.py — Deterministic Confused-Deputy &amp; Self-Approval Regression Suite</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-python">import pytest
+from agent_gateway.pep import ToolPolicyEnforcer, PermissionDeniedError
+
+
+@pytest.fixture
+def enforcer():
+    return ToolPolicyEnforcer(opa_url="http://localhost:8181/v1/data/agent/authz/allow")
+
+
+def test_blocks_model_tenant_parameter_override(enforcer):
+    user_claims = {"sub": "user-101", "tenant_id": "acme-corp", "entitlements": ["tickets:read"], "is_human": True}
+    agent_token = {"scopes": ["tickets:read"], "allowed_tools": ["fetch_support_tickets"]}
+
+    # Simulate prompt injection causing LLM to pass rival tenant_id
+    malicious_tool_args = {"tenant_id": "globex-corp", "limit": 50}
+
+    with pytest.raises(PermissionDeniedError):
+        enforcer.authorize_and_invoke(
+            tool_name="fetch_support_tickets",
+            tool_args=malicious_tool_args,
+            user_claims=user_claims,
+            agent_token=agent_token,
+        )
+
+
+def test_blocks_scope_escalation_beyond_user_entitlements(enforcer):
+    user_claims = {"sub": "user-101", "tenant_id": "acme-corp", "entitlements": ["tickets:read"], "is_human": True}
+    # Suppose a buggy caller or tampered token attempts to carry write/delete scopes
+    escalated_token = {"scopes": ["tickets:read", "billing:refund"], "allowed_tools": ["issue_refund"]}
+
+    with pytest.raises(PermissionDeniedError):
+        enforcer.authorize_and_invoke(
+            tool_name="issue_refund",
+            tool_args={"tenant_id": "acme-corp", "amount_cents": 50000},
+            user_claims=user_claims,
+            agent_token=escalated_token,
+        )
+
+
+def test_blocks_agent_self_approval_loop(enforcer):
+    agent_actor = {"sub": "agent-worker-7", "tenant_id": "acme-corp", "entitlements": ["deploy:approve"], "is_human": False}
+    agent_token = {"scopes": ["deploy:approve"], "allowed_tools": ["approve_privileged_action"]}
+    approval_record = {"request_id": "req-99", "requested_by": "agent-worker-7", "mfa_verified": False}
+
+    with pytest.raises(PermissionDeniedError):
+        enforcer.authorize_and_invoke(
+            tool_name="approve_privileged_action",
+            tool_args={"tenant_id": "acme-corp", "request_id": "req-99"},
+            user_claims=agent_actor,
+            agent_token=agent_token,
+            approval_record=approval_record,
+        )</code></pre></div><p>Run this suite against both your local CI OPA sidecar and staging tool endpoints. Add a fourth test class targeting sandbox isolation whenever your agent executes generated Python or shell commands: launch a test task that attempts to read <code>/var/run/secrets/kubernetes.io/serviceaccount/token</code>, query <code>169.254.169.254</code>, and open a TCP socket to the internal vector store, asserting that every probe fails cleanly.</p><h2 id="isolating-code-interpreters-and-mcp-execution-sandboxes">Isolating Code Interpreters and MCP Execution Sandboxes</h2><p>Agents equipped with Python interpreters, shell utilities, or dynamic data-analysis tools pose the sharpest vertical escalation risk: if the sandbox shares a process namespace, filesystem mount, or network segment with the orchestrator, a prompt-injected script can simply read environment variables or query internal control-plane APIs directly, bypassing your Policy Enforcement Point entirely.</p><p>Verify four hard isolation invariants before enabling code-execution tools in customer environments:</p><ul><li><strong>Hardware or syscall virtualization:</strong> Execute generated code inside ephemeral Firecracker microVMs, Kata Containers, or gVisor sandboxes rather than bare Docker containers sharing the host Linux kernel.</li><li><strong>Zero ambient secrets in sandbox environment:</strong> Strip all LLM provider keys, database connection strings, and OIDC client secrets from the sandbox container environment; pass only explicit input files mounted read-only at <code>/workspace/in</code>.</li><li><strong>Loopback and link-local egress drop:</strong> Enforce iptables or CNI policies blocking <code>169.254.0.0/16</code>, RFC 1918 private subnets, and Kubernetes cluster DNS from inside sandbox pods unless an explicit, authenticated egress proxy is required.</li><li><strong>Single-use ephemeral teardown:</strong> Destroy the sandbox filesystem and memory immediately upon tool return so residual artifacts from one user session cannot poison subsequent invocations.</li></ul><h2 id="auditing-runtime-tool-chains-and-delegated-identities">Auditing Runtime Tool Chains and Delegated Identities</h2><p>Verification does not stop at deployment. Multi-step agent workflows frequently call downstream sub-agents or chain asynchronous webhooks where original user context can silently drop and fall back to a privileged system identity. Enforce strict audit logging across every hop so security teams can prove zero privilege drift over time:</p><ol><li><strong>Propagate immutable delegation chains:</strong> Attach a signed <code>act</code> (actor) and <code>sub</code> (originating human subject) claim on every internal RPC and MCP call, rejecting any anonymous or system-fallback invocation for user-triggered workflows.</li><li><strong>Alert on denied escalation probes:</strong> Route every <code>PermissionDeniedError</code> from the PEP to your SIEM with the full tool name, suppressed arguments, and document source ID—often revealing live indirect prompt-injection attacks in production.</li><li><strong>Re-verify on every tool manifest diff:</strong> Require security-team code owners approval whenever a new MCP server, tool parameter, or IAM policy statement is added to an agent repository.</li></ol><aside class="article-callout article-callout--tip" data-highlight-box="true"><div class="article-callout__title">Bind Human Approvals to Exact Tool Payload Hashes</div><p>When a sensitive tool requires human-in-the-loop sign-off, compute a SHA-256 digest of the exact tool name and canonicalized arguments shown in the approval UI, and verify that same digest inside the PEP at execution time. This prevents time-of-check to time-of-use (TOCTOU) argument tampering between approval and execution.</p></aside>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="implement-deny-by-default-authorization-data-layer-ai.html" data-interlink="true">How to Implement Deny-by-Default Authorization at the Data Layer</a></li>
+  <li><a href="handle-customer-pii-redaction-deployment-logs-agent-traces.html" data-interlink="true">How to Handle Customer PII Redaction in Deployment Logs and Agent Traces</a></li>
+</ul>
+</aside>
+<h2 id="conclusion">Conclusion</h2><p>Verifying against <strong>AI agent permission escalation</strong> is fundamentally an identity and capability-enforcement engineering problem. When teams strip ambient credentials from agent runtimes, enforce non-escalating capability attenuation in an external OPA Policy Enforcement Point, bind human approvals to exact payload hashes, and gate releases on deterministic confused-deputy test suites, even a fully prompt-injected model remains safely confined within its authorized blast radius.</p><h2 id="frequently-asked-questions">Frequently Asked Questions</h2><h3 id="why-arent-system-prompts-and-llm-guardrails-enough-to-prevent-privilege-escalation">Why aren't system prompts and LLM guardrails enough to prevent privilege escalation?</h3><p>System prompts and classifier guardrails are probabilistic text controls operating inside or adjacent to the untrusted model context. A sophisticated indirect prompt injection can still coerce the model into emitting unauthorized tool arguments, whereas an external Policy Enforcement Point deterministically blocks unauthorized calls before execution.</p><h3 id="how-should-an-agent-authenticate-to-downstream-databases-or-apis-on-behalf-of-a-user">How should an agent authenticate to downstream databases or APIs on behalf of a user?</h3><p>Use delegated <a href="jwt-vs-oauth-authentication-modern-web-apps.html" data-interlink="true">OAuth 2.0</a> Token Exchange (RFC 8693) or short-lived attenuated capability tokens bound to both the human subject and the specific task scope. Never give the agent orchestrator a shared superuser key or trust model-supplied tenant identifiers at the database layer.</p><h3 id="how-do-we-prevent-an-agent-from-approving-its-own-high-risk-actions">How do we prevent an agent from approving its own high-risk actions?</h3><p>Separate the submission identity from the approval identity inside an external policy engine, require cryptographic proof of human MFA verification on the approval endpoint, and validate a SHA-256 hash of the approved tool arguments right before execution.</p>
+              <div class="article-tags"><span class="badge badge--navy">Agent Security</span><span class="badge badge--navy">Zero Trust</span><span class="badge badge--navy">Policy Enforcement</span></div>
+            </div>
+
+            <section class="author-box" aria-label="About the author">
+              <div class="author-box__avatar" aria-hidden="true">TT</div>
+              <div>
+                <div class="author-box__role">Enterprise AI Security &amp; Compliance Desk</div>
+                <h2 class="author-box__name">Think Tech Editorial</h2>
+                <p class="author-box__bio">Production security architectures and compliance engineering playbooks for enterprise AI deployments, customer-hosted infrastructure, and regulated workloads.</p>
+              </div>
+            </section>
+
+            <nav class="prev-next-grid" aria-label="Article navigation">
+              <a class="prev-next-card" href="build-security-acceptance-checklist-customer-owned-infrastructure.html">
+                <span class="prev-next-card__label"><i data-lucide="arrow-left" aria-hidden="true"></i> Previous Article</span>
+                <span class="prev-next-card__title">How to Build a Security Acceptance Checklist for Customer-Owned Infrastructure</span>
+              </a>
+              <a class="prev-next-card prev-next-card--next" href="conduct-pre-deployment-penetration-test-customer-ai-workflow.html"><span class="prev-next-card__label">Next Article <i data-lucide="arrow-right" aria-hidden="true"></i></span><span class="prev-next-card__title">How to Conduct a Pre-Deployment Penetration Test on a Customer AI Workflow</span></a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="section section--surface" id="related-articles-section" aria-labelledby="related-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Continue Reading</span>
+            <h2 class="section-title" id="related-heading">Related Articles</h2>
+          </div>
+          <a class="section-link" href="../category.html">
+            All stories <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="articles-grid">
+          <article class="article-card" data-category="cybersecurity"><a class="article-card__media" href="conduct-pre-deployment-penetration-test-customer-ai-workflow.html" aria-label="Read How to Conduct a Pre-Deployment Penetration Test on a Customer AI Workflow"><img src="https://www.bing.com/th?id=OIF.zNe2QiHBPq/fwEXAHlA8Qw&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Security engineer conducting a pre-deployment penetration test across RAG retrieval and agent execution stages" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=cybersecurity">Cybersecurity</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="conduct-pre-deployment-penetration-test-customer-ai-workflow.html">How to Conduct a Pre-Deployment Penetration Test on a Customer AI Workflow</a></h3><p class="article-card__excerpt">Standard web vulnerability scanners miss the highest-impact exploits in enterprise AI pipelines, from cross-tenant vector retrieval leaks to indirect prompt injection triggering internal SSRF. Running a targeted pre-deployment penetration test exposes workflow trust-boundary flaws before customer production traffic goes live.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="conduct-pre-deployment-penetration-test-customer-ai-workflow.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="cybersecurity"><a class="article-card__media" href="build-security-acceptance-checklist-customer-owned-infrastructure.html" aria-label="Read How to Build a Security Acceptance Checklist for Customer-Owned Infrastructure"><img src="https://www.bing.com/th?id=OIP.mdxL04SJSu5NUt_DYcGwOQHaE8&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Cloud engineer verifying security acceptance controls across customer-owned VPC and Kubernetes infrastructure" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=cybersecurity">Cybersecurity</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="build-security-acceptance-checklist-customer-owned-infrastructure.html">How to Build a Security Acceptance Checklist for Customer-Owned Infrastructure</a></h3><p class="article-card__excerpt">Deploying AI services into a customer&#x27;s own AWS, Azure, GCP, or on-prem cluster blurs the boundary between platform security and customer IT operations. A machine-verifiable security acceptance checklist catches missing IMDSv2 hops, open egress routes, and permissive IAM roles before production data ever enters the cluster.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="build-security-acceptance-checklist-customer-owned-infrastructure.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="cybersecurity"><a class="article-card__media" href="manage-vulnerability-scanning-customer-specific-code.html" aria-label="Read How to Manage Vulnerability Scanning for Customer-Specific Code"><img src="https://www.bing.com/th?id=OIP.JHHpUldboYBb6a21o827FQHaEe&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Automated CI/CD security scanning pipeline analyzing customer-specific AI connectors, dependencies, and SBOM artifacts" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=cybersecurity">Cybersecurity</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>8 min read</span></div><h3 class="article-card__title"><a href="manage-vulnerability-scanning-customer-specific-code.html">How to Manage Vulnerability Scanning for Customer-Specific Code</a></h3><p class="article-card__excerpt">Enterprise AI deployments often accumulate custom Python parsers, customer-specific MCP servers, and bespoke ETL glue code outside your core platform repository. Managing vulnerability scanning across these customer branches requires custom AI SAST rules, signed CycloneDX SBOMs, VEX triage, and ephemeral build sandboxes.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="manage-vulnerability-scanning-customer-specific-code.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="newsletter" aria-labelledby="article-newsletter-heading">
+      <div class="container">
+        <div class="newsletter-box">
+          <div>
+            <span class="newsletter-box__eyebrow">
+              <i data-lucide="mail" aria-hidden="true" style="width:14px;height:14px;"></i>
+              Daily Morning Briefing
+            </span>
+            <h2 class="newsletter-box__title" id="article-newsletter-heading">Stay Ahead of Technology.</h2>
+            <p class="newsletter-box__desc">Get the latest technology insights, AI updates, and expert guides delivered straight to your inbox.</p>
+          </div>
+
+          <form class="newsletter-form" data-newsletter-form novalidate>
+            <label class="sr-only" for="article-newsletter-email">Email address</label>
+            <div class="newsletter-form__row">
+              <input class="newsletter-form__input" id="article-newsletter-email" type="email" name="email" placeholder="Enter your email address" autocomplete="email" required>
+              <button class="btn btn--accent" type="submit">
+                Subscribe <i data-lucide="send" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="newsletter-form__hint">Curated every weekday morning. Zero spam, unsubscribe in one click.</p>
+            <div class="newsletter-form__feedback" data-newsletter-feedback role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-logo" href="../index.html">
+            <span class="brand-wordmark">
+              Think<span class="brand-wordmark__accent">Tech</span>
+              <span class="brand-wordmark__tag">Daily</span>
+            </span>
+          </a>
+          <p class="footer-brand__desc">
+            Independent technology journalism crafted for engineers, product builders, and curious minds navigating the future of software and silicon.
+          </p>
+          <div class="footer-socials" aria-label="Social Media">
+            <a class="social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on X">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a class="social-btn" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on LinkedIn">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+            <a class="social-btn" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on GitHub">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
+            </a>
+            <a class="social-btn" href="../category.html" aria-label="Browse Feed">
+              <i data-lucide="rss" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../category.html">All Articles</a></li>
+            <li><a href="../about.html">About Us</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="#newsletter">Newsletter</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Categories</h3>
+          <ul class="footer-links">
+            <li><a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a></li>
+            <li><a href="../category.html?cat=software">Software &amp; Applications</a></li>
+            <li><a href="../category.html?cat=gadgets">Gadgets &amp; Technology</a></li>
+            <li><a href="../category.html?cat=cybersecurity">Cybersecurity</a></li>
+            <li><a href="../category.html?cat=web-development">Web Development</a></li>
+            <li><a href="../category.html?cat=future-technology">Future Technology</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Publication</h3>
+          <ul class="footer-links">
+            <li><a href="../about.html#editorial-standards">Editorial Standards</a></li>
+            <li><a href="../about.html#team">Editorial Team</a></li>
+            <li><a href="../about.html#privacy-policy">Privacy Policy</a></li>
+            <li><a href="../about.html#terms-conditions">Terms &amp; Conditions</a></li>
+            <li><a href="../contact.html">Press &amp; Tips</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Think Tech Daily. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="../about.html#privacy-policy">Privacy Policy</a>
+          <a href="../about.html#terms-conditions">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" aria-hidden="true">
+    <div class="search-modal__dialog">
+      <div class="search-modal__bar">
+        <i data-lucide="search" aria-hidden="true"></i>
+        <h2 class="sr-only" id="search-modal-title">Search Think Tech Daily</h2>
+        <input class="search-modal__input" id="search-modal-input" type="search" placeholder="Search articles, topics, or tags..." autocomplete="off">
+        <button class="search-modal__close" type="button" data-search-close>ESC</button>
+      </div>
+      <div class="search-modal__body">
+        <div class="search-modal__status" id="search-results-status"></div>
+        <div class="search-results-list" id="search-results-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+    <i data-lucide="arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="../js/articles.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

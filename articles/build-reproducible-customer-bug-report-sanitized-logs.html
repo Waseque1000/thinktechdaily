@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="IsaPakhNut5acW6xMLNEn-YHvqFS-6qQelJmlymGHYg">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MLC58JGV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <title>How to Build a Reproducible Customer Bug Report From Sanitized Logs | Think Tech Daily</title>
+  <meta name="description" content="Learn how to turn sanitized logs into a reproducible customer bug with format-preserving PII masking, trace correlation, and executable test bundles.">
+  <meta name="keywords" content="reproducible customer bug, log sanitization PII scrubbing, format-preserving masking, trace replay bug bundle, enterprise incident reproduction, pytest regression harness">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://thinktechdaily.com/articles/build-reproducible-customer-bug-report-sanitized-logs.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Think Tech Daily">
+  <meta property="og:title" content="How to Build a Reproducible Customer Bug Report From Sanitized Logs">
+  <meta property="og:description" content="Learn how to turn sanitized logs into a reproducible customer bug with format-preserving PII masking, trace correlation, and executable test bundles.">
+  <meta property="og:url" content="https://thinktechdaily.com/articles/build-reproducible-customer-bug-report-sanitized-logs.html">
+  <meta property="og:image" content="https://www.bing.com/th?id=OIP.efKp1auTP_9DBcKtUemRLgHaEo&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+  <meta property="article:published_time" content="2026-12-26">
+  <meta property="article:section" content="Software &amp; Applications">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Build a Reproducible Customer Bug Report From Sanitized Logs">
+  <meta name="twitter:description" content="Learn how to turn sanitized logs into a reproducible customer bug with format-preserving PII masking, trace correlation, and executable test bundles.">
+  <meta name="twitter:image" content="https://www.bing.com/th?id=OIP.efKp1auTP_9DBcKtUemRLgHaEo&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "How to Build a Reproducible Customer Bug Report From Sanitized Logs",
+  "description": "Learn how to turn sanitized logs into a reproducible customer bug with format-preserving PII masking, trace correlation, and executable test bundles.",
+  "keywords": "reproducible customer bug, log sanitization PII scrubbing, format-preserving masking, trace replay bug bundle, enterprise incident reproduction, pytest regression harness",
+  "image": [
+    "https://www.bing.com/th?id=OIP.efKp1auTP_9DBcKtUemRLgHaEo&w=948&h=548&c=7&rs=1"
+  ],
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "wordCount": 1755,
+  "articleSection": "Software & Applications",
+  "author": {
+    "@type": "Organization",
+    "name": "Think Tech Editorial"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Think Tech Daily",
+    "url": "https://thinktechdaily.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://thinktechdaily.com/articles/build-reproducible-customer-bug-report-sanitized-logs.html"
+  }
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://thinktechdaily.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Software & Applications",
+      "item": "https://thinktechdaily.com/category.html?cat=software"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to Build a Reproducible Customer Bug Report From Sanitized Logs",
+      "item": "https://thinktechdaily.com/articles/build-reproducible-customer-bug-report-sanitized-logs.html"
+    }
+  ]
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do we preserve bug triggers when masking customer strings?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use format-preserving sanitization instead of static [REDACTED] replacements. Keep exact JSON types, distinguish null from empty strings, preserve string lengths and Unicode character classes (such as replacing non-ASCII characters with safe padded surrogates), and hash identifiers with an ephemeral per-bundle HMAC key so cross-log correlation stays intact."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What makes a sanitized bug bundle safe for customer InfoSec approval?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Run the bundle collector inside the customer’s environment, discard the ephemeral HMAC salt locally so tokens cannot be reversed, scan the output with automated PII and secret detectors like TruffleHog before export, and keep bundles small enough (typically one trace window) for customer administrators to review prior to upload."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should we delete the reproduction test after fixing the bug?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Once the generated pytest reproducer triggers the failure locally and your patch resolves it, update the test’s assertion to verify the corrected behavior and commit it to your CI regression suite so the exact customer payload shape never regresses in future releases."
+      }
+    }
+  ]
+}
+</script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/article.css">
+
+  <!-- Lucide Icons -->
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-static-article="true">
+  <a class="skip-link" href="#article-page-root">Skip to article</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../index.html" aria-label="Think Tech Daily Home">
+        <span class="brand-wordmark">
+          Think<span class="brand-wordmark__accent">Tech</span>
+          <span class="brand-wordmark__tag">Daily</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="nav-link is-active" href="../category.html?cat=software">Software</a>
+        <a class="nav-link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="nav-link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="nav-link" href="../category.html?cat=tech-news">Tech News</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-search-open aria-label="Search articles">
+          <i data-lucide="search" aria-hidden="true"></i>
+          <span class="search-trigger__label">Search</span>
+          <span class="search-trigger__kbd" aria-hidden="true">/</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+      <div class="mobile-nav__list">
+        <a class="mobile-nav__link" href="../index.html">Home</a>
+        <a class="mobile-nav__link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="mobile-nav__link" href="../category.html?cat=software">Software</a>
+        <a class="mobile-nav__link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="mobile-nav__link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="mobile-nav__link" href="../category.html?cat=tech-news">Tech News</a>
+      </div>
+      <div class="mobile-nav__footer">
+        <a class="btn btn--secondary" style="flex: 1;" href="../about.html">About Us</a>
+        <a class="btn btn--primary" style="flex: 1;" href="../contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" id="reading-progress-bar"></div>
+  </div>
+
+  <main id="article-page-root">
+    <article id="article-reading-area">
+      <header class="article-header">
+        <div class="container">
+          <div class="article-header__inner">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              <a href="../index.html">Home</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <a href="../category.html?cat=software">Software &amp; Applications</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <span aria-current="page">How to Build a Reproducible Customer Bug Report From Sanitized Logs</span>
+            </nav>
+
+            <a class="badge" href="../category.html?cat=software">Software &amp; Applications</a>
+            <h1 class="article-header__headline">How to Build a Reproducible Customer Bug Report From Sanitized Logs</h1>
+            <p class="article-header__subtitle">Extracting deterministic request timelines, format-preserving PII scrubbing, structural payload shapes, and executable pytest regression bundles without leaking sensitive tenant data.</p>
+
+            <div class="article-byline">
+              <div class="article-byline__author">
+                <div class="article-byline__avatar" aria-hidden="true">TT</div>
+                <div>
+                  <div class="article-byline__name">Think Tech Editorial</div>
+                  <div class="article-byline__role">Forward Deployed Testing &amp; Simulation Desk</div>
+                </div>
+              </div>
+
+              <div class="article-byline__meta">
+                <time datetime="2026-12-26">Dec 26, 2026</time>
+                <span aria-hidden="true">•</span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>9 min read</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <figure class="article-hero-figure" id="article-hero-figure">
+        <div class="article-hero-figure__frame">
+          <img src="https://www.bing.com/th?id=OIP.efKp1auTP_9DBcKtUemRLgHaEo&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Log sanitization pipeline masking PII while preserving bug reproduction structure and trace timelines" width="948" height="548" fetchpriority="high" referrerpolicy="no-referrer">
+          <figcaption>Effective log sanitization strips customer secrets and PII while preserving the exact structural anomalies—nulls, encodings, and timing—that triggered the defect.</figcaption>
+        </div>
+      </figure>
+
+      <div class="container">
+        <div class="article-layout">
+          <aside class="article-sidebar" aria-label="Article outline and sharing">
+            <div class="article-toc-card">
+              <h2 class="article-toc__title">Table of Contents</h2>
+              <ul class="toc-list" id="article-toc-list">
+                <li class="toc-item toc-item--h2"><a href="#why-naive-log-redaction-destroys-reproducibility" data-toc-link="why-naive-log-redaction-destroys-reproducibility">Why Naive Log Redaction Destroys Reproducibility</a></li>
+                <li class="toc-item toc-item--h2"><a href="#anatomizing-a-complete-reproduction-bundle" data-toc-link="anatomizing-a-complete-reproduction-bundle">Anatomizing a Complete Customer Reproduction Bundle</a></li>
+                <li class="toc-item toc-item--h2"><a href="#implementing-format-preserving-pii-scrubbing" data-toc-link="implementing-format-preserving-pii-scrubbing">Implementing Format-Preserving PII Scrubbing in Python</a></li>
+                <li class="toc-item toc-item--h2"><a href="#converting-sanitized-traces-into-an-executable-reproducer" data-toc-link="converting-sanitized-traces-into-an-executable-reproducer">Converting Sanitized Traces Into an Executable Reproducer</a></li>
+                <li class="toc-item toc-item--h2"><a href="#enforcing-customer-security-sign-off-and-leak-checks" data-toc-link="enforcing-customer-security-sign-off-and-leak-checks">Enforcing Customer Security Sign-Off and Leak Checks</a></li>
+                <li class="toc-item toc-item--h2"><a href="#sanitization-workflow-comparison" data-toc-link="sanitization-workflow-comparison">Choosing the Right Sanitization Depth by Incident Type</a></li>
+                <li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
+                <li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
+                <li class="toc-item toc-item--h3"><a href="#how-do-we-preserve-bug-triggers-when-masking-customer-strings" data-toc-link="how-do-we-preserve-bug-triggers-when-masking-customer-strings">How do we preserve bug triggers when masking customer strings?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#what-makes-a-sanitized-bug-bundle-safe-for-customer-infosec-approval" data-toc-link="what-makes-a-sanitized-bug-bundle-safe-for-customer-infosec-approval">What makes a sanitized bug bundle safe for customer InfoSec approval?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#should-we-delete-the-reproduction-test-after-fixing-the-bug" data-toc-link="should-we-delete-the-reproduction-test-after-fixing-the-bug">Should we delete the reproduction test after fixing the bug?</a></li>
+              </ul>
+
+              <div class="article-share-box">
+                <span class="article-share-box__label">Share this guide</span>
+                <div class="share-buttons">
+                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=How%20to%20Build%20a%20Reproducible%20Customer%20Bug%20Report%20From%20Sanitized%20Logs&amp;url=https%3A//thinktechdaily.com/articles/build-reproducible-customer-bug-report-sanitized-logs.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X
+                  </a>
+                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//thinktechdaily.com/articles/build-reproducible-customer-bug-report-sanitized-logs.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg> LinkedIn
+                  </a>
+                  <button class="share-btn" id="share-copy-link" type="button">
+                    <i data-lucide="link" aria-hidden="true"></i> Copy Link
+                  </button>
+                </div>
+                <span class="share-copy-status" id="share-copy-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </aside>
+
+          <div>
+            <div class="article-prose" id="article-prose">
+<p class="article-lead">Forward deployed engineers lose days every quarter chasing &ldquo;cannot reproduce locally&rdquo; defects. Either the customer refuses to share production logs due to GDPR, HIPAA, or SOC2 constraints—leaving engineers squinting at cropped screenshots—or an overly aggressive regex scrubber replaces every string with <code>[REDACTED]</code>, erasing the exact empty string, Unicode surrogate, or floating-point precision anomaly that triggered the crash. Knowing how to construct a <strong>reproducible customer bug</strong> bundle directly from sanitized logs bridges enterprise privacy boundaries and fast local debugging.</p><h2 id="why-naive-log-redaction-destroys-reproducibility">Why Naive Log Redaction Destroys Reproducibility</h2><p>Standard DLP (Data Loss Prevention) tools optimize for zero data leakage, not engineering debuggability. When a regex rule blindly overwrites email addresses, account numbers, or JSON values with a static token like <code>***</code>, four classes of root-cause signals vanish immediately:</p><ul><li><strong>Shape and boundary collapses:</strong> Replacing a 256-character customer-supplied UTF-8 string or a nested <code>null</code> field with <code>"REDACTED"</code> hides buffer limits, SQL <code>VARCHAR</code> truncations, and missing-key deserialization errors.</li><li><strong>Referential correlation loss:</strong> If two log lines originally referenced the same customer order ID, replacing both independently with random UUIDs prevents engineers from reconstructing whether duplicate requests raced against the same record.</li><li><strong>Type coercion bugs:</strong> Overwriting an integer timestamp or decimal currency amount with a string literal hides type-casting regressions in downstream parsers.</li><li><strong>Temporal ordering ambiguity:</strong> Stripping sub-millisecond timestamps or out-of-order distributed trace spans obscures race conditions between webhooks and background workers.</li></ul><aside class="article-callout article-callout--warn" data-highlight-box="true"><div class="article-callout__title">Never Strip Structural Metadata When Masking PII</div><p>When sanitizing a failing payload, always preserve data types, string lengths (or length buckets), Unicode character classes, array counts, null vs. empty-string distinctions, and relative timestamp deltas. Only the raw sensitive semantic content needs replacement—never the structural envelope.</p></aside><h2 id="anatomizing-a-complete-reproduction-bundle">Anatomizing a Complete Customer Reproduction Bundle</h2><p>A single stack trace rarely suffices to reproduce a production defect in an integration-heavy codebase. Design a self-contained CLI collector that runs inside the customer&rsquo;s VPC, extracts correlated artifacts for a given <code>trace_id</code> or time window, sanitizes them deterministically, and emits a portable archive.</p><div class="table-wrap"><table><thead><tr><th>Bundle Artifact</th><th>Sanitization Strategy</th><th>Structural Signals Preserved</th><th>Why Engineers Need It</th></tr></thead><tbody><tr><td>Correlated Trace &amp; App Logs</td><td>HMAC-SHA256 keyed pseudonymization per entity</td><td>Exact log level, millisecond deltas, thread/worker IDs</td><td>Reconstructs concurrency races and retry sequences</td></tr><tr><td>Inbound Request &amp; Webhook Payloads</td><td>Format-preserving synthetic replacement</td><td>JSON types, null/empty keys, string byte length, encoding</td><td>Feeds directly into local FastAPI/Express test client</td></tr><tr><td>Upstream Dependency Responses</td><td>Scrubbed WireMock / VCR JSON recordings</td><td>HTTP status codes, headers, partial body schemas</td><td>Replays third-party quirks without live customer credentials</td></tr><tr><td>Sanitized Config &amp; Env Manifest</td><td>Allowlisted non-secret flags &amp; version pins</td><td>Feature flags, timeouts, pool sizes, OS/SDK versions</td><td>Matches exact customer runtime branch and timeout thresholds</td></tr></tbody></table></div><p>Including the allowlisted configuration manifest is frequently the missing link. Countless field bugs only fire when a specific combination of feature flags—such as <code>ENABLE_STREAMING=true</code> paired with <code>CHUNK_OVERLAP=0</code>—is active simultaneously.</p><p>To prevent collector scripts from failing during high-volume incidents, index the extraction pipeline by correlation ID (<code>trace_id</code> or <code>X-Request-ID</code>) rather than grepping raw log files across pods. Pull the matching span tree from OpenTelemetry or structured JSON logs, gather any dead-letter queue payloads referencing the same ID, and snapshot the active environment variables using a strict allowlist so no API secrets or database passwords ever enter the staging archive.</p><aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="test-agent-behavior-customer-api-returns-partial-data.html" data-interlink="true">How to Test an Agent’s Behavior When a Customer API Returns Partial Data</a></li>
+  <li><a href="inject-realistic-failures-customer-integration-test-suite.html" data-interlink="true">How to Inject Realistic Failures Into a Customer Integration Test Suite</a></li>
+</ul>
+</aside>
+<h2 id="implementing-format-preserving-pii-scrubbing">Implementing Format-Preserving PII Scrubbing in Python</h2><p>Format-preserving sanitization replaces sensitive tokens using an ephemeral per-bundle HMAC key so identical entities map to identical synthetic surrogates across every file in the bundle, while keeping length, character class, and schema types intact. Once the bundle is generated, the ephemeral HMAC salt stays inside the customer&rsquo;s environment—never exported—making dictionary reversal infeasible.</p><p>Below is a reusable Python sanitizer that walks nested JSON logs and payloads, applies keyed HMAC pseudonyms to sensitive keys, preserves structural edge cases (<code>None</code> vs. <code>""</code>, numeric signs, Unicode non-ASCII presence), and scrubs free-text patterns via regex.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">sanitize_bug_bundle.py — Format-Preserving JSON &amp; Log Sanitizer</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-python">import hashlib
+import hmac
+import os
+import re
+from typing import Any
+
+SENSITIVE_KEYS = {
+    "email", "phone", "ssn", "tax_id", "full_name", "customer_name",
+    "address", "authorization", "api_key", "token", "password", "secret",
+}
+EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+BEARER_RE = re.compile(r"(Bearer\s+)[A-Za-z0-9._-]+", re.IGNORECASE)
+
+class FormatPreservingSanitizer:
+    def __init__(self, bundle_salt: bytes | None = None) -&gt; None:
+        # Ephemeral salt discarded after bundle creation to block reversal
+        self.salt = bundle_salt or os.urandom(32)
+
+    def _token(self, value: str, prefix: str = "tok") -&gt; str:
+        digest = hmac.new(self.salt, value.encode("utf-8"), hashlib.sha256).hexdigest()[:10]
+        return f"{prefix}_{digest}"
+
+    def _mask_preserving_shape(self, key: str, val: str) -&gt; str:
+        if val == "":
+            return ""
+        if key == "email" or EMAIL_RE.fullmatch(val):
+            return f"{self._token(val, 'usr')}@masked.example"
+        # Preserve exact byte length and flag non-ASCII edge cases
+        tag = self._token(val, "val")
+        has_unicode = any(ord(ch) &gt; 127 for ch in val)
+        pad_char = "\u00e9" if has_unicode else "x"
+        if len(val) &lt;= len(tag):
+            return tag[:len(val)]
+        return tag + (pad_char * (len(val) - len(tag)))
+
+    def scrub_text(self, text: str) -&gt; str:
+        text = BEARER_RE.sub(r"\1[REDACTED_TOKEN]", text)
+        return EMAIL_RE.sub(lambda m: f"{self._token(m.group(0), 'usr')}@masked.example", text)
+
+    def sanitize_obj(self, obj: Any, parent_key: str = "") -&gt; Any:
+        if isinstance(obj, dict):
+            return {k: self.sanitize_obj(v, k.lower()) for k, v in obj.items()}
+        if isinstance(obj, list):
+            return [self.sanitize_obj(item, parent_key) for item in obj]
+        if isinstance(obj, str):
+            if parent_key in SENSITIVE_KEYS:
+                return self._mask_preserving_shape(parent_key, obj)
+            return self.scrub_text(obj)
+        # Preserve booleans, ints, floats, and None identically
+        return obj</code></pre></div><figure class="article-inline-figure"><img src="https://www.bing.com/th?id=OIP.sY9HiekFMqky_mpYGBteVQHaDG&amp;w=624&amp;h=352&amp;c=7&amp;rs=1" alt="PII scrubbing and deterministic bug bundle extraction pipeline" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Keyed HMAC pseudonymization preserves entity correlation and string shape across correlated logs, requests, and dependency stubs while stripping reversible PII.</figcaption></figure><h2 id="converting-sanitized-traces-into-an-executable-reproducer">Converting Sanitized Traces Into an Executable Reproducer</h2><p>Even with sanitized JSON logs in hand, forcing every developer to manually read 4,000 log lines and craft curl commands wastes hours. Automate the final step: generate a ready-to-run <code>pytest</code> reproduction test directly from the sanitized bundle&rsquo;s trace timeline and recorded WireMock dependency stubs.</p><p>Notice how the collector script below stitches sanitized inbound requests, relative timing offsets, and upstream HTTP fixtures into a self-contained reproduction file that engineers can run locally in one command.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">generate_repro_test.py — Emitting an Executable Pytest Case From a Bug Bundle</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-python">import json
+from pathlib import Path
+
+TEMPLATE = '''import json
+import httpx
+import pytest
+
+BUNDLE_EVENTS = {events_literal}
+
+@pytest.mark.repro
+def test_reproduce_customer_incident(app_client, mock_upstream):
+    """Auto-generated from sanitized trace {trace_id}."""
+    for stub in BUNDLE_EVENTS["upstream_stubs"]:
+        mock_upstream.register(stub["method"], stub["path"], status=stub["status"], json=stub["body"])
+
+    responses = []
+    for req in BUNDLE_EVENTS["inbound_requests"]:
+        resp = app_client.request(req["method"], req["path"], json=req["body"], headers=req["headers"])
+        responses.append((resp.status_code, resp.text))
+
+    # Assert against captured failure symptom before applying fix
+    assert any(code == BUNDLE_EVENTS["observed_status"] for code, _ in responses)
+'''
+
+def build_repro_file(bundle_path: str, out_test_path: str) -&gt; None:
+    bundle = json.loads(Path(bundle_path).read_text(encoding="utf-8"))
+    rendered = TEMPLATE.format(
+        trace_id=bundle["trace_id"],
+        events_literal=json.dumps(bundle, indent=4),
+    )
+    Path(out_test_path).write_text(rendered, encoding="utf-8")
+    print(f"Generated executable reproducer at {out_test_path}")
+
+if __name__ == "__main__":
+    build_repro_file("bundle_trace_9f8a.json", "tests/repro/test_incident_9f8a.py")</code></pre></div><p>When a developer checks out the branch and runs <code>pytest tests/repro/test_incident_9f8a.py</code>, the test reproduces the customer&rsquo;s exact HTTP <code>500</code> or malformed output immediately. Once the bug is fixed, flipping that assertion to expect HTTP <code>200</code> turns the reproducer into a permanent regression guard.</p><p>For asynchronous pipelines—such as document ingestion queues or multi-step webhook workflows—extend the generator to emit deterministic clock overrides alongside the event list. Freezing <code>freezegun</code> or injecting monotonic time offsets from the sanitized trace guarantees that TTL expirations, retry backoff windows, and out-of-order message races replay identically on every engineer&rsquo;s laptop and inside CI runners.</p><h2 id="enforcing-customer-security-sign-off-and-leak-checks">Enforcing Customer Security Sign-Off and Leak Checks</h2><p>Enterprise security teams rightly distrust ad-hoc sanitization scripts. Before any bundle leaves a customer&rsquo;s network, route it through a two-stage verification check: automated entropy/NER scanning (such as Microsoft Presidio or TruffleHog) to flag missed secrets or names, followed by a human-readable diff summary that the customer&rsquo;s security officer can inspect in under two minutes.</p><p>Pair that scan with a manifest checksum and field-coverage report listing which JSON keys were hashed, which free-text fields were scrubbed via regex, and how many total lines were exported. Security reviewers approve bundles dramatically faster when they can verify a compact 150-line sanitized reproduction archive rather than auditing a 50 MB raw application log tarball.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">verify_bundle_clean.sh — Automated Secret &amp; PII Leak Gate Before Export</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">#!/usr/bin/env bash
+set -euo pipefail
+
+BUNDLE_DIR="./out/sanitized_bundle_9f8a"
+
+# 1. Scan for high-entropy secrets, JWTs, or cloud access keys
+trufflehog filesystem "${BUNDLE_DIR}" --only-verified --fail
+
+# 2. Verify zero unmasked email domains or SSN patterns remain
+if grep -rnE '(@(?!masked\.example)[A-Za-z0-9.-]+\.[A-Za-z]{2,}|\b[0-9]{3}-[0-9]{2}-[0-9]{4}\b)' "${BUNDLE_DIR}"; then
+  echo "ERROR: Potential unmasked PII detected in bundle. Aborting export."
+  exit 1
+fi
+
+echo "PASS: Sanitized reproduction bundle passed secret and PII gates."</code></pre></div><aside class="article-callout article-callout--tip" data-highlight-box="true"><div class="article-callout__title">Capture Relative Time Deltas for Concurrency Defects</div><p>Absolute timestamps can leak shift schedules or exact customer activity windows, yet throwing away timing completely hides race conditions. Convert timestamps to millisecond offsets from <code>t=0</code> (for example, <code>+0.000s</code>, <code>+0.014s</code>) so replay harnesses can reproduce concurrent request overlap safely.</p></aside><h2 id="sanitization-workflow-comparison">Choosing the Right Sanitization Depth by Incident Type</h2><p>Different defect classes require different structural signals to remain intact during sanitization:</p><div class="table-wrap"><table><thead><tr><th>Defect Class</th><th>Must Preserve Exactly</th><th>Safe to Mask / Pseudonymize</th><th>Recommended Replay Format</th></tr></thead><tbody><tr><td>Deserialization / Schema Crash</td><td>Key names, data types, <code>null</code> vs <code>""</code>, nesting depth</td><td>All leaf string values and IDs</td><td>Sanitized JSON fixture + unit test</td></tr><tr><td>Encoding / Truncation Bug</td><td>String byte length, non-ASCII / emoji classes, line endings</td><td>Semantic words and proper nouns</td><td>Length-preserving padded surrogate strings</td></tr><tr><td>Concurrency / Race Condition</td><td>Keyed entity ID correlation, worker IDs, millisecond offsets</td><td>Actual tenant names and user emails</td><td>Async multi-request replay script</td></tr><tr><td>Upstream Integration Failure</td><td>HTTP status, content-type, retry headers, partial body</td><td>Auth tokens, account numbers, cookies</td><td>Sanitized WireMock / VCR tape</td></tr></tbody></table></div><aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="validate-integration-against-customer-actual-api-version.html" data-interlink="true">How to Validate an Integration Against a Customer’s Actual API Version</a></li>
+  <li><a href="create-customer-environment-scorecard-before-deployment.html" data-interlink="true">How to Create a “Customer Environment Scorecard” Before Deployment</a></li>
+</ul>
+</aside>
+<h2 id="conclusion">Conclusion</h2><p>Turning opaque field escalations into a <strong>reproducible customer bug</strong> report requires treating log sanitization as a precision engineering pipeline rather than blunt redaction. By capturing correlated traces, upstream responses, and allowlisted runtime flags, applying format-preserving keyed pseudonymization, gating exports with automated secret scanners, and generating executable regression tests directly from the sanitized bundle, teams slash mean-time-to-resolution while respecting strict enterprise privacy boundaries.</p><h2 id="frequently-asked-questions">Frequently Asked Questions</h2><h3 id="how-do-we-preserve-bug-triggers-when-masking-customer-strings">How do we preserve bug triggers when masking customer strings?</h3><p>Use format-preserving sanitization instead of static <code>[REDACTED]</code> replacements. Keep exact JSON types, distinguish <code>null</code> from empty strings, preserve string lengths and Unicode character classes (such as replacing non-ASCII characters with safe padded surrogates), and hash identifiers with an ephemeral per-bundle HMAC key so cross-log correlation stays intact.</p><h3 id="what-makes-a-sanitized-bug-bundle-safe-for-customer-infosec-approval">What makes a sanitized bug bundle safe for customer InfoSec approval?</h3><p>Run the bundle collector inside the customer&rsquo;s environment, discard the ephemeral HMAC salt locally so tokens cannot be reversed, scan the output with automated PII and secret detectors like TruffleHog before export, and keep bundles small enough (typically one trace window) for customer administrators to review prior to upload.</p><h3 id="should-we-delete-the-reproduction-test-after-fixing-the-bug">Should we delete the reproduction test after fixing the bug?</h3><p>No. Once the generated <code>pytest</code> reproducer triggers the failure locally and your patch resolves it, update the test&rsquo;s assertion to verify the corrected behavior and commit it to your CI <a href="build-customer-specific-regression-suite-support-tickets.html" data-interlink="true">regression suite</a> so the exact customer payload shape never regresses in future releases.</p>
+              <div class="article-tags"><span class="badge badge--navy">Debugging</span><span class="badge badge--navy">Log Sanitization</span><span class="badge badge--navy">Regression Testing</span></div>
+            </div>
+
+            <section class="author-box" aria-label="About the author">
+              <div class="author-box__avatar" aria-hidden="true">TT</div>
+              <div>
+                <div class="author-box__role">Forward Deployed Testing &amp; Simulation Desk</div>
+                <h2 class="author-box__name">Think Tech Editorial</h2>
+                <p class="author-box__bio">Production engineering playbooks on customer-fidelity testing, synthetic environment simulation, failure recovery validation, and release gating for forward deployed teams.</p>
+              </div>
+            </section>
+
+            <nav class="prev-next-grid" aria-label="Article navigation">
+              <a class="prev-next-card" href="test-agent-recovery-after-customer-database-failover.html">
+                <span class="prev-next-card__label"><i data-lucide="arrow-left" aria-hidden="true"></i> Previous Article</span>
+                <span class="prev-next-card__title">How to Test Agent Recovery After a Customer Database Failover</span>
+              </a>
+              <a class="prev-next-card prev-next-card--next" href="validate-integration-against-customer-actual-api-version.html"><span class="prev-next-card__label">Next Article <i data-lucide="arrow-right" aria-hidden="true"></i></span><span class="prev-next-card__title">How to Validate an Integration Against a Customer’s Actual API Version</span></a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="section section--surface" id="related-articles-section" aria-labelledby="related-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Continue Reading</span>
+            <h2 class="section-title" id="related-heading">Related Articles</h2>
+          </div>
+          <a class="section-link" href="../category.html">
+            All stories <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="articles-grid">
+          <article class="article-card" data-category="software"><a class="article-card__media" href="validate-integration-against-customer-actual-api-version.html" aria-label="Read How to Validate an Integration Against a Customer’s Actual API Version"><img src="https://www.bing.com/th?id=OIP.-Ceu1Ycclh9ToETf5NePdQHaDU&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="API versioning contract testing workflow comparing v1 and v2 OpenAPI specifications" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="validate-integration-against-customer-actual-api-version.html">How to Validate an Integration Against a Customer’s Actual API Version</a></h3><p class="article-card__excerpt">Enterprise customers rarely run the latest SaaS documentation—they run pinned on-prem builds, deprecated v2 endpoints, or heavily customized Salesforce and SAP instances. By fetching the customer&#x27;s live schema, running breaking-change diff checks in CI, and validating contract tests against version-pinned WireMock stubs, teams prevent production serialization failures.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="validate-integration-against-customer-actual-api-version.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="software"><a class="article-card__media" href="simulate-customer-multi-step-approval-process-sandbox.html" aria-label="Read How to Simulate a Customer’s Multi-Step Approval Process in a Sandbox"><img src="https://www.bing.com/th?id=OIP.vWGHAT8Ti3Zdq4S1uoeOjAHaEK&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Enterprise multi-step approval workflow orchestration with parallel human-in-the-loop review gates" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="simulate-customer-multi-step-approval-process-sandbox.html">How to Simulate a Customer’s Multi-Step Approval Process in a Sandbox</a></h3><p class="article-card__excerpt">Enterprise procurement, clinical sign-off, and finance workflows rarely follow linear happy paths—they branch on cost centers, stall when approvers go on PTO, and trigger out-of-order webhook callbacks. By building a deterministic sandbox state machine with virtual time-skipping, scripted persona endpoints, and audit invariants, teams validate every edge case in minutes rather than weeks.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="simulate-customer-multi-step-approval-process-sandbox.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="software"><a class="article-card__media" href="create-customer-environment-scorecard-before-deployment.html" aria-label="Read How to Create a “Customer Environment Scorecard” Before Deployment"><img src="https://www.bing.com/th?id=OIP.pxl9OMlaC6bU_XpjtoastAHaEI&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Quantitative customer environment readiness scorecard evaluating infrastructure and security gates before deployment" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>8 min read</span></div><h3 class="article-card__title"><a href="create-customer-environment-scorecard-before-deployment.html">How to Create a “Customer Environment Scorecard” Before Deployment</a></h3><p class="article-card__excerpt">Enterprise deployments rarely fail during kickoff calls; they stall in week three over undocumented 15 req/min ERP rate limits, TLS inspection proxies dropping WebSockets, or missing rollback paths. A machine-verified customer environment scorecard surfaces every infrastructure blocker before engineering commits to a go-live date.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="create-customer-environment-scorecard-before-deployment.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="newsletter" aria-labelledby="article-newsletter-heading">
+      <div class="container">
+        <div class="newsletter-box">
+          <div>
+            <span class="newsletter-box__eyebrow">
+              <i data-lucide="mail" aria-hidden="true" style="width:14px;height:14px;"></i>
+              Daily Morning Briefing
+            </span>
+            <h2 class="newsletter-box__title" id="article-newsletter-heading">Stay Ahead of Technology.</h2>
+            <p class="newsletter-box__desc">Get the latest technology insights, AI updates, and expert guides delivered straight to your inbox.</p>
+          </div>
+
+          <form class="newsletter-form" data-newsletter-form novalidate>
+            <label class="sr-only" for="article-newsletter-email">Email address</label>
+            <div class="newsletter-form__row">
+              <input class="newsletter-form__input" id="article-newsletter-email" type="email" name="email" placeholder="Enter your email address" autocomplete="email" required>
+              <button class="btn btn--accent" type="submit">
+                Subscribe <i data-lucide="send" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="newsletter-form__hint">Curated every weekday morning. Zero spam, unsubscribe in one click.</p>
+            <div class="newsletter-form__feedback" data-newsletter-feedback role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-logo" href="../index.html">
+            <span class="brand-wordmark">
+              Think<span class="brand-wordmark__accent">Tech</span>
+              <span class="brand-wordmark__tag">Daily</span>
+            </span>
+          </a>
+          <p class="footer-brand__desc">
+            Independent technology journalism crafted for engineers, product builders, and curious minds navigating the future of software and silicon.
+          </p>
+          <div class="footer-socials" aria-label="Social Media">
+            <a class="social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on X">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a class="social-btn" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on LinkedIn">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+            <a class="social-btn" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on GitHub">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
+            </a>
+            <a class="social-btn" href="../category.html" aria-label="Browse Feed">
+              <i data-lucide="rss" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../category.html">All Articles</a></li>
+            <li><a href="../about.html">About Us</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="#newsletter">Newsletter</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Categories</h3>
+          <ul class="footer-links">
+            <li><a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a></li>
+            <li><a href="../category.html?cat=software">Software &amp; Applications</a></li>
+            <li><a href="../category.html?cat=gadgets">Gadgets &amp; Technology</a></li>
+            <li><a href="../category.html?cat=cybersecurity">Cybersecurity</a></li>
+            <li><a href="../category.html?cat=web-development">Web Development</a></li>
+            <li><a href="../category.html?cat=future-technology">Future Technology</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Publication</h3>
+          <ul class="footer-links">
+            <li><a href="../about.html#editorial-standards">Editorial Standards</a></li>
+            <li><a href="../about.html#team">Editorial Team</a></li>
+            <li><a href="../about.html#privacy-policy">Privacy Policy</a></li>
+            <li><a href="../about.html#terms-conditions">Terms &amp; Conditions</a></li>
+            <li><a href="../contact.html">Press &amp; Tips</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Think Tech Daily. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="../about.html#privacy-policy">Privacy Policy</a>
+          <a href="../about.html#terms-conditions">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" aria-hidden="true">
+    <div class="search-modal__dialog">
+      <div class="search-modal__bar">
+        <i data-lucide="search" aria-hidden="true"></i>
+        <h2 class="sr-only" id="search-modal-title">Search Think Tech Daily</h2>
+        <input class="search-modal__input" id="search-modal-input" type="search" placeholder="Search articles, topics, or tags..." autocomplete="off">
+        <button class="search-modal__close" type="button" data-search-close>ESC</button>
+      </div>
+      <div class="search-modal__body">
+        <div class="search-modal__status" id="search-results-status"></div>
+        <div class="search-results-list" id="search-results-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+    <i data-lucide="arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="../js/articles.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

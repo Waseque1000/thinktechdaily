@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="IsaPakhNut5acW6xMLNEn-YHvqFS-6qQelJmlymGHYg">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MLC58JGV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <title>How to Build a Customer-Specific Regression Suite From Support Tickets | Think Tech Daily</title>
+  <meta name="description" content="Build a customer regression suite from support tickets using deterministic PII redaction, minimized JSON fixtures, pytest traits, and tiered CI gates.">
+  <meta name="keywords" content="customer regression suite, support ticket to test case, PII redaction fixtures, regression test taxonomy, forward deployed engineering CI, incident prevention">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://thinktechdaily.com/articles/build-customer-specific-regression-suite-support-tickets.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Think Tech Daily">
+  <meta property="og:title" content="How to Build a Customer-Specific Regression Suite From Support Tickets">
+  <meta property="og:description" content="Build a customer regression suite from support tickets using deterministic PII redaction, minimized JSON fixtures, pytest traits, and tiered CI gates.">
+  <meta property="og:url" content="https://thinktechdaily.com/articles/build-customer-specific-regression-suite-support-tickets.html">
+  <meta property="og:image" content="https://www.bing.com/th?id=OIP.uu4V5ZWiO-KmSkXdwFONAwHaDP&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+  <meta property="article:published_time" content="2026-12-26">
+  <meta property="article:section" content="Software &amp; Applications">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Build a Customer-Specific Regression Suite From Support Tickets">
+  <meta name="twitter:description" content="Build a customer regression suite from support tickets using deterministic PII redaction, minimized JSON fixtures, pytest traits, and tiered CI gates.">
+  <meta name="twitter:image" content="https://www.bing.com/th?id=OIP.uu4V5ZWiO-KmSkXdwFONAwHaDP&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "How to Build a Customer-Specific Regression Suite From Support Tickets",
+  "description": "Build a customer regression suite from support tickets using deterministic PII redaction, minimized JSON fixtures, pytest traits, and tiered CI gates.",
+  "keywords": "customer regression suite, support ticket to test case, PII redaction fixtures, regression test taxonomy, forward deployed engineering CI, incident prevention",
+  "image": [
+    "https://www.bing.com/th?id=OIP.uu4V5ZWiO-KmSkXdwFONAwHaDP&w=948&h=548&c=7&rs=1"
+  ],
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "wordCount": 1791,
+  "articleSection": "Software & Applications",
+  "author": {
+    "@type": "Organization",
+    "name": "Think Tech Editorial"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Think Tech Daily",
+    "url": "https://thinktechdaily.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://thinktechdaily.com/articles/build-customer-specific-regression-suite-support-tickets.html"
+  }
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://thinktechdaily.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Software & Applications",
+      "item": "https://thinktechdaily.com/category.html?cat=software"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to Build a Customer-Specific Regression Suite From Support Tickets",
+      "item": "https://thinktechdaily.com/articles/build-customer-specific-regression-suite-support-tickets.html"
+    }
+  ]
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Should every support ticket become a regression test?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. User education questions, transient third-party outages, and one-off manual data-fix requests should not become code tests. Focus strictly on reproducible software defects, parser edge cases, configuration conflicts, and silent data-integrity bugs (typically Severity-1 and Severity-2 escalations)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do we handle tickets triggered by huge customer files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Do not commit multi-megabyte customer exports to Git. Use delta debugging or manual binary bisection to isolate the single malformed row or header triggering the bug, or write a small procedural generator in Python that constructs a 10,000-row synthetic payload matching the failure shape on the fly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do we prove to enterprise customers their bug is covered?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tag each regression fixture with its sanitized external ticket reference or internal incident ID and generate a release-note traceability report from JUnit XML test artifacts. Before promoting a release to a sensitive customer, run their active trait profile and attach the green pass summary to the change ticket."
+      }
+    }
+  ]
+}
+</script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/article.css">
+
+  <!-- Lucide Icons -->
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-static-article="true">
+  <a class="skip-link" href="#article-page-root">Skip to article</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../index.html" aria-label="Think Tech Daily Home">
+        <span class="brand-wordmark">
+          Think<span class="brand-wordmark__accent">Tech</span>
+          <span class="brand-wordmark__tag">Daily</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="nav-link is-active" href="../category.html?cat=software">Software</a>
+        <a class="nav-link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="nav-link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="nav-link" href="../category.html?cat=tech-news">Tech News</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-search-open aria-label="Search articles">
+          <i data-lucide="search" aria-hidden="true"></i>
+          <span class="search-trigger__label">Search</span>
+          <span class="search-trigger__kbd" aria-hidden="true">/</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+      <div class="mobile-nav__list">
+        <a class="mobile-nav__link" href="../index.html">Home</a>
+        <a class="mobile-nav__link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="mobile-nav__link" href="../category.html?cat=software">Software</a>
+        <a class="mobile-nav__link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="mobile-nav__link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="mobile-nav__link" href="../category.html?cat=tech-news">Tech News</a>
+      </div>
+      <div class="mobile-nav__footer">
+        <a class="btn btn--secondary" style="flex: 1;" href="../about.html">About Us</a>
+        <a class="btn btn--primary" style="flex: 1;" href="../contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" id="reading-progress-bar"></div>
+  </div>
+
+  <main id="article-page-root">
+    <article id="article-reading-area">
+      <header class="article-header">
+        <div class="container">
+          <div class="article-header__inner">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              <a href="../index.html">Home</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <a href="../category.html?cat=software">Software &amp; Applications</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <span aria-current="page">How to Build a Customer-Specific Regression Suite From Support Tickets</span>
+            </nav>
+
+            <a class="badge" href="../category.html?cat=software">Software &amp; Applications</a>
+            <h1 class="article-header__headline">How to Build a Customer-Specific Regression Suite From Support Tickets</h1>
+            <p class="article-header__subtitle">A repeatable pipeline for turning Zendesk and Jira escalations into PII-scrubbed, minimized, trait-indexed regression fixtures that prevent repeat enterprise incidents.</p>
+
+            <div class="article-byline">
+              <div class="article-byline__author">
+                <div class="article-byline__avatar" aria-hidden="true">TT</div>
+                <div>
+                  <div class="article-byline__name">Think Tech Editorial</div>
+                  <div class="article-byline__role">Forward Deployed Testing &amp; Simulation Desk</div>
+                </div>
+              </div>
+
+              <div class="article-byline__meta">
+                <time datetime="2026-12-26">Dec 26, 2026</time>
+                <span aria-hidden="true">•</span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>9 min read</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <figure class="article-hero-figure" id="article-hero-figure">
+        <div class="article-hero-figure__frame">
+          <img src="https://www.bing.com/th?id=OIP.uu4V5ZWiO-KmSkXdwFONAwHaDP&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Automated CI/CD regression pipeline converting production bug tickets into permanent test cases" width="948" height="548" fetchpriority="high" referrerpolicy="no-referrer">
+          <figcaption>Every resolved customer escalation should leave behind a sanitized, minimized fixture inside CI so the underlying edge case can never silently regress.</figcaption>
+        </div>
+      </figure>
+
+      <div class="container">
+        <div class="article-layout">
+          <aside class="article-sidebar" aria-label="Article outline and sharing">
+            <div class="article-toc-card">
+              <h2 class="article-toc__title">Table of Contents</h2>
+              <ul class="toc-list" id="article-toc-list">
+                <li class="toc-item toc-item--h2"><a href="#why-generic-qa-misses-customer-edge-cases" data-toc-link="why-generic-qa-misses-customer-edge-cases">Why Generic QA Misses Customer Edge Cases</a></li>
+                <li class="toc-item toc-item--h2"><a href="#ticket-to-test-triage-taxonomy" data-toc-link="ticket-to-test-triage-taxonomy">Ticket-to-Test Triage Taxonomy</a></li>
+                <li class="toc-item toc-item--h2"><a href="#deterministic-redaction-and-payload-minimization" data-toc-link="deterministic-redaction-and-payload-minimization">Deterministic Redaction and Payload Minimization</a></li>
+                <li class="toc-item toc-item--h2"><a href="#organizing-fixtures-by-trait-not-company-name" data-toc-link="organizing-fixtures-by-trait-not-company-name">Organizing Fixtures by Integration Trait Rather Than Account Name</a></li>
+                <li class="toc-item toc-item--h2"><a href="#tiered-ci-execution-and-anti-bloat-governance" data-toc-link="tiered-ci-execution-and-anti-bloat-governance">Tiered CI Execution and Suite Governance</a></li>
+                <li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
+                <li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
+                <li class="toc-item toc-item--h3"><a href="#should-every-support-ticket-become-a-regression-test" data-toc-link="should-every-support-ticket-become-a-regression-test">Should every support ticket become a regression test?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#how-do-we-handle-tickets-triggered-by-huge-customer-files" data-toc-link="how-do-we-handle-tickets-triggered-by-huge-customer-files">How do we handle tickets triggered by huge customer files?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#how-do-we-prove-to-enterprise-customers-their-bug-is-covered" data-toc-link="how-do-we-prove-to-enterprise-customers-their-bug-is-covered">How do we prove to enterprise customers their bug is covered?</a></li>
+              </ul>
+
+              <div class="article-share-box">
+                <span class="article-share-box__label">Share this guide</span>
+                <div class="share-buttons">
+                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=How%20to%20Build%20a%20Customer-Specific%20Regression%20Suite%20From%20Support%20Tickets&amp;url=https%3A//thinktechdaily.com/articles/build-customer-specific-regression-suite-support-tickets.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X
+                  </a>
+                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//thinktechdaily.com/articles/build-customer-specific-regression-suite-support-tickets.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg> LinkedIn
+                  </a>
+                  <button class="share-btn" id="share-copy-link" type="button">
+                    <i data-lucide="link" aria-hidden="true"></i> Copy Link
+                  </button>
+                </div>
+                <span class="share-copy-status" id="share-copy-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </aside>
+
+          <div>
+            <div class="article-prose" id="article-prose">
+<p class="article-lead">No matter how thorough your core engineering test suite is, enterprise customers immediately invent inputs your QA team never imagined: SAP invoices with negative tax adjustments, ERP webhooks carrying Windows-1252 smart quotes inside UTF-8 headers, or 18-level nested organization hierarchies that trigger stack overflows. When an engineer patches one of those incidents without capturing the triggering payload as an automated test, the bug invariably returns two sprints later. Building a disciplined <strong>customer regression suite</strong> transforms chaotic support escalations into permanent, deterministic engineering guardrails.</p><h2 id="why-generic-qa-misses-customer-edge-cases">Why Generic QA Misses Customer Edge Cases</h2><p>Core product teams write tests against documented specifications and idealized happy-path schemas. Customer environments, by contrast, run decades-old middleware, customized tenant workflows, and undocumented regional data conventions. Three gaps account for most repeat customer regressions:</p><ul><li><strong>Spec-to-production divergence:</strong> A customer&rsquo;s third-party WMS vendor documents an integer <code>quantity</code> field, yet sends <code>&quot;12.000&quot;</code> as a string whenever split-lot shipping is enabled on older warehouse terminals.</li><li><strong>Tenant configuration interactions:</strong> A feature flag works cleanly in isolation, yet deadlocks when combined with a specific customer&rsquo;s custom RBAC policy, legacy webhook signature header, and 50-item batch size limit.</li><li><strong>Unindexed institutional memory:</strong> Forward Deployed Engineers fix the hotfix in Slack or a Jira comment, close the ticket, and six months later a refactor removes the defensive branch because nobody knows which customer needed it.</li></ul><aside class="article-callout article-callout--warn" data-highlight-box="true"><div class="article-callout__title">Never Store Raw Customer Payloads in Git</div><p>Copying a customer&rsquo;s raw HAR capture, database dump, or webhook payload straight into your repository creates an immediate compliance and security violation. Every ticket artifact must pass through deterministic format-preserving redaction before entering version control.</p></aside><h2 id="ticket-to-test-triage-taxonomy">Ticket-to-Test Triage Taxonomy</h2><p>Not every support ticket belongs in the same test tier. Turning a 400 MB raw database dump into a unit test bloats CI to a crawl, whereas mocking away a multi-step concurrency race misses the root cause entirely. Triage every Severity-1 and Severity-2 incident using an explicit mapping matrix before writing a single assertion.</p><div class="table-wrap"><table><thead><tr><th>Incident Category</th><th>Required Support Artifacts</th><th>Sanitization Strategy</th><th>Target Test Layer &amp; Runtime</th></tr></thead><tbody><tr><td>Schema / Encoding Anomaly (malformed JSON, BOM, decimals)</td><td>Raw HTTP request/response or file slice (&lt;50 KB)</td><td>HMAC-SHA256 pseudonymization preserving charset &amp; length</td><td>Fast unit / parser regression (&lt;50 ms per fixture)</td></tr><tr><td>Config &amp; Feature-Flag Interaction</td><td>Sanitized tenant config YAML + exact API sequence</td><td>Strip secrets/tokens; keep boolean &amp; enum policy flags</td><td>Service integration harness (&lt;500 ms per scenario)</td></tr><tr><td>Scale, Timeout &amp; Pagination Drift</td><td>Shape profile (cardinality, depth, page count)</td><td>Procedural synthetic generator matching graph shape</td><td>Nightly trait-matrix suite (2&ndash;5 min budget)</td></tr><tr><td>Upstream Vendor Quirk (headers, redirects, rate limits)</td><td>Sanitized WireMock / VCR tape of HTTP exchange</td><td>Scrub auth headers, cookies, and account IDs</td><td>Contract &amp; mock-server regression (&lt;1 s)</td></tr></tbody></table></div><p>To keep fixture growth sustainable, enforce a strict definition of done: no Severity-1 or Severity-2 customer bug ticket can move to <code>Closed</code> until its pull request links either a new regression fixture or a documented waiver explaining why the failure was purely transient infrastructure.</p><aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="inject-realistic-failures-customer-integration-test-suite.html" data-interlink="true">How to Inject Realistic Failures Into a Customer Integration Test Suite</a></li>
+  <li><a href="build-reproducible-customer-bug-report-sanitized-logs.html" data-interlink="true">How to Build a Reproducible Customer Bug Report From Sanitized Logs</a></li>
+</ul>
+</aside>
+<h2 id="deterministic-redaction-and-payload-minimization">Deterministic Redaction and Payload Minimization</h2><p>Raw customer payloads are noisy, oversized, and packed with personally identifiable information (PII) such as emails, tax IDs, phone numbers, and street addresses. Naive regex search-and-replace often breaks the exact bug you are trying to preserve—for example, replacing a 38-character Unicode customer name with <code>&quot;REDACTED&quot;</code> eliminates the buffer-length or UTF-8 multi-byte truncation bug that caused the crash.</p><p>Effective fixture creation follows a two-step pipeline: <strong>format-preserving pseudonymization</strong> followed by <strong>delta minimization</strong>. Delta minimization systematically trims irrelevant fields, sibling array items, and redundant headers from a 2 MB incident capture while re-running the failing assertion after each cut. Within seconds, an unwieldy production export shrinks to a crisp 20-line JSON payload that still triggers the exact exception or incorrect calculation.</p><p>When building your sanitizer, avoid replacing strings with arbitrary fixed tokens like <code>&quot;XXX&quot;</code>, because character encoding, decimal separators, whitespace padding, and string lengths frequently drive the defect itself. Preserving byte structure while scrambling sensitive substrings ensures full compliance without erasing the bug trigger.</p><figure class="article-inline-figure"><img src="https://www.bing.com/th?id=OIP.PF_b55_7iNGyyJi-_n4s9AHaEc&amp;w=624&amp;h=352&amp;c=7&amp;rs=1" alt="Workflow transforming sanitized customer support incident bundles into CI regression fixtures" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Separating PII scrubbing, structural minimization, and trait tagging keeps customer regression fixtures compliant, compact, and fast in CI.</figcaption></figure><p>The script below ingests an exported support incident bundle, replaces sensitive identifiers deterministically using a local HMAC salt so foreign keys remain consistent across nested records, preserves character classes (including non-ASCII runes and whitespace), and writes a reproducible JSON fixture tagged with its originating ticket ID.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">redact_and_freeze_ticket.py — Format-Preserving Ticket Fixture Sanitizer</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-python">import hashlib
+import hmac
+import json
+import sys
+from pathlib import Path
+
+PII_KEYS = {&quot;email&quot;, &quot;customer_name&quot;, &quot;ssn&quot;, &quot;tax_id&quot;, &quot;phone&quot;, &quot;address_line1&quot;, &quot;iban&quot;}
+SECRET_KEYS = {&quot;authorization&quot;, &quot;api_key&quot;, &quot;client_secret&quot;, &quot;access_token&quot;, &quot;cookie&quot;}
+
+def _hmac_token(secret: bytes, val: str, length: int = 12) -&gt; str:
+    digest = hmac.new(secret, val.encode(&quot;utf-8&quot;), hashlib.sha256).hexdigest()
+    return digest[:length]
+
+def sanitize_value(key: str, value, salt: bytes):
+    low_key = key.lower()
+    if low_key in SECRET_KEYS:
+        return &quot;REDACTED_CREDENTIAL&quot;
+    if not isinstance(value, str):
+        return value
+    if low_key == &quot;email&quot; and &quot;@&quot; in value:
+        return f&quot;user_{_hmac_token(salt, value, 10)}@example.invalid&quot;
+    if low_key in PII_KEYS:
+        # Preserve non-ASCII prefix behavior if the bug involves Unicode handling
+        has_non_ascii = any(ord(ch) &gt; 127 for ch in value)
+        prefix = &quot;ü_&quot; if has_non_ascii else &quot;id_&quot;
+        token = _hmac_token(salt, value, max(6, len(value) - len(prefix)))
+        return (prefix + token)[: max(len(value), 8)]
+    return value
+
+def scrub_obj(obj, salt: bytes, current_key: str = &quot;&quot;):
+    if isinstance(obj, dict):
+        return {k: scrub_obj(v, salt, k) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [scrub_obj(item, salt, current_key) for item in obj]
+    return sanitize_value(current_key, obj, salt)
+
+if __name__ == &quot;__main__&quot;:
+    src_path, out_path, ticket_id, trait = sys.argv[1:5]
+    raw = json.loads(Path(src_path).read_text(encoding=&quot;utf-8&quot;))
+    salt = b&quot;ephemeral-local-sanitizer-salt-v1&quot;
+    fixture = {
+        &quot;ticket_id&quot;: ticket_id,
+        &quot;trait&quot;: trait,
+        &quot;tenant_config&quot;: raw.get(&quot;tenant_config&quot;, {}),
+        &quot;input_payload&quot;: scrub_obj(raw[&quot;input_payload&quot;], salt),
+        &quot;expected_invariant&quot;: raw[&quot;expected_invariant&quot;],
+    }
+    Path(out_path).write_text(json.dumps(fixture, indent=2, ensure_ascii=False) + &quot;\n&quot;, encoding=&quot;utf-8&quot;)</code></pre></div><p>Notice how <code>sanitize_value</code> detects non-ASCII characters and preserves a multi-byte prefix (<code>ü_</code>) plus string length. If a ticket occurred because an ERP connector calculated byte offsets rather than UTF-8 codepoint lengths, keeping the sanitized fixture multi-byte ensures the regression test still exercises the exact failure mechanism.</p><h2 id="organizing-fixtures-by-trait-not-company-name">Organizing Fixtures by Integration Trait Rather Than Account Name</h2><p>A common anti-pattern is creating directories named <code>tests/customers/acme_corp/</code> and <code>tests/customers/globex/</code>. Naming folders after specific accounts introduces two headaches: it leaks customer identities into engineering repositories and hides structural similarity across tenants. When a new prospect signs on with the same SAP ECC version and decimal-comma locale as an existing account, engineers do not know which folder applies.</p><p>Instead, index fixtures by <strong>behavioral integration traits</strong> alongside the originating ticket ID in metadata:</p><ul><li><code>fixtures/traits/erp_sap_odata_v2/zd_48219_negative_tax_line.json</code></li><li><code>fixtures/traits/auth_saml_sha1_legacy/jira_9104_clock_skew_assertion.json</code></li><li><code>fixtures/traits/locale_eu_comma_decimals/zd_50112_split_shipment_qty.json</code></li></ul><p>This structure lets your CI runner execute targeted suites whenever an engineer touches a specific connector or locale parser, and allows FDEs to run a customer&rsquo;s exact trait bundle before rolling out a release to that tenant. Instead of maintaining fragile per-account test branches, each customer deployment manifest simply declares the list of integration traits active in that environment—such as <code>[&quot;erp_sap_odata_v2&quot;, &quot;locale_eu_comma_decimals&quot;]</code>—and CI automatically resolves every historical ticket fixture tied to those capabilities.</p><p>Over time, this trait taxonomy becomes a living map of real-world edge-case density across your integrations. When engineering prioritizes refactoring a legacy parser, the trait directory immediately supplies dozens of production-verified invariants that must remain green throughout the rewrite.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">test_customer_regressions.py — Trait-Indexed Parameterized Pytest Harness</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-python">import json
+from pathlib import Path
+import pytest
+from app.pipeline import normalize_customer_order
+
+FIXTURE_ROOT = Path(&quot;tests/fixtures/traits&quot;)
+
+def discover_fixtures():
+    cases = []
+    for path in sorted(FIXTURE_ROOT.rglob(&quot;*.json&quot;)):
+        data = json.loads(path.read_text(encoding=&quot;utf-8&quot;))
+        cases.append(
+            pytest.param(
+                data,
+                id=f&quot;{data['trait']}::{data['ticket_id']}&quot;,
+                marks=pytest.mark.ticket(data[&quot;ticket_id&quot;]),
+            )
+        )
+    return cases
+
+@pytest.mark.parametrize(&quot;fixture&quot;, discover_fixtures())
+def test_ticket_regression_invariants(fixture: dict):
+    result = normalize_customer_order(
+        payload=fixture[&quot;input_payload&quot;],
+        tenant_config=fixture[&quot;tenant_config&quot;],
+    )
+    inv = fixture[&quot;expected_invariant&quot;]
+
+    assert result.status == inv[&quot;status&quot;]
+    if &quot;total_cents&quot; in inv:
+        assert result.total_cents == inv[&quot;total_cents&quot;]
+    if &quot;must_not_contain_error&quot; in inv:
+        assert inv[&quot;must_not_contain_error&quot;] not in result.errors
+    if &quot;required_line_count&quot; in inv:
+        assert len(result.lines) == inv[&quot;required_line_count&quot;]</code></pre></div><h2 id="tiered-ci-execution-and-anti-bloat-governance">Tiered CI Execution and Suite Governance</h2><p>As a ticket-derived suite grows from 20 fixtures to 800, running every heavy end-to-end scenario on every pull request slows developer velocity until teams start bypassing CI. Keep fast deterministic ticket tests in the mandatory PR merge gate while routing multi-service or high-cardinality fixtures to trait-triggered or nightly pipelines.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">regression_ci_gate.yaml — Tiered PR and Nightly Trait Matrix</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-yaml">name: Customer Regression Gate
+on:
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: &quot;0 4 * * *&quot;
+
+jobs:
+  fast-ticket-regressions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run unit &amp; parser ticket fixtures
+        run: pytest tests/test_customer_regressions.py -m &quot;not slow_trait&quot; --junitxml=fast-report.xml
+
+  nightly-trait-matrix:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        trait: [erp_sap_odata_v2, auth_saml_sha1_legacy, locale_eu_comma_decimals]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run full trait regression matrix
+        run: pytest tests/integration/ -k &quot;${{ matrix.trait }}&quot; --maxfail=5</code></pre></div><aside class="article-callout article-callout--tip" data-highlight-box="true"><div class="article-callout__title">Assert Business Invariants, Not Brittle Full-Object Snapshots</div><p>Avoid asserting exact equality against huge JSON golden snapshots containing generated timestamps, UUIDs, or irrelevant formatting fields. Assert the exact invariant that broke in the support ticket—decimal precision, line-item count, auth header retention, or error classification—so routine product enhancements do not break hundreds of unrelated ticket fixtures.</p></aside><p>Beyond CI speed, maintain suite hygiene with an explicit quarterly pruning policy so obsolete workarounds do not petrify your codebase:</p><div class="table-wrap"><table><thead><tr><th>Governance Rule</th><th>Trigger Condition</th><th>Automated Action</th></tr></thead><tbody><tr><td>Duplicate Fixture Deduplication</td><td>New ticket fixture hits identical code path &amp; AST branch</td><td>Link new ticket ID in existing fixture metadata array instead of duplicating JSON</td></tr><tr><td>Deprecated Integration Sunset</td><td>Connector version or legacy tenant flag retired across all active accounts</td><td>Archive trait folder out of PR gate; retain in historical release verification only</td></tr><tr><td>Flaky Ticket Quarantine</td><td>Regression case fails intermittently (&gt;1% flake rate over 30 runs)</td><td>Auto-label <code>flaky-ticket-test</code> and file P1 engineering bug rather than ignoring</td></tr><tr><td>Pre-Upgrade Customer Gate</td><td>Target account scheduled for major release promotion</td><td>Run every fixture matching that customer&rsquo;s active trait profile as release blocker</td></tr></tbody></table></div><aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="validate-integration-against-customer-actual-api-version.html" data-interlink="true">How to Validate an Integration Against a Customer’s Actual API Version</a></li>
+  <li><a href="test-ai-workflow-against-customer-rate-limits.html" data-interlink="true">How to Test an AI Workflow Against Customer-Specific Rate Limits</a></li>
+</ul>
+</aside>
+<h2 id="conclusion">Conclusion</h2><p>A well-engineered <strong>customer regression suite</strong> turns painful production escalations into compounding operational reliability. When support and forward-deployed teams follow a standardized pipeline—triaging incidents into the right test layer, applying format-preserving <a href="handle-customer-pii-redaction-deployment-logs-agent-traces.html" data-interlink="true">PII redaction</a>, indexing fixtures by integration trait, and enforcing invariant assertions inside tiered CI gates—every resolved ticket permanently hardens the platform for both existing and future enterprise deployments.</p><h2 id="frequently-asked-questions">Frequently Asked Questions</h2><h3 id="should-every-support-ticket-become-a-regression-test">Should every support ticket become a regression test?</h3><p>No. User education questions, transient third-party outages, and one-off manual data-fix requests should not become code tests. Focus strictly on reproducible software defects, parser edge cases, configuration conflicts, and silent data-integrity bugs (typically Severity-1 and Severity-2 escalations).</p><h3 id="how-do-we-handle-tickets-triggered-by-huge-customer-files">How do we handle tickets triggered by huge customer files?</h3><p>Do not commit multi-megabyte customer exports to Git. Use delta debugging or manual binary bisection to isolate the single malformed row or header triggering the bug, or write a small procedural generator in Python that constructs a 10,000-row synthetic payload matching the failure shape on the fly.</p><h3 id="how-do-we-prove-to-enterprise-customers-their-bug-is-covered">How do we prove to enterprise customers their bug is covered?</h3><p>Tag each regression fixture with its sanitized external ticket reference or internal incident ID and generate a release-note traceability report from JUnit XML test artifacts. Before promoting a release to a sensitive customer, run their active trait profile and attach the green pass summary to the change ticket.</p>
+              <div class="article-tags"><span class="badge badge--navy">Regression Testing</span><span class="badge badge--navy">Support Engineering</span><span class="badge badge--navy">CI/CD</span></div>
+            </div>
+
+            <section class="author-box" aria-label="About the author">
+              <div class="author-box__avatar" aria-hidden="true">TT</div>
+              <div>
+                <div class="author-box__role">Forward Deployed Testing &amp; Simulation Desk</div>
+                <h2 class="author-box__name">Think Tech Editorial</h2>
+                <p class="author-box__bio">Production engineering playbooks on customer environment simulation, forward-deployed integration testing, fault injection, and pre-deployment quality gates.</p>
+              </div>
+            </section>
+
+            <nav class="prev-next-grid" aria-label="Article navigation">
+              <a class="prev-next-card" href="test-data-synchronization-customer-systems-clock-skew.html">
+                <span class="prev-next-card__label"><i data-lucide="arrow-left" aria-hidden="true"></i> Previous Article</span>
+                <span class="prev-next-card__title">How to Test Data Synchronization Across Customer Systems With Clock Skew</span>
+              </a>
+              <a class="prev-next-card prev-next-card--next" href="simulate-customer-legacy-authentication-flow-test-harness.html"><span class="prev-next-card__label">Next Article <i data-lucide="arrow-right" aria-hidden="true"></i></span><span class="prev-next-card__title">How to Simulate a Customer’s Legacy Authentication Flow in a Test Harness</span></a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="section section--surface" id="related-articles-section" aria-labelledby="related-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Continue Reading</span>
+            <h2 class="section-title" id="related-heading">Related Articles</h2>
+          </div>
+          <a class="section-link" href="../category.html">
+            All stories <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="articles-grid">
+          <article class="article-card" data-category="software"><a class="article-card__media" href="test-data-synchronization-customer-systems-clock-skew.html" aria-label="Read How to Test Data Synchronization Across Customer Systems With Clock Skew"><img src="https://www.bing.com/th?id=OIP.UnIqgZ1OUhNYbGhMOf875AAAAA&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Distributed synchronization nodes experiencing NTP clock drift across customer infrastructure" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>10 min read</span></div><h3 class="article-card__title"><a href="test-data-synchronization-customer-systems-clock-skew.html">How to Test Data Synchronization Across Customer Systems With Clock Skew</a></h3><p class="article-card__excerpt">Enterprise customer networks rarely share synchronized wall clocks: domain controllers drift, air-gapped ERP hosts skip NTP checks, and VM snapshots jump backwards. Building clock skew data sync tests into CI exposes silent watermark data loss and Last-Write-Wins corruption before deployment.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="test-data-synchronization-customer-systems-clock-skew.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="software"><a class="article-card__media" href="inject-realistic-failures-customer-integration-test-suite.html" aria-label="Read How to Inject Realistic Failures Into a Customer Integration Test Suite"><img src="https://www.bing.com/th?id=OIP.iRz9Ds0ef7SswfSNd5SYZwHaEI&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Chaos engineering and deterministic fault injection pipeline for customer integration test suites" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>8 min read</span></div><h3 class="article-card__title"><a href="inject-realistic-failures-customer-integration-test-suite.html">How to Inject Realistic Failures Into a Customer Integration Test Suite</a></h3><p class="article-card__excerpt">Binary &#x27;server up or down&#x27; mocks miss the subtle data-corrupting failures that hit customer integrations in production: HTTP 207 partial batch rejections, unannounced null fields, duplicate out-of-order webhooks, and pagination cursor drift. Deterministic, trace-scoped failure injection brings real production chaos into CI without making test suites flaky.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="inject-realistic-failures-customer-integration-test-suite.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="software"><a class="article-card__media" href="create-customer-environment-scorecard-before-deployment.html" aria-label="Read How to Create a “Customer Environment Scorecard” Before Deployment"><img src="https://www.bing.com/th?id=OIP.pxl9OMlaC6bU_XpjtoastAHaEI&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Quantitative customer environment readiness scorecard evaluating infrastructure and security gates before deployment" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>8 min read</span></div><h3 class="article-card__title"><a href="create-customer-environment-scorecard-before-deployment.html">How to Create a “Customer Environment Scorecard” Before Deployment</a></h3><p class="article-card__excerpt">Enterprise deployments rarely fail during kickoff calls; they stall in week three over undocumented 15 req/min ERP rate limits, TLS inspection proxies dropping WebSockets, or missing rollback paths. A machine-verified customer environment scorecard surfaces every infrastructure blocker before engineering commits to a go-live date.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="create-customer-environment-scorecard-before-deployment.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="newsletter" aria-labelledby="article-newsletter-heading">
+      <div class="container">
+        <div class="newsletter-box">
+          <div>
+            <span class="newsletter-box__eyebrow">
+              <i data-lucide="mail" aria-hidden="true" style="width:14px;height:14px;"></i>
+              Daily Morning Briefing
+            </span>
+            <h2 class="newsletter-box__title" id="article-newsletter-heading">Stay Ahead of Technology.</h2>
+            <p class="newsletter-box__desc">Get the latest technology insights, AI updates, and expert guides delivered straight to your inbox.</p>
+          </div>
+
+          <form class="newsletter-form" data-newsletter-form novalidate>
+            <label class="sr-only" for="article-newsletter-email">Email address</label>
+            <div class="newsletter-form__row">
+              <input class="newsletter-form__input" id="article-newsletter-email" type="email" name="email" placeholder="Enter your email address" autocomplete="email" required>
+              <button class="btn btn--accent" type="submit">
+                Subscribe <i data-lucide="send" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="newsletter-form__hint">Curated every weekday morning. Zero spam, unsubscribe in one click.</p>
+            <div class="newsletter-form__feedback" data-newsletter-feedback role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-logo" href="../index.html">
+            <span class="brand-wordmark">
+              Think<span class="brand-wordmark__accent">Tech</span>
+              <span class="brand-wordmark__tag">Daily</span>
+            </span>
+          </a>
+          <p class="footer-brand__desc">
+            Independent technology journalism crafted for engineers, product builders, and curious minds navigating the future of software and silicon.
+          </p>
+          <div class="footer-socials" aria-label="Social Media">
+            <a class="social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on X">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a class="social-btn" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on LinkedIn">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+            <a class="social-btn" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on GitHub">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
+            </a>
+            <a class="social-btn" href="../category.html" aria-label="Browse Feed">
+              <i data-lucide="rss" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../category.html">All Articles</a></li>
+            <li><a href="../about.html">About Us</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="#newsletter">Newsletter</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Categories</h3>
+          <ul class="footer-links">
+            <li><a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a></li>
+            <li><a href="../category.html?cat=software">Software &amp; Applications</a></li>
+            <li><a href="../category.html?cat=gadgets">Gadgets &amp; Technology</a></li>
+            <li><a href="../category.html?cat=cybersecurity">Cybersecurity</a></li>
+            <li><a href="../category.html?cat=web-development">Web Development</a></li>
+            <li><a href="../category.html?cat=future-technology">Future Technology</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Publication</h3>
+          <ul class="footer-links">
+            <li><a href="../about.html#editorial-standards">Editorial Standards</a></li>
+            <li><a href="../about.html#team">Editorial Team</a></li>
+            <li><a href="../about.html#privacy-policy">Privacy Policy</a></li>
+            <li><a href="../about.html#terms-conditions">Terms &amp; Conditions</a></li>
+            <li><a href="../contact.html">Press &amp; Tips</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Think Tech Daily. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="../about.html#privacy-policy">Privacy Policy</a>
+          <a href="../about.html#terms-conditions">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" aria-hidden="true">
+    <div class="search-modal__dialog">
+      <div class="search-modal__bar">
+        <i data-lucide="search" aria-hidden="true"></i>
+        <h2 class="sr-only" id="search-modal-title">Search Think Tech Daily</h2>
+        <input class="search-modal__input" id="search-modal-input" type="search" placeholder="Search articles, topics, or tags..." autocomplete="off">
+        <button class="search-modal__close" type="button" data-search-close>ESC</button>
+      </div>
+      <div class="search-modal__body">
+        <div class="search-modal__status" id="search-results-status"></div>
+        <div class="search-results-list" id="search-results-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+    <i data-lucide="arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="../js/articles.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

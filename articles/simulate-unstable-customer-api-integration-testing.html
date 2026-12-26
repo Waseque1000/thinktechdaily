@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="IsaPakhNut5acW6xMLNEn-YHvqFS-6qQelJmlymGHYg">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MLC58JGV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <title>How to Simulate an Unstable Customer API for Integration Testing | Think Tech Daily</title>
+  <meta name="description" content="Learn how to simulate unstable API behavior in integration testing using Toxiproxy, stateful WireMock scenarios, deterministic jitter, and idempotency checks.">
+  <meta name="keywords" content="simulate unstable API, Toxiproxy chaos testing, WireMock fault injection, integration testing resilience, API timeout simulation, idempotency testing">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://thinktechdaily.com/articles/simulate-unstable-customer-api-integration-testing.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Think Tech Daily">
+  <meta property="og:title" content="How to Simulate an Unstable Customer API for Integration Testing">
+  <meta property="og:description" content="Learn how to simulate unstable API behavior in integration testing using Toxiproxy, stateful WireMock scenarios, deterministic jitter, and idempotency checks.">
+  <meta property="og:url" content="https://thinktechdaily.com/articles/simulate-unstable-customer-api-integration-testing.html">
+  <meta property="og:image" content="https://www.bing.com/th?id=OIP.Os8mkg1O-KCFqVT5F7pl5AHaDL&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+  <meta property="article:published_time" content="2026-12-26">
+  <meta property="article:section" content="Software &amp; Applications">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Simulate an Unstable Customer API for Integration Testing">
+  <meta name="twitter:description" content="Learn how to simulate unstable API behavior in integration testing using Toxiproxy, stateful WireMock scenarios, deterministic jitter, and idempotency checks.">
+  <meta name="twitter:image" content="https://www.bing.com/th?id=OIP.Os8mkg1O-KCFqVT5F7pl5AHaDL&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "How to Simulate an Unstable Customer API for Integration Testing",
+  "description": "Learn how to simulate unstable API behavior in integration testing using Toxiproxy, stateful WireMock scenarios, deterministic jitter, and idempotency checks.",
+  "keywords": "simulate unstable API, Toxiproxy chaos testing, WireMock fault injection, integration testing resilience, API timeout simulation, idempotency testing",
+  "image": [
+    "https://www.bing.com/th?id=OIP.Os8mkg1O-KCFqVT5F7pl5AHaDL&w=948&h=548&c=7&rs=1"
+  ],
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "wordCount": 1861,
+  "articleSection": "Software & Applications",
+  "author": {
+    "@type": "Organization",
+    "name": "Think Tech Editorial"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Think Tech Daily",
+    "url": "https://thinktechdaily.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://thinktechdaily.com/articles/simulate-unstable-customer-api-integration-testing.html"
+  }
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://thinktechdaily.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Software & Applications",
+      "item": "https://thinktechdaily.com/category.html?cat=software"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to Simulate an Unstable Customer API for Integration Testing",
+      "item": "https://thinktechdaily.com/articles/simulate-unstable-customer-api-integration-testing.html"
+    }
+  ]
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why use both Toxiproxy and WireMock instead of just one tool?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Toxiproxy operates strictly at the TCP layer and cannot inspect HTTP paths, validate Idempotency-Key headers, or advance stateful response scenarios. WireMock understands HTTP semantics and stateful transitions but cannot cleanly inject mid-packet TCP RST drops or byte-level bandwidth caps. Layering them covers both protocol and transport failures."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I keep fault simulation tests from becoming flaky in CI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Avoid unbounded random sleep durations or unseeded probability thresholds inside PR checks. Use deterministic WireMock scenarios for exact retry counts, reset scenario and request journals before every test case, and isolate Toxiproxy latency toxics to bounded timeout assertions with generous CI clock margin."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should TLS be enabled when simulating an unstable customer API?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, at least in your merge-gate integration suite. Placing a TLS-terminating reverse proxy or enabling WireMock HTTPS behind Toxiproxy tests handshake timeouts, certificate validation, and how your HTTP client pools behave when encrypted connections drop mid-handshake."
+      }
+    }
+  ]
+}
+</script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/article.css">
+
+  <!-- Lucide Icons -->
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-static-article="true">
+  <a class="skip-link" href="#article-page-root">Skip to article</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../index.html" aria-label="Think Tech Daily Home">
+        <span class="brand-wordmark">
+          Think<span class="brand-wordmark__accent">Tech</span>
+          <span class="brand-wordmark__tag">Daily</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="nav-link is-active" href="../category.html?cat=software">Software</a>
+        <a class="nav-link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="nav-link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="nav-link" href="../category.html?cat=tech-news">Tech News</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-search-open aria-label="Search articles">
+          <i data-lucide="search" aria-hidden="true"></i>
+          <span class="search-trigger__label">Search</span>
+          <span class="search-trigger__kbd" aria-hidden="true">/</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+      <div class="mobile-nav__list">
+        <a class="mobile-nav__link" href="../index.html">Home</a>
+        <a class="mobile-nav__link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="mobile-nav__link" href="../category.html?cat=software">Software</a>
+        <a class="mobile-nav__link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="mobile-nav__link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="mobile-nav__link" href="../category.html?cat=tech-news">Tech News</a>
+      </div>
+      <div class="mobile-nav__footer">
+        <a class="btn btn--secondary" style="flex: 1;" href="../about.html">About Us</a>
+        <a class="btn btn--primary" style="flex: 1;" href="../contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" id="reading-progress-bar"></div>
+  </div>
+
+  <main id="article-page-root">
+    <article id="article-reading-area">
+      <header class="article-header">
+        <div class="container">
+          <div class="article-header__inner">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              <a href="../index.html">Home</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <a href="../category.html?cat=software">Software &amp; Applications</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <span aria-current="page">How to Simulate an Unstable Customer API for Integration Testing</span>
+            </nav>
+
+            <a class="badge" href="../category.html?cat=software">Software &amp; Applications</a>
+            <h1 class="article-header__headline">How to Simulate an Unstable Customer API for Integration Testing</h1>
+            <p class="article-header__subtitle">A production engineering architecture combining Toxiproxy transport chaos with stateful WireMock fault scenarios to validate client retries, idempotency, and circuit breakers before go-live.</p>
+
+            <div class="article-byline">
+              <div class="article-byline__author">
+                <div class="article-byline__avatar" aria-hidden="true">TT</div>
+                <div>
+                  <div class="article-byline__name">Think Tech Editorial</div>
+                  <div class="article-byline__role">Forward Deployed Testing &amp; Simulation Desk</div>
+                </div>
+              </div>
+
+              <div class="article-byline__meta">
+                <time datetime="2026-12-26">Dec 26, 2026</time>
+                <span aria-hidden="true">•</span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>9 min read</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <figure class="article-hero-figure" id="article-hero-figure">
+        <div class="article-hero-figure__frame">
+          <img src="https://www.bing.com/th?id=OIP.Os8mkg1O-KCFqVT5F7pl5AHaDL&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="API mock server and chaos proxy architecture simulating latency spikes and fault conditions for integration testing" width="948" height="548" fetchpriority="high" referrerpolicy="no-referrer">
+          <figcaption>Layering transport-level network toxics in front of stateful HTTP contract mocks exposes retry storms, socket leaks, and parser crashes before production.</figcaption>
+        </div>
+      </figure>
+
+      <div class="container">
+        <div class="article-layout">
+          <aside class="article-sidebar" aria-label="Article outline and sharing">
+            <div class="article-toc-card">
+              <h2 class="article-toc__title">Table of Contents</h2>
+              <ul class="toc-list" id="article-toc-list">
+                <li class="toc-item toc-item--h2"><a href="#why-clean-http-mocks-miss-production-failures" data-toc-link="why-clean-http-mocks-miss-production-failures">Why Clean HTTP Mocks Miss Production Failures</a></li>
+                <li class="toc-item toc-item--h2"><a href="#two-layer-simulation-architecture-toxiproxy-plus-wiremock" data-toc-link="two-layer-simulation-architecture-toxiproxy-plus-wiremock">Two-Layer Simulation Architecture: Toxiproxy Plus WireMock</a></li>
+                <li class="toc-item toc-item--h2"><a href="#configuring-transport-toxics-with-toxiproxy" data-toc-link="configuring-transport-toxics-with-toxiproxy">Configuring Transport-Level Chaos with Toxiproxy</a></li>
+                <li class="toc-item toc-item--h2"><a href="#modeling-stateful-customer-faults-in-wiremock" data-toc-link="modeling-stateful-customer-faults-in-wiremock">Modeling Stateful Fault Sequences in WireMock</a></li>
+                <li class="toc-item toc-item--h2"><a href="#verifying-idempotency-backoff-and-circuit-breakers" data-toc-link="verifying-idempotency-backoff-and-circuit-breakers">Verifying Backoff, Idempotency, and Circuit Breakers</a></li>
+                <li class="toc-item toc-item--h2"><a href="#choosing-a-simulation-strategy-for-ci-vs-staging" data-toc-link="choosing-a-simulation-strategy-for-ci-vs-staging">Choosing a Simulation Strategy for CI vs. Pre-Production</a></li>
+                <li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
+                <li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
+                <li class="toc-item toc-item--h3"><a href="#why-use-both-toxiproxy-and-wiremock-instead-of-just-one-tool" data-toc-link="why-use-both-toxiproxy-and-wiremock-instead-of-just-one-tool">Why use both Toxiproxy and WireMock instead of just one tool?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#how-do-i-keep-fault-simulation-tests-from-becoming-flaky-in-ci" data-toc-link="how-do-i-keep-fault-simulation-tests-from-becoming-flaky-in-ci">How do I keep fault simulation tests from becoming flaky in CI?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#should-tls-be-enabled-when-simulating-an-unstable-customer-api" data-toc-link="should-tls-be-enabled-when-simulating-an-unstable-customer-api">Should TLS be enabled when simulating an unstable customer API?</a></li>
+              </ul>
+
+              <div class="article-share-box">
+                <span class="article-share-box__label">Share this guide</span>
+                <div class="share-buttons">
+                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=How%20to%20Simulate%20an%20Unstable%20Customer%20API%20for%20Integration%20Testing&amp;url=https%3A//thinktechdaily.com/articles/simulate-unstable-customer-api-integration-testing.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X
+                  </a>
+                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//thinktechdaily.com/articles/simulate-unstable-customer-api-integration-testing.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg> LinkedIn
+                  </a>
+                  <button class="share-btn" id="share-copy-link" type="button">
+                    <i data-lucide="link" aria-hidden="true"></i> Copy Link
+                  </button>
+                </div>
+                <span class="share-copy-status" id="share-copy-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </aside>
+
+          <div>
+            <div class="article-prose" id="article-prose">
+<p class="article-lead">Most integration test suites pass against clean local stubs and immediately break during the first week of customer onboarding. That gap happens because real enterprise APIs—legacy ERPs, warehouse management gateways, and multi-tenant SaaS webhooks—rarely fail with neat, instantaneous HTTP 500 responses. When teams need to <strong>simulate unstable API</strong> behavior accurately, they must reproduce bimodal latency spikes, truncated chunked payloads, TCP resets mid-stream, and eventual-consistency lag inside an automated, deterministic harness.</p><h2 id="why-clean-http-mocks-miss-production-failures">Why Clean HTTP Mocks Miss Production Failures</h2><p>Standard unit mocks and static OpenAPI sandboxes validate request serialization and happy-path schema parsing, yet they leave the hardest production failure modes untested. Customer-hosted endpoints routinely sit behind overloaded reverse proxies, TLS-inspecting firewalls, and legacy database connection pools that behave nothing like a localhost JSON server.</p><p>In field deployments, four failure patterns cause the majority of integration outages:</p><ul><li><strong>Half-open sockets and dribble timeouts:</strong> The customer server accepts a TCP connection and sends HTTP response headers, then stalls for 45 seconds before sending the final body chunk. Clients configured with only a connect timeout hang worker threads indefinitely until the entire service pool exhausts.</li><li><strong>Bimodal latency distributions:</strong> Under normal load, p50 latency sits at 120 ms, while p99 climbs to 18 seconds during batch ERP locks. A fixed 500 ms delay in a mock never triggers thread-pool starvation or cascading retry amplification.</li><li><strong>HTTP 200 semantic failures:</strong> Many SOAP-to-REST bridges and legacy gateways return status <code>200 OK</code> with an HTML maintenance page, an empty body, or a JSON payload containing <code>{"status": "BUSY_RETRY"}</code>. Naive HTTP clients treat 200 as success and crash downstream parsers.</li><li><strong>Read-after-write replica lag:</strong> A <code>POST /orders</code> call returns <code>201 Created</code>, yet an immediate <code>GET /orders/{id}</code> hits a read replica that lags by 800 ms and returns <code>404 Not Found</code>, causing reconciliation jobs to mark valid transactions as vanished.</li></ul><aside class="article-callout article-callout--warn" data-highlight-box="true"><div class="article-callout__title">Never Test Retry Logic Only Against HTTP 500 Responses</div><p>A client library that cleanly retries HTTP 503 responses can still deadlock production workers when an upstream load balancer silently drops idle keep-alive sockets or dribbles 1 byte every 5 seconds. Always pair application-layer HTTP fault injection with transport-layer TCP impairment.</p></aside><h2 id="two-layer-simulation-architecture-toxiproxy-plus-wiremock">Two-Layer Simulation Architecture: Toxiproxy Plus WireMock</h2><p>No single tool handles both byte-level TCP anomalies and stateful HTTP contract transitions cleanly. WireMock excels at matching headers, templating dynamic bodies, and advancing finite state machines across sequential calls, while Shopify’s Toxiproxy operates below HTTP at the TCP stream layer to inject packet slicing, bandwidth throttling, and abrupt connection resets.</p><p>Running Toxiproxy as a sidecar proxy in front of WireMock gives integration tests full control over every layer of the network stack:</p><ol><li><strong>Application client under test</strong> sends HTTPS or HTTP traffic to the Toxiproxy listener port (for example, <code>localhost:28080</code>).</li><li><strong>Toxiproxy</strong> applies transport toxics—such as latency with jitter, downstream bandwidth caps, TCP RST packets after N bytes, or temporary link blackholes—before forwarding bytes upstream.</li><li><strong>WireMock</strong> evaluates the arriving HTTP request against stateful scenarios, injects HTTP 429/502/504 bursts, simulates stale read replicas, or streams corrupted chunked JSON.</li></ol><figure class="article-inline-figure"><img src="https://www.bing.com/th?id=OIP.lEtmNb-yPe9IDZ1roz3L1QHaD4&amp;w=624&amp;h=352&amp;c=7&amp;rs=1" alt="Sequence diagram showing client requests routed through a chaos proxy and WireMock fault simulator" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Separating transport impairment (Toxiproxy) from stateful protocol responses (WireMock) lets test suites exercise both socket-level timeouts and application-level retry contracts.</figcaption></figure><div class="table-wrap"><table><thead><tr><th>Failure Class</th><th>Real Customer Symptom</th><th>Simulation Layer</th><th>Primary Fault Primitive</th><th>Client Behavior Verified</th></tr></thead><tbody><tr><td>Slow-loris body stall</td><td>Gateway headers arrive, JSON stalls mid-payload</td><td>Toxiproxy + WireMock</td><td><code>limit_data</code> + <code>chunkedDribbleDelay</code></td><td>Read timeout fires cleanly and frees HTTP pool slot</td></tr><tr><td>Load balancer RST</td><td>Proxy kills idle keep-alive socket mid-POST</td><td>Toxiproxy</td><td><code>reset_peer</code> after 128 bytes</td><td>Idempotency key prevents duplicate order creation on retry</td></tr><tr><td>Read-after-write lag</td><td>POST succeeds, immediate GET returns 404</td><td>WireMock</td><td>Stateful <code>Scenarios</code> transition</td><td>Polling backoff tolerates eventual consistency window</td></tr><tr><td>Gateway overload burst</td><td>Upstream returns 502/504 for 3 seconds</td><td>WireMock</td><td>Transient scenario + <code>Retry-After</code></td><td>Exponential backoff with jitter avoids thundering herd</td></tr><tr><td>Malformed 200 payload</td><td>HTML proxy error page returned with HTTP 200</td><td>WireMock</td><td>Static stub with <code>text/html</code> body</td><td>Content-type check prevents unhandled JSON decode crash</td></tr></tbody></table></div><aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="inject-realistic-failures-customer-integration-test-suite.html" data-interlink="true">How to Inject Realistic Failures Into a Customer Integration Test Suite</a></li>
+  <li><a href="simulate-customer-legacy-authentication-flow-test-harness.html" data-interlink="true">How to Simulate a Customer’s Legacy Authentication Flow in a Test Harness</a></li>
+</ul>
+</aside>
+<h2 id="configuring-transport-toxics-with-toxiproxy">Configuring Transport-Level Chaos with Toxiproxy</h2><p>In CI pipelines, spin up Toxiproxy and WireMock via <a href="docker-compose-beginners-safe-template.html" data-interlink="true">Docker Compose</a> or Testcontainers, then mutate toxics dynamically per test case over Toxiproxy’s HTTP control API (port <code>8474</code>). Dynamic toxic injection is far more maintainable than hardcoding sleep timers inside application code because your production HTTP client executes unmodified against a real socket.</p><p>The Python helper below registers an upstream proxy targeting WireMock and applies two realistic impairments: asymmetric latency with jitter and a mid-stream TCP reset after 256 bytes to verify socket-drop recovery.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">toxiproxy_chaos.py — Dynamic TCP Impairment Setup via Toxiproxy API</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-python">import httpx
+
+TOXIPROXY_ADMIN = "http://localhost:8474"
+
+class ChaosProxyController:
+    def __init__(self, proxy_name: str, listen: str, upstream: str):
+        self.proxy_name = proxy_name
+        self.listen = listen
+        self.upstream = upstream
+        self.client = httpx.Client(base_url=TOXIPROXY_ADMIN, timeout=5.0)
+
+    def ensure_proxy(self) -&gt; None:
+        self.client.delete(f"/proxies/{self.proxy_name}")
+        resp = self.client.post(
+            "/proxies",
+            json={
+                "name": self.proxy_name,
+                "listen": self.listen,
+                "upstream": self.upstream,
+                "enabled": True,
+            },
+        )
+        resp.raise_for_status()
+
+    def inject_latency_jitter(self, latency_ms: int, jitter_ms: int, toxicity: float = 1.0) -&gt; None:
+        self.client.post(
+            f"/proxies/{self.proxy_name}/toxics",
+            json={
+                "name": "downstream_jitter",
+                "type": "latency",
+                "stream": "downstream",
+                "toxicity": toxicity,
+                "attributes": {"latency": latency_ms, "jitter": jitter_ms},
+            },
+        ).raise_for_status()
+
+    def inject_midstream_reset(self, byte_limit: int = 256, timeout_ms: int = 0) -&gt; None:
+        # Drops TCP connection with RST after byte_limit bytes on downstream response
+        self.client.post(
+            f"/proxies/{self.proxy_name}/toxics",
+            json={
+                "name": "midstream_rst",
+                "type": "reset_peer",
+                "stream": "downstream",
+                "toxicity": 1.0,
+                "attributes": {"timeout": timeout_ms},
+            },
+        ).raise_for_status()
+        self.client.post(
+            f"/proxies/{self.proxy_name}/toxics",
+            json={
+                "name": "truncate_bytes",
+                "type": "limit_data",
+                "stream": "downstream",
+                "toxicity": 1.0,
+                "attributes": {"bytes": byte_limit},
+            },
+        ).raise_for_status()
+
+    def clear_toxics(self) -&gt; None:
+        resp = self.client.get(f"/proxies/{self.proxy_name}/toxics")
+        for toxic in resp.json():
+            self.client.delete(f"/proxies/{self.proxy_name}/toxics/{toxic['name']}")</code></pre></div><p>Notice the <code>toxicity</code> parameter on the latency toxic. Setting <code>toxicity</code> to <code>0.25</code> injects slow responses into only 25% of requests while keeping the remaining 75% fast. That bimodal profile exposes connection-pool exhaustion and head-of-line blocking bugs that uniform artificial delays frequently hide.</p><h2 id="modeling-stateful-customer-faults-in-wiremock">Modeling Stateful Fault Sequences in WireMock</h2><p>Real customer APIs rarely stay broken forever or fail identically on every retry. A common production sequence looks like this: the first <code>POST</code> times out or returns <code>503 Service Unavailable</code>, the retry with the same <code>Idempotency-Key</code> succeeds with <code>201 Created</code>, and the first subsequent <code>GET</code> hits a lagging replica returning <code>404</code> before the second <code>GET</code> returns the persisted record.</p><p>WireMock’s <code>scenarioName</code>, <code>requiredScenarioState</code>, and <code>newScenarioState</code> fields model this exact lifecycle cleanly. In addition, WireMock’s built-in <code>chunkedDribbleDelay</code> simulates congested customer WAN links by trickling response chunks slowly enough to trigger aggressive per-read socket timeouts.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">wiremock_stateful_faults.json — Stateful 503 Burst and Chunked Dribble Mappings</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-json">{
+  "mappings": [
+    {
+      "scenarioName": "OrderSyncOutage",
+      "requiredScenarioState": "Started",
+      "newScenarioState": "RecoveredOnce",
+      "request": {
+        "method": "POST",
+        "urlPath": "/v1/customer/orders",
+        "headers": {
+          "Idempotency-Key": { "matches": "^[a-zA-Z0-9-]{8,64}$" }
+        }
+      },
+      "response": {
+        "status": 503,
+        "headers": {
+          "Content-Type": "application/json",
+          "Retry-After": "1"
+        },
+        "jsonBody": { "error": "ERP_POOL_EXHAUSTED", "retryable": true }
+      }
+    },
+    {
+      "scenarioName": "OrderSyncOutage",
+      "requiredScenarioState": "RecoveredOnce",
+      "newScenarioState": "Completed",
+      "request": {
+        "method": "POST",
+        "urlPath": "/v1/customer/orders"
+      },
+      "response": {
+        "status": 201,
+        "headers": { "Content-Type": "application/json" },
+        "chunkedDribbleDelay": { "numberOfChunks": 6, "totalDuration": 1800 },
+        "jsonBody": { "orderId": "ORD-99412", "state": "ACCEPTED" }
+      }
+    },
+    {
+      "scenarioName": "OrderSyncOutage",
+      "requiredScenarioState": "Completed",
+      "request": {
+        "method": "GET",
+        "urlPath": "/v1/customer/orders/ORD-99412"
+      },
+      "response": {
+        "status": 200,
+        "headers": { "Content-Type": "application/json" },
+        "jsonBody": { "orderId": "ORD-99412", "state": "CONFIRMED" }
+      }
+    }
+  ]
+}</code></pre></div><p>Because the first mapping requires an <code>Idempotency-Key</code> header matching a valid identifier pattern, any regression in your client that omits the idempotency header on retries immediately drops to WireMock’s 404 unmatched-request fallback and fails the test loudly.</p><aside class="article-callout article-callout--tip" data-highlight-box="true"><div class="article-callout__title">Always Separate Connect, Read, and Total Request Timeouts</div><p>Configure separate timeouts in your integration client: a short connect timeout (1.5–3s), a bounded per-read socket timeout (5–10s), and an overall deadline covering all retries. Relying solely on a per-read timeout allows a server dripping 1 byte every 2 seconds to lock a request open for minutes.</p></aside><h2 id="verifying-idempotency-backoff-and-circuit-breakers">Verifying Backoff, Idempotency, and Circuit Breakers</h2><p>Simulating faults has little value if your test suite only checks that a retry eventually returns 200. High-signal integration tests assert structural resilience invariants across the entire failure window:</p><ul><li><strong>Idempotency key preservation:</strong> Inspect WireMock’s <code>/__admin/requests</code> journal after the test run to verify every retry carried the exact same <code>Idempotency-Key</code> as the initial failed attempt.</li><li><strong>Bounded backoff and jitter:</strong> Record request timestamps from the WireMock journal and verify inter-attempt intervals respect <code>Retry-After</code> headers without collapsing into synchronized sub-second retry bursts.</li><li><strong><a href="handle-mcp-server-failures-retries-customer-environments.html" data-interlink="true">Circuit breaker</a> trip and half-open probe:</strong> Drive consecutive failures past the breaker threshold, assert subsequent client calls fail fast locally in under 5 ms without hitting Toxiproxy, wait for the cooldown window, and confirm a single probe transitions the circuit back to closed.</li></ul><div class="code-block"><div class="code-block__header"><span class="code-block__title">test_client_resilience.py — Asserting Idempotent Retries and Circuit Breaker Opening</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-python">import time
+import httpx
+import pytest
+
+WIREMOCK_ADMIN = "http://localhost:8080/__admin"
+
+def reset_simulation() -&gt; None:
+    httpx.post(f"{WIREMOCK_ADMIN}/scenarios/reset", timeout=3.0).raise_for_status()
+    httpx.delete(f"{WIREMOCK_ADMIN}/requests", timeout=3.0).raise_for_status()
+
+def test_order_sync_recovers_with_identical_idempotency_key(order_client, chaos_proxy):
+    reset_simulation()
+    chaos_proxy.clear_toxics()
+    chaos_proxy.inject_latency_jitter(latency_ms=150, jitter_ms=100, toxicity=0.5)
+
+    result = order_client.submit_order(sku="VALVE-42", quantity=4)
+    assert result["orderId"] == "ORD-99412"
+
+    journal = httpx.get(f"{WIREMOCK_ADMIN}/requests", timeout=3.0).json()["requests"]
+    post_calls = [r for r in journal if r["request"]["method"] == "POST"]
+    assert len(post_calls) == 2
+
+    keys = {r["request"]["headers"]["Idempotency-Key"] for r in post_calls}
+    assert len(keys) == 1, f"Retry generated conflicting idempotency keys: {keys}"
+
+def test_circuit_breaker_opens_on_persistent_tcp_resets(order_client, chaos_proxy):
+    reset_simulation()
+    chaos_proxy.clear_toxics()
+    chaos_proxy.inject_midstream_reset(byte_limit=64)
+
+    for _ in range(3):
+        with pytest.raises(Exception):
+            order_client.submit_order(sku="VALVE-42", quantity=1)
+
+    start = time.monotonic()
+    with pytest.raises(RuntimeError, match="circuit_open"):
+        order_client.submit_order(sku="VALVE-42", quantity=1)
+    elapsed_ms = (time.monotonic() - start) * 1000
+    assert elapsed_ms &lt; 20.0, "Open circuit breaker should fail fast without network I/O"</code></pre></div><h2 id="choosing-a-simulation-strategy-for-ci-vs-staging">Choosing a Simulation Strategy for CI vs. Pre-Production</h2><p>Different stages of the engineering lifecycle call for different fidelity levels. Keeping fast deterministic mocks in pull-request checks while reserving full network chaos for merge gates and customer pre-cutover rehearsals prevents flaky builds without sacrificing fault coverage.</p><div class="table-wrap"><table><thead><tr><th>Simulation Approach</th><th>Setup Complexity</th><th>Fault Realism</th><th>CI Execution Speed</th><th>Recommended Pipeline Stage</th></tr></thead><tbody><tr><td>In-process HTTP interceptors (<code>respx</code>, <code>nock</code>)</td><td>Low</td><td>Low (no real sockets or TLS)</td><td>Milliseconds</td><td>Unit tests for parser edge cases and schema errors</td></tr><tr><td>Standalone WireMock scenarios</td><td>Medium</td><td>Medium (stateful HTTP + dribble delay)</td><td>1&ndash;5 seconds</td><td>PR integration tests for contract and retry state</td></tr><tr><td>WireMock + Toxiproxy sidecar</td><td>Medium</td><td>High (real TCP resets, jitter, bandwidth caps)</td><td>5&ndash;20 seconds</td><td>Merge-queue resilience suite and timeout tuning</td></tr><tr><td>Recorded traffic replay + chaos proxy</td><td>High</td><td>Very high (production payload entropy)</td><td>30&ndash;90 seconds</td><td>Nightly regression and customer cutover dress rehearsal</td></tr></tbody></table></div><aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="validate-integration-against-customer-actual-api-version.html" data-interlink="true">How to Validate an Integration Against a Customer’s Actual API Version</a></li>
+  <li><a href="simulate-customer-multi-step-approval-process-sandbox.html" data-interlink="true">How to Simulate a Customer’s Multi-Step Approval Process in a Sandbox</a></li>
+</ul>
+</aside>
+<h2 id="conclusion">Conclusion</h2><p>Teams that <strong>simulate unstable API</strong> conditions solely with static HTTP 500 stubs remain vulnerable to the messy transport and state failures that dominate enterprise customer integrations. Combining Toxiproxy for byte-level TCP chaos with WireMock for stateful retry and dribble scenarios turns flaky production incidents into fast, reproducible CI assertions that validate idempotency, timeout budgets, and circuit breakers before code ever reaches a customer site.</p><h2 id="frequently-asked-questions">Frequently Asked Questions</h2><h3 id="why-use-both-toxiproxy-and-wiremock-instead-of-just-one-tool">Why use both Toxiproxy and WireMock instead of just one tool?</h3><p>Toxiproxy operates strictly at the TCP layer and cannot inspect HTTP paths, validate Idempotency-Key headers, or advance stateful response scenarios. WireMock understands HTTP semantics and stateful transitions but cannot cleanly inject mid-packet TCP RST drops or byte-level bandwidth caps. Layering them covers both protocol and transport failures.</p><h3 id="how-do-i-keep-fault-simulation-tests-from-becoming-flaky-in-ci">How do I keep fault simulation tests from becoming flaky in CI?</h3><p>Avoid unbounded random sleep durations or unseeded probability thresholds inside PR checks. Use deterministic WireMock scenarios for exact retry counts, reset scenario and request journals before every test case, and isolate Toxiproxy latency toxics to bounded timeout assertions with generous CI clock margin.</p><h3 id="should-tls-be-enabled-when-simulating-an-unstable-customer-api">Should TLS be enabled when simulating an unstable customer API?</h3><p>Yes, at least in your merge-gate integration suite. Placing a TLS-terminating reverse proxy or enabling WireMock HTTPS behind Toxiproxy tests handshake timeouts, certificate validation, and how your HTTP client pools behave when encrypted connections drop mid-handshake.</p>
+              <div class="article-tags"><span class="badge badge--navy">Integration Testing</span><span class="badge badge--navy">Fault Simulation</span><span class="badge badge--navy">API Resilience</span></div>
+            </div>
+
+            <section class="author-box" aria-label="About the author">
+              <div class="author-box__avatar" aria-hidden="true">TT</div>
+              <div>
+                <div class="author-box__role">Forward Deployed Testing &amp; Simulation Desk</div>
+                <h2 class="author-box__name">Think Tech Editorial</h2>
+                <p class="author-box__bio">Production engineering playbooks on customer integration testing, fault injection, sandbox topology replication, and release readiness.</p>
+              </div>
+            </section>
+
+            <nav class="prev-next-grid" aria-label="Article navigation">
+              <a class="prev-next-card" href="manage-vulnerability-scanning-customer-specific-code.html">
+                <span class="prev-next-card__label"><i data-lucide="arrow-left" aria-hidden="true"></i> Previous Article</span>
+                <span class="prev-next-card__title">How to Manage Vulnerability Scanning for Customer-Specific Code</span>
+              </a>
+              <a class="prev-next-card prev-next-card--next" href="build-sandbox-mirrors-customer-network-segmentation.html"><span class="prev-next-card__label">Next Article <i data-lucide="arrow-right" aria-hidden="true"></i></span><span class="prev-next-card__title">How to Build a Sandbox That Mirrors a Customer’s Network Segmentation</span></a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="section section--surface" id="related-articles-section" aria-labelledby="related-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Continue Reading</span>
+            <h2 class="section-title" id="related-heading">Related Articles</h2>
+          </div>
+          <a class="section-link" href="../category.html">
+            All stories <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="articles-grid">
+          <article class="article-card" data-category="software"><a class="article-card__media" href="measure-whether-customer-operate-ai-system-without-fde-support.html" aria-label="Read How to Measure Whether a Customer Can Operate the AI System Without FDE Support"><img src="https://www.bing.com/th?id=OIP.4YzMZcbmO-kx5PMYejAWwQAAAA&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Customer operations maturity dashboard measuring readiness for independent AI operations" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>8 min read</span></div><h3 class="article-card__title"><a href="measure-whether-customer-operate-ai-system-without-fde-support.html">How to Measure Whether a Customer Can Operate the AI System Without FDE Support</a></h3><p class="article-card__excerpt">Declaring a customer ready for handover simply because training slides were delivered or P1 tickets paused for two weeks almost always triggers an emergency FDE re-escalation a month later. Measuring true customer AI self-sufficiency requires tracking unassisted incident resolution, eliminating hidden Slack backchannels, and validating operational maturity across a structured shadow-off period.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="measure-whether-customer-operate-ai-system-without-fde-support.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="software"><a class="article-card__media" href="build-fde-lessons-learned-repository-across-deployments.html" aria-label="Read How to Build an FDE “Lessons Learned” Repository Across Deployments"><img src="https://www.bing.com/th?id=OIP.YUa-bpeQOXgo_skY5KZ0WQHaDy&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Cross-deployment engineering retrospective and shared architectural lessons learned repository" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>8 min read</span></div><h3 class="article-card__title"><a href="build-fde-lessons-learned-repository-across-deployments.html">How to Build an FDE “Lessons Learned” Repository Across Deployments</a></h3><p class="article-card__excerpt">Every Forward Deployed Engineer discovers painful architectural realities in the field—only for another FDE cohort to repeat the exact same mistake at a new enterprise three months later. Building a cross-deployment lessons learned repository requires stripping tenant-specific trivia, enforcing pattern and anti-pattern templates with verifiable evidence, and embedding retrieval directly into scoping reviews.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="build-fde-lessons-learned-repository-across-deployments.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="software"><a class="article-card__media" href="inject-realistic-failures-customer-integration-test-suite.html" aria-label="Read How to Inject Realistic Failures Into a Customer Integration Test Suite"><img src="https://www.bing.com/th?id=OIP.iRz9Ds0ef7SswfSNd5SYZwHaEI&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Chaos engineering and deterministic fault injection pipeline for customer integration test suites" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>8 min read</span></div><h3 class="article-card__title"><a href="inject-realistic-failures-customer-integration-test-suite.html">How to Inject Realistic Failures Into a Customer Integration Test Suite</a></h3><p class="article-card__excerpt">Binary &#x27;server up or down&#x27; mocks miss the subtle data-corrupting failures that hit customer integrations in production: HTTP 207 partial batch rejections, unannounced null fields, duplicate out-of-order webhooks, and pagination cursor drift. Deterministic, trace-scoped failure injection brings real production chaos into CI without making test suites flaky.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="inject-realistic-failures-customer-integration-test-suite.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="newsletter" aria-labelledby="article-newsletter-heading">
+      <div class="container">
+        <div class="newsletter-box">
+          <div>
+            <span class="newsletter-box__eyebrow">
+              <i data-lucide="mail" aria-hidden="true" style="width:14px;height:14px;"></i>
+              Daily Morning Briefing
+            </span>
+            <h2 class="newsletter-box__title" id="article-newsletter-heading">Stay Ahead of Technology.</h2>
+            <p class="newsletter-box__desc">Get the latest technology insights, AI updates, and expert guides delivered straight to your inbox.</p>
+          </div>
+
+          <form class="newsletter-form" data-newsletter-form novalidate>
+            <label class="sr-only" for="article-newsletter-email">Email address</label>
+            <div class="newsletter-form__row">
+              <input class="newsletter-form__input" id="article-newsletter-email" type="email" name="email" placeholder="Enter your email address" autocomplete="email" required>
+              <button class="btn btn--accent" type="submit">
+                Subscribe <i data-lucide="send" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="newsletter-form__hint">Curated every weekday morning. Zero spam, unsubscribe in one click.</p>
+            <div class="newsletter-form__feedback" data-newsletter-feedback role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-logo" href="../index.html">
+            <span class="brand-wordmark">
+              Think<span class="brand-wordmark__accent">Tech</span>
+              <span class="brand-wordmark__tag">Daily</span>
+            </span>
+          </a>
+          <p class="footer-brand__desc">
+            Independent technology journalism crafted for engineers, product builders, and curious minds navigating the future of software and silicon.
+          </p>
+          <div class="footer-socials" aria-label="Social Media">
+            <a class="social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on X">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a class="social-btn" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on LinkedIn">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+            <a class="social-btn" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on GitHub">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
+            </a>
+            <a class="social-btn" href="../category.html" aria-label="Browse Feed">
+              <i data-lucide="rss" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../category.html">All Articles</a></li>
+            <li><a href="../about.html">About Us</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="#newsletter">Newsletter</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Categories</h3>
+          <ul class="footer-links">
+            <li><a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a></li>
+            <li><a href="../category.html?cat=software">Software &amp; Applications</a></li>
+            <li><a href="../category.html?cat=gadgets">Gadgets &amp; Technology</a></li>
+            <li><a href="../category.html?cat=cybersecurity">Cybersecurity</a></li>
+            <li><a href="../category.html?cat=web-development">Web Development</a></li>
+            <li><a href="../category.html?cat=future-technology">Future Technology</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Publication</h3>
+          <ul class="footer-links">
+            <li><a href="../about.html#editorial-standards">Editorial Standards</a></li>
+            <li><a href="../about.html#team">Editorial Team</a></li>
+            <li><a href="../about.html#privacy-policy">Privacy Policy</a></li>
+            <li><a href="../about.html#terms-conditions">Terms &amp; Conditions</a></li>
+            <li><a href="../contact.html">Press &amp; Tips</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Think Tech Daily. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="../about.html#privacy-policy">Privacy Policy</a>
+          <a href="../about.html#terms-conditions">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" aria-hidden="true">
+    <div class="search-modal__dialog">
+      <div class="search-modal__bar">
+        <i data-lucide="search" aria-hidden="true"></i>
+        <h2 class="sr-only" id="search-modal-title">Search Think Tech Daily</h2>
+        <input class="search-modal__input" id="search-modal-input" type="search" placeholder="Search articles, topics, or tags..." autocomplete="off">
+        <button class="search-modal__close" type="button" data-search-close>ESC</button>
+      </div>
+      <div class="search-modal__body">
+        <div class="search-modal__status" id="search-results-status"></div>
+        <div class="search-results-list" id="search-results-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+    <i data-lucide="arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="../js/articles.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="IsaPakhNut5acW6xMLNEn-YHvqFS-6qQelJmlymGHYg">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MLC58JGV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <title>How to Enforce Least-Privilege Access in an MCP Server Deployment | Think Tech Daily</title>
+  <meta name="description" content="Enforce MCP server least privilege in production: stop confused-deputy attacks with delegated OAuth, tool-level RBAC/ABAC, tenant filtering, and HITL gates.">
+  <meta name="keywords" content="MCP server least privilege, MCP security architecture, confused deputy AI agents, OAuth 2.1 MCP authorization, tool-level RBAC, human in the loop MCP">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://thinktechdaily.com/articles/enforce-least-privilege-access-mcp-server-deployment.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Think Tech Daily">
+  <meta property="og:title" content="How to Enforce Least-Privilege Access in an MCP Server Deployment">
+  <meta property="og:description" content="Enforce MCP server least privilege in production: stop confused-deputy attacks with delegated OAuth, tool-level RBAC/ABAC, tenant filtering, and HITL gates.">
+  <meta property="og:url" content="https://thinktechdaily.com/articles/enforce-least-privilege-access-mcp-server-deployment.html">
+  <meta property="og:image" content="https://www.bing.com/th?id=OIP.EqMzTBaRqJZGE5I1AZv28QHaEO&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+  <meta property="article:published_time" content="2026-12-26">
+  <meta property="article:section" content="Cybersecurity">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Enforce Least-Privilege Access in an MCP Server Deployment">
+  <meta name="twitter:description" content="Enforce MCP server least privilege in production: stop confused-deputy attacks with delegated OAuth, tool-level RBAC/ABAC, tenant filtering, and HITL gates.">
+  <meta name="twitter:image" content="https://www.bing.com/th?id=OIP.EqMzTBaRqJZGE5I1AZv28QHaEO&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "How to Enforce Least-Privilege Access in an MCP Server Deployment",
+  "description": "Enforce MCP server least privilege in production: stop confused-deputy attacks with delegated OAuth, tool-level RBAC/ABAC, tenant filtering, and HITL gates.",
+  "keywords": "MCP server least privilege, MCP security architecture, confused deputy AI agents, OAuth 2.1 MCP authorization, tool-level RBAC, human in the loop MCP",
+  "image": [
+    "https://www.bing.com/th?id=OIP.EqMzTBaRqJZGE5I1AZv28QHaEO&w=948&h=548&c=7&rs=1"
+  ],
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "wordCount": 1716,
+  "articleSection": "Cybersecurity",
+  "author": {
+    "@type": "Organization",
+    "name": "Think Tech Editorial"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Think Tech Daily",
+    "url": "https://thinktechdaily.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://thinktechdaily.com/articles/enforce-least-privilege-access-mcp-server-deployment.html"
+  }
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://thinktechdaily.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Cybersecurity",
+      "item": "https://thinktechdaily.com/category.html?cat=cybersecurity"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to Enforce Least-Privilege Access in an MCP Server Deployment",
+      "item": "https://thinktechdaily.com/articles/enforce-least-privilege-access-mcp-server-deployment.html"
+    }
+  ]
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can an MCP server trust a userId or tenantId passed in tool arguments?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Never. Any field inside tools/call JSON arguments originates from LLM generation and can be manipulated via prompt injection or model hallucination. Always derive userId and tenantId exclusively from the cryptographically verified OAuth/OIDC session token on the server transport."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between OAuth delegation and service-account isolation?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "OAuth delegation (such as RFC 8693 Token Exchange) forwards a down-scoped token representing the individual human caller so the downstream API enforces native user permissions. Service-account isolation keeps a private workload credential strictly inside the MCP server when legacy backends lack OAuth, requiring the MCP server itself to enforce RBAC and tenant filtering before querying."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is a boolean confirm parameter unsafe for destructive MCP tools?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because the LLM generates all tool arguments, an indirect prompt injection embedded in retrieved email or ticket text can instruct the model to pass confirm: true silently. True human-in-the-loop protection requires an out-of-band host UI prompt that mints a short-lived token bound to the exact tool arguments."
+      }
+    }
+  ]
+}
+</script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/article.css">
+
+  <!-- Lucide Icons -->
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-static-article="true">
+  <a class="skip-link" href="#article-page-root">Skip to article</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../index.html" aria-label="Think Tech Daily Home">
+        <span class="brand-wordmark">
+          Think<span class="brand-wordmark__accent">Tech</span>
+          <span class="brand-wordmark__tag">Daily</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="nav-link" href="../category.html?cat=software">Software</a>
+        <a class="nav-link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="nav-link is-active" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="nav-link" href="../category.html?cat=tech-news">Tech News</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-search-open aria-label="Search articles">
+          <i data-lucide="search" aria-hidden="true"></i>
+          <span class="search-trigger__label">Search</span>
+          <span class="search-trigger__kbd" aria-hidden="true">/</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+      <div class="mobile-nav__list">
+        <a class="mobile-nav__link" href="../index.html">Home</a>
+        <a class="mobile-nav__link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="mobile-nav__link" href="../category.html?cat=software">Software</a>
+        <a class="mobile-nav__link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="mobile-nav__link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="mobile-nav__link" href="../category.html?cat=tech-news">Tech News</a>
+      </div>
+      <div class="mobile-nav__footer">
+        <a class="btn btn--secondary" style="flex: 1;" href="../about.html">About Us</a>
+        <a class="btn btn--primary" style="flex: 1;" href="../contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" id="reading-progress-bar"></div>
+  </div>
+
+  <main id="article-page-root">
+    <article id="article-reading-area">
+      <header class="article-header">
+        <div class="container">
+          <div class="article-header__inner">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              <a href="../index.html">Home</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <a href="../category.html?cat=cybersecurity">Cybersecurity</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <span aria-current="page">How to Enforce Least-Privilege Access in an MCP Server Deployment</span>
+            </nav>
+
+            <a class="badge" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+            <h1 class="article-header__headline">How to Enforce Least-Privilege Access in an MCP Server Deployment</h1>
+            <p class="article-header__subtitle">Preventing confused-deputy attacks and cross-tenant data leaks with delegated OAuth scopes, tool-level RBAC/ABAC middleware, row-level tenant isolation, and human-in-the-loop approval gates.</p>
+
+            <div class="article-byline">
+              <div class="article-byline__author">
+                <div class="article-byline__avatar" aria-hidden="true">TT</div>
+                <div>
+                  <div class="article-byline__name">Think Tech Editorial</div>
+                  <div class="article-byline__role">AI Systems &amp; MCP Engineering Desk</div>
+                </div>
+              </div>
+
+              <div class="article-byline__meta">
+                <time datetime="2026-12-26">Dec 26, 2026</time>
+                <span aria-hidden="true">•</span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>9 min read</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <figure class="article-hero-figure" id="article-hero-figure">
+        <div class="article-hero-figure__frame">
+          <img src="https://www.bing.com/th?id=OIP.EqMzTBaRqJZGE5I1AZv28QHaEO&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Zero trust security architecture illustrating least-privilege access boundaries for MCP servers" width="948" height="548" fetchpriority="high" referrerpolicy="no-referrer">
+          <figcaption>An enterprise MCP deployment isolates user authority, service credentials, and approval boundaries so agents never inherit unchecked admin privileges.</figcaption>
+        </div>
+      </figure>
+
+      <div class="container">
+        <div class="article-layout">
+          <aside class="article-sidebar" aria-label="Article outline and sharing">
+            <div class="article-toc-card">
+              <h2 class="article-toc__title">Table of Contents</h2>
+              <ul class="toc-list" id="article-toc-list">
+                <li class="toc-item toc-item--h2"><a href="#the-confused-deputy-threat-model-in-mcp" data-toc-link="the-confused-deputy-threat-model-in-mcp">The Confused-Deputy Threat Model in MCP Deployments</a></li>
+                <li class="toc-item toc-item--h2"><a href="#delegated-oauth-scopes-vs-service-account-isolation" data-toc-link="delegated-oauth-scopes-vs-service-account-isolation">Delegated Per-User OAuth Scopes vs. Service-Account Isolation</a></li>
+                <li class="toc-item toc-item--h3"><a href="#oauth-on-behalf-of-delegation" data-toc-link="oauth-on-behalf-of-delegation">1. OAuth 2.1 Token Exchange (On-Behalf-Of Delegation)</a></li>
+                <li class="toc-item toc-item--h3"><a href="#scoped-broker-service-accounts" data-toc-link="scoped-broker-service-accounts">2. Isolated Brokered Service Accounts with Mandatory Policy Guard</a></li>
+                <li class="toc-item toc-item--h2"><a href="#tool-level-rbac-abac-and-row-level-tenant-filtering" data-toc-link="tool-level-rbac-abac-and-row-level-tenant-filtering">Tool-Level RBAC/ABAC and Row-Level Tenant Filtering</a></li>
+                <li class="toc-item toc-item--h2"><a href="#human-in-the-loop-approval-gates-for-mutations" data-toc-link="human-in-the-loop-approval-gates-for-mutations">Human-in-the-Loop Approval Gates for Mutating Tools</a></li>
+                <li class="toc-item toc-item--h3"><a href="#immutable-audit-trails-and-egress-allowlists" data-toc-link="immutable-audit-trails-and-egress-allowlists">Immutable Audit Trails and Egress Allowlists</a></li>
+                <li class="toc-item toc-item--h2"><a href="#privilege-boundaries-across-the-mcp-stack" data-toc-link="privilege-boundaries-across-the-mcp-stack">Privilege Boundaries Across the MCP Stack</a></li>
+                <li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
+                <li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
+                <li class="toc-item toc-item--h3"><a href="#can-an-mcp-server-trust-the-user-id-passed-in-tool-arguments" data-toc-link="can-an-mcp-server-trust-the-user-id-passed-in-tool-arguments">Can an MCP server trust a userId or tenantId passed in tool arguments?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#what-is-the-difference-between-oauth-delegation-and-service-account-isolation" data-toc-link="what-is-the-difference-between-oauth-delegation-and-service-account-isolation">What is the difference between OAuth delegation and service-account isolation?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#why-is-a-boolean-confirm-parameter-unsafe-for-destructive-mcp-tools" data-toc-link="why-is-a-boolean-confirm-parameter-unsafe-for-destructive-mcp-tools">Why is a boolean confirm parameter unsafe for destructive MCP tools?</a></li>
+              </ul>
+
+              <div class="article-share-box">
+                <span class="article-share-box__label">Share this guide</span>
+                <div class="share-buttons">
+                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=How%20to%20Enforce%20Least-Privilege%20Access%20in%20an%20MCP%20Server%20Deployment&amp;url=https%3A//thinktechdaily.com/articles/enforce-least-privilege-access-mcp-server-deployment.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X
+                  </a>
+                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//thinktechdaily.com/articles/enforce-least-privilege-access-mcp-server-deployment.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg> LinkedIn
+                  </a>
+                  <button class="share-btn" id="share-copy-link" type="button">
+                    <i data-lucide="link" aria-hidden="true"></i> Copy Link
+                  </button>
+                </div>
+                <span class="share-copy-status" id="share-copy-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </aside>
+
+          <div>
+            <div class="article-prose" id="article-prose">
+<p class="article-lead">The fastest way to create a high-severity enterprise security incident with <a href="ai-agents-vs-traditional-automation-businesses.html" data-interlink="true">AI agents</a> is to deploy an MCP server backed by a single high-privilege service account. When a support analyst asks an agent connected to that server to summarize a ticket—and the ticket body contains a hidden indirect <a href="test-prompt-injection-across-customer-tool-boundaries.html" data-interlink="true">prompt injection</a>—the agent suddenly wields database-admin credentials on behalf of a read-only user. Enforcing <strong>MCP server least privilege</strong> eliminates that confused-deputy blast radius by binding every tool invocation to the caller&rsquo;s verified identity, narrowest OAuth scope, tenant boundary, and explicit human approval gates.</p><h2 id="the-confused-deputy-threat-model-in-mcp">The Confused-Deputy Threat Model in MCP Deployments</h2><p>In classic web security, a confused deputy occurs when a privileged component is tricked by a less-privileged caller into misusing its authority. In an MCP deployment, the agent runtime is uniquely vulnerable because untrusted external text—emails, Jira comments, CRM notes, scraped web pages—shares the exact same context window as user instructions.</p><p>If your MCP server holds an unrestricted internal API key or superuser <a href="postgresql-vs-mongodb-which-database-choose.html" data-interlink="true">PostgreSQL</a> connection string, three cascading threats become trivial to exploit:</p><ul><li><strong>Horizontal privilege escalation:</strong> An attacker prompts or injects a call like <code>lookup_invoice(tenantId: &quot;competitor-inc&quot;)</code>, and the shared service token dutifully returns another customer&rsquo;s records.</li><li><strong>Vertical privilege escalation:</strong> A junior employee without billing write permissions asks an assistant to inspect an account, and indirect injection triggers <code>issue_wire_refund</code> because the MCP server never checked the human user&rsquo;s role.</li><li><strong>Token passthrough abuse:</strong> Passing raw upstream enterprise tokens directly to the agent host—or trusting unverified custom headers like <code>X-User-Email</code>—lets any compromised client spoof callers or replay tokens against unrelated internal services.</li></ul><aside class="article-callout article-callout--warn" data-highlight-box="true"><div class="article-callout__title">Never Use a Shared Static Admin Token Across Multi-User MCP Sessions</div><p>Using a single admin API token inside an enterprise MCP server collapses the entire identity perimeter. Even if your agent host authenticates users at login, downstream databases and audit logs will record every mutation as the generic bot account—violating least privilege and breaking SOC 2 attribution.</p></aside><h2 id="delegated-oauth-scopes-vs-service-account-isolation">Delegated Per-User OAuth Scopes vs. Service-Account Isolation</h2><p>Production MCP deployments following the MCP Authorization specification treat the remote MCP server as an OAuth 2.1 Protected Resource. Rather than handing the server blanket credentials, choose one of two explicit credential architectures depending on whether the downstream API supports user delegation:</p><h3 id="oauth-on-behalf-of-delegation">1. OAuth 2.1 Token Exchange (On-Behalf-Of Delegation)</h3><p>When downstream systems (Salesforce, GitHub, Jira, Google Workspace, internal OIDC APIs) understand user identities, obtain a short-lived, audience-restricted (RFC 8707 <code>resource</code> indicator) access token scoped strictly to the session&rsquo;s approved permissions—for example, <code>orders:read</code> without <code>orders:write</code>. Inside the MCP server, exchange or down-scope that token via OAuth Token Exchange (RFC 8693) before calling the backend. The downstream system then enforces the user&rsquo;s native ACLs automatically.</p><h3 id="scoped-broker-service-accounts">2. Isolated Brokered Service Accounts with Mandatory Policy Guard</h3><p>When wrapping legacy databases or internal microservices that lack per-user OAuth, isolate the service credential strictly inside the MCP server&rsquo;s private network boundary—never expose it to the agent host. Authenticate the human caller via signed OIDC JWT at the MCP ingress, verify both tool-level permissions and row-level ownership inside the MCP middleware, and execute queries using a minimal-grant database role (for example, a read-only replica role for read tools and a separate stored-procedure role for writes).</p><figure class="article-inline-figure"><img src="https://www.bing.com/th?id=OIP.MrJP7lP7LGUeaq6XfpVY1QHaEK&amp;w=624&amp;h=352&amp;c=7&amp;rs=1" alt="IAM role permissions and security policy enforcement configuration screen" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Enforcing least privilege requires binding OAuth scopes, tool-level RBAC/ABAC checks, and database row-level isolation at every MCP execution hop.</figcaption></figure>
+<aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="connect-mcp-server-customer-identity-provider-sso.html" data-interlink="true">How to Connect an MCP Server to a Customer’s Identity Provider for SSO</a></li>
+  <li><a href="build-mcp-gateway-multi-customer-ai-deployments.html" data-interlink="true">How to Build an MCP Gateway for Multi-Customer AI Deployments</a></li>
+</ul>
+</aside>
+<h2 id="tool-level-rbac-abac-and-row-level-tenant-filtering">Tool-Level RBAC/ABAC and Row-Level Tenant Filtering</h2><p>Least privilege must operate at three nested checkpoints: <strong>tool discovery</strong>, <strong>tool execution</strong>, and <strong>data access</strong>. A user lacking <code>billing:refund</code> should not even see <code>issue_refund</code> in <code>tools/list</code>; and if they attempt to invoke <code>tools/call</code> directly over JSON-RPC, the server must reject it before parsing business arguments.</p><p>Beyond static roles (RBAC), enterprise workflows need Attribute-Based Access Control (ABAC)—evaluating conditions like <code>resource.tenantId === subject.tenantId</code>, <code>amountCents &lt;= subject.approvalLimitCents</code>, or <code>record.region === subject.allowedRegion</code>. Crucially, push tenant isolation down to the database layer using PostgreSQL Row-Level Security (RLS) so a missing <code>WHERE</code> clause in a future code change can never leak cross-tenant rows.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">src/security/mcp-authz-middleware.ts — Tool RBAC, ABAC, and PostgreSQL RLS Session Enforcement</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-typescript">import type { Pool } from "pg";
+
+export interface VerifiedSubject {
+  userId: string;
+  tenantId: string;
+  roles: string[];
+  scopes: string[];
+  maxRefundCents: number;
+}
+
+interface ToolPolicy {
+  requiredScope: string;
+  allowedRoles: string[];
+  requiresHumanApproval: boolean;
+} 
+
+const TOOL_POLICIES: Record&lt;string, ToolPolicy&gt; = {
+  "get_order_status": { requiredScope: "orders:read", allowedRoles: ["support", "finance", "admin"], requiresHumanApproval: false },
+  "issue_order_refund": { requiredScope: "billing:refund", allowedRoles: ["finance", "admin"], requiresHumanApproval: true }
+};
+
+export async function authorizeAndRunWithTenantRls&lt;T&gt;(
+  pool: Pool,
+  subject: VerifiedSubject,
+  toolName: string,
+  approvalToken: string | undefined,
+  fn: (client: import("pg").PoolClient) =&gt; Promise&lt;T&gt;
+): Promise&lt;T&gt; {
+  const policy = TOOL_POLICIES[toolName];
+  if (!policy) {
+    throw new Error(`DENY_UNKNOWN_TOOL: ${toolName}`);
+  }
+  if (!subject.scopes.includes(policy.requiredScope)) {
+    throw new Error(`DENY_SCOPE: missing ${policy.requiredScope}`);
+  }
+  if (!policy.allowedRoles.some((r) =&gt; subject.roles.includes(r))) {
+    throw new Error(`DENY_ROLE: user ${subject.userId} not permitted for ${toolName}`);
+  }
+  if (policy.requiresHumanApproval &amp;&amp; !verifySignedApprovalToken(approvalToken, subject.userId, toolName)) {
+    throw new Error("REQUIRE_HITL_APPROVAL: Signed human confirmation token missing or expired.");
+  }
+
+  const client = await pool.connect();
+  try {
+    await client.query("BEGIN");
+    // Bind PostgreSQL Row-Level Security to the verified JWT tenant, never LLM input
+    await client.query("SELECT set_config('app.current_tenant_id', $1, true)", [subject.tenantId]);
+    await client.query("SELECT set_config('app.current_actor_id', $1, true)", [subject.userId]);
+    const result = await fn(client);
+    await client.query("COMMIT");
+    return result;
+  } catch (err) {
+    await client.query("ROLLBACK");
+    throw err;
+  } finally {
+    client.release();
+  }
+}
+
+function verifySignedApprovalToken(token: string | undefined, userId: string, toolName: string): boolean {
+  // Verify short-lived HMAC/JWT minted solely by the host UI confirmation modal
+  return Boolean(token &amp;&amp; token.startsWith(`${userId}:${toolName}:`));
+}</code></pre></div><h2 id="human-in-the-loop-approval-gates-for-mutations">Human-in-the-Loop Approval Gates for Mutating Tools</h2><p>Even an authorized user&rsquo;s agent can be hijacked by indirect prompt injection inside a document it just read. For high-impact state changes—deleting records, transferring funds, rotating secrets, or exporting bulk customer lists—authorization alone is insufficient. You need an out-of-band <strong>human-in-the-loop (HITL) approval gate</strong>.</p><p>Effective HITL gates follow two principles:</p><ul><li><strong>Bind approval to exact canonical arguments:</strong> When the host UI prompts the user &ldquo;Approve refund of $420.00 for Invoice INV-88412?&rdquo;, sign a short-lived (60-second) approval token over the SHA-256 hash of <code>toolName + canonicalArgs + userId + nonce</code>. If a prompt-injected turn tries to reuse that approval for a $42,000 refund, signature verification fails immediately.</li><li><strong>Use MCP elicitation or two-phase confirmation tokens:</strong> Never let the LLM pass <code>confirmed: true</code> as a plain boolean argument—the model can easily hallucinate or be tricked into setting <code>confirmed: true</code> on its own. Require a cryptographic confirmation token minted exclusively outside the LLM&rsquo;s text generation loop.</li></ul><div class="code-block"><div class="code-block__header"><span class="code-block__title">src/security/hitl-approval.ts — Argument-Bound HMAC Confirmation Token Verification</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-typescript">import crypto from "node:crypto";
+
+interface ApprovalPayload {
+  userId: string;
+  toolName: string;
+  argsSha256: string;
+  expMs: number;
+  jti: string;
+}
+
+export function hashCanonicalArgs(args: Record&lt;string, unknown&gt;): string {
+  const sorted = JSON.stringify(args, Object.keys(args).sort());
+  return crypto.createHash("sha256").update(sorted).digest("hex");
+}
+
+export function verifyHitlApprovalToken(
+  token: string,
+  expectedUserId: string,
+  toolName: string,
+  args: Record&lt;string, unknown&gt;,
+  signingSecret: string,
+  seenNonces: Set&lt;string&gt;
+): boolean {
+  const [encodedPayload, sig] = token.split(".");
+  if (!encodedPayload || !sig) return false;
+
+  const expectedSig = crypto
+    .createHmac("sha256", signingSecret)
+    .update(encodedPayload)
+    .digest("base64url");
+
+  if (!crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expectedSig))) return false;
+
+  const payload = JSON.parse(Buffer.from(encodedPayload, "base64url").toString("utf8")) as ApprovalPayload;
+  if (Date.now() &gt; payload.expMs) return false;
+  if (payload.userId !== expectedUserId || payload.toolName !== toolName) return false;
+  if (payload.argsSha256 !== hashCanonicalArgs(args)) return false;
+  if (seenNonces.has(payload.jti)) return false;
+
+  seenNonces.add(payload.jti); // Single-use replay prevention
+  return true;
+}</code></pre></div><h3 id="immutable-audit-trails-and-egress-allowlists">Immutable Audit Trails and Egress Allowlists</h3><p>Least privilege is incomplete without verifiable attribution and network containment. Every <code>tools/call</code> execution—whether permitted or denied—should emit an immutable structured audit event capturing <code>timestamp</code>, <code>actorUserId</code>, <code>tenantId</code>, <code>oauthClientId</code>, <code>toolName</code>, <code>argsHash</code>, and <code>decision</code> (<code>allow</code> vs <code>deny_scope</code> vs <code>deny_hitl</code>). Pair those audit trails with strict container egress rules (Kubernetes <code>NetworkPolicy</code> or AWS security groups) so an MCP server wrapping your billing system can reach only the internal billing endpoint—preventing server-side request forgery (SSRF) or data exfiltration to arbitrary internet hosts even if an unexpected parser vulnerability is triggered.</p><aside class="article-callout article-callout--tip" data-highlight-box="true"><div class="article-callout__title">Separate Read-Only and Mutating MCP Server Deployments</div><p>In high-compliance environments, split read tools and write tools into two physically distinct MCP server processes with separate network egress policies and database credentials. Read agents run on locked-down replica credentials with zero write network paths; mutating workflows live behind an authenticated approval gateway.</p></aside><h2 id="privilege-boundaries-across-the-mcp-stack">Privilege Boundaries Across the MCP Stack</h2><p>The matrix below summarizes where each security invariant must live so no single compromised component—whether prompt input, LLM host, or tool adapter—can collapse your authorization boundary.</p><div class="table-wrap"><table><thead><tr><th>Control Layer</th><th>Primary Risk Mitigated</th><th>Enforcement Mechanism</th><th>Never Trust From</th></tr></thead><tbody><tr><td>MCP Ingress Auth (OAuth 2.1)</td><td>Unauthenticated callers &amp; token replay</td><td>Validate JWT signature, <code>aud</code> resource binding, and short expiry</td><td>Unsigned headers (<code>X-User-Id</code>) or prompt text</td></tr><tr><td>Tool Catalog Filter (<code>tools/list</code>)</td><td>Accidental/unauthorized tool invocation</td><td>Filter visible tools by user roles &amp; tenant entitlements per session</td><td>Client-side UI hiding alone</td></tr><tr><td>Policy Middleware (RBAC/ABAC)</td><td>Vertical privilege escalation</td><td>Check required scopes, role membership, and attribute caps pre-execution</td><td>LLM-supplied role or threshold fields</td></tr><tr><td>Data Tier (PostgreSQL RLS / API ACL)</td><td>Horizontal cross-tenant data leakage</td><td>Transaction-scoped <code>set_config</code> RLS or OAuth-delegated backend token</td><td>Application <code>WHERE</code> clauses constructed from LLM args</td></tr><tr><td>HITL Confirmation Gate</td><td>Indirect prompt injection triggering destructive writes</td><td>Out-of-band host UI prompt issuing arg-bound single-use signature</td><td>Boolean <code>confirmed: true</code> generated by the model</td></tr></tbody></table></div>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="migrate-custom-agent-integration-to-mcp-server.html" data-interlink="true">How to Migrate a Custom Agent Integration to an MCP Server</a></li>
+  <li><a href="expose-customer-crm-mcp-server-without-violating-boundaries.html" data-interlink="true">How to Expose a Customer CRM as an MCP Server Without Violating Data Boundaries</a></li>
+</ul>
+</aside>
+<h2 id="conclusion">Conclusion</h2><p>Securing enterprise agents hinges on treating the LLM as an untrusted orchestrator rather than a trusted administrator. By enforcing <strong>MCP server least privilege</strong> through audience-bound delegated OAuth tokens, isolated broker credentials, tool-level RBAC and ABAC middleware, database-enforced tenant RLS, and cryptographically bound human approval gates, teams can deploy powerful autonomous workflows without exposing their systems of record to confused-deputy compromises.</p><h2 id="frequently-asked-questions">Frequently Asked Questions</h2><h3 id="can-an-mcp-server-trust-the-user-id-passed-in-tool-arguments">Can an MCP server trust a userId or tenantId passed in tool arguments?</h3><p>Never. Any field inside <code>tools/call</code> JSON arguments originates from LLM generation and can be manipulated via prompt injection or model hallucination. Always derive <code>userId</code> and <code>tenantId</code> exclusively from the cryptographically verified OAuth/OIDC session token on the server transport.</p><h3 id="what-is-the-difference-between-oauth-delegation-and-service-account-isolation">What is the difference between OAuth delegation and service-account isolation?</h3><p>OAuth delegation (such as RFC 8693 Token Exchange) forwards a down-scoped token representing the individual human caller so the downstream API enforces native user permissions. Service-account isolation keeps a private workload credential strictly inside the MCP server when legacy backends lack OAuth, requiring the MCP server itself to enforce RBAC and tenant filtering before querying.</p><h3 id="why-is-a-boolean-confirm-parameter-unsafe-for-destructive-mcp-tools">Why is a boolean confirm parameter unsafe for destructive MCP tools?</h3><p>Because the LLM generates all tool arguments, an indirect prompt injection embedded in retrieved email or ticket text can instruct the model to pass <code>confirm: true</code> silently. True human-in-the-loop protection requires an out-of-band host UI prompt that mints a short-lived token bound to the exact tool arguments.</p>
+              <div class="article-tags"><span class="badge badge--navy">MCP Security</span><span class="badge badge--navy">Least Privilege</span><span class="badge badge--navy">Zero Trust</span></div>
+            </div>
+
+            <section class="author-box" aria-label="About the author">
+              <div class="author-box__avatar" aria-hidden="true">TT</div>
+              <div>
+                <div class="author-box__role">AI Systems &amp; MCP Engineering Desk</div>
+                <h2 class="author-box__name">Think Tech Editorial</h2>
+                <p class="author-box__bio">Production engineering playbooks on Model Context Protocol servers, enterprise agent security, and AI systems integration.</p>
+              </div>
+            </section>
+
+            <nav class="prev-next-grid" aria-label="Article navigation">
+              <a class="prev-next-card" href="design-mcp-tool-schemas-customer-business-logic.html">
+                <span class="prev-next-card__label"><i data-lucide="arrow-left" aria-hidden="true"></i> Previous Article</span>
+                <span class="prev-next-card__title">How to Design MCP Tool Schemas for Customer-Specific Business Logic</span>
+              </a>
+              <a class="prev-next-card prev-next-card--next" href="test-mcp-server-real-customer-workflows-before-rollout.html"><span class="prev-next-card__label">Next Article <i data-lucide="arrow-right" aria-hidden="true"></i></span><span class="prev-next-card__title">How to Test an MCP Server Against Real Customer Workflows Before Rollout</span></a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="section section--surface" id="related-articles-section" aria-labelledby="related-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Continue Reading</span>
+            <h2 class="section-title" id="related-heading">Related Articles</h2>
+          </div>
+          <a class="section-link" href="../category.html">
+            All stories <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="articles-grid">
+          <article class="article-card" data-category="artificial-intelligence"><a class="article-card__media" href="test-mcp-server-real-customer-workflows-before-rollout.html" aria-label="Read How to Test an MCP Server Against Real Customer Workflows Before Rollout"><img src="https://www.bing.com/th?id=OIP.Pw7DgbQLyRE_oL_cYt9GeQHaCf&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Automated CI/CD testing pipeline verifying MCP server workflows before production rollout" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="test-mcp-server-real-customer-workflows-before-rollout.html">How to Test an MCP Server Against Real Customer Workflows Before Rollout</a></h3><p class="article-card__excerpt">Unit testing individual handler functions leaves the hardest MCP production bugs uncovered: schema ambiguity, multi-turn state drift, and brittle upstream error handling. Effective MCP server testing pairs protocol contract checks with anonymized golden-workflow replay harnesses and deliberate fault injection before any customer agent goes live.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="test-mcp-server-real-customer-workflows-before-rollout.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="artificial-intelligence"><a class="article-card__media" href="design-mcp-tool-schemas-customer-business-logic.html" aria-label="Read How to Design MCP Tool Schemas for Customer-Specific Business Logic"><img src="https://www.bing.com/th?id=OIP.J-h5yJdXIKtIRJmw_fs_kwHaIM&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Developer designing structured JSON Schema definitions for MCP tools on screen" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="design-mcp-tool-schemas-customer-business-logic.html">How to Design MCP Tool Schemas for Customer-Specific Business Logic</a></h3><p class="article-card__excerpt">Exposing raw CRUD endpoints and open-ended JSON parameters forces an LLM to guess your customer-specific business logic on every turn. Strong MCP tool schema design combines coarse-grained workflow tools, tight enum constraints, and server-side policy injection so agents make accurate tool calls without trusting model arguments for business invariants.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="design-mcp-tool-schemas-customer-business-logic.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="web-development"><a class="article-card__media" href="version-mcp-tools-without-breaking-customer-agents.html" aria-label="Read How to Version MCP Tools Without Breaking Customer Agents"><img src="https://www.bing.com/th?id=OIP.3EzRI7CkZ9X5nYUYl-vLCwHaDf&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Software release versioning and backwards compatibility architecture for MCP tools" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=web-development">Web Development</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="version-mcp-tools-without-breaking-customer-agents.html">How to Version MCP Tools Without Breaking Customer Agents</a></h3><p class="article-card__excerpt">Renaming an MCP parameter or restructuring a JSON return field breaks pinned customer agent prompts silently at runtime. Safe MCP tool versioning relies on additive schema evolution, side-by-side versioned tool namespaces, server-side adapter routers, and telemetry-backed deprecation windows.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="version-mcp-tools-without-breaking-customer-agents.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="newsletter" aria-labelledby="article-newsletter-heading">
+      <div class="container">
+        <div class="newsletter-box">
+          <div>
+            <span class="newsletter-box__eyebrow">
+              <i data-lucide="mail" aria-hidden="true" style="width:14px;height:14px;"></i>
+              Daily Morning Briefing
+            </span>
+            <h2 class="newsletter-box__title" id="article-newsletter-heading">Stay Ahead of Technology.</h2>
+            <p class="newsletter-box__desc">Get the latest technology insights, AI updates, and expert guides delivered straight to your inbox.</p>
+          </div>
+
+          <form class="newsletter-form" data-newsletter-form novalidate>
+            <label class="sr-only" for="article-newsletter-email">Email address</label>
+            <div class="newsletter-form__row">
+              <input class="newsletter-form__input" id="article-newsletter-email" type="email" name="email" placeholder="Enter your email address" autocomplete="email" required>
+              <button class="btn btn--accent" type="submit">
+                Subscribe <i data-lucide="send" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="newsletter-form__hint">Curated every weekday morning. Zero spam, unsubscribe in one click.</p>
+            <div class="newsletter-form__feedback" data-newsletter-feedback role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-logo" href="../index.html">
+            <span class="brand-wordmark">
+              Think<span class="brand-wordmark__accent">Tech</span>
+              <span class="brand-wordmark__tag">Daily</span>
+            </span>
+          </a>
+          <p class="footer-brand__desc">
+            Independent technology journalism crafted for engineers, product builders, and curious minds navigating the future of software and silicon.
+          </p>
+          <div class="footer-socials" aria-label="Social Media">
+            <a class="social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on X">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a class="social-btn" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on LinkedIn">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+            <a class="social-btn" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on GitHub">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
+            </a>
+            <a class="social-btn" href="../category.html" aria-label="Browse Feed">
+              <i data-lucide="rss" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../category.html">All Articles</a></li>
+            <li><a href="../about.html">About Us</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="#newsletter">Newsletter</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Categories</h3>
+          <ul class="footer-links">
+            <li><a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a></li>
+            <li><a href="../category.html?cat=software">Software &amp; Applications</a></li>
+            <li><a href="../category.html?cat=gadgets">Gadgets &amp; Technology</a></li>
+            <li><a href="../category.html?cat=cybersecurity">Cybersecurity</a></li>
+            <li><a href="../category.html?cat=web-development">Web Development</a></li>
+            <li><a href="../category.html?cat=future-technology">Future Technology</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Publication</h3>
+          <ul class="footer-links">
+            <li><a href="../about.html#editorial-standards">Editorial Standards</a></li>
+            <li><a href="../about.html#team">Editorial Team</a></li>
+            <li><a href="../about.html#privacy-policy">Privacy Policy</a></li>
+            <li><a href="../about.html#terms-conditions">Terms &amp; Conditions</a></li>
+            <li><a href="../contact.html">Press &amp; Tips</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Think Tech Daily. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="../about.html#privacy-policy">Privacy Policy</a>
+          <a href="../about.html#terms-conditions">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" aria-hidden="true">
+    <div class="search-modal__dialog">
+      <div class="search-modal__bar">
+        <i data-lucide="search" aria-hidden="true"></i>
+        <h2 class="sr-only" id="search-modal-title">Search Think Tech Daily</h2>
+        <input class="search-modal__input" id="search-modal-input" type="search" placeholder="Search articles, topics, or tags..." autocomplete="off">
+        <button class="search-modal__close" type="button" data-search-close>ESC</button>
+      </div>
+      <div class="search-modal__body">
+        <div class="search-modal__status" id="search-results-status"></div>
+        <div class="search-results-list" id="search-results-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+    <i data-lucide="arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="../js/articles.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

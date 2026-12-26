@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="IsaPakhNut5acW6xMLNEn-YHvqFS-6qQelJmlymGHYg">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MLC58JGV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <title>How to Meet Data Residency Requirements for a Multi-Region AI Deployment | Think Tech Daily</title>
+  <meta name="description" content="Learn how to enforce AI data residency across multi-region LLM inference, vector databases, KMS encryption, failover routing, and telemetry pipelines.">
+  <meta name="keywords" content="AI data residency, multi-region LLM deployment, regional inference endpoint, sovereign AI architecture, cross-border telemetry scrubbing, fail-closed model routing">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://thinktechdaily.com/articles/meet-data-residency-requirements-multi-region-ai-deployment.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Think Tech Daily">
+  <meta property="og:title" content="How to Meet Data Residency Requirements for a Multi-Region AI Deployment">
+  <meta property="og:description" content="Learn how to enforce AI data residency across multi-region LLM inference, vector databases, KMS encryption, failover routing, and telemetry pipelines.">
+  <meta property="og:url" content="https://thinktechdaily.com/articles/meet-data-residency-requirements-multi-region-ai-deployment.html">
+  <meta property="og:image" content="https://www.bing.com/th?id=OIP.5_t5WSL-Sz6yjdzTNw_WywHaEK&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+  <meta property="article:published_time" content="2026-12-26">
+  <meta property="article:section" content="Cybersecurity">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Meet Data Residency Requirements for a Multi-Region AI Deployment">
+  <meta name="twitter:description" content="Learn how to enforce AI data residency across multi-region LLM inference, vector databases, KMS encryption, failover routing, and telemetry pipelines.">
+  <meta name="twitter:image" content="https://www.bing.com/th?id=OIP.5_t5WSL-Sz6yjdzTNw_WywHaEK&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "How to Meet Data Residency Requirements for a Multi-Region AI Deployment",
+  "description": "Learn how to enforce AI data residency across multi-region LLM inference, vector databases, KMS encryption, failover routing, and telemetry pipelines.",
+  "keywords": "AI data residency, multi-region LLM deployment, regional inference endpoint, sovereign AI architecture, cross-border telemetry scrubbing, fail-closed model routing",
+  "image": [
+    "https://www.bing.com/th?id=OIP.5_t5WSL-Sz6yjdzTNw_WywHaEK&w=948&h=548&c=7&rs=1"
+  ],
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "wordCount": 1969,
+  "articleSection": "Cybersecurity",
+  "author": {
+    "@type": "Organization",
+    "name": "Think Tech Editorial"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Think Tech Daily",
+    "url": "https://thinktechdaily.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://thinktechdaily.com/articles/meet-data-residency-requirements-multi-region-ai-deployment.html"
+  }
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://thinktechdaily.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Cybersecurity",
+      "item": "https://thinktechdaily.com/category.html?cat=cybersecurity"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to Meet Data Residency Requirements for a Multi-Region AI Deployment",
+      "item": "https://thinktechdaily.com/articles/meet-data-residency-requirements-multi-region-ai-deployment.html"
+    }
+  ]
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does multi-region AI inference break EU data residency?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on the exact regions included in the inference profile. Routing requests between Frankfurt and Dublin keeps data inside the European Economic Area, whereas global or US-backed failover profiles transfer prompt payloads outside the EU and typically violate strict EU residency addenda."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can we use a single global vector database with tenant filtering?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Storing embeddings in a single-region or globally replicated vector index violates residency mandates for tenants outside that jurisdiction, because modern embeddings can leak sensitive semantic information and are treated as customer data under GDPR and enterprise DPAs. Provision a separate vector cluster or shard per residency region."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do we handle LLM evaluations without moving customer prompts across borders?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Execute evaluation jobs inside the same regional VPC where the prompts reside using regional judge endpoints, and export only aggregated numerical scores, pass rates, and latency histograms to your central product analytics workspace."
+      }
+    }
+  ]
+}
+</script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/article.css">
+
+  <!-- Lucide Icons -->
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-static-article="true">
+  <a class="skip-link" href="#article-page-root">Skip to article</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../index.html" aria-label="Think Tech Daily Home">
+        <span class="brand-wordmark">
+          Think<span class="brand-wordmark__accent">Tech</span>
+          <span class="brand-wordmark__tag">Daily</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="nav-link" href="../category.html?cat=software">Software</a>
+        <a class="nav-link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="nav-link is-active" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="nav-link" href="../category.html?cat=tech-news">Tech News</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-search-open aria-label="Search articles">
+          <i data-lucide="search" aria-hidden="true"></i>
+          <span class="search-trigger__label">Search</span>
+          <span class="search-trigger__kbd" aria-hidden="true">/</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+      <div class="mobile-nav__list">
+        <a class="mobile-nav__link" href="../index.html">Home</a>
+        <a class="mobile-nav__link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="mobile-nav__link" href="../category.html?cat=software">Software</a>
+        <a class="mobile-nav__link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="mobile-nav__link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="mobile-nav__link" href="../category.html?cat=tech-news">Tech News</a>
+      </div>
+      <div class="mobile-nav__footer">
+        <a class="btn btn--secondary" style="flex: 1;" href="../about.html">About Us</a>
+        <a class="btn btn--primary" style="flex: 1;" href="../contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" id="reading-progress-bar"></div>
+  </div>
+
+  <main id="article-page-root">
+    <article id="article-reading-area">
+      <header class="article-header">
+        <div class="container">
+          <div class="article-header__inner">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              <a href="../index.html">Home</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <a href="../category.html?cat=cybersecurity">Cybersecurity</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <span aria-current="page">How to Meet Data Residency Requirements for a Multi-Region AI Deployment</span>
+            </nav>
+
+            <a class="badge" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+            <h1 class="article-header__headline">How to Meet Data Residency Requirements for a Multi-Region AI Deployment</h1>
+            <p class="article-header__subtitle">A production architecture guide for enforcing regional boundaries across LLM inference, vector embeddings, semantic caches, KMS encryption, and observability telemetry.</p>
+
+            <div class="article-byline">
+              <div class="article-byline__author">
+                <div class="article-byline__avatar" aria-hidden="true">TT</div>
+                <div>
+                  <div class="article-byline__name">Think Tech Editorial</div>
+                  <div class="article-byline__role">Enterprise AI Security &amp; Compliance Desk</div>
+                </div>
+              </div>
+
+              <div class="article-byline__meta">
+                <time datetime="2026-12-26">Dec 26, 2026</time>
+                <span aria-hidden="true">•</span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>10 min read</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <figure class="article-hero-figure" id="article-hero-figure">
+        <div class="article-hero-figure__frame">
+          <img src="https://www.bing.com/th?id=OIP.5_t5WSL-Sz6yjdzTNw_WywHaEK&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Multi-region cloud infrastructure enforcing regional data residency boundaries for enterprise AI workloads" width="948" height="548" fetchpriority="high" referrerpolicy="no-referrer">
+          <figcaption>Strict regional isolation requires pinning not only the primary database, but also model inference endpoints, embedding pipelines, semantic caches, and telemetry collectors.</figcaption>
+        </div>
+      </figure>
+
+      <div class="container">
+        <div class="article-layout">
+          <aside class="article-sidebar" aria-label="Article outline and sharing">
+            <div class="article-toc-card">
+              <h2 class="article-toc__title">Table of Contents</h2>
+              <ul class="toc-list" id="article-toc-list">
+                <li class="toc-item toc-item--h2"><a href="#where-multi-region-ai-architectures-leak-across-borders" data-toc-link="where-multi-region-ai-architectures-leak-across-borders">Where Multi-Region AI Architectures Leak Across Borders</a></li>
+                <li class="toc-item toc-item--h2"><a href="#designing-a-zero-leak-regional-control-and-data-plane" data-toc-link="designing-a-zero-leak-regional-control-and-data-plane">Designing a Zero-Leak Regional Control and Data Plane</a></li>
+                <li class="toc-item toc-item--h2"><a href="#enforcing-fail-closed-model-routing-and-provider-locks" data-toc-link="enforcing-fail-closed-model-routing-and-provider-locks">Enforcing Fail-Closed Model Routing and Provider Locks</a></li>
+                <li class="toc-item toc-item--h2"><a href="#infrastructure-guardrails-kms-iam-and-vpc-egress-locks" data-toc-link="infrastructure-guardrails-kms-iam-and-vpc-egress-locks">Infrastructure Guardrails: KMS, IAM, and VPC Egress Locks</a></li>
+                <li class="toc-item toc-item--h2"><a href="#keeping-observability-evaluation-and-support-within-region" data-toc-link="keeping-observability-evaluation-and-support-within-region">Keeping Observability, Evaluation, and Support Within Region</a></li>
+                <li class="toc-item toc-item--h2"><a href="#verifying-residency-before-and-after-deployment" data-toc-link="verifying-residency-before-and-after-deployment">Verifying Residency Before and After Deployment</a></li>
+                <li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
+                <li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
+                <li class="toc-item toc-item--h3"><a href="#does-multi-region-ai-inference-break-eu-data-residency" data-toc-link="does-multi-region-ai-inference-break-eu-data-residency">Does multi-region AI inference break EU data residency?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#can-we-use-a-single-global-vector-database-with-tenant-filtering" data-toc-link="can-we-use-a-single-global-vector-database-with-tenant-filtering">Can we use a single global vector database with tenant filtering?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#how-do-we-handle-llm-evaluations-without-moving-customer-prompts-across-borders" data-toc-link="how-do-we-handle-llm-evaluations-without-moving-customer-prompts-across-borders">How do we handle LLM evaluations without moving customer prompts across borders?</a></li>
+              </ul>
+
+              <div class="article-share-box">
+                <span class="article-share-box__label">Share this guide</span>
+                <div class="share-buttons">
+                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=How%20to%20Meet%20Data%20Residency%20Requirements%20for%20a%20Multi-Region%20AI%20Deployment&amp;url=https%3A//thinktechdaily.com/articles/meet-data-residency-requirements-multi-region-ai-deployment.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X
+                  </a>
+                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//thinktechdaily.com/articles/meet-data-residency-requirements-multi-region-ai-deployment.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg> LinkedIn
+                  </a>
+                  <button class="share-btn" id="share-copy-link" type="button">
+                    <i data-lucide="link" aria-hidden="true"></i> Copy Link
+                  </button>
+                </div>
+                <span class="share-copy-status" id="share-copy-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </aside>
+
+          <div>
+            <div class="article-prose" id="article-prose">
+<p class="article-lead">Enterprise customers in regulated industries rarely accept vague assurances that their primary database sits in Frankfurt or Virginia. When a European bank or German healthcare provider signs a data processing addendum, they expect verifiable <strong>AI data residency</strong> across every hop a prompt, document chunk, embedding vector, or diagnostic trace touches. In practice, multi-region AI architectures routinely violate residency commitments through silent global fallbacks, cross-region inference routing, shared semantic caches, and centralized observability pipelines.</p><h2 id="where-multi-region-ai-architectures-leak-across-borders">Where Multi-Region AI Architectures Leak Across Borders</h2><p>Traditional SaaS residency engineering focused on database sharding: put EU tenants in <code>eu-central-1</code> RDS and US tenants in <code>us-east-1</code> RDS. Generative AI workloads break that simple model because inference compute, token caches, and evaluation pipelines behave differently from CRUD transactions. Even when your Postgres cluster never leaves Dublin, five common subsystems quietly transmit raw customer text across international boundaries:</p><ul><li><strong>Cross-region LLM inference profiles:</strong> Managed model providers frequently offer global or multi-region throughput tiers (such as US-wide or EU-wide dynamic routing) that dispatch requests to whichever GPU cluster has spare capacity. If an EU tenant hits a rate limit and your gateway fails over to a US endpoint, you have executed an unauthorized cross-border data transfer.</li><li><strong>Third-party abuse monitoring and prompt logging:</strong> Default API configurations on hosted foundation models sometimes retain prompts for 30 days in a centralized US trust-and-safety queue unless an enterprise zero-data-retention (ZDR) agreement and regional processing lock are explicitly provisioned.</li><li><strong>Global semantic caches and CDN edge KV stores:</strong> Caching embeddings or prompt-response pairs in a globally replicated Redis Enterprise or edge KV namespace replicates regulated customer queries to every point of presence.</li><li><strong>Centralized OpenTelemetry and error tracking:</strong> Shipping full HTTP request bodies, LangChain/LangGraph state dumps, or stack traces containing prompt variables to a single US-hosted Datadog, Sentry, or Langfuse control plane moves regulated payloads out of region within milliseconds of an exception.</li><li><strong>Asynchronous batch evaluation and fine-tuning:</strong> Nightly LLM-as-a-judge evaluation jobs or embedding backfill workers running in a primary US data-science VPC often pull production samples over cross-region VPC peering.</li></ul><aside class="article-callout article-callout--warn" data-highlight-box="true"><div class="article-callout__title">Never Use Cross-Continent Failover for Regulated AI Tenants</div><p>A standard high-availability playbook fails over from eu-central-1 to us-east-1 during regional GPU capacity exhaustion. For residency-bound tenants, cross-border failover is a compliance breach, not resilience. Configure strict intra-region or intra-jurisdiction failover (for example, Frankfurt to Dublin within the EEA) and return HTTP 503 with Retry-After rather than routing EU payloads to US GPUs.</p></aside><h2 id="designing-a-zero-leak-regional-control-and-data-plane">Designing a Zero-Leak Regional Control and Data Plane</h2><p>Meeting strict sovereignty requirements without duplicating your entire engineering organization requires separating a thin, metadata-only global control plane from completely self-contained regional data planes. The global control plane handles only authentication issuer discovery, tenant-to-region directory lookups, and aggregate billing counters. Every byte of customer content—uploaded PDFs, OCR outputs, vector indices, prompt templates populated with tenant context, LLM responses, and fine-tuned LoRA adapters—remains pinned inside the tenant&rsquo;s designated region.</p><div class="table-wrap"><table><thead><tr><th>Architecture Layer</th><th>Global Control Plane Scope</th><th>Regional Data Plane Scope</th><th>Primary Residency Failure Mode</th></tr></thead><tbody><tr><td>Ingress &amp; Identity</td><td>Tenant ID to region mapping table (<code>tenant_id -&gt; eu-central-1</code>)</td><td>Regional API gateway, regional JWT validation, local rate-limit counters</td><td>Anycast CDN buffering request payloads or writing edge logs outside jurisdiction</td></tr><tr><td>Inference &amp; Embeddings</td><td>Model catalog metadata and approved region allowlists</td><td>Regional Bedrock/Vertex/Azure endpoints or VPC-hosted vLLM clusters</td><td>Global inference profiles failing over to US GPUs under 429 load</td></tr><tr><td>RAG &amp; State Storage</td><td>Schema migrations and IaC module definitions</td><td>Regional Postgres/pgvector, OpenSearch, S3/GCS buckets with regional CMK</td><td>Cross-region snapshot replication or global S3 transfer acceleration</td></tr><tr><td>Observability &amp; Audit</td><td>Aggregate latency, error rates, and anonymized token counts</td><td>Raw prompt/completion audit vaults, regional traces, local SIEM forwarders</td><td>OTel spans capturing <code>gen_ai.prompt</code> attributes and exporting to US SaaS</td></tr></tbody></table></div><p>A critical invariant in this architecture is <strong>fail-closed regional affinity</strong>. Every tenant API key or OIDC JWT carries an immutable <code>residency_region</code> claim signed by the <a href="connect-mcp-server-customer-identity-provider-sso.html" data-interlink="true">identity provider</a>. Regional API gateways verify that the token&rsquo;s <code>residency_region</code> matches the gateway&rsquo;s own deployment region before forwarding any payload downstream. If a DNS misconfiguration or client bug sends an EU tenant&rsquo;s request to the US ingress, the US gateway rejects it immediately at TLS termination with HTTP 403 and logs zero payload bytes.</p>
+<aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="handle-customer-requested-data-deletion-deployed-ai-system.html" data-interlink="true">How to Handle Customer-Requested Data Deletion in a Deployed AI System</a></li>
+  <li><a href="complete-customer-security-review-embedded-ai-deployment.html" data-interlink="true">How to Complete a Customer Security Review for an Embedded AI Deployment</a></li>
+</ul>
+</aside>
+<h2 id="enforcing-fail-closed-model-routing-and-provider-locks">Enforcing Fail-Closed Model Routing and Provider Locks</h2><p>Application code should never select LLM endpoints dynamically from a flat list of provider URLs. Instead, encapsulate model selection inside a policy-enforced routing layer that verifies both tenant jurisdiction and provider endpoint residency before opening an outbound socket. When using cloud-managed inference such as AWS Bedrock, Azure OpenAI, or Google Cloud Vertex AI, verify whether the selected model identifier invokes a regional endpoint or a cross-region inference profile—and pin explicit regional resource ARNs or endpoint hostnames.</p><p>Below is a production Python routing guard that enforces strict region pinning, blocks cross-jurisdiction fallback, and verifies outbound inference hostnames against an explicit allowlist before issuing any model request.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">residency_router.py — Fail-Closed Regional LLM Inference Guard</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-python">from dataclasses import dataclass
+from typing import Dict, List
+from urllib.parse import urlparse
+
+class ResidencyViolationError(PermissionError):
+    pass
+
+@dataclass(frozen=True)
+class RegionalEndpoint:
+    region_code: str
+    jurisdiction: str
+    endpoint_url: str
+    kms_key_arn: str
+
+APPROVED_ENDPOINTS: Dict[str, List[RegionalEndpoint]] = {
+    "eu-central-1": [
+        RegionalEndpoint(
+            region_code="eu-central-1",
+            jurisdiction="EEA",
+            endpoint_url="https://bedrock-runtime.eu-central-1.amazonaws.com",
+            kms_key_arn="arn:aws:kms:eu-central-1:123456789012:key/eu-ai-cmk",
+        ),
+        RegionalEndpoint(
+            region_code="eu-west-1",
+            jurisdiction="EEA",
+            endpoint_url="https://bedrock-runtime.eu-west-1.amazonaws.com",
+            kms_key_arn="arn:aws:kms:eu-west-1:123456789012:key/eu-ai-cmk",
+        ),
+    ],
+    "us-east-1": [
+        RegionalEndpoint(
+            region_code="us-east-1",
+            jurisdiction="US",
+            endpoint_url="https://bedrock-runtime.us-east-1.amazonaws.com",
+            kms_key_arn="arn:aws:kms:us-east-1:123456789012:key/us-ai-cmk",
+        ),
+    ],
+}
+
+def resolve_inference_target(
+    runtime_region: str,
+    tenant_residency: str,
+    allow_intra_jurisdiction_failover: bool = True,
+) -&gt; List[RegionalEndpoint]:
+    if runtime_region != tenant_residency:
+        raise ResidencyViolationError(
+            f"Tenant residency {tenant_residency} cannot execute in runtime {runtime_region}"
+        )
+
+    candidates = APPROVED_ENDPOINTS.get(tenant_residency, [])
+    if not candidates:
+        raise ResidencyViolationError(f"No approved inference endpoints for {tenant_residency}")
+
+    primary = candidates[0]
+    if not allow_intra_jurisdiction_failover:
+        return [primary]
+
+    # Permit failover only to endpoints inside the identical legal jurisdiction
+    return [ep for ep in candidates if ep.jurisdiction == primary.jurisdiction]</code></pre></div><p>Notice that the router enforces two separate checks: first, the compute pod handling the request must reside in the tenant&rsquo;s declared region, and second, any fallback endpoints must share the identical legal jurisdiction (for example, EEA-to-EEA) rather than spilling into a neighboring non-EEA region. Pair this application guard with egress network policies or VPC Service Controls so pods in <code>eu-central-1</code> have no physical network path to <code>us-east-1</code> inference endpoints.</p><figure class="article-inline-figure"><img src="https://www.bing.com/th?id=OIP.SIEWs5Li4o-L2uxLx1jpBwHaDV&amp;w=624&amp;h=352&amp;c=7&amp;rs=1" alt="Regional cloud network topology isolating inference endpoints, vector storage, and telemetry by jurisdiction" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Isolating regional VPCs with explicit egress allowlists prevents application misconfigurations from sending regulated prompts across jurisdictional boundaries.</figcaption></figure><h2 id="infrastructure-guardrails-kms-iam-and-vpc-egress-locks">Infrastructure Guardrails: KMS, IAM, and VPC Egress Locks</h2><p>Application-level routing checks are necessary, but auditors and enterprise security architects want defense in depth at the cloud control-plane layer. If an engineer deploys a misconfigured Helm chart or swaps an environment variable during an incident, cloud IAM policies and Service Control Policies (SCPs) should physically block cross-region storage or key usage.</p><p>Enforce three infrastructure locks across every regional AI cluster:</p><ol><li><strong>Region-scoped Customer Managed Keys (CMKs):</strong> Provision a dedicated KMS key inside each residency region and configure IAM conditions requiring <code>aws:RequestedRegion</code> to match that region. Because an S3 object or RDS snapshot encrypted with an <code>eu-central-1</code> CMK cannot be decrypted without calling KMS in <code>eu-central-1</code>, cryptographic boundaries reinforce network boundaries.</li><li><strong>Cloud SCPs and Organization Policies:</strong> In AWS Organizations or GCP Organization Policy Service, apply region-restriction policies to regional workload accounts so compute, managed vector services, and object buckets cannot even be provisioned outside approved regions.</li><li><strong>DNS and PrivateLink egress restrictions:</strong> Route all model API traffic over regional AWS PrivateLink, Azure Private Endpoint, or GCP Private Service Connect interfaces, blocking public internet egress from inference namespaces via Cilium or Calico Kubernetes NetworkPolicies.</li></ol><div class="code-block"><div class="code-block__header"><span class="code-block__title">eu_residency_scp.json — AWS SCP Blocking Unapproved Regions and Cross-Region Model Profiles</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-json">{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DenyNonEURegionalOperations",
+      "Effect": "Deny",
+      "NotAction": [
+        "iam:*",
+        "sts:*",
+        "support:*"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringNotEquals": {
+          "aws:RequestedRegion": [
+            "eu-central-1",
+            "eu-west-1"
+          ]
+        }
+      }
+    },
+    {
+      "Sid": "DenyGlobalOrCrossRegionBedrockProfiles",
+      "Effect": "Deny",
+      "Action": [
+        "bedrock:InvokeModel",
+        "bedrock:InvokeModelWithResponseStream",
+        "bedrock:Converse",
+        "bedrock:ConverseStream"
+      ],
+      "Resource": [
+        "arn:aws:bedrock:*:*:inference-profile/us.*",
+        "arn:aws:bedrock:*:*:inference-profile/global.*"
+      ]
+    }
+  ]
+}</code></pre></div><p>That second SCP statement directly neutralizes one of the most common cloud AI residency pitfalls: accidentally invoking a <code>us.*</code> or <code>global.*</code> cross-region inference profile instead of an <code>eu.*</code> or strictly single-region foundation model ARN.</p><h2 id="keeping-observability-evaluation-and-support-within-region">Keeping Observability, Evaluation, and Support Within Region</h2><p>Once inference and vector storage are locked down, telemetry becomes the top residual residency risk. Engineering teams naturally want unified dashboards in a single observability workspace, yet AI tracing libraries routinely attach <code>prompt</code>, <code>completion</code>, <code>retrieval.documents</code>, and <code>tool.arguments</code> as OpenTelemetry span attributes.</p><p>Solve this with a two-tier telemetry pipeline. Deploy a regional OpenTelemetry Collector inside each residency VPC configured with a strict attribute allowlist processor. Before any span or metric leaves the region toward a central dashboard, the collector drops all content attributes and preserves only structural metadata: <code>trace_id</code>, <code>tenant_id</code>, <code>model_id</code>, <code>latency_ms</code>, <code>input_tokens</code>, <code>output_tokens</code>, and standardized error codes. Full prompt traces and retrieval diagnostics stay inside a regional object bucket or regional ClickHouse instance queried exclusively through a regional bastion or regional SaaS control plane.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">otel-regional-scrub.yaml — OpenTelemetry Collector Scrubbing Content Before Central Export</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-yaml">processors:
+  attributes/strip_ai_payloads:
+    actions:
+      - key: gen_ai.prompt
+        action: delete
+      - key: gen_ai.completion
+        action: delete
+      - key: db.statement
+        action: delete
+      - key: retrieval.documents
+        action: delete
+      - key: error.stacktrace
+        action: hash
+
+exporters:
+  otlp/regional_vault:
+    endpoint: "otel-vault.eu-central-1.internal:4317"
+  otlp/central_metrics:
+    endpoint: "metrics.global-ops.example.com:4317"
+
+service:
+  pipelines:
+    traces/full_local:
+      receivers: [otlp]
+      exporters: [otlp/regional_vault]
+    traces/sanitized_global:
+      receivers: [otlp]
+      processors: [attributes/strip_ai_payloads]
+      exporters: [otlp/central_metrics]</code></pre></div><aside class="article-callout article-callout--tip" data-highlight-box="true"><div class="article-callout__title">Automate Continuous Residency Proof for Customer Audits</div><p>Do not rely on point-in-time architecture diagrams to prove residency. Run a scheduled synthetic probe in every region that embeds a region-tagged canary token in test prompts, then scans central logging sinks, S3 replication metrics, and VPC Flow Logs to verify zero cross-border egress and export signed compliance evidence monthly.</p></aside><h2 id="verifying-residency-before-and-after-deployment">Verifying Residency Before and After Deployment</h2><p>Before onboarding an enterprise customer into a regional cluster, run a pre-flight residency verification checklist across four planes: network egress (confirm VPC Flow Logs show zero outbound packets to non-regional IP ranges during a full RAG + tool-calling test run), model provider billing &amp; logs (confirm usage metrics increment exclusively in the target region), backup &amp; disaster recovery (verify RDS automated snapshots, S3 replication rules, and container registry mirrors stay inside the jurisdiction), and support access (ensure on-call engineers inspect regional logs via a regional jump host rather than downloading dumps to laptops).</p><div class="table-wrap"><table><thead><tr><th>Verification Check</th><th>Telemetry / Evidence Source</th><th>Pass Criterion</th></tr></thead><tbody><tr><td>Network Egress Audit</td><td>VPC Flow Logs &amp; Cilium Hubble exports</td><td>0 bytes transmitted to external IPs or unapproved regional CIDRs</td></tr><tr><td>Inference Endpoint Lock</td><td>CloudTrail / Bedrock invocation logs</td><td>100% of API calls recorded in target region with ZDR enabled</td></tr><tr><td>Telemetry Scrubbing</td><td>Central OTel / APM sample inspection</td><td>0 raw prompt, completion, or document strings in global traces</td></tr><tr><td>Backup &amp; DR Scope</td><td>Terraform state &amp; S3 replication config</td><td>Cross-region replication targets restricted to same legal jurisdiction</td></tr></tbody></table></div>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="document-data-flows-customer-security-questionnaire.html" data-interlink="true">How to Document Data Flows for a Customer Security Questionnaire</a></li>
+  <li><a href="handle-customer-pii-redaction-deployment-logs-agent-traces.html" data-interlink="true">How to Handle Customer PII Redaction in Deployment Logs and Agent Traces</a></li>
+</ul>
+</aside>
+<h2 id="conclusion">Conclusion</h2><p>Delivering verifiable <strong>AI data residency</strong> in a multi-region deployment demands far more than selecting a regional database checkbox. By splitting a metadata-only global control plane from isolated regional data planes, enforcing fail-closed model routing with intra-jurisdiction failover limits, locking cloud IAM and KMS keys to approved regions, and scrubbing AI payloads inside regional OpenTelemetry collectors, engineering teams can scale globally while meeting the strictest sovereign and enterprise compliance mandates.</p><h2 id="frequently-asked-questions">Frequently Asked Questions</h2><h3 id="does-multi-region-ai-inference-break-eu-data-residency">Does multi-region AI inference break EU data residency?</h3><p>It depends on the exact regions included in the inference profile. Routing requests between Frankfurt and Dublin keeps data inside the European Economic Area, whereas global or US-backed failover profiles transfer prompt payloads outside the EU and typically violate strict EU residency addenda.</p><h3 id="can-we-use-a-single-global-vector-database-with-tenant-filtering">Can we use a single global vector database with tenant filtering?</h3><p>No. Storing embeddings in a single-region or globally replicated vector index violates residency mandates for tenants outside that jurisdiction, because modern embeddings can leak sensitive semantic information and are treated as customer data under GDPR and enterprise DPAs. Provision a separate vector cluster or shard per residency region.</p><h3 id="how-do-we-handle-llm-evaluations-without-moving-customer-prompts-across-borders">How do we handle LLM evaluations without moving customer prompts across borders?</h3><p>Execute evaluation jobs inside the same regional VPC where the prompts reside using regional judge endpoints, and export only aggregated numerical scores, pass rates, and latency histograms to your central product analytics workspace.</p>
+              <div class="article-tags"><span class="badge badge--navy">Data Residency</span><span class="badge badge--navy">Multi-Region</span><span class="badge badge--navy">AI Security</span></div>
+            </div>
+
+            <section class="author-box" aria-label="About the author">
+              <div class="author-box__avatar" aria-hidden="true">TT</div>
+              <div>
+                <div class="author-box__role">Enterprise AI Security &amp; Compliance Desk</div>
+                <h2 class="author-box__name">Think Tech Editorial</h2>
+                <p class="author-box__bio">Production engineering playbooks on enterprise AI security, multi-region compliance, red-teaming, data governance, and resilient incident response.</p>
+              </div>
+            </section>
+
+            <nav class="prev-next-grid" aria-label="Article navigation">
+              <a class="prev-next-card" href="rotate-customer-secrets-without-downtime-fde-deployment.html">
+                <span class="prev-next-card__label"><i data-lucide="arrow-left" aria-hidden="true"></i> Previous Article</span>
+                <span class="prev-next-card__title">How to Rotate Customer Secrets Without Downtime in an FDE Deployment</span>
+              </a>
+              <a class="prev-next-card prev-next-card--next" href="produce-audit-trail-satisfies-customer-compliance-teams.html"><span class="prev-next-card__label">Next Article <i data-lucide="arrow-right" aria-hidden="true"></i></span><span class="prev-next-card__title">How to Produce an Audit Trail That Satisfies Customer Compliance Teams</span></a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="section section--surface" id="related-articles-section" aria-labelledby="related-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Continue Reading</span>
+            <h2 class="section-title" id="related-heading">Related Articles</h2>
+          </div>
+          <a class="section-link" href="../category.html">
+            All stories <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="articles-grid">
+          <article class="article-card" data-category="cybersecurity"><a class="article-card__media" href="produce-audit-trail-satisfies-customer-compliance-teams.html" aria-label="Read How to Produce an Audit Trail That Satisfies Customer Compliance Teams"><img src="https://www.bing.com/th?id=OIP.Jmy_fMhlbYBN9ie0Lon5mwAAAA&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Immutable compliance audit trail architecture linking AI decisions, policy evaluations, and tamper-evident storage" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=cybersecurity">Cybersecurity</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="produce-audit-trail-satisfies-customer-compliance-teams.html">How to Produce an Audit Trail That Satisfies Customer Compliance Teams</a></h3><p class="article-card__excerpt">Standard microservice stdout logs cannot answer the questions enterprise compliance teams ask during SOC 2, HIPAA, or EU AI Act reviews—such as which model snapshot generated an answer, which documents informed it, or who approved a tool call. By capturing a causal AI audit schema, storing events in WORM object storage with hash chains, and hashing sensitive payloads, teams pass rigorous customer audits cleanly.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="produce-audit-trail-satisfies-customer-compliance-teams.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="cybersecurity"><a class="article-card__media" href="rotate-customer-secrets-without-downtime-fde-deployment.html" aria-label="Read How to Rotate Customer Secrets Without Downtime in an FDE Deployment"><img src="https://www.bing.com/th?id=OIP.6TifSPW1vb2HiMLv9gMQ_QHaEF&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Zero-downtime dual-slot secret rotation lifecycle showing overlapping primary and secondary credential validity" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=cybersecurity">Cybersecurity</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>8 min read</span></div><h3 class="article-card__title"><a href="rotate-customer-secrets-without-downtime-fde-deployment.html">How to Rotate Customer Secrets Without Downtime in an FDE Deployment</a></h3><p class="article-card__excerpt">Restarting GPU-heavy inference pods to pick up rotated environment variables causes multi-minute cold-start outages and dropped customer traffic. Implementing dual-slot credential overlap, dynamic short-lived leases, and lock-free in-memory credential hot-reloading lets forward-deployed teams rotate secrets mid-flight with zero failed requests.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="rotate-customer-secrets-without-downtime-fde-deployment.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="cybersecurity"><a class="article-card__media" href="implement-deny-by-default-authorization-data-layer-ai.html" aria-label="Read How to Implement Deny-by-Default Authorization at the Data Layer"><img src="https://www.bing.com/th?id=OIP.Mp_PWjuMpKktAUmxV4LNyAHaDl&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Database and vector index enforcing deny-by-default row-level security before returning chunks to an AI model" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=cybersecurity">Cybersecurity</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="implement-deny-by-default-authorization-data-layer-ai.html">How to Implement Deny-by-Default Authorization at the Data Layer</a></h3><p class="article-card__excerpt">Filtering AI retrieval results in Python middleware or instructing an LLM to ignore restricted rows leaves enterprise data exposed to prompt injection and post-filter recall collapse. Enforcing deny-by-default authorization directly inside PostgreSQL RLS and pre-filtered vector indexes guarantees zero unauthorized rows ever reach the model context.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="implement-deny-by-default-authorization-data-layer-ai.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="newsletter" aria-labelledby="article-newsletter-heading">
+      <div class="container">
+        <div class="newsletter-box">
+          <div>
+            <span class="newsletter-box__eyebrow">
+              <i data-lucide="mail" aria-hidden="true" style="width:14px;height:14px;"></i>
+              Daily Morning Briefing
+            </span>
+            <h2 class="newsletter-box__title" id="article-newsletter-heading">Stay Ahead of Technology.</h2>
+            <p class="newsletter-box__desc">Get the latest technology insights, AI updates, and expert guides delivered straight to your inbox.</p>
+          </div>
+
+          <form class="newsletter-form" data-newsletter-form novalidate>
+            <label class="sr-only" for="article-newsletter-email">Email address</label>
+            <div class="newsletter-form__row">
+              <input class="newsletter-form__input" id="article-newsletter-email" type="email" name="email" placeholder="Enter your email address" autocomplete="email" required>
+              <button class="btn btn--accent" type="submit">
+                Subscribe <i data-lucide="send" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="newsletter-form__hint">Curated every weekday morning. Zero spam, unsubscribe in one click.</p>
+            <div class="newsletter-form__feedback" data-newsletter-feedback role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-logo" href="../index.html">
+            <span class="brand-wordmark">
+              Think<span class="brand-wordmark__accent">Tech</span>
+              <span class="brand-wordmark__tag">Daily</span>
+            </span>
+          </a>
+          <p class="footer-brand__desc">
+            Independent technology journalism crafted for engineers, product builders, and curious minds navigating the future of software and silicon.
+          </p>
+          <div class="footer-socials" aria-label="Social Media">
+            <a class="social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on X">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a class="social-btn" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on LinkedIn">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+            <a class="social-btn" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on GitHub">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
+            </a>
+            <a class="social-btn" href="../category.html" aria-label="Browse Feed">
+              <i data-lucide="rss" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../category.html">All Articles</a></li>
+            <li><a href="../about.html">About Us</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="#newsletter">Newsletter</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Categories</h3>
+          <ul class="footer-links">
+            <li><a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a></li>
+            <li><a href="../category.html?cat=software">Software &amp; Applications</a></li>
+            <li><a href="../category.html?cat=gadgets">Gadgets &amp; Technology</a></li>
+            <li><a href="../category.html?cat=cybersecurity">Cybersecurity</a></li>
+            <li><a href="../category.html?cat=web-development">Web Development</a></li>
+            <li><a href="../category.html?cat=future-technology">Future Technology</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Publication</h3>
+          <ul class="footer-links">
+            <li><a href="../about.html#editorial-standards">Editorial Standards</a></li>
+            <li><a href="../about.html#team">Editorial Team</a></li>
+            <li><a href="../about.html#privacy-policy">Privacy Policy</a></li>
+            <li><a href="../about.html#terms-conditions">Terms &amp; Conditions</a></li>
+            <li><a href="../contact.html">Press &amp; Tips</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Think Tech Daily. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="../about.html#privacy-policy">Privacy Policy</a>
+          <a href="../about.html#terms-conditions">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" aria-hidden="true">
+    <div class="search-modal__dialog">
+      <div class="search-modal__bar">
+        <i data-lucide="search" aria-hidden="true"></i>
+        <h2 class="sr-only" id="search-modal-title">Search Think Tech Daily</h2>
+        <input class="search-modal__input" id="search-modal-input" type="search" placeholder="Search articles, topics, or tags..." autocomplete="off">
+        <button class="search-modal__close" type="button" data-search-close>ESC</button>
+      </div>
+      <div class="search-modal__body">
+        <div class="search-modal__status" id="search-results-status"></div>
+        <div class="search-results-list" id="search-results-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+    <i data-lucide="arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="../js/articles.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

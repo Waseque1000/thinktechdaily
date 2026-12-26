@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="IsaPakhNut5acW6xMLNEn-YHvqFS-6qQelJmlymGHYg">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MLC58JGV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <title>How to Trace an Agent’s Reasoning Path in a Multi-Tool Workflow | Think Tech Daily</title>
+  <meta name="description" content="Build an agent reasoning trace pipeline with OpenTelemetry spans, async context propagation, loop detection, PII redaction, and tail-based trace sampling.">
+  <meta name="keywords" content="agent reasoning trace, OpenTelemetry LLM spans, multi-tool agent tracing, W3C traceparent async tools, agent loop detection, tail-based trace sampling">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://thinktechdaily.com/articles/trace-agent-reasoning-path-multi-tool-workflow.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Think Tech Daily">
+  <meta property="og:title" content="How to Trace an Agent’s Reasoning Path in a Multi-Tool Workflow">
+  <meta property="og:description" content="Build an agent reasoning trace pipeline with OpenTelemetry spans, async context propagation, loop detection, PII redaction, and tail-based trace sampling.">
+  <meta property="og:url" content="https://thinktechdaily.com/articles/trace-agent-reasoning-path-multi-tool-workflow.html">
+  <meta property="og:image" content="https://www.bing.com/th?id=OIP.pKROsxEpYUk_Od7IDqWpOQHaEq&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+  <meta property="article:published_time" content="2026-12-26">
+  <meta property="article:section" content="Artificial Intelligence">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Trace an Agent’s Reasoning Path in a Multi-Tool Workflow">
+  <meta name="twitter:description" content="Build an agent reasoning trace pipeline with OpenTelemetry spans, async context propagation, loop detection, PII redaction, and tail-based trace sampling.">
+  <meta name="twitter:image" content="https://www.bing.com/th?id=OIP.pKROsxEpYUk_Od7IDqWpOQHaEq&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "How to Trace an Agent’s Reasoning Path in a Multi-Tool Workflow",
+  "description": "Build an agent reasoning trace pipeline with OpenTelemetry spans, async context propagation, loop detection, PII redaction, and tail-based trace sampling.",
+  "keywords": "agent reasoning trace, OpenTelemetry LLM spans, multi-tool agent tracing, W3C traceparent async tools, agent loop detection, tail-based trace sampling",
+  "image": [
+    "https://www.bing.com/th?id=OIP.pKROsxEpYUk_Od7IDqWpOQHaEq&w=948&h=548&c=7&rs=1"
+  ],
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "wordCount": 1941,
+  "articleSection": "Artificial Intelligence",
+  "author": {
+    "@type": "Organization",
+    "name": "Think Tech Editorial"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Think Tech Daily",
+    "url": "https://thinktechdaily.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://thinktechdaily.com/articles/trace-agent-reasoning-path-multi-tool-workflow.html"
+  }
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://thinktechdaily.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Artificial Intelligence",
+      "item": "https://thinktechdaily.com/category.html?cat=artificial-intelligence"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to Trace an Agent’s Reasoning Path in a Multi-Tool Workflow",
+      "item": "https://thinktechdaily.com/articles/trace-agent-reasoning-path-multi-tool-workflow.html"
+    }
+  ]
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Should we log raw chain-of-thought in production traces?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Many frontier reasoning models withhold or summarize raw internal chain-of-thought tokens, and storing verbose scratchpads inflates storage costs and PII exposure. Instead, capture structured decision metadata, prompt template versions, validated tool arguments, and step-level state diffs, which reliably explain why the workflow took a specific branch."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do we handle traces for workflows that pause for human approval?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Avoid keeping a single active OpenTelemetry span open across multi-hour human pauses, which breaks collector tail-sampling buffers. Instead, persist the W3C traceparent or root agent.run_id alongside the workflow state, close the initial planning trace, and start a linked continuation trace using OpenTelemetry Span Links when the human approves execution."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the performance overhead of tracing every tool call?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Asynchronous OpenTelemetry batch span exporters add under 0.5 ms per span on the application hot path because serialization and network export happen on background threads. The dominant overhead comes from synchronous payload regex redaction if huge documents are scanned inline—mitigate this by truncating previews to 1 KB before running regex masking."
+      }
+    }
+  ]
+}
+</script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/article.css">
+
+  <!-- Lucide Icons -->
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-static-article="true">
+  <a class="skip-link" href="#article-page-root">Skip to article</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../index.html" aria-label="Think Tech Daily Home">
+        <span class="brand-wordmark">
+          Think<span class="brand-wordmark__accent">Tech</span>
+          <span class="brand-wordmark__tag">Daily</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link is-active" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="nav-link" href="../category.html?cat=software">Software</a>
+        <a class="nav-link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="nav-link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="nav-link" href="../category.html?cat=tech-news">Tech News</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-search-open aria-label="Search articles">
+          <i data-lucide="search" aria-hidden="true"></i>
+          <span class="search-trigger__label">Search</span>
+          <span class="search-trigger__kbd" aria-hidden="true">/</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+      <div class="mobile-nav__list">
+        <a class="mobile-nav__link" href="../index.html">Home</a>
+        <a class="mobile-nav__link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="mobile-nav__link" href="../category.html?cat=software">Software</a>
+        <a class="mobile-nav__link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="mobile-nav__link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="mobile-nav__link" href="../category.html?cat=tech-news">Tech News</a>
+      </div>
+      <div class="mobile-nav__footer">
+        <a class="btn btn--secondary" style="flex: 1;" href="../about.html">About Us</a>
+        <a class="btn btn--primary" style="flex: 1;" href="../contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" id="reading-progress-bar"></div>
+  </div>
+
+  <main id="article-page-root">
+    <article id="article-reading-area">
+      <header class="article-header">
+        <div class="container">
+          <div class="article-header__inner">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              <a href="../index.html">Home</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <span aria-current="page">How to Trace an Agent’s Reasoning Path in a Multi-Tool Workflow</span>
+            </nav>
+
+            <a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+            <h1 class="article-header__headline">How to Trace an Agent’s Reasoning Path in a Multi-Tool Workflow</h1>
+            <p class="article-header__subtitle">A production instrumentation guide for modeling multi-hop planner graphs, propagating W3C trace context across async tool boundaries, catching reasoning loops, and sampling high-volume OpenTelemetry traces.</p>
+
+            <div class="article-byline">
+              <div class="article-byline__author">
+                <div class="article-byline__avatar" aria-hidden="true">TT</div>
+                <div>
+                  <div class="article-byline__name">Think Tech Editorial</div>
+                  <div class="article-byline__role">Agent Observability &amp; Reliability Desk</div>
+                </div>
+              </div>
+
+              <div class="article-byline__meta">
+                <time datetime="2026-12-26">Dec 26, 2026</time>
+                <span aria-hidden="true">•</span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>10 min read</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <figure class="article-hero-figure" id="article-hero-figure">
+        <div class="article-hero-figure__frame">
+          <img src="https://www.bing.com/th?id=OIP.pKROsxEpYUk_Od7IDqWpOQHaEq&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Multi-tool AI agent reasoning trace graph showing causal span relationships across planner and tool nodes" width="948" height="548" fetchpriority="high" referrerpolicy="no-referrer">
+          <figcaption>Tracing multi-tool workflows requires causal parent-child span links connecting each planner turn to its downstream tool calls and state transitions.</figcaption>
+        </div>
+      </figure>
+
+      <div class="container">
+        <div class="article-layout">
+          <aside class="article-sidebar" aria-label="Article outline and sharing">
+            <div class="article-toc-card">
+              <h2 class="article-toc__title">Table of Contents</h2>
+              <ul class="toc-list" id="article-toc-list">
+                <li class="toc-item toc-item--h2"><a href="#why-flat-llm-logs-fail-in-multi-tool-workflows" data-toc-link="why-flat-llm-logs-fail-in-multi-tool-workflows">Why Flat LLM Logs Fail in Multi-Tool Workflows</a></li>
+                <li class="toc-item toc-item--h2"><a href="#modeling-the-reasoning-graph-with-opentelemetry-spans" data-toc-link="modeling-the-reasoning-graph-with-opentelemetry-spans">Modeling the Reasoning Graph with OpenTelemetry Spans</a></li>
+                <li class="toc-item toc-item--h2"><a href="#capturing-thought-summaries-tool-arguments-and-state-diffs" data-toc-link="capturing-thought-summaries-tool-arguments-and-state-diffs">Capturing Thought Summaries, Tool Arguments, and State Diffs</a></li>
+                <li class="toc-item toc-item--h2"><a href="#correlating-reasoning-context-across-async-and-sub-agent-boundaries" data-toc-link="correlating-reasoning-context-across-async-and-sub-agent-boundaries">Correlating Reasoning Context Across Async and Sub-Agent Boundaries</a></li>
+                <li class="toc-item toc-item--h2"><a href="#diagnosing-loops-wrong-tool-selection-and-context-poisoning" data-toc-link="diagnosing-loops-wrong-tool-selection-and-context-poisoning">Diagnosing Loops, Wrong-Tool Selection, and Context Poisoning</a></li>
+                <li class="toc-item toc-item--h2"><a href="#storage-sampling-and-pii-redaction-at-production-volume" data-toc-link="storage-sampling-and-pii-redaction-at-production-volume">Storage, Sampling, and PII Redaction at Production Volume</a></li>
+                <li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
+                <li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
+                <li class="toc-item toc-item--h3"><a href="#should-we-log-raw-chain-of-thought-in-production-traces" data-toc-link="should-we-log-raw-chain-of-thought-in-production-traces">Should we log raw chain-of-thought in production traces?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#how-do-we-handle-traces-for-workflows-that-pause-for-human-approval" data-toc-link="how-do-we-handle-traces-for-workflows-that-pause-for-human-approval">How do we handle traces for workflows that pause for human approval?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#what-is-the-performance-overhead-of-tracing-every-tool-call" data-toc-link="what-is-the-performance-overhead-of-tracing-every-tool-call">What is the performance overhead of tracing every tool call?</a></li>
+              </ul>
+
+              <div class="article-share-box">
+                <span class="article-share-box__label">Share this guide</span>
+                <div class="share-buttons">
+                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=How%20to%20Trace%20an%20Agent%E2%80%99s%20Reasoning%20Path%20in%20a%20Multi-Tool%20Workflow&amp;url=https%3A//thinktechdaily.com/articles/trace-agent-reasoning-path-multi-tool-workflow.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X
+                  </a>
+                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//thinktechdaily.com/articles/trace-agent-reasoning-path-multi-tool-workflow.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg> LinkedIn
+                  </a>
+                  <button class="share-btn" id="share-copy-link" type="button">
+                    <i data-lucide="link" aria-hidden="true"></i> Copy Link
+                  </button>
+                </div>
+                <span class="share-copy-status" id="share-copy-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </aside>
+
+          <div>
+            <div class="article-prose" id="article-prose">
+<p class="article-lead">When a single-turn chatbot produces a bad answer, engineers can inspect one prompt and one completion to diagnose the failure. In a multi-tool agent workflow, a single user request can trigger six planner iterations, parallel vector lookups, conditional SQL queries, and fallback API calls across multiple microservices. Without a structured <strong>agent reasoning trace</strong>, post-incident debugging turns into guesswork across disconnected log streams where timestamps overlap and causal order disappears.</p><h2 id="why-flat-llm-logs-fail-in-multi-tool-workflows">Why Flat LLM Logs Fail in Multi-Tool Workflows</h2><p>Teams transitioning from prompt pipelines to autonomous workflows often start by emitting structured JSON logs for each model call and HTTP request. That approach collapses under production concurrency for three architectural reasons:</p><ul><li><strong>Branching and parallel fan-out:</strong> Modern orchestrators routinely dispatch three or four tool calls concurrently within a single planner step. Flat chronological logs interleave outputs from concurrent branches, hiding which retrieval chunk or tool error actually influenced the subsequent reasoning step.</li><li><strong>Iterative state mutation:</strong> An agent&rsquo;s effective context mutates on every loop iteration as tool results, summarization buffers, and guardrail rewrites enter the message history. Logging only the initial input and final answer obscures the intermediate decision boundary where the trajectory drifted off course.</li><li><strong>Cross-service tool boundaries:</strong> Tools are rarely pure local functions. They invoke <a href="rag-llms-mcp-ai-agents-modern-ai-products.html" data-interlink="true">Model Context Protocol</a> (MCP) servers, internal gRPC endpoints, browser sandboxes, or asynchronous job queues. Without a shared trace identifier propagated across process boundaries, downstream 500 errors or timeout retries cannot be linked back to the exact reasoning hop that requested them.</li></ul><aside class="article-callout article-callout--warn" data-highlight-box="true"><div class="article-callout__title">Never Store Unredacted Customer Payloads in Span Attributes</div><p>Span attributes are frequently indexed in plaintext by observability backends and forwarded to third-party APM vendors. Writing raw tool responses, authentication headers, or customer PII directly into trace attributes creates compliance exposure and hits backend attribute-size truncation limits. Always redact sensitive fields and hash or cap large payloads before span export.</p></aside><h2 id="modeling-the-reasoning-graph-with-opentelemetry-spans">Modeling the Reasoning Graph with OpenTelemetry Spans</h2><p>The cleanest way to represent a multi-tool trajectory is a hierarchical Directed Acyclic Graph (DAG) built on OpenTelemetry spans following emerging GenAI semantic conventions. Every user-initiated execution starts a root <code>agent.run</code> span whose <code>trace_id</code> stays constant across the entire workflow. Inside that root span, each cycle of thought and action opens an <code>agent.step</code> span containing one or more child spans for model inference, retrieval, guardrail checks, and tool invocations.</p><div class="table-wrap"><table><thead><tr><th>Span Type</th><th>Parent Span</th><th>Critical Attributes</th><th>Failure Signal Recorded</th></tr></thead><tbody><tr><td><code>agent.run</code></td><td>Inbound HTTP / Queue</td><td><code>agent.id</code>, <code>tenant.id</code>, <code>workflow.version</code>, <code>termination.reason</code></td><td>Budget exhausted, max hops reached, unhandled exception</td></tr><tr><td><code>agent.step</code></td><td><code>agent.run</code></td><td><code>step.index</code>, <code>state.hash_before</code>, <code>state.hash_after</code>, <code>history.message_count</code></td><td>No state progress across consecutive steps</td></tr><tr><td><code>gen_ai.chat</code></td><td><code>agent.step</code></td><td><code>gen_ai.system</code>, <code>gen_ai.request.model</code>, <code>prompt.version</code>, <code>usage.input_tokens</code></td><td>Refusal finish reason, malformed tool-call JSON, rate limit</td></tr><tr><td><code>agent.tool</code></td><td><code>agent.step</code></td><td><code>tool.name</code>, <code>tool.schema_version</code>, <code>tool.idempotent</code>, <code>retry.attempt</code></td><td>Validation error, downstream 5xx, timeout, empty result</td></tr><tr><td><code>agent.guardrail</code></td><td><code>agent.step</code> or <code>agent.run</code></td><td><code>policy.name</code>, <code>policy.action</code>, <code>policy.latency_ms</code></td><td>PII block, schema mismatch, unauthorized write attempt</td></tr></tbody></table></div><p>Notice the inclusion of <code>prompt.version</code> and <code>tool.schema_version</code> on every model and tool span. When accuracy suddenly drops on Tuesday afternoon, comparing trace attributes between passing and failing cohorts lets engineers bisect whether a prompt template edit, a tool description tweak, or a silent upstream model checkpoint shift caused the regression.</p><aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="instrument-ai-agent-log-every-tool-call-decision.html" data-interlink="true">How to Instrument an AI Agent to Log Every Tool Call and Decision</a></li>
+  <li><a href="detect-silent-agent-failures-do-not-throw-errors.html" data-interlink="true">How to Detect Silent Agent Failures That Do Not Throw Errors</a></li>
+</ul>
+</aside>
+<h2 id="capturing-thought-summaries-tool-arguments-and-state-diffs">Capturing Thought Summaries, Tool Arguments, and State Diffs</h2><p>Recording raw chain-of-thought tokens at full fidelity creates two problems: reasoning models sometimes emit thousands of internal tokens per step, and vendors increasingly mask raw scratchpads behind encrypted or summarized tokens. Rather than depending on verbatim internal monologues, instrument what actually governs execution determinism: the structured decision rationale, the exact validated tool arguments, and the incremental state diff produced by each step.</p><p>Three practical rules keep trace payloads diagnostic without bloating storage:</p><ol><li><strong>Capture decision summaries, not full history replays:</strong> Instead of re-attaching the entire 40-message conversation array to step six, record only the newly appended assistant message, tool call request, and tool response on that step&rsquo;s span, keyed by <code>history.message_count</code>.</li><li><strong>Log pre-validation and post-validation tool payloads:</strong> When an LLM hallucinates an enum value or passes a string where an integer is expected, schema coercion layers often fail silently or drop fields. Emitting both <code>tool.args_raw_hash</code> and normalized <code>tool.validation_errors</code> pinpoints schema friction immediately.</li><li><strong>Record deterministic state diffs:</strong> For stateful agents using LangGraph, Temporal, or custom state machines, serialize a JSON patch or changed-key summary (<code>state.keys_updated</code>) on each <code>agent.step</code> span so reviewers can spot overwritten variables or missing checkpoints.</li></ol><figure class="article-inline-figure"><img src="https://www.bing.com/th?id=OIP.aoXBjLyTB6rckvkWWI3ibgHaGt&amp;w=624&amp;h=352&amp;c=7&amp;rs=1" alt="Correlated trace ID spanning planner, retriever, and tool execution nodes" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Propagating a single W3C trace context across planner loops, concurrent tool calls, and external APIs reconstructs exact causal order in one waterfall view.</figcaption></figure><h2 id="correlating-reasoning-context-across-async-and-sub-agent-boundaries">Correlating Reasoning Context Across Async and Sub-Agent Boundaries</h2><p>Most instrumentation bugs in Python and TypeScript agent services stem from broken context propagation inside async fan-outs. When an orchestrator uses <code>asyncio.gather</code> or worker queues to run tools in parallel, mutating a shared global span reference scrambles parent-child links. Every coroutine or subprocess must bind its own OpenTelemetry context copy and inject W3C <code>traceparent</code> headers into outbound HTTP, gRPC, or queue metadata.</p><p>The Python module below demonstrates a lightweight, production-safe wrapper that preserves causal parentage across iterative planner turns, parallel tool calls, and outbound MCP or REST tool services while redacting sensitive arguments before export.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">trace_propagator.py — Causal OpenTelemetry Instrumentation for Multi-Tool Loops</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-python">import asyncio
+import hashlib
+import json
+import re
+from typing import Any, Callable, Awaitable
+from opentelemetry import context as otel_context, propagate, trace
+from opentelemetry.trace import Status, StatusCode
+
+tracer = trace.get_tracer("agent.orchestrator", "1.4.0")
+SENSITIVE_RE = re.compile(r"(bearer\s+[a-z0-9._-]+|sk-[a-zA-Z0-9]{16,})", re.I)
+
+def redact_and_clip(payload: Any, limit: int = 1024) -&gt; str:
+    raw = json.dumps(payload, default=str, ensure_ascii=True)
+    cleaned = SENSITIVE_RE.sub("[REDACTED]", raw)
+    if len(cleaned) &lt;= limit:
+        return cleaned
+    digest = hashlib.sha256(cleaned.encode("utf-8")).hexdigest()[:12]
+    return f"{cleaned[:limit]}...[truncated sha256={digest}]"
+
+async def invoke_tool_with_trace(
+    tool_name: str,
+    args: dict[str, Any],
+    fn: Callable[[dict[str, Any], dict[str, str]], Awaitable[Any]],
+    parent_ctx: otel_context.Context,
+) -&gt; dict[str, Any]:
+    token = otel_context.attach(parent_ctx)
+    try:
+        with tracer.start_as_current_span(f"agent.tool.{tool_name}") as span:
+            span.set_attribute("tool.name", tool_name)
+            span.set_attribute("tool.args_preview", redact_and_clip(args))
+            carrier: dict[str, str] = {}
+            propagate.inject(carrier)  # Propagate W3C traceparent to downstream APIs
+            try:
+                result = await fn(args, carrier)
+                span.set_attribute("tool.result_preview", redact_and_clip(result))
+                span.set_status(Status(StatusCode.OK))
+                return {"tool": tool_name, "ok": True, "data": result}
+            except Exception as exc:
+                span.record_exception(exc)
+                span.set_status(Status(StatusCode.ERROR, str(exc)))
+                return {"tool": tool_name, "ok": False, "error": type(exc).__name__}
+    finally:
+        otel_context.detach(token)
+
+async def run_planner_step(
+    step_idx: int,
+    planned_calls: list[tuple[str, dict[str, Any], Callable[..., Awaitable[Any]]]],
+) -&gt; list[dict[str, Any]]:
+    with tracer.start_as_current_span("agent.step") as step_span:
+        step_span.set_attribute("step.index", step_idx)
+        step_span.set_attribute("step.fanout_count", len(planned_calls))
+        step_ctx = otel_context.get_current()
+        tasks = [
+            invoke_tool_with_trace(name, args, fn, step_ctx)
+            for name, args, fn in planned_calls
+        ]
+        return await asyncio.gather(*tasks)</code></pre></div><p>By explicitly capturing <code>step_ctx = otel_context.get_current()</code> and attaching/detaching it inside each concurrent task, parallel tool spans never leak into sibling branches. Downstream tool servers running FastAPI, Node.js, or Go automatically extract the injected <code>traceparent</code> header and attach their database queries directly beneath the calling <code>agent.tool</code> span.</p><h2 id="diagnosing-loops-wrong-tool-selection-and-context-poisoning">Diagnosing Loops, Wrong-Tool Selection, and Context Poisoning</h2><p>Once causal traces flow into an observability UI or data warehouse, teams can diagnose complex reasoning failures systematically rather than reading prompts line by line. Nearly every multi-tool failure falls into one of four repeatable trace signatures.</p><div class="table-wrap"><table><thead><tr><th>Failure Mode</th><th>Trace Waterfall Signature</th><th>Primary Root Cause</th><th>Engineering Fix</th></tr></thead><tbody><tr><td>Oscillating Tool Loop</td><td>Identical <code>tool.name</code> and <code>tool.args_preview</code> hash repeated 3+ times across adjacent <code>agent.step</code> spans</td><td>Ambiguous error message returned by tool, causing planner to retry unchanged inputs</td><td>Return actionable error schema with corrective hint; enforce duplicate-call breaker</td></tr><tr><td>Context Poisoning</td><td><code>usage.input_tokens</code> jumps sharply after a retrieval span; subsequent <code>gen_ai.chat</code> spans ignore system instructions</td><td>Unsanitized external document or oversized raw HTML payload injected into history</td><td>Cap tool output tokens, strip prompt-like directives, and summarize large chunks</td></tr><tr><td>Wrong-Tool Thrashing</td><td>Successive <code>agent.step</code> spans call 3+ unrelated tools with empty outputs before hitting hop limit</td><td>Overlapping tool names/descriptions in schema registry</td><td>Consolidate redundant tools and sharpen parameter descriptions with negative examples</td></tr><tr><td>Silent Schema Coercion</td><td><code>agent.tool</code> span succeeds with HTTP 200, yet downstream state diff is empty</td><td>Optional parameter defaults masked a hallucinated field name</td><td>Enforce strict JSON schema validation (<code>additionalProperties: false</code>)</td></tr></tbody></table></div><p>Automating detection over exported span trees catches these failure patterns before customers report them. The analyzer below scans a completed trace&rsquo;s spans to compute loop scores, token growth anomalies, and wasted tool retries for live dashboards or CI eval gates.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">trace_anomaly_analyzer.py — Automated Detection of Loops and Context Bloat</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-python">from collections import Counter
+
+def analyze_reasoning_trace(spans: list[dict]) -&gt; dict:
+    tool_signatures = []
+    token_progression = []
+    failed_tools = 0
+
+    for span in sorted(spans, key=lambda s: s["start_time_ns"]):
+        attrs = span.get("attributes", {})
+        name = span.get("name", "")
+        if name.startswith("agent.tool."):
+            sig = f"{attrs.get('tool.name')}:{attrs.get('tool.args_preview', '')[:64]}"
+            tool_signatures.append(sig)
+            if span.get("status_code") == "ERROR":
+                failed_tools += 1
+        elif name == "gen_ai.chat":
+            token_progression.append(int(attrs.get("usage.input_tokens", 0)))
+
+    sig_counts = Counter(tool_signatures)
+    repeated_calls = {sig: count for sig, count in sig_counts.items() if count &gt;= 3}
+    bloat_ratio = (
+        round(token_progression[-1] / max(token_progression[0], 1), 2)
+        if len(token_progression) &gt;= 2
+        else 1.0
+    )
+
+    return {
+        "total_tool_calls": len(tool_signatures),
+        "failed_tool_calls": failed_tools,
+        "loop_detected": bool(repeated_calls),
+        "repeated_signatures": repeated_calls,
+        "context_bloat_ratio": bloat_ratio,
+    }</code></pre></div><h2 id="storage-sampling-and-pii-redaction-at-production-volume">Storage, Sampling, and PII Redaction at Production Volume</h2><p>Recording full-payload traces for 100% of production traffic quickly becomes cost-prohibitive when each multi-turn workflow emits dozens of spans carrying kilobytes of tool outputs. Head-based random sampling (dropping 90% of traces at request entry) is equally dangerous because it discards the rare, expensive 1% failure traces needed for incident triage.</p><p>The production standard is <strong>tail-based sampling</strong> inside an OpenTelemetry Collector tier. All spans for a given <code>trace_id</code> buffer briefly in memory (typically 30 to 90 seconds, or longer via trace-aware routing if workflows exceed two minutes) until the root <code>agent.run</code> span finishes. The collector then keeps 100% of traces exhibiting errors, guardrail interventions, loop flags, or latency above the p95 threshold, while sampling healthy baseline traces at 5% to 10%.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">otel_tail_sampler.yaml — OpenTelemetry Collector Tail Sampling and Redaction</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-yaml">processors:
+  attributes/redact:
+    actions:
+      - key: user.email
+        action: hash
+      - key: tool.auth_header
+        action: delete
+  tail_sampling:
+    decision_wait: 45s
+    num_traces: 50000
+    policies:
+      - name: keep-errors
+        type: status_code
+        status_code: { status_codes: [ERROR] }
+      - name: keep-slow-runs
+        type: latency
+        latency: { threshold_ms: 12000 }
+      - name: keep-guardrail-triggers
+        type: string_attribute
+        string_attribute: { key: policy.action, values: ["block", "escalate"] }
+      - name: baseline-healthy-sample
+        type: probabilistic
+        probabilistic: { sampling_percentage: 5 }</code></pre></div><aside class="article-callout article-callout--tip" data-highlight-box="true"><div class="article-callout__title">Separate Long-Running Workflow Auditing from Short Span Buffers</div><p>OpenTelemetry Collector tail sampling requires all spans of a trace to reside in collector memory until <code>decision_wait</code> expires. For asynchronous workflows lasting more than two minutes (such as Temporal human-in-the-loop approvals), emit lightweight span-level completion events to an object store or analytical warehouse keyed by <code>trace_id</code> rather than holding multi-minute traces in collector RAM.</p></aside><aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="detect-when-agent-relying-on-degraded-data-source.html" data-interlink="true">How to Detect When an Agent Starts Relying on a Degraded Data Source</a></li>
+  <li><a href="build-canary-deployment-process-customer-ai-agents.html" data-interlink="true">How to Build a Canary Deployment Process for Customer AI Agents</a></li>
+</ul>
+</aside>
+<h2 id="conclusion">Conclusion</h2><p>Building a trustworthy <strong>agent reasoning trace</strong> transforms multi-tool debugging from subjective prompt guessing into deterministic systems analysis. When engineering teams model planner loops and parallel tool invocations as causal OpenTelemetry span graphs, propagate W3C trace context across every async and external service boundary, capture bounded state diffs instead of unredacted raw histories, and enforce tail-based sampling on errors and slow runs, they gain complete visibility into why an agent succeeded, looped, or drifted in production.</p><h2 id="frequently-asked-questions">Frequently Asked Questions</h2><h3 id="should-we-log-raw-chain-of-thought-in-production-traces">Should we log raw chain-of-thought in production traces?</h3><p>No. Many frontier reasoning models withhold or summarize raw internal chain-of-thought tokens, and storing verbose scratchpads inflates storage costs and PII exposure. Instead, capture structured decision metadata, prompt template versions, validated tool arguments, and step-level state diffs, which reliably explain why the workflow took a specific branch.</p><h3 id="how-do-we-handle-traces-for-workflows-that-pause-for-human-approval">How do we handle traces for workflows that pause for human approval?</h3><p>Avoid keeping a single active OpenTelemetry span open across multi-hour human pauses, which breaks collector tail-sampling buffers. Instead, persist the W3C <code>traceparent</code> or root <code>agent.run_id</code> alongside the workflow state, close the initial planning trace, and start a linked continuation trace using OpenTelemetry Span Links when the human approves execution.</p><h3 id="what-is-the-performance-overhead-of-tracing-every-tool-call">What is the performance overhead of tracing every tool call?</h3><p>Asynchronous OpenTelemetry batch span exporters add under 0.5 ms per span on the application hot path because serialization and network export happen on background threads. The dominant overhead comes from synchronous payload regex redaction if huge documents are scanned inline—mitigate this by truncating previews to 1 KB before running regex masking.</p>
+              <div class="article-tags"><span class="badge badge--navy">Agent Observability</span><span class="badge badge--navy">OpenTelemetry</span><span class="badge badge--navy">Distributed Tracing</span></div>
+            </div>
+
+            <section class="author-box" aria-label="About the author">
+              <div class="author-box__avatar" aria-hidden="true">TT</div>
+              <div>
+                <div class="author-box__role">Agent Observability &amp; Reliability Desk</div>
+                <h2 class="author-box__name">Think Tech Editorial</h2>
+                <p class="author-box__bio">Production engineering playbooks on AI agent observability, distributed tracing, cost telemetry, SLO alerting, and field incident reliability.</p>
+              </div>
+            </section>
+
+            <nav class="prev-next-grid" aria-label="Article navigation">
+              <a class="prev-next-card" href="build-human-review-queue-low-confidence-agent-actions.html">
+                <span class="prev-next-card__label"><i data-lucide="arrow-left" aria-hidden="true"></i> Previous Article</span>
+                <span class="prev-next-card__title">How to Build a “Human Review Queue” for Low-Confidence Agent Actions</span>
+              </a>
+              <a class="prev-next-card prev-next-card--next" href="measure-cost-per-agent-run-customer-deployment.html"><span class="prev-next-card__label">Next Article <i data-lucide="arrow-right" aria-hidden="true"></i></span><span class="prev-next-card__title">How to Measure the Cost per Agent Run in a Customer Deployment</span></a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="section section--surface" id="related-articles-section" aria-labelledby="related-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Continue Reading</span>
+            <h2 class="section-title" id="related-heading">Related Articles</h2>
+          </div>
+          <a class="section-link" href="../category.html">
+            All stories <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="articles-grid">
+          <article class="article-card" data-category="artificial-intelligence"><a class="article-card__media" href="measure-cost-per-agent-run-customer-deployment.html" aria-label="Read How to Measure the Cost per Agent Run in a Customer Deployment"><img src="https://www.bing.com/th?id=OIP.i_eXaVeAcyyo_-9ZYLMT0wHaEO&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="FinOps dashboard tracking LLM token spend, cache hit rates, and unit cost per agent workflow run" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="measure-cost-per-agent-run-customer-deployment.html">How to Measure the Cost per Agent Run in a Customer Deployment</a></h3><p class="article-card__excerpt">Looking solely at monthly LLM provider invoices hides how much each customer workflow actually costs—especially when multi-turn context accumulation, rerankers, external tool APIs, and silent retry loops multiply spend. By instrumenting a run-level cost ledger, pricing prompt cache hits accurately, and tracking cost per verified outcome, teams protect unit margins before scaling.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="measure-cost-per-agent-run-customer-deployment.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="artificial-intelligence"><a class="article-card__media" href="build-human-review-queue-low-confidence-agent-actions.html" aria-label="Read How to Build a “Human Review Queue” for Low-Confidence Agent Actions"><img src="https://www.bing.com/th?id=OIP.R_Ph0Fx6eqhiqTsPX6pf2wHaEI&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Human-in-the-loop review queue dashboard routing low-confidence AI agent actions for operator verification" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="build-human-review-queue-low-confidence-agent-actions.html">How to Build a “Human Review Queue” for Low-Confidence Agent Actions</a></h3><p class="article-card__excerpt">Asking an LLM how confident it feels and pausing whenever it replies below 0.8 produces noisy queues that overwhelm human operators while still letting risky mistakes slip through. Building a production human review queue requires combining calibrated grounding and policy signals with action blast-radius tiers, durable state checkpoints, and fail-closed timeout SLAs.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="build-human-review-queue-low-confidence-agent-actions.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="artificial-intelligence"><a class="article-card__media" href="detect-when-agent-relying-on-degraded-data-source.html" aria-label="Read How to Detect When an Agent Starts Relying on a Degraded Data Source"><img src="https://www.bing.com/th?id=OIP.qpAsV9WgVjevcey-wYOvQAHaEC&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Data freshness and RAG index staleness monitoring dashboard tracking AI agent upstream pipeline health" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>8 min read</span></div><h3 class="article-card__title"><a href="detect-when-agent-relying-on-degraded-data-source.html">How to Detect When an Agent Starts Relying on a Degraded Data Source</a></h3><p class="article-card__excerpt">When a RAG pipeline stalls, an OAuth token silently returns empty arrays, or a warehouse sync drops join columns, most AI agents do not raise an error—they improvise from parametric memory or outdated records. Detecting a degraded data source requires combining ingestion freshness watermarks, retrieval distribution telemetry, and automated circuit breakers.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="detect-when-agent-relying-on-degraded-data-source.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="newsletter" aria-labelledby="article-newsletter-heading">
+      <div class="container">
+        <div class="newsletter-box">
+          <div>
+            <span class="newsletter-box__eyebrow">
+              <i data-lucide="mail" aria-hidden="true" style="width:14px;height:14px;"></i>
+              Daily Morning Briefing
+            </span>
+            <h2 class="newsletter-box__title" id="article-newsletter-heading">Stay Ahead of Technology.</h2>
+            <p class="newsletter-box__desc">Get the latest technology insights, AI updates, and expert guides delivered straight to your inbox.</p>
+          </div>
+
+          <form class="newsletter-form" data-newsletter-form novalidate>
+            <label class="sr-only" for="article-newsletter-email">Email address</label>
+            <div class="newsletter-form__row">
+              <input class="newsletter-form__input" id="article-newsletter-email" type="email" name="email" placeholder="Enter your email address" autocomplete="email" required>
+              <button class="btn btn--accent" type="submit">
+                Subscribe <i data-lucide="send" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="newsletter-form__hint">Curated every weekday morning. Zero spam, unsubscribe in one click.</p>
+            <div class="newsletter-form__feedback" data-newsletter-feedback role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-logo" href="../index.html">
+            <span class="brand-wordmark">
+              Think<span class="brand-wordmark__accent">Tech</span>
+              <span class="brand-wordmark__tag">Daily</span>
+            </span>
+          </a>
+          <p class="footer-brand__desc">
+            Independent technology journalism crafted for engineers, product builders, and curious minds navigating the future of software and silicon.
+          </p>
+          <div class="footer-socials" aria-label="Social Media">
+            <a class="social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on X">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a class="social-btn" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on LinkedIn">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+            <a class="social-btn" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on GitHub">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
+            </a>
+            <a class="social-btn" href="../category.html" aria-label="Browse Feed">
+              <i data-lucide="rss" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../category.html">All Articles</a></li>
+            <li><a href="../about.html">About Us</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="#newsletter">Newsletter</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Categories</h3>
+          <ul class="footer-links">
+            <li><a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a></li>
+            <li><a href="../category.html?cat=software">Software &amp; Applications</a></li>
+            <li><a href="../category.html?cat=gadgets">Gadgets &amp; Technology</a></li>
+            <li><a href="../category.html?cat=cybersecurity">Cybersecurity</a></li>
+            <li><a href="../category.html?cat=web-development">Web Development</a></li>
+            <li><a href="../category.html?cat=future-technology">Future Technology</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Publication</h3>
+          <ul class="footer-links">
+            <li><a href="../about.html#editorial-standards">Editorial Standards</a></li>
+            <li><a href="../about.html#team">Editorial Team</a></li>
+            <li><a href="../about.html#privacy-policy">Privacy Policy</a></li>
+            <li><a href="../about.html#terms-conditions">Terms &amp; Conditions</a></li>
+            <li><a href="../contact.html">Press &amp; Tips</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Think Tech Daily. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="../about.html#privacy-policy">Privacy Policy</a>
+          <a href="../about.html#terms-conditions">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" aria-hidden="true">
+    <div class="search-modal__dialog">
+      <div class="search-modal__bar">
+        <i data-lucide="search" aria-hidden="true"></i>
+        <h2 class="sr-only" id="search-modal-title">Search Think Tech Daily</h2>
+        <input class="search-modal__input" id="search-modal-input" type="search" placeholder="Search articles, topics, or tags..." autocomplete="off">
+        <button class="search-modal__close" type="button" data-search-close>ESC</button>
+      </div>
+      <div class="search-modal__body">
+        <div class="search-modal__status" id="search-results-status"></div>
+        <div class="search-results-list" id="search-results-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+    <i data-lucide="arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="../js/articles.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

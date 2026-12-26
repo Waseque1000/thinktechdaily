@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="IsaPakhNut5acW6xMLNEn-YHvqFS-6qQelJmlymGHYg">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MLC58JGV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <title>How to Instrument an AI Agent to Log Every Tool Call and Decision | Think Tech Daily</title>
+  <meta name="description" content="Implement production AI agent instrumentation with OpenTelemetry spans, tool-call logging, decision checkpoints, PII redaction, and tail-based trace sampling.">
+  <meta name="keywords" content="AI agent instrumentation, OpenTelemetry GenAI spans, tool call logging, agent decision tracing, PII scrubbing telemetry, tail-based sampling">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://thinktechdaily.com/articles/instrument-ai-agent-log-every-tool-call-decision.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Think Tech Daily">
+  <meta property="og:title" content="How to Instrument an AI Agent to Log Every Tool Call and Decision">
+  <meta property="og:description" content="Implement production AI agent instrumentation with OpenTelemetry spans, tool-call logging, decision checkpoints, PII redaction, and tail-based trace sampling.">
+  <meta property="og:url" content="https://thinktechdaily.com/articles/instrument-ai-agent-log-every-tool-call-decision.html">
+  <meta property="og:image" content="https://www.bing.com/th?id=OIP.hGJA0bMucGyV2EmYy5yTzwHaEI&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+  <meta property="article:published_time" content="2026-12-26">
+  <meta property="article:section" content="Artificial Intelligence">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Instrument an AI Agent to Log Every Tool Call and Decision">
+  <meta name="twitter:description" content="Implement production AI agent instrumentation with OpenTelemetry spans, tool-call logging, decision checkpoints, PII redaction, and tail-based trace sampling.">
+  <meta name="twitter:image" content="https://www.bing.com/th?id=OIP.hGJA0bMucGyV2EmYy5yTzwHaEI&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "How to Instrument an AI Agent to Log Every Tool Call and Decision",
+  "description": "Implement production AI agent instrumentation with OpenTelemetry spans, tool-call logging, decision checkpoints, PII redaction, and tail-based trace sampling.",
+  "keywords": "AI agent instrumentation, OpenTelemetry GenAI spans, tool call logging, agent decision tracing, PII scrubbing telemetry, tail-based sampling",
+  "image": [
+    "https://www.bing.com/th?id=OIP.hGJA0bMucGyV2EmYy5yTzwHaEI&w=948&h=548&c=7&rs=1"
+  ],
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "wordCount": 1737,
+  "articleSection": "Artificial Intelligence",
+  "author": {
+    "@type": "Organization",
+    "name": "Think Tech Editorial"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Think Tech Daily",
+    "url": "https://thinktechdaily.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://thinktechdaily.com/articles/instrument-ai-agent-log-every-tool-call-decision.html"
+  }
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://thinktechdaily.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Artificial Intelligence",
+      "item": "https://thinktechdaily.com/category.html?cat=artificial-intelligence"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to Instrument an AI Agent to Log Every Tool Call and Decision",
+      "item": "https://thinktechdaily.com/articles/instrument-ai-agent-log-every-tool-call-decision.html"
+    }
+  ]
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Should I log full prompts and tool responses for every agent run?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Always emit structural metadata, token counts, latencies, and argument hashes for 100% of runs, but store full scrubbed prompt and response bodies selectively via tail-based sampling—keeping 100% of errors, escalations, and high-latency outliers alongside a 5% to 10% baseline sample for evaluation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I prevent sensitive customer data from leaking into agent traces?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Run deterministic PII and credential scrubbing middleware inside your telemetry wrapper before spans leave the application process, and never place raw user inputs or API payloads into indexed span attributes. Store only SHA-256 digests in searchable tags and enforce strict redaction on span events."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between an agent trace and an audit log?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An agent trace is an observability artifact optimized for debugging latency, reasoning paths, and failures, and it may be sampled or retained for 30 days. An audit log is an unsampled, tamper-evident compliance record of every state-mutating action, actor, timestamp, and authorization check retained according to customer legal policy."
+      }
+    }
+  ]
+}
+</script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/article.css">
+
+  <!-- Lucide Icons -->
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-static-article="true">
+  <a class="skip-link" href="#article-page-root">Skip to article</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../index.html" aria-label="Think Tech Daily Home">
+        <span class="brand-wordmark">
+          Think<span class="brand-wordmark__accent">Tech</span>
+          <span class="brand-wordmark__tag">Daily</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link is-active" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="nav-link" href="../category.html?cat=software">Software</a>
+        <a class="nav-link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="nav-link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="nav-link" href="../category.html?cat=tech-news">Tech News</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-search-open aria-label="Search articles">
+          <i data-lucide="search" aria-hidden="true"></i>
+          <span class="search-trigger__label">Search</span>
+          <span class="search-trigger__kbd" aria-hidden="true">/</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+      <div class="mobile-nav__list">
+        <a class="mobile-nav__link" href="../index.html">Home</a>
+        <a class="mobile-nav__link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="mobile-nav__link" href="../category.html?cat=software">Software</a>
+        <a class="mobile-nav__link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="mobile-nav__link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="mobile-nav__link" href="../category.html?cat=tech-news">Tech News</a>
+      </div>
+      <div class="mobile-nav__footer">
+        <a class="btn btn--secondary" style="flex: 1;" href="../about.html">About Us</a>
+        <a class="btn btn--primary" style="flex: 1;" href="../contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" id="reading-progress-bar"></div>
+  </div>
+
+  <main id="article-page-root">
+    <article id="article-reading-area">
+      <header class="article-header">
+        <div class="container">
+          <div class="article-header__inner">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              <a href="../index.html">Home</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <span aria-current="page">How to Instrument an AI Agent to Log Every Tool Call and Decision</span>
+            </nav>
+
+            <a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+            <h1 class="article-header__headline">How to Instrument an AI Agent to Log Every Tool Call and Decision</h1>
+            <p class="article-header__subtitle">A production blueprint for OpenTelemetry GenAI spans, structured decision envelopes, PII redaction middleware, async trace propagation, and tail-based sampling in customer deployments.</p>
+
+            <div class="article-byline">
+              <div class="article-byline__author">
+                <div class="article-byline__avatar" aria-hidden="true">TT</div>
+                <div>
+                  <div class="article-byline__name">Think Tech Editorial</div>
+                  <div class="article-byline__role">Agent Observability &amp; Reliability Desk</div>
+                </div>
+              </div>
+
+              <div class="article-byline__meta">
+                <time datetime="2026-12-26">Dec 26, 2026</time>
+                <span aria-hidden="true">•</span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>9 min read</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <figure class="article-hero-figure" id="article-hero-figure">
+        <div class="article-hero-figure__frame">
+          <img src="https://www.bing.com/th?id=OIP.hGJA0bMucGyV2EmYy5yTzwHaEI&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Distributed OpenTelemetry trace graph showing LLM reasoning spans and nested tool execution calls" width="948" height="548" fetchpriority="high" referrerpolicy="no-referrer">
+          <figcaption>Correlating planner reasoning, tool execution arguments, and decision branches under one parent trace turns opaque agent failures into reproducible debugging sessions.</figcaption>
+        </div>
+      </figure>
+
+      <div class="container">
+        <div class="article-layout">
+          <aside class="article-sidebar" aria-label="Article outline and sharing">
+            <div class="article-toc-card">
+              <h2 class="article-toc__title">Table of Contents</h2>
+              <ul class="toc-list" id="article-toc-list">
+                <li class="toc-item toc-item--h2"><a href="#why-http-logs-fail-for-agentic-execution" data-toc-link="why-http-logs-fail-for-agentic-execution">Why Standard HTTP Logs Fail for Agentic Execution</a></li>
+                <li class="toc-item toc-item--h2"><a href="#designing-an-opentelemetry-agent-span-taxonomy" data-toc-link="designing-an-opentelemetry-agent-span-taxonomy">Designing an OpenTelemetry Agent Span Taxonomy</a></li>
+                <li class="toc-item toc-item--h2"><a href="#capturing-tool-calls-and-decision-rationales-in-code" data-toc-link="capturing-tool-calls-and-decision-rationales-in-code">Capturing Tool Calls and Decision Rationales in Code</a></li>
+                <li class="toc-item toc-item--h2"><a href="#propagating-context-across-async-queues-and-pauses" data-toc-link="propagating-context-across-async-queues-and-pauses">Propagating Context Across Async Queues and Human Pauses</a></li>
+                <li class="toc-item toc-item--h2"><a href="#tail-based-sampling-and-storage-tiering" data-toc-link="tail-based-sampling-and-storage-tiering">Tail-Based Sampling and Storage Tiering</a></li>
+                <li class="toc-item toc-item--h2"><a href="#versioning-prompts-and-tool-schemas-alongside-traces" data-toc-link="versioning-prompts-and-tool-schemas-alongside-traces">Versioning Prompts, Models, and Tool Schemas</a></li>
+                <li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
+                <li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
+                <li class="toc-item toc-item--h3"><a href="#should-i-log-full-prompts-and-tool-responses-for-every-agent-run" data-toc-link="should-i-log-full-prompts-and-tool-responses-for-every-agent-run">Should I log full prompts and tool responses for every agent run?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#how-do-i-prevent-sensitive-customer-data-from-leaking-into-agent-traces" data-toc-link="how-do-i-prevent-sensitive-customer-data-from-leaking-into-agent-traces">How do I prevent sensitive customer data from leaking into agent traces?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#what-is-the-difference-between-an-agent-trace-and-an-audit-log" data-toc-link="what-is-the-difference-between-an-agent-trace-and-an-audit-log">What is the difference between an agent trace and an audit log?</a></li>
+              </ul>
+
+              <div class="article-share-box">
+                <span class="article-share-box__label">Share this guide</span>
+                <div class="share-buttons">
+                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=How%20to%20Instrument%20an%20AI%20Agent%20to%20Log%20Every%20Tool%20Call%20and%20Decision&amp;url=https%3A//thinktechdaily.com/articles/instrument-ai-agent-log-every-tool-call-decision.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X
+                  </a>
+                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//thinktechdaily.com/articles/instrument-ai-agent-log-every-tool-call-decision.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg> LinkedIn
+                  </a>
+                  <button class="share-btn" id="share-copy-link" type="button">
+                    <i data-lucide="link" aria-hidden="true"></i> Copy Link
+                  </button>
+                </div>
+                <span class="share-copy-status" id="share-copy-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </aside>
+
+          <div>
+            <div class="article-prose" id="article-prose">
+<p class="article-lead">When an enterprise AI agent misroutes a refund, skips a mandatory compliance check, or stalls in a 14-step retry loop, standard web server logs are almost useless. An NGINX access log records a single <code>POST /v1/agent/run</code> returning <code>200 OK</code> in 9.4 seconds while masking the multi-turn reasoning chain underneath. Effective <strong>AI agent instrumentation</strong> treats every reasoning turn, tool invocation, memory retrieval, and policy gate as a causally linked span inside a distributed trace—giving Forward Deployed Engineers exact replay fidelity from user prompt to downstream state mutation.</p><h2 id="why-http-logs-fail-for-agentic-execution">Why Standard HTTP Logs Fail for Agentic Execution</h2><p>Deterministic microservices follow predictable call graphs: request enters gateway, queries database, serializes JSON, and exits. Autonomous and semi-autonomous agents invert that model. A single customer request dynamically determines how many LLM calls occur, which external APIs run, how context windows mutate across turns, and when control transfers back to a human operator.</p><p>Without dedicated agent tracing, teams hit three recurring operational blind spots during customer incidents:</p><ul><li><strong>Causal disconnection between decisions and tools:</strong> Logging tool HTTP calls in isolation shows <em>that</em> <code>update_invoice</code> executed, but not <em>why</em> the model selected that action over <code>request_approval</code> or which retrieved chunk influenced its parameter values.</li><li><strong>Unbounded state mutation across turns:</strong> System prompts, injected RAG snippets, conversation history truncation, and tool error messages alter model behavior mid-run. If you only log the initial user message, bugs triggered on step 6 become impossible to reproduce locally.</li><li><strong>Token and latency attribution gaps:</strong> When p95 latency spikes from 4 seconds to 28 seconds, flat metrics cannot distinguish between a slow third-party ERP endpoint, an oversized retrieval payload bloating prefill time, or a planner stuck oscillating between two tools.</li></ul><aside class="article-callout article-callout--warn" data-highlight-box="true"><div class="article-callout__title">Never Dump Raw Customer Payloads Unredacted Into Trace Attributes</div><p>Customer deployments frequently pass bearer tokens, tax IDs, patient identifiers, or payment headers through tool arguments and observation strings. Writing unredacted payloads directly into third-party observability SaaS backends violates enterprise security agreements and creates shadow PII stores that are painful to purge.</p></aside><h2 id="designing-an-opentelemetry-agent-span-taxonomy">Designing an OpenTelemetry Agent Span Taxonomy</h2><p>Rather than inventing proprietary log schemas per customer, anchor your telemetry to OpenTelemetry (OTel) and emerging GenAI semantic conventions. A disciplined span hierarchy nests every operational unit under a single root <code>agent.run</code> span so waterfalls render cleanly in Jaeger, Grafana Tempo, Datadog, Arize Phoenix, or Langfuse.</p><p>Model every execution using four distinct span types, each carrying strict typed attributes and bounded cardinality:</p><div class="table-wrap"><table><thead><tr><th>Span Type</th><th>OTel Span Kind</th><th>Core Attributes to Capture</th><th>Payload &amp; PII Policy</th><th>Retention Tier</th></tr></thead><tbody><tr><td><code>agent.run</code> (Root)</td><td><code>SERVER</code> / <code>INTERNAL</code></td><td><code>tenant.id</code>, <code>workflow.name</code>, <code>agent.version</code>, <code>prompt.template_hash</code>, <code>run.status</code></td><td>Metadata only; no raw prompts in indexed tags</td><td>30&ndash;90 days hot</td></tr><tr><td><code>gen_ai.chat</code> (LLM Turn)</td><td><code>CLIENT</code></td><td><code>gen_ai.system</code>, <code>gen_ai.request.model</code>, <code>gen_ai.usage.input_tokens</code>, <code>gen_ai.usage.output_tokens</code>, <code>finish_reason</code></td><td>Scrubbed message list in span events or encrypted blob ref</td><td>14&ndash;30 days</td></tr><tr><td><code>agent.decision</code> (Router/Gate)</td><td><code>INTERNAL</code></td><td><code>decision.type</code>, <code>decision.selected_branch</code>, <code>decision.confidence</code>, <code>policy.tier</code>, <code>step.index</code></td><td>Structured enum + short redacted rationale</td><td>90 days</td></tr><tr><td><code>gen_ai.tool.call</code> (Tool)</td><td><code>CLIENT</code></td><td><code>tool.name</code>, <code>tool.call_id</code>, <code>tool.status</code>, <code>tool.duration_ms</code>, <code>tool.retry_count</code>, <code>args.sha256</code></td><td>Redacted args/response; drop binary attachments</td><td>30&ndash;90 days</td></tr></tbody></table></div><p>Keep high-cardinality values like <code>user.id</code>, <code>ticket.id</code>, or <code>args.sha256</code> as span attributes rather than Prometheus metric labels. Metrics track aggregate rates and histograms; spans carry per-execution forensics.</p><aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="trace-agent-reasoning-path-multi-tool-workflow.html" data-interlink="true">How to Trace an Agent’s Reasoning Path in a Multi-Tool Workflow</a></li>
+  <li><a href="detect-silent-agent-failures-do-not-throw-errors.html" data-interlink="true">How to Detect Silent Agent Failures That Do Not Throw Errors</a></li>
+</ul>
+</aside>
+<h2 id="capturing-tool-calls-and-decision-rationales-in-code">Capturing Tool Calls and Decision Rationales in Code</h2><p>The cleanest place to instrument an agent is inside the orchestration loop and tool-dispatch boundary—never scattered across individual prompt templates. Wrapping your LLM client and tool executor in lightweight decorators guarantees that every new tool added by a field engineer automatically emits standardized spans, error classifications, and payload digests.</p><p>Notice how the Python wrapper below separates <em>indexed attributes</em> (safe for querying and alerting) from <em>scrubbed span events</em> (redacted payloads for debugging), while recording explicit decision checkpoints whenever the agent chooses a next action or falls back.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">agent_telemetry.py — OpenTelemetry Tool, LLM, and Decision Instrumentation</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-python">import hashlib
+import json
+import re
+import time
+from contextlib import contextmanager
+from typing import Any, Dict
+from opentelemetry import trace
+from opentelemetry.trace import Status, StatusCode
+
+tracer = trace.get_tracer("agent.runtime", "1.4.0")
+
+PII_PATTERNS = [
+    (re.compile(r"Bearer\s+[A-Za-z0-9\-._~+/]+=*"), "Bearer [REDACTED]"),
+    (re.compile(r"\b\d{3}-\d{2}-\d{4}\b"), "[REDACTED_SSN]"),
+    (re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"), "[REDACTED_EMAIL]"),
+]
+
+def scrub_payload(value: Any, max_chars: int = 2048) -&gt; str:
+    raw = json.dumps(value, default=str, ensure_ascii=True)
+    for pattern, replacement in PII_PATTERNS:
+        raw = pattern.sub(replacement, raw)
+    return raw[:max_chars] + ("...[TRUNCATED]" if len(raw) &gt; max_chars else "")
+
+def stable_hash(value: Any) -&gt; str:
+    serialized = json.dumps(value, sort_keys=True, default=str).encode("utf-8")
+    return hashlib.sha256(serialized).hexdigest()[:16]
+
+@contextmanager
+def trace_agent_run(tenant_id: str, workflow: str, prompt_hash: str):
+    with tracer.start_as_current_span("agent.run") as span:
+        span.set_attributes({
+            "tenant.id": tenant_id,
+            "workflow.name": workflow,
+            "prompt.template_hash": prompt_hash,
+        })
+        try:
+            yield span
+            span.set_status(Status(StatusCode.OK))
+        except Exception as exc:
+            span.record_exception(exc)
+            span.set_status(Status(StatusCode.ERROR, str(exc)))
+            raise
+
+def record_decision(
+    step_idx: int,
+    decision_type: str,
+    selected_action: str,
+    confidence: float,
+    rationale: str,
+    candidates: list[str],
+) -&gt; None:
+    with tracer.start_as_current_span("agent.decision") as span:
+        span.set_attributes({
+            "step.index": step_idx,
+            "decision.type": decision_type,
+            "decision.selected_action": selected_action,
+            "decision.confidence": round(confidence, 4),
+            "decision.candidate_count": len(candidates),
+        })
+        span.add_event("decision.context", {
+            "rationale": scrub_payload(rationale, max_chars=512),
+            "candidates": ",".join(candidates),
+        })
+
+def execute_instrumented_tool(tool_name: str, call_id: str, args: Dict[str, Any], fn) -&gt; Any:
+    start = time.perf_counter()
+    with tracer.start_as_current_span(f"gen_ai.tool.call.{tool_name}") as span:
+        span.set_attributes({
+            "tool.name": tool_name,
+            "tool.call_id": call_id,
+            "tool.args_sha256": stable_hash(args),
+        })
+        span.add_event("tool.input", {"arguments": scrub_payload(args)})
+        try:
+            result = fn(**args)
+            span.set_attributes({
+                "tool.status": "ok",
+                "tool.duration_ms": round((time.perf_counter() - start) * 1000, 2),
+            })
+            span.add_event("tool.output", {"result": scrub_payload(result)})
+            return result
+        except Exception as exc:
+            span.set_attributes({
+                "tool.status": "error",
+                "tool.error_type": type(exc).__name__,
+                "tool.duration_ms": round((time.perf_counter() - start) * 1000, 2),
+            })
+            span.record_exception(exc)
+            span.set_status(Status(StatusCode.ERROR, str(exc)))
+            raise</code></pre></div><p>Recording <code>tool.args_sha256</code> alongside truncated scrubbed inputs solves two problems simultaneously: you can detect identical retry loops in real time by counting duplicate hashes within a trace, and you avoid storing sensitive raw blobs as searchable span tags.</p><figure class="article-inline-figure"><img src="https://www.bing.com/th?id=OIP.yirNDKeRMEl3-rRgceAg-wHaEA&amp;w=624&amp;h=352&amp;c=7&amp;rs=1" alt="Agent trace waterfall showing nested LLM generation, decision gate, and tool call spans" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>A well-instrumented trace waterfall links each planner LLM turn to the exact decision event and downstream tool spans it triggered.</figcaption></figure><h2 id="propagating-context-across-async-queues-and-pauses">Propagating Context Across Async Queues and Human Pauses</h2><p>Production customer workflows rarely finish inside one synchronous HTTP request. Agents enqueue background ERP jobs, wait on webhook callbacks, or pause for human-in-the-loop approval for hours before resuming. If trace context is kept only in thread-local memory, every resume spawns a disconnected orphan trace.</p><p>Serialize the W3C Trace Context (<code>traceparent</code> and <code>tracestate</code>) directly into your workflow checkpoint record—whether stored in <a href="postgresql-vs-mongodb-which-database-choose.html" data-interlink="true">PostgreSQL</a>, Redis, Temporal, or SQS message attributes. When a worker or approval callback resumes the workflow, extract that carrier and pass it as the parent context for subsequent spans, or attach a Span Link when a long-lived batch job consolidates multiple requests.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">trace_propagation.py — Serializing W3C Trace Context Across Async Checkpoints</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-python">from opentelemetry import trace
+from opentelemetry.propagate import extract, inject
+
+tracer = trace.get_tracer("agent.checkpoint")
+
+def serialize_checkpoint_envelope(workflow_state: dict) -&gt; dict:
+    carrier: dict[str, str] = {}
+    # Captures active traceparent &amp; tracestate headers into a plain dict
+    inject(carrier)
+    return {
+        "trace_carrier": carrier,
+        "state": workflow_state,
+    }
+
+def resume_from_checkpoint(envelope: dict, step_name: str):
+    parent_ctx = extract(envelope.get("trace_carrier", {}))
+    with tracer.start_as_current_span(f"agent.resume.{step_name}", context=parent_ctx) as span:
+        span.set_attribute("workflow.resumed", True)
+        # Execute subsequent LLM turns and tool calls under the original trace ID
+        return run_next_agent_step(envelope["state"])</code></pre></div><p>Using <code>inject</code> and <code>extract</code> preserves end-to-end waterfall continuity even when step 1 executes on an API pod, step 2 runs in a Celery worker 40 seconds later, and step 3 resumes after an operations manager clicks Approve the next morning.</p><h2 id="tail-based-sampling-and-storage-tiering">Tail-Based Sampling and Storage Tiering</h2><p>Logging full prompt histories, retrieval chunks, and tool outputs for 100% of production traffic becomes prohibitively expensive once a customer scales past 100,000 daily agent runs. Head-based sampling (randomly keeping 5% of traces at the start of a request) is equally flawed because you inevitably drop the rare 0.5% failure cases you most need to inspect.</p><p>Instead, run an OpenTelemetry Collector with a <strong>tail-based sampling</strong> pipeline alongside lightweight always-on metrics. Tail sampling buffers spans in collector memory for 30 to 60 seconds until the root run finishes, then retains 100% of traces meeting failure or anomaly criteria while downsampling routine healthy runs:</p><div class="table-wrap"><table><thead><tr><th>Traffic Cohort</th><th>Tail-Sampling Rule</th><th>Payload Detail Kept</th><th>Primary Engineering Purpose</th></tr></thead><tbody><tr><td>Errors &amp; Tool Exceptions</td><td>Keep 100% where <code>status.code == ERROR</code></td><td>Full scrubbed prompts, tool args, stack traces</td><td>Root-cause incident debugging and regression test creation</td></tr><tr><td>Latency &amp; Loop Outliers</td><td>Keep 100% where <code>duration_ms &gt; p95</code> or <code>step_count &gt; 8</code></td><td>Full span timings and <code>args.sha256</code> history</td><td>Detecting retry storms, slow upstream APIs, and context bloat</td></tr><tr><td>Low-Confidence / Escalated Runs</td><td>Keep 100% where <code>decision.confidence &lt; 0.65</code> or escalated</td><td>Decision rationales and retrieved context IDs</td><td>Prompt tuning, threshold calibration, and FDE review</td></tr><tr><td>Routine Healthy Runs</td><td>Probabilistic 5%&ndash;10% sample</td><td>Span timings, token counts, prompt hashes</td><td>Baseline drift monitoring and live automated evaluation</td></tr></tbody></table></div><aside class="article-callout article-callout--tip" data-highlight-box="true"><div class="article-callout__title">Separate Debug Telemetry From Immutable Compliance Audit Logs</div><p>Sampling is appropriate for engineering observability, never for financial or regulated action auditing. Whenever an agent mutates customer state—issuing a credit, modifying permissions, or filing a ticket—emit a lightweight, unsampled audit record to append-only storage referencing the OTel <code>trace_id</code> and <code>tool.args_sha256</code>.</p></aside><h2 id="versioning-prompts-and-tool-schemas-alongside-traces">Versioning Prompts, Models, and Tool Schemas</h2><p>A trace without exact artifact versions only tells half the story. Always stamp every root span with immutable identifiers for three moving parts: <code>prompt.template_hash</code> (hash of the system prompt and tool definitions), <code>gen_ai.response.model</code> (the pinned provider snapshot returned in the API response, not just the requested alias), and <code>tool.schema_version</code>. When a customer reports a sudden behavioral shift on Tuesday morning, filtering traces by <code>prompt.template_hash</code> and <code>gen_ai.response.model</code> immediately reveals whether a field config change, a tool contract update, or an upstream model weight update caused the regression.</p><aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="set-alerting-thresholds-agent-latency-error-rates.html" data-interlink="true">How to Set Alerting Thresholds for Agent Latency and Error Rates</a></li>
+  <li><a href="measure-cost-per-agent-run-customer-deployment.html" data-interlink="true">How to Measure the Cost per Agent Run in a Customer Deployment</a></li>
+</ul>
+</aside>
+<h2 id="conclusion">Conclusion</h2><p>Rigorous <strong>AI agent instrumentation</strong> turns unpredictable LLM workflows into observable distributed systems. By structuring traces around OpenTelemetry GenAI spans, logging deterministic decision checkpoints and tool argument hashes, scrubbing PII before export, propagating W3C context across async boundaries, and applying tail-based sampling, engineering teams can diagnose production anomalies in minutes rather than days of guesswork.</p><h2 id="frequently-asked-questions">Frequently Asked Questions</h2><h3 id="should-i-log-full-prompts-and-tool-responses-for-every-agent-run">Should I log full prompts and tool responses for every agent run?</h3><p>No. Always emit structural metadata, token counts, latencies, and argument hashes for 100% of runs, but store full scrubbed prompt and response bodies selectively via tail-based sampling—keeping 100% of errors, escalations, and high-latency outliers alongside a 5% to 10% baseline sample for evaluation.</p><h3 id="how-do-i-prevent-sensitive-customer-data-from-leaking-into-agent-traces">How do I prevent sensitive customer data from leaking into agent traces?</h3><p>Run deterministic PII and credential scrubbing middleware inside your telemetry wrapper before spans leave the application process, and never place raw user inputs or API payloads into indexed span attributes. Store only SHA-256 digests in searchable tags and enforce strict redaction on span events.</p><h3 id="what-is-the-difference-between-an-agent-trace-and-an-audit-log">What is the difference between an agent trace and an audit log?</h3><p>An agent trace is an observability artifact optimized for debugging latency, reasoning paths, and failures, and it may be sampled or retained for 30 days. An audit log is an unsampled, tamper-evident compliance record of every state-mutating action, actor, timestamp, and authorization check retained according to customer legal policy.</p>
+              <div class="article-tags"><span class="badge badge--navy">Agent Observability</span><span class="badge badge--navy">OpenTelemetry</span><span class="badge badge--navy">Production AI</span></div>
+            </div>
+
+            <section class="author-box" aria-label="About the author">
+              <div class="author-box__avatar" aria-hidden="true">TT</div>
+              <div>
+                <div class="author-box__role">Agent Observability &amp; Reliability Desk</div>
+                <h2 class="author-box__name">Think Tech Editorial</h2>
+                <p class="author-box__bio">Production engineering playbooks on AI agent observability, live evaluation pipelines, silent failure detection, and autonomous workflow governance.</p>
+              </div>
+            </section>
+
+            <nav class="prev-next-grid" aria-label="Article navigation">
+              <a class="prev-next-card" href="validate-integration-against-customer-actual-api-version.html">
+                <span class="prev-next-card__label"><i data-lucide="arrow-left" aria-hidden="true"></i> Previous Article</span>
+                <span class="prev-next-card__title">How to Validate an Integration Against a Customer’s Actual API Version</span>
+              </a>
+              <a class="prev-next-card prev-next-card--next" href="build-live-evaluation-dashboard-customer-facing-agents.html"><span class="prev-next-card__label">Next Article <i data-lucide="arrow-right" aria-hidden="true"></i></span><span class="prev-next-card__title">How to Build a Live Evaluation Dashboard for Customer-Facing Agents</span></a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="section section--surface" id="related-articles-section" aria-labelledby="related-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Continue Reading</span>
+            <h2 class="section-title" id="related-heading">Related Articles</h2>
+          </div>
+          <a class="section-link" href="../category.html">
+            All stories <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="articles-grid">
+          <article class="article-card" data-category="artificial-intelligence"><a class="article-card__media" href="build-live-evaluation-dashboard-customer-facing-agents.html" aria-label="Read How to Build a Live Evaluation Dashboard for Customer-Facing Agents"><img src="https://www.bing.com/th?id=OIF.PWl6ihe2jFjd3OKTJfjhYw&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Real-time AI agent evaluation dashboard displaying pass rates, judge rubric scores, and latency trends" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="build-live-evaluation-dashboard-customer-facing-agents.html">How to Build a Live Evaluation Dashboard for Customer-Facing Agents</a></h3><p class="article-card__excerpt">Passing a 200-example offline benchmark before launch tells you very little about how an agent behaves once real users send messy attachments, edge-case phrasing, and shifting catalog rules. A production evaluation dashboard continuously scores live traffic asynchronously, correlates quality drops with prompt or model versions, and surfaces actionable failure clusters before customers open escalations.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="build-live-evaluation-dashboard-customer-facing-agents.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="artificial-intelligence"><a class="article-card__media" href="detect-silent-agent-failures-do-not-throw-errors.html" aria-label="Read How to Detect Silent Agent Failures That Do Not Throw Errors"><img src="https://www.bing.com/th?id=OIP.XaGpIcepDxbIAtWBPgPW9gHaE2&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Anomaly detection chart highlighting silent AI agent drift despite zero HTTP or runtime exceptions" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="detect-silent-agent-failures-do-not-throw-errors.html">How to Detect Silent Agent Failures That Do Not Throw Errors</a></h3><p class="article-card__excerpt">The costliest production incidents in customer AI deployments rarely trigger a 500 error or Python traceback. Instead, agents return clean HTTP 200 JSON responses while fabricating policy clauses, misreading empty API arrays as missing accounts, or quietly skipping required verification tools. Deterministic semantic invariants and trajectory fingerprinting expose these silent failures before users notice.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="detect-silent-agent-failures-do-not-throw-errors.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="artificial-intelligence"><a class="article-card__media" href="measure-agent-task-completion-by-customer-workflow.html" aria-label="Read How to Measure Agent Task Completion by Customer Workflow"><img src="https://www.bing.com/th?id=OIP.fBrwLsFBYwtO7ZissXimuwHaD4&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Analytics view comparing AI agent task completion rates across distinct customer workflows" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>8 min read</span></div><h3 class="article-card__title"><a href="measure-agent-task-completion-by-customer-workflow.html">How to Measure Agent Task Completion by Customer Workflow</a></h3><p class="article-card__excerpt">Reporting a single blended 78% containment rate hides the fact that simple password resets succeed 96% of the time while invoice reconciliation fails silently 60% of the time—and forces human reps to redo the work hours later. Measuring task completion per customer workflow with verified post-conditions gives Forward Deployed Engineers and customer sponsors an honest scorecard.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="measure-agent-task-completion-by-customer-workflow.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="newsletter" aria-labelledby="article-newsletter-heading">
+      <div class="container">
+        <div class="newsletter-box">
+          <div>
+            <span class="newsletter-box__eyebrow">
+              <i data-lucide="mail" aria-hidden="true" style="width:14px;height:14px;"></i>
+              Daily Morning Briefing
+            </span>
+            <h2 class="newsletter-box__title" id="article-newsletter-heading">Stay Ahead of Technology.</h2>
+            <p class="newsletter-box__desc">Get the latest technology insights, AI updates, and expert guides delivered straight to your inbox.</p>
+          </div>
+
+          <form class="newsletter-form" data-newsletter-form novalidate>
+            <label class="sr-only" for="article-newsletter-email">Email address</label>
+            <div class="newsletter-form__row">
+              <input class="newsletter-form__input" id="article-newsletter-email" type="email" name="email" placeholder="Enter your email address" autocomplete="email" required>
+              <button class="btn btn--accent" type="submit">
+                Subscribe <i data-lucide="send" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="newsletter-form__hint">Curated every weekday morning. Zero spam, unsubscribe in one click.</p>
+            <div class="newsletter-form__feedback" data-newsletter-feedback role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-logo" href="../index.html">
+            <span class="brand-wordmark">
+              Think<span class="brand-wordmark__accent">Tech</span>
+              <span class="brand-wordmark__tag">Daily</span>
+            </span>
+          </a>
+          <p class="footer-brand__desc">
+            Independent technology journalism crafted for engineers, product builders, and curious minds navigating the future of software and silicon.
+          </p>
+          <div class="footer-socials" aria-label="Social Media">
+            <a class="social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on X">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a class="social-btn" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on LinkedIn">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+            <a class="social-btn" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on GitHub">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
+            </a>
+            <a class="social-btn" href="../category.html" aria-label="Browse Feed">
+              <i data-lucide="rss" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../category.html">All Articles</a></li>
+            <li><a href="../about.html">About Us</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="#newsletter">Newsletter</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Categories</h3>
+          <ul class="footer-links">
+            <li><a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a></li>
+            <li><a href="../category.html?cat=software">Software &amp; Applications</a></li>
+            <li><a href="../category.html?cat=gadgets">Gadgets &amp; Technology</a></li>
+            <li><a href="../category.html?cat=cybersecurity">Cybersecurity</a></li>
+            <li><a href="../category.html?cat=web-development">Web Development</a></li>
+            <li><a href="../category.html?cat=future-technology">Future Technology</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Publication</h3>
+          <ul class="footer-links">
+            <li><a href="../about.html#editorial-standards">Editorial Standards</a></li>
+            <li><a href="../about.html#team">Editorial Team</a></li>
+            <li><a href="../about.html#privacy-policy">Privacy Policy</a></li>
+            <li><a href="../about.html#terms-conditions">Terms &amp; Conditions</a></li>
+            <li><a href="../contact.html">Press &amp; Tips</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Think Tech Daily. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="../about.html#privacy-policy">Privacy Policy</a>
+          <a href="../about.html#terms-conditions">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" aria-hidden="true">
+    <div class="search-modal__dialog">
+      <div class="search-modal__bar">
+        <i data-lucide="search" aria-hidden="true"></i>
+        <h2 class="sr-only" id="search-modal-title">Search Think Tech Daily</h2>
+        <input class="search-modal__input" id="search-modal-input" type="search" placeholder="Search articles, topics, or tags..." autocomplete="off">
+        <button class="search-modal__close" type="button" data-search-close>ESC</button>
+      </div>
+      <div class="search-modal__body">
+        <div class="search-modal__status" id="search-results-status"></div>
+        <div class="search-results-list" id="search-results-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+    <i data-lucide="arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="../js/articles.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

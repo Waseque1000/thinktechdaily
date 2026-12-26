@@ -295,7 +295,7 @@
 <div class="article-callout__title">Related Guides</div>
 <ul class="article-callout__list">
   <li><a href="n8n-ollama-local-ai-workflow.html" data-interlink="true">n8n Ollama Local AI: Verify Private Document Triage</a></li>
-  <li><a href="n8n-pdf-invoice-extraction.html" data-interlink="true">n8n PDF Invoice Extraction: Build Validated JSON Automation</a></li>
+  <li><a href="self-hosted-n8n-backup-s3.html" data-interlink="true">Back Up Self-Hosted n8n to S3 Without Losing Your Instance</a></li>
 </ul>
 </aside>
 <h2 id="build-the-workflow-around-a-durable-client-record">Build the workflow around a durable client record</h2>
@@ -311,7 +311,7 @@
 <ol start="5"><li>Make uploads and webhooks idempotent.</li></ol>
 <p>An idempotent action has the same result when repeated. Give every event an event_id, every document an upload ID, and every signature request an external request ID. Before processing a webhook, check whether the event was already handled. Before sending email, record a key such as client_id + reminder_type + document_version.</p>
 <ol start="6"><li>Route missing, rejected, and revised documents.</li></ol>
-<p>If required information is absent, set needs_information. Send a private message with a link to the secure portal. If a reviewer rejects a file, store the reason internally, retain the prior version under the retention policy, and create a new revision request. A replacement must not erase the audit trail.</p>
+<p>If required information is absent, set needs_information. Send a private message with a link to the secure portal. If a reviewer rejects a file, store the reason internally, retain the prior version under the retention policy, and create a new revision request. A replacement must not erase the <a href="audit-data-access-mcp-servers-regulated-environments.html" data-interlink="true">audit trail</a>.</p>
 <ol start="7"><li>Record consent and signatures as separate events.</li></ol>
 <p>Consent to process information, acceptance of terms, and an e-signature are different events. Store the text or template version, actor, timestamp, IP data if your policy permits it, and resulting evidence. Confirm your jurisdiction’s current legal requirements before relying on a signature method.</p>
 <ol start="8"><li>Add the human approval gate.</li></ol>
@@ -331,7 +331,7 @@
 <p>Stop the pilot if you cannot explain where a failed action resumes, who is alerted, or how an accidental duplicate is removed. Fix that path before production data enters the system.</p>
 <p>The test phase is complete when the synthetic journey reaches approval and handoff. Each listed failure must have a visible recovery path. The isolated restore must open a file, show the audit trail, and resume pending work.</p>
 <h2 id="run-the-system-after-handoff-and-decide-whether-self-hosting-still-fits">Run the system after handoff and decide whether self-hosting still fits</h2>
-<p><a href="what-is-self-hosting-beginners-guide.html" data-interlink="true">Self-hosting</a> remains safe only when someone owns the system after launch. Assign duties, monitor health, test updates, and repeat restore drills. If your team cannot operate these controls, reconsider whether self-hosting fits.</p>
+<p>Self-hosting remains safe only when someone owns the system after launch. Assign duties, monitor health, test updates, and repeat restore drills. If your team cannot operate these controls, reconsider whether self-hosting fits.</p>
 <p>Assign responsibility for patch review, dependency updates, certificate renewal, storage capacity, failed jobs, user access, backup checks, and incident response. Record these duties in a short runbook instead of leaving them in the builder’s memory.</p>
 <p>Monitor client progress and system health. Track new intake events, stuck statuses, failed workflow executions, repeated retries, queue age, database and storage capacity, certificate expiry, SMTP bounces, and unexpected administrator activity. Alerts should identify a person and a recovery action.</p>
 <p>Update in a maintenance window after reviewing release notes and confirming a recent backup. Test the update in a copy of the stack when it affects authentication, files, the database, or workflow execution. Keep a rollback plan. Do not delete the previous database or file backup until the new version passes its checks.</p>
@@ -341,8 +341,8 @@
 <aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
-  <li><a href="n8n-javascript-heap-out-of-memory-docker.html" data-interlink="true">n8n JavaScript Heap Out of Memory Docker: Diagnose &amp; Fix</a></li>
   <li><a href="paperless-ngx-consumer-not-picking-up-files.html" data-interlink="true">Paperless-ngx consumer not picking up files: trace and fix</a></li>
+  <li><a href="n8n-credentials-lost-after-restart.html" data-interlink="true">n8n credentials lost after restart: diagnose, recover safely</a></li>
 </ul>
 </aside>
 <h2 id="conclusion">Conclusion</h2>

@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="IsaPakhNut5acW6xMLNEn-YHvqFS-6qQelJmlymGHYg">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MLC58JGV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <title>How to Train a Customer’s Internal Team to Debug Their Own AI Workflows | Think Tech Daily</title>
+  <meta name="description" content="Discover how to train customer AI debugging teams using trace decomposition, staging fault-injection labs, and blind triage drills before FDE handover.">
+  <meta name="keywords" content="train customer AI debugging, AI workflow observability, RAG troubleshooting training, customer SRE handover, fault injection GameDay, forward deployed engineering">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://thinktechdaily.com/articles/train-customer-internal-team-debug-own-ai-workflows.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Think Tech Daily">
+  <meta property="og:title" content="How to Train a Customer’s Internal Team to Debug Their Own AI Workflows">
+  <meta property="og:description" content="Discover how to train customer AI debugging teams using trace decomposition, staging fault-injection labs, and blind triage drills before FDE handover.">
+  <meta property="og:url" content="https://thinktechdaily.com/articles/train-customer-internal-team-debug-own-ai-workflows.html">
+  <meta property="og:image" content="https://www.bing.com/th?id=OIP.zR4NrZyiHTQxfqbJ8AidTgHaHa&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+  <meta property="article:published_time" content="2026-12-26">
+  <meta property="article:section" content="Software &amp; Applications">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Train a Customer’s Internal Team to Debug Their Own AI Workflows">
+  <meta name="twitter:description" content="Discover how to train customer AI debugging teams using trace decomposition, staging fault-injection labs, and blind triage drills before FDE handover.">
+  <meta name="twitter:image" content="https://www.bing.com/th?id=OIP.zR4NrZyiHTQxfqbJ8AidTgHaHa&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "How to Train a Customer’s Internal Team to Debug Their Own AI Workflows",
+  "description": "Discover how to train customer AI debugging teams using trace decomposition, staging fault-injection labs, and blind triage drills before FDE handover.",
+  "keywords": "train customer AI debugging, AI workflow observability, RAG troubleshooting training, customer SRE handover, fault injection GameDay, forward deployed engineering",
+  "image": [
+    "https://www.bing.com/th?id=OIP.zR4NrZyiHTQxfqbJ8AidTgHaHa&w=948&h=548&c=7&rs=1"
+  ],
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "wordCount": 1721,
+  "articleSection": "Software & Applications",
+  "author": {
+    "@type": "Organization",
+    "name": "Think Tech Editorial"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Think Tech Daily",
+    "url": "https://thinktechdaily.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://thinktechdaily.com/articles/train-customer-internal-team-debug-own-ai-workflows.html"
+  }
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://thinktechdaily.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Software & Applications",
+      "item": "https://thinktechdaily.com/category.html?cat=software"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to Train a Customer’s Internal Team to Debug Their Own AI Workflows",
+      "item": "https://thinktechdaily.com/articles/train-customer-internal-team-debug-own-ai-workflows.html"
+    }
+  ]
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Who on the customer team should attend AI debugging training?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Include at least two Tier-1/Tier-2 SRE or platform engineers who own infrastructure and observability, plus one technical domain owner or data engineer who understands document ingestion, permissions, and evaluation datasets."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does it take to train a customer team for solo triage?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Plan for a three-to-four-week structured program overlapping pre-handover operations: one week for trace literacy and staging chaos drills, followed by two to three weeks of shadowed live triage before FDEs step back."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the single best test of customer debugging readiness?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Run a blind staging drill where an FDE injects an unannounced failure—such as an expired connector credential or silent context truncation—and verify that the customer team identifies the failing component and correct remediation steps within 20 minutes without hints."
+      }
+    }
+  ]
+}
+</script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/article.css">
+
+  <!-- Lucide Icons -->
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-static-article="true">
+  <a class="skip-link" href="#article-page-root">Skip to article</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../index.html" aria-label="Think Tech Daily Home">
+        <span class="brand-wordmark">
+          Think<span class="brand-wordmark__accent">Tech</span>
+          <span class="brand-wordmark__tag">Daily</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="nav-link is-active" href="../category.html?cat=software">Software</a>
+        <a class="nav-link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="nav-link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="nav-link" href="../category.html?cat=tech-news">Tech News</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-search-open aria-label="Search articles">
+          <i data-lucide="search" aria-hidden="true"></i>
+          <span class="search-trigger__label">Search</span>
+          <span class="search-trigger__kbd" aria-hidden="true">/</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+      <div class="mobile-nav__list">
+        <a class="mobile-nav__link" href="../index.html">Home</a>
+        <a class="mobile-nav__link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="mobile-nav__link" href="../category.html?cat=software">Software</a>
+        <a class="mobile-nav__link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="mobile-nav__link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="mobile-nav__link" href="../category.html?cat=tech-news">Tech News</a>
+      </div>
+      <div class="mobile-nav__footer">
+        <a class="btn btn--secondary" style="flex: 1;" href="../about.html">About Us</a>
+        <a class="btn btn--primary" style="flex: 1;" href="../contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" id="reading-progress-bar"></div>
+  </div>
+
+  <main id="article-page-root">
+    <article id="article-reading-area">
+      <header class="article-header">
+        <div class="container">
+          <div class="article-header__inner">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              <a href="../index.html">Home</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <a href="../category.html?cat=software">Software &amp; Applications</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <span aria-current="page">How to Train a Customer’s Internal Team to Debug Their Own AI Workflows</span>
+            </nav>
+
+            <a class="badge" href="../category.html?cat=software">Software &amp; Applications</a>
+            <h1 class="article-header__headline">How to Train a Customer’s Internal Team to Debug Their Own AI Workflows</h1>
+            <p class="article-header__subtitle">A structured curriculum of trace decomposition, synthetic fault-injection GameDays, and blind triage drills that moves customer SREs and platform teams from FDE dependency to independent incident resolution.</p>
+
+            <div class="article-byline">
+              <div class="article-byline__author">
+                <div class="article-byline__avatar" aria-hidden="true">TT</div>
+                <div>
+                  <div class="article-byline__name">Think Tech Editorial</div>
+                  <div class="article-byline__role">Forward Deployed Handover &amp; Operations Desk</div>
+                </div>
+              </div>
+
+              <div class="article-byline__meta">
+                <time datetime="2026-12-26">Dec 26, 2026</time>
+                <span aria-hidden="true">•</span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>9 min read</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <figure class="article-hero-figure" id="article-hero-figure">
+        <div class="article-hero-figure__frame">
+          <img src="https://www.bing.com/th?id=OIP.zR4NrZyiHTQxfqbJ8AidTgHaHa&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Engineering workshop and pair debugging session training customer operators on AI workflows" width="948" height="548" fetchpriority="high" referrerpolicy="no-referrer">
+          <figcaption>Hands-on pair debugging against live OpenTelemetry traces builds diagnostic confidence far faster than passive architecture lectures.</figcaption>
+        </div>
+      </figure>
+
+      <div class="container">
+        <div class="article-layout">
+          <aside class="article-sidebar" aria-label="Article outline and sharing">
+            <div class="article-toc-card">
+              <h2 class="article-toc__title">Table of Contents</h2>
+              <ul class="toc-list" id="article-toc-list">
+                <li class="toc-item toc-item--h2"><a href="#why-passive-documentation-fails-ai-operations-handover" data-toc-link="why-passive-documentation-fails-ai-operations-handover">Why Passive Documentation Fails AI Operations Handover</a></li>
+                <li class="toc-item toc-item--h2"><a href="#four-stage-graduated-debugging-curriculum" data-toc-link="four-stage-graduated-debugging-curriculum">The Four-Stage Graduated Debugging Curriculum</a></li>
+                <li class="toc-item toc-item--h2"><a href="#teaching-trace-decomposition-and-fault-localization" data-toc-link="teaching-trace-decomposition-and-fault-localization">Teaching Trace Decomposition and Fault Localization</a></li>
+                <li class="toc-item toc-item--h2"><a href="#building-safe-chaos-labs-with-synthetic-failure-drills" data-toc-link="building-safe-chaos-labs-with-synthetic-failure-drills">Building Safe Chaos Labs With Synthetic Failure Drills</a></li>
+                <li class="toc-item toc-item--h2"><a href="#measuring-diagnostic-proficiency-before-handoff" data-toc-link="measuring-diagnostic-proficiency-before-handoff">Measuring Diagnostic Proficiency Before Handoff</a></li>
+                <li class="toc-item toc-item--h2"><a href="#building-customer-ready-escalation-packets-and-runbooks" data-toc-link="building-customer-ready-escalation-packets-and-runbooks">Designing Escalation Packets and Actionable Runbooks</a></li>
+                <li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
+                <li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
+                <li class="toc-item toc-item--h3"><a href="#who-on-the-customer-team-should-attend-ai-debugging-training" data-toc-link="who-on-the-customer-team-should-attend-ai-debugging-training">Who on the customer team should attend AI debugging training?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#how-long-does-it-take-to-train-a-customer-team-for-solo-triage" data-toc-link="how-long-does-it-take-to-train-a-customer-team-for-solo-triage">How long does it take to train a customer team for solo triage?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#what-is-the-single-best-test-of-customer-debugging-readiness" data-toc-link="what-is-the-single-best-test-of-customer-debugging-readiness">What is the single best test of customer debugging readiness?</a></li>
+              </ul>
+
+              <div class="article-share-box">
+                <span class="article-share-box__label">Share this guide</span>
+                <div class="share-buttons">
+                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=How%20to%20Train%20a%20Customer%E2%80%99s%20Internal%20Team%20to%20Debug%20Their%20Own%20AI%20Workflows&amp;url=https%3A//thinktechdaily.com/articles/train-customer-internal-team-debug-own-ai-workflows.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X
+                  </a>
+                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//thinktechdaily.com/articles/train-customer-internal-team-debug-own-ai-workflows.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg> LinkedIn
+                  </a>
+                  <button class="share-btn" id="share-copy-link" type="button">
+                    <i data-lucide="link" aria-hidden="true"></i> Copy Link
+                  </button>
+                </div>
+                <span class="share-copy-status" id="share-copy-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </aside>
+
+          <div>
+            <div class="article-prose" id="article-prose">
+<p class="article-lead">The hardest part of an enterprise AI deployment is rarely the initial go-live—it is preventing the <a href="rise-of-forward-deployed-engineering-palantir-to-ai.html" data-interlink="true">Forward Deployed Engineering</a> team from becoming permanent Level-2 support. Customer platform and SRE teams already know how to debug traditional microservices using HTTP status codes, CPU graphs, and database locks. AI workflows break differently: they return HTTP 200 responses containing hallucinated citations, silently drop retrieved context under token limits, or stall inside multi-step tool loops. To successfully <strong>train customer AI debugging</strong> teams, FDEs must replace passive handover presentations with hands-on diagnostic workshops grounded in real traces and controlled failure labs.</p><h2 id="why-passive-documentation-fails-ai-operations-handover">Why Passive Documentation Fails AI Operations Handover</h2><p>Most handover programs fail because they treat operational enablement as information transfer rather than skill acquisition. Giving a customer team a 40-page runbook and two recorded Zoom walkthroughs leaves three critical gaps exposed the first time production degrades:</p><ul><li><strong>Lack of failure-domain intuition:</strong> When an agent produces a wrong invoice summary, an untrained operator does not know whether to inspect the OCR extraction stage, the vector retriever, the reranker cutoff, the prompt template, or a downstream ERP timeout.</li><li><strong>False comfort in infrastructure metrics:</strong> Customer SREs check Kubernetes pod health and GPU utilization, see green dashboards, and escalate to the vendor—missing that semantic accuracy collapsed after an upstream document taxonomy changed.</li><li><strong>Panic-driven restarts:</strong> Without structured fault localization, operators default to restarting containers or clearing caches, destroying transient trace state without fixing data or prompt regressions.</li></ul><aside class="article-callout article-callout--warn" data-highlight-box="true"><div class="article-callout__title">Do Not Confuse Tool Walkthroughs With Triage Readiness</div><p>Showing a customer team where the observability dashboard lives is not training. Until customer engineers can take an unlabelled failing <code>trace_id</code> and pinpoint the broken pipeline stage without hints, they are not ready for solo on-call ownership.</p></aside><h2 id="four-stage-graduated-debugging-curriculum">The Four-Stage Graduated Debugging Curriculum</h2><p>Effective enablement follows a deliberate progression over three to four weeks prior to FDE exit, mirroring how internal SRE teams onboard new on-call engineers. Each stage enforces a concrete practical check before advancing.</p><div class="table-wrap"><table><thead><tr><th>Training Stage</th><th>Primary Activity</th><th>Owner Leading Triage</th><th>Exit Competency Gate</th></tr></thead><tbody><tr><td>Stage 1: Trace Literacy</td><td>Guided walkthrough of span hierarchy, token counts, and retrieval scores</td><td>FDE leads; customer observes</td><td>Customer maps 5 workflow stages to exact OTel span names</td></tr><tr><td>Stage 2: Sandbox Chaos Labs</td><td>Staging workshops injecting broken connectors, stale indexes, and JSON drift</td><td>Customer leads; FDE coaches</td><td>Customer isolates 4 of 4 injected faults within 20 minutes each</td></tr><tr><td>Stage 3: Shadow Production Triage</td><td>Live incident response on real customer tickets and alerts</td><td>Customer drives keyboard; FDE shadows</td><td>Customer produces accurate root-cause summary before escalating</td></tr><tr><td>Stage 4: Solo Blackout Drills</td><td>Blind evaluation with FDE silent on non-P0 issues</td><td>Customer operates independently</td><td>90%+ escalation precision and MTTI under target SLA</td></tr></tbody></table></div><p>Notice the inversion of control in Stage 3: the customer engineer must share their screen and run every query while the FDE sits muted unless a production SLA is actively threatened. Watching someone else debug builds false confidence; driving the terminal reveals every missing permission, unfamiliar CLI flag, and mental-model gap immediately.</p><aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="build-customer-specific-troubleshooting-guide-agent-traces.html" data-interlink="true">How to Build a Customer-Specific Troubleshooting Guide From Agent Traces</a></li>
+  <li><a href="measure-whether-customer-operate-ai-system-without-fde-support.html" data-interlink="true">How to Measure Whether a Customer Can Operate the AI System Without FDE Support</a></li>
+</ul>
+</aside>
+<h2 id="teaching-trace-decomposition-and-fault-localization">Teaching Trace Decomposition and Fault Localization</h2><p>Before running chaos labs, give the customer team a repeatable five-minute decomposition checklist so every triage begins identically. Instead of guessing at prompts, train operators to bisect the workflow chronologically from ingestion to final response: verify input payload integrity, verify vector retrieval recall and metadata filters, verify context-window budget and truncation flags, verify structured tool-call schema validation, and finally inspect model latency or provider errors.</p><p>Provide a lightweight diagnostic CLI or notebook script that summarizes these exact signals for any trace, removing friction from the customer&rsquo;s first ten investigations.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">triage_workflow_trace.py — Trace Bisection Helper for Customer Operators</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-python">def summarize_trace_health(trace_spans: list[dict]) -&gt; dict:
+    report = {
+        &quot;trace_id&quot;: trace_spans[0][&quot;trace_id&quot;] if trace_spans else &quot;unknown&quot;,
+        &quot;suspected_fault_domain&quot;: &quot;healthy&quot;,
+        &quot;findings&quot;: [],
+    }
+
+    for span in sorted(trace_spans, key=lambda s: s[&quot;start_ms&quot;]):
+        attrs = span.get(&quot;attributes&quot;, {})
+        name = span[&quot;name&quot;]
+
+        if name == &quot;retrieval.vector_search&quot;:
+            docs = attrs.get(&quot;returned_count&quot;, 0)
+            top_score = attrs.get(&quot;max_similarity_score&quot;, 0.0)
+            if docs == 0 or top_score &lt; 0.45:
+                report[&quot;suspected_fault_domain&quot;] = &quot;retrieval_or_index_drift&quot;
+                report[&quot;findings&quot;].append(f&quot;Low retrieval signal: docs={docs}, max_score={top_score:.2f}&quot;)
+
+        elif name == &quot;prompt.assemble&quot;:
+            if attrs.get(&quot;context_truncated&quot;, False):
+                report[&quot;suspected_fault_domain&quot;] = &quot;token_budget_overflow&quot;
+                report[&quot;findings&quot;].append(
+                    f&quot;Context truncated: dropped {attrs.get('dropped_chunks', 0)} chunks&quot;
+                )
+
+        elif name == &quot;llm.tool_call&quot;:
+            if attrs.get(&quot;schema_validation_failed&quot;, False):
+                report[&quot;suspected_fault_domain&quot;] = &quot;tool_schema_mismatch&quot;
+                report[&quot;findings&quot;].append(f&quot;Invalid tool args for {attrs.get('tool_name')}&quot;)
+
+        elif span.get(&quot;status_code&quot;) == &quot;ERROR&quot;:
+            report[&quot;suspected_fault_domain&quot;] = f&quot;downstream_error:{name}&quot;
+            report[&quot;findings&quot;].append(f&quot;Span {name} errored: {attrs.get('error.message', 'none')}&quot;)
+
+    return report</code></pre></div><p>Teaching operators to read these structured span attributes turns mysterious &ldquo;the AI gave a bad answer&rdquo; bug reports into concrete engineering hypotheses within seconds.</p><figure class="article-inline-figure"><img src="https://www.bing.com/th?id=OIP.dDwsntJcJJNyEc84005CJQHaEc&amp;w=624&amp;h=352&amp;c=7&amp;rs=1" alt="Graduated live incident shadowing curriculum progression chart" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Progressing customer engineers from guided trace walkthroughs to staging fault injection and shadowed live triage builds durable debugging independence.</figcaption></figure><h2 id="building-safe-chaos-labs-with-synthetic-failure-drills">Building Safe Chaos Labs With Synthetic Failure Drills</h2><p>The fastest way to compress six months of operational experience into a two-hour workshop is a staging GameDay. In an isolated staging namespace mirroring production topology, inject four realistic AI workflow failures one at a time while the customer team investigates using only production-equivalent dashboards, logs, and read-only CLI tools.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">chaos_drill_scenarios.yaml — Staging Fault-Injection Lab Suite</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-yaml">suite_name: &quot;customer-ai-ops-gameday-v1&quot;
+scenarios:
+  - id: &quot;drill-01-stale-acl-filter&quot;
+    symptom_reported: &quot;Finance analysts receive zero citations for Q4 policy queries.&quot;
+    injected_fault: &quot;Remove 'finance_reader' claim from OIDC mock token mapper.&quot;
+    expected_diagnostic_path:
+      - &quot;Inspect retrieval.vector_search span attributes&quot;
+      - &quot;Confirm raw vector hits exist before RBAC metadata filter strips them&quot;
+    target_mtti_minutes: 15
+
+  - id: &quot;drill-02-silent-context-truncation&quot;
+    symptom_reported: &quot;Contract review agent misses termination clauses near end of PDF.&quot;
+    injected_fault: &quot;Set MAX_CONTEXT_TOKENS=4096 in staging env config.&quot;
+    expected_diagnostic_path:
+      - &quot;Check prompt.assemble span for context_truncated=true&quot;
+      - &quot;Diff staging runtime config against baseline manifest&quot;
+    target_mtti_minutes: 15
+
+  - id: &quot;drill-03-upstream-429-cascade&quot;
+    symptom_reported: &quot;Workflow latency spikes from 4s to 55s with partial empty outputs.&quot;
+    injected_fault: &quot;Mock rate-limit HTTP 429 on secondary ERP lookup tool.&quot;
+    expected_diagnostic_path:
+      - &quot;Locate retry backoff loop on tool.erp_lookup span&quot;
+      - &quot;Verify circuit breaker fallback threshold configuration&quot;
+    target_mtti_minutes: 20</code></pre></div><p>Hold a short 10-minute debrief immediately after each drill. Ask the customer team which dashboard panel misled them, which log query took too long to write, and what alert threshold should be tuned so the next operator catches the failure automatically. Convert any missing observability signal—such as an unlogged RBAC filter count or omitted token truncation flag—into an immediate instrumentation fix before the next workshop session so the staging environment and production dashboards teach the exact same debugging vocabulary.</p><h2 id="measuring-diagnostic-proficiency-before-handoff">Measuring Diagnostic Proficiency Before Handoff</h2><p>Before signing off on training completion, verify that customer engineers know both <em>how to diagnose</em> each major AI failure mode and <em>when to escalate</em> cleanly with an actionable diagnostic bundle rather than a vague symptom report.</p><div class="table-wrap"><table><thead><tr><th>Failure Symptom</th><th>Common Untrained Mistake</th><th>Trained Customer Action</th><th>Valid Escalation Trigger</th></tr></thead><tbody><tr><td>Zero or irrelevant RAG citations</td><td>Blaming the base LLM model version</td><td>Inspect pre-filter hits, ACL claims, and index sync lag</td><td>Vector index corruption or platform bug in retriever</td></tr><tr><td>Malformed JSON from tool call</td><td>Increasing temperature or retrying blindly</td><td>Check prompt/schema diff and model endpoint routing</td><td>Core parser fails valid schema output</td></tr><tr><td>Gradual accuracy drop over weeks</td><td>Restarting inference containers</td><td>Run offline golden eval set and inspect corpus drift</td><td>Eval regression confirmed after clean re-index</td></tr><tr><td>High p95 latency spikes</td><td>Scaling stateless web replicas</td><td>Isolate slow span: embedding queue vs. LLM TTFB vs. tool</td><td>Sustained provider outage or internal memory leak</td></tr></tbody></table></div><aside class="article-callout article-callout--tip" data-highlight-box="true"><div class="article-callout__title">Teach &ldquo;Known Dead Ends&rdquo; Explicitly</div><p>Document the three things that never fix semantic AI regressions—restarting stateless API pods, scaling up replicas during a rate limit, and clearing Redis response caches without fixing bad embeddings. Explicitly teaching dead ends eliminates hours of wasted troubleshooting during real outages.</p></aside><h2 id="building-customer-ready-escalation-packets-and-runbooks">Designing Escalation Packets and Actionable Runbooks</h2><p>Self-sufficiency does not mean the customer team never escalates a genuine platform defect—it means they escalate <em>cleanly</em> after completing Stage-1 and Stage-2 isolation. Without a strict escalation contract, customer operators fall back to sending vague messages such as &ldquo;the copilot seems slow and inaccurate today,&rdquo; forcing FDEs to spend forty minutes asking basic clarifying questions before investigation even begins.</p><p>Train the customer team to attach a standardized five-part <strong>Escalation Diagnostic Packet</strong> to every L3 ticket:</p><ol><li><strong>Exact failing trace IDs and timestamps:</strong> At least two concrete <code>trace_id</code> values illustrating the bad output alongside one recent healthy baseline trace from the same workflow.</li><li><strong>Fault domain hypothesis:</strong> Which pipeline boundary failed bisection—ingestion sync, vector retrieval, prompt assembly, tool execution, or model endpoint—and the span metric that proved it.</li><li><strong>Recent deployment and corpus delta:</strong> Git SHA of the latest configuration change, model version identifier, and timestamp of the most recent document connector sync.</li><li><strong>Golden evaluation comparison:</strong> Output from running the automated 30-case smoke evaluation suite in staging or read-only prod shadow mode, showing whether the regression is systemic or single-document.</li><li><strong>Attempted non-destructive checks:</strong> Confirmation that ACL filters, token limits, and upstream API health were verified before paging vendor engineering.</li></ol><div class="code-block"><div class="code-block__header"><span class="code-block__title">escalation_packet_example.json — Standardized Customer L3 Diagnostic Bundle</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-json">{
+  &quot;customer_tenant&quot;: &quot;emea-wealth-prod&quot;,
+  &quot;failing_trace_ids&quot;: [&quot;tr_9f82a10c44e1&quot;, &quot;tr_9f82a10d88b3&quot;],
+  &quot;healthy_baseline_trace_id&quot;: &quot;tr_9f81002b19a0&quot;,
+  &quot;suspected_fault_domain&quot;: &quot;retrieval_or_index_drift&quot;,
+  &quot;span_evidence&quot;: &quot;retrieval.vector_search returned 0 docs post-ACL filter; raw_hits=18&quot;,
+  &quot;latest_config_sha&quot;: &quot;a4c91e2&quot;,
+  &quot;last_connector_sync_utc&quot;: &quot;2026-11-12T06:15:00Z&quot;,
+  &quot;golden_eval_smoke_pass_rate&quot;: 0.64
+}</code></pre></div><p>Pair this escalation packet with concise, single-page symptom runbooks linked directly from every Prometheus or Datadog alert annotation. Each runbook should specify the exact read-only query to run first, the safe reversible mitigation (such as rolling back a prompt tag or toggling a fallback model route), and the hard escalation threshold if mitigation fails to restore the SLO within fifteen minutes. Distinguishing deterministic connector faults from probabilistic retrieval or prompt regressions ensures customer on-call engineers perform reliably even during high-pressure production incidents.</p><aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="hand-over-customer-integration-without-hidden-dependencies.html" data-interlink="true">How to Hand Over a Customer Integration Without Leaving Hidden Dependencies</a></li>
+  <li><a href="create-reusable-customer-environment-profile-template.html" data-interlink="true">How to Create a Reusable “Customer Environment Profile” Template</a></li>
+</ul>
+</aside>
+<h2 id="conclusion">Conclusion</h2><p>Operational independence does not emerge from passive handoff meetings; it is engineered through deliberate practice against realistic failure modes. By teaching systematic trace bisection, running staging chaos labs, coaching live shadow triage, and testing blind escalation precision, Forward Deployed Engineers can <strong>train customer AI debugging</strong> teams to diagnose and stabilize their own production workflows with confidence.</p><h2 id="frequently-asked-questions">Frequently Asked Questions</h2><h3 id="who-on-the-customer-team-should-attend-ai-debugging-training">Who on the customer team should attend AI debugging training?</h3><p>Include at least two Tier-1/Tier-2 SRE or platform engineers who own infrastructure and observability, plus one technical domain owner or data engineer who understands document ingestion, permissions, and evaluation datasets.</p><h3 id="how-long-does-it-take-to-train-a-customer-team-for-solo-triage">How long does it take to train a customer team for solo triage?</h3><p>Plan for a three-to-four-week structured program overlapping pre-handover operations: one week for trace literacy and staging chaos drills, followed by two to three weeks of shadowed live triage before FDEs step back.</p><h3 id="what-is-the-single-best-test-of-customer-debugging-readiness">What is the single best test of customer debugging readiness?</h3><p>Run a blind staging drill where an FDE injects an unannounced failure—such as an expired connector credential or silent context truncation—and verify that the customer team identifies the failing component and correct remediation steps within 20 minutes without hints.</p>
+              <div class="article-tags"><span class="badge badge--navy">Customer Enablement</span><span class="badge badge--navy">AI Debugging</span><span class="badge badge--navy">Operational Handover</span></div>
+            </div>
+
+            <section class="author-box" aria-label="About the author">
+              <div class="author-box__avatar" aria-hidden="true">TT</div>
+              <div>
+                <div class="author-box__role">Forward Deployed Handover &amp; Operations Desk</div>
+                <h2 class="author-box__name">Think Tech Editorial</h2>
+                <p class="author-box__bio">Production engineering playbooks on customer handover, operational readiness, incident knowledge management, and forward-deployed systems reliability.</p>
+              </div>
+            </section>
+
+            <nav class="prev-next-grid" aria-label="Article navigation">
+              <a class="prev-next-card" href="document-customer-specific-configuration-future-product-decisions.html">
+                <span class="prev-next-card__label"><i data-lucide="arrow-left" aria-hidden="true"></i> Previous Article</span>
+                <span class="prev-next-card__title">How to Document Customer-Specific Configuration for Future Product Decisions</span>
+              </a>
+              <a class="prev-next-card prev-next-card--next" href="build-fde-lessons-learned-repository-across-deployments.html"><span class="prev-next-card__label">Next Article <i data-lucide="arrow-right" aria-hidden="true"></i></span><span class="prev-next-card__title">How to Build an FDE “Lessons Learned” Repository Across Deployments</span></a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="section section--surface" id="related-articles-section" aria-labelledby="related-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Continue Reading</span>
+            <h2 class="section-title" id="related-heading">Related Articles</h2>
+          </div>
+          <a class="section-link" href="../category.html">
+            All stories <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="articles-grid">
+          <article class="article-card" data-category="software"><a class="article-card__media" href="build-fde-lessons-learned-repository-across-deployments.html" aria-label="Read How to Build an FDE “Lessons Learned” Repository Across Deployments"><img src="https://www.bing.com/th?id=OIP.YUa-bpeQOXgo_skY5KZ0WQHaDy&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Cross-deployment engineering retrospective and shared architectural lessons learned repository" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>8 min read</span></div><h3 class="article-card__title"><a href="build-fde-lessons-learned-repository-across-deployments.html">How to Build an FDE “Lessons Learned” Repository Across Deployments</a></h3><p class="article-card__excerpt">Every Forward Deployed Engineer discovers painful architectural realities in the field—only for another FDE cohort to repeat the exact same mistake at a new enterprise three months later. Building a cross-deployment lessons learned repository requires stripping tenant-specific trivia, enforcing pattern and anti-pattern templates with verifiable evidence, and embedding retrieval directly into scoping reviews.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="build-fde-lessons-learned-repository-across-deployments.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="software"><a class="article-card__media" href="document-customer-specific-configuration-future-product-decisions.html" aria-label="Read How to Document Customer-Specific Configuration for Future Product Decisions"><img src="https://www.bing.com/th?id=OIP.xq6a3rb-HPoLboRx-HnDewHaEK&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Feature flag and configuration drift matrix feeding enterprise product roadmap decisions" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="document-customer-specific-configuration-future-product-decisions.html">How to Document Customer-Specific Configuration for Future Product Decisions</a></h3><p class="article-card__excerpt">Forward Deployed Engineers routinely ship custom feature flags, Helm overrides, and bespoke prompt adapters to unblock enterprise go-lives—only for those tweaks to disappear from Product Management’s view. By documenting tenant overrides with structured rationale metadata and aggregating drift across deployments, engineering teams turn messy field configurations into quantitative product roadmap evidence.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="document-customer-specific-configuration-future-product-decisions.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="software"><a class="article-card__media" href="measure-whether-customer-operate-ai-system-without-fde-support.html" aria-label="Read How to Measure Whether a Customer Can Operate the AI System Without FDE Support"><img src="https://www.bing.com/th?id=OIP.4YzMZcbmO-kx5PMYejAWwQAAAA&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Customer operations maturity dashboard measuring readiness for independent AI operations" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>8 min read</span></div><h3 class="article-card__title"><a href="measure-whether-customer-operate-ai-system-without-fde-support.html">How to Measure Whether a Customer Can Operate the AI System Without FDE Support</a></h3><p class="article-card__excerpt">Declaring a customer ready for handover simply because training slides were delivered or P1 tickets paused for two weeks almost always triggers an emergency FDE re-escalation a month later. Measuring true customer AI self-sufficiency requires tracking unassisted incident resolution, eliminating hidden Slack backchannels, and validating operational maturity across a structured shadow-off period.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="measure-whether-customer-operate-ai-system-without-fde-support.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="newsletter" aria-labelledby="article-newsletter-heading">
+      <div class="container">
+        <div class="newsletter-box">
+          <div>
+            <span class="newsletter-box__eyebrow">
+              <i data-lucide="mail" aria-hidden="true" style="width:14px;height:14px;"></i>
+              Daily Morning Briefing
+            </span>
+            <h2 class="newsletter-box__title" id="article-newsletter-heading">Stay Ahead of Technology.</h2>
+            <p class="newsletter-box__desc">Get the latest technology insights, AI updates, and expert guides delivered straight to your inbox.</p>
+          </div>
+
+          <form class="newsletter-form" data-newsletter-form novalidate>
+            <label class="sr-only" for="article-newsletter-email">Email address</label>
+            <div class="newsletter-form__row">
+              <input class="newsletter-form__input" id="article-newsletter-email" type="email" name="email" placeholder="Enter your email address" autocomplete="email" required>
+              <button class="btn btn--accent" type="submit">
+                Subscribe <i data-lucide="send" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="newsletter-form__hint">Curated every weekday morning. Zero spam, unsubscribe in one click.</p>
+            <div class="newsletter-form__feedback" data-newsletter-feedback role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-logo" href="../index.html">
+            <span class="brand-wordmark">
+              Think<span class="brand-wordmark__accent">Tech</span>
+              <span class="brand-wordmark__tag">Daily</span>
+            </span>
+          </a>
+          <p class="footer-brand__desc">
+            Independent technology journalism crafted for engineers, product builders, and curious minds navigating the future of software and silicon.
+          </p>
+          <div class="footer-socials" aria-label="Social Media">
+            <a class="social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on X">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a class="social-btn" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on LinkedIn">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+            <a class="social-btn" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on GitHub">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
+            </a>
+            <a class="social-btn" href="../category.html" aria-label="Browse Feed">
+              <i data-lucide="rss" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../category.html">All Articles</a></li>
+            <li><a href="../about.html">About Us</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="#newsletter">Newsletter</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Categories</h3>
+          <ul class="footer-links">
+            <li><a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a></li>
+            <li><a href="../category.html?cat=software">Software &amp; Applications</a></li>
+            <li><a href="../category.html?cat=gadgets">Gadgets &amp; Technology</a></li>
+            <li><a href="../category.html?cat=cybersecurity">Cybersecurity</a></li>
+            <li><a href="../category.html?cat=web-development">Web Development</a></li>
+            <li><a href="../category.html?cat=future-technology">Future Technology</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Publication</h3>
+          <ul class="footer-links">
+            <li><a href="../about.html#editorial-standards">Editorial Standards</a></li>
+            <li><a href="../about.html#team">Editorial Team</a></li>
+            <li><a href="../about.html#privacy-policy">Privacy Policy</a></li>
+            <li><a href="../about.html#terms-conditions">Terms &amp; Conditions</a></li>
+            <li><a href="../contact.html">Press &amp; Tips</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Think Tech Daily. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="../about.html#privacy-policy">Privacy Policy</a>
+          <a href="../about.html#terms-conditions">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" aria-hidden="true">
+    <div class="search-modal__dialog">
+      <div class="search-modal__bar">
+        <i data-lucide="search" aria-hidden="true"></i>
+        <h2 class="sr-only" id="search-modal-title">Search Think Tech Daily</h2>
+        <input class="search-modal__input" id="search-modal-input" type="search" placeholder="Search articles, topics, or tags..." autocomplete="off">
+        <button class="search-modal__close" type="button" data-search-close>ESC</button>
+      </div>
+      <div class="search-modal__body">
+        <div class="search-modal__status" id="search-results-status"></div>
+        <div class="search-results-list" id="search-results-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+    <i data-lucide="arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="../js/articles.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

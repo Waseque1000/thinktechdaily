@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="IsaPakhNut5acW6xMLNEn-YHvqFS-6qQelJmlymGHYg">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MLC58JGV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <title>How to Build a Customer-Reproducible Edge AI Acceptance Test | Think Tech Daily</title>
+  <meta name="description" content="Build an objective edge AI acceptance test customers run in 15 minutes with golden clips, JSON assertions, thermal soak checks, and cold-reboot validation.">
+  <meta name="keywords" content="edge AI acceptance test, Site Acceptance Test computer vision, SAT edge deployment, golden clip validation, edge AI soak test, cold reboot recovery test">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://thinktechdaily.com/articles/build-customer-reproducible-edge-ai-acceptance-test.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Think Tech Daily">
+  <meta property="og:title" content="How to Build a Customer-Reproducible Edge AI Acceptance Test">
+  <meta property="og:description" content="Build an objective edge AI acceptance test customers run in 15 minutes with golden clips, JSON assertions, thermal soak checks, and cold-reboot validation.">
+  <meta property="og:url" content="https://thinktechdaily.com/articles/build-customer-reproducible-edge-ai-acceptance-test.html">
+  <meta property="og:image" content="https://www.bing.com/th?id=OIP.p1FMCfi1da_8Lr8TiAulTgHaFu&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+  <meta property="article:published_time" content="2026-12-26">
+  <meta property="article:section" content="Software &amp; Applications">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Build a Customer-Reproducible Edge AI Acceptance Test">
+  <meta name="twitter:description" content="Build an objective edge AI acceptance test customers run in 15 minutes with golden clips, JSON assertions, thermal soak checks, and cold-reboot validation.">
+  <meta name="twitter:image" content="https://www.bing.com/th?id=OIP.p1FMCfi1da_8Lr8TiAulTgHaFu&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "How to Build a Customer-Reproducible Edge AI Acceptance Test",
+  "description": "Build an objective edge AI acceptance test customers run in 15 minutes with golden clips, JSON assertions, thermal soak checks, and cold-reboot validation.",
+  "keywords": "edge AI acceptance test, Site Acceptance Test computer vision, SAT edge deployment, golden clip validation, edge AI soak test, cold reboot recovery test",
+  "image": [
+    "https://www.bing.com/th?id=OIP.p1FMCfi1da_8Lr8TiAulTgHaFu&w=948&h=548&c=7&rs=1"
+  ],
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "wordCount": 1668,
+  "articleSection": "Software & Applications",
+  "author": {
+    "@type": "Organization",
+    "name": "Think Tech Editorial"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Think Tech Daily",
+    "url": "https://thinktechdaily.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://thinktechdaily.com/articles/build-customer-reproducible-edge-ai-acceptance-test.html"
+  }
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://thinktechdaily.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Software & Applications",
+      "item": "https://thinktechdaily.com/category.html?cat=software"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to Build a Customer-Reproducible Edge AI Acceptance Test",
+      "item": "https://thinktechdaily.com/articles/build-customer-reproducible-edge-ai-acceptance-test.html"
+    }
+  ]
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why not run the acceptance test only against live camera feeds?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Live camera scenes vary wildly based on shift schedules, weather, or idle production lines. Pinned golden clips injected through the production decode path guarantee repeatable detection and latency assertions at any hour, while camera ping and RTSP stream-probe checks still verify live network integration."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long should the sustained-load soak portion of an SAT last?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For a practical 15-minute on-site test, a 7-minute multi-stream soak under full contracted camera FPS is enough to surface immediate memory leaks, /dev/shm exhaustion, and rapid thermal ramp. Pair that with an optional overnight 12-hour burn-in during staging before shipping hardware to the plant."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What tolerance should golden-clip bounding-box assertions use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Avoid brittle pixel-exact comparisons, which break across minor GPU driver or decoder updates. Assert expected event presence within ±0.5 seconds, object count accuracy, and bounding-box Intersection over Union (IoU) ≥ 0.75 against reference annotations."
+      }
+    }
+  ]
+}
+</script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/article.css">
+
+  <!-- Lucide Icons -->
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-static-article="true">
+  <a class="skip-link" href="#article-page-root">Skip to article</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../index.html" aria-label="Think Tech Daily Home">
+        <span class="brand-wordmark">
+          Think<span class="brand-wordmark__accent">Tech</span>
+          <span class="brand-wordmark__tag">Daily</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="nav-link is-active" href="../category.html?cat=software">Software</a>
+        <a class="nav-link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="nav-link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="nav-link" href="../category.html?cat=tech-news">Tech News</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-search-open aria-label="Search articles">
+          <i data-lucide="search" aria-hidden="true"></i>
+          <span class="search-trigger__label">Search</span>
+          <span class="search-trigger__kbd" aria-hidden="true">/</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+      <div class="mobile-nav__list">
+        <a class="mobile-nav__link" href="../index.html">Home</a>
+        <a class="mobile-nav__link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="mobile-nav__link" href="../category.html?cat=software">Software</a>
+        <a class="mobile-nav__link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="mobile-nav__link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="mobile-nav__link" href="../category.html?cat=tech-news">Tech News</a>
+      </div>
+      <div class="mobile-nav__footer">
+        <a class="btn btn--secondary" style="flex: 1;" href="../about.html">About Us</a>
+        <a class="btn btn--primary" style="flex: 1;" href="../contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" id="reading-progress-bar"></div>
+  </div>
+
+  <main id="article-page-root">
+    <article id="article-reading-area">
+      <header class="article-header">
+        <div class="container">
+          <div class="article-header__inner">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              <a href="../index.html">Home</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <a href="../category.html?cat=software">Software &amp; Applications</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <span aria-current="page">How to Build a Customer-Reproducible Edge AI Acceptance Test</span>
+            </nav>
+
+            <a class="badge" href="../category.html?cat=software">Software &amp; Applications</a>
+            <h1 class="article-header__headline">How to Build a Customer-Reproducible Edge AI Acceptance Test</h1>
+            <p class="article-header__subtitle">How to replace subjective deployment sign-offs with a self-contained 15-minute Site Acceptance Test covering golden-clip assertions, thermal soak stability, and cold-reboot recovery.</p>
+
+            <div class="article-byline">
+              <div class="article-byline__author">
+                <div class="article-byline__avatar" aria-hidden="true">TT</div>
+                <div>
+                  <div class="article-byline__name">Think Tech Editorial</div>
+                  <div class="article-byline__role">Edge AI &amp; Field Engineering Desk</div>
+                </div>
+              </div>
+
+              <div class="article-byline__meta">
+                <time datetime="2026-12-26">Dec 26, 2026</time>
+                <span aria-hidden="true">•</span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>8 min read</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <figure class="article-hero-figure" id="article-hero-figure">
+        <div class="article-hero-figure__frame">
+          <img src="https://www.bing.com/th?id=OIP.p1FMCfi1da_8Lr8TiAulTgHaFu&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Automated hardware and software Site Acceptance Test verification checklist for edge AI appliances" width="948" height="548" fetchpriority="high" referrerpolicy="no-referrer">
+          <figcaption>An automated 15-minute Site Acceptance Test transforms ambiguous pilot handoffs into deterministic, customer-verifiable engineering sign-off.</figcaption>
+        </div>
+      </figure>
+
+      <div class="container">
+        <div class="article-layout">
+          <aside class="article-sidebar" aria-label="Article outline and sharing">
+            <div class="article-toc-card">
+              <h2 class="article-toc__title">Table of Contents</h2>
+              <ul class="toc-list" id="article-toc-list">
+                <li class="toc-item toc-item--h2"><a href="#why-manual-eyeball-sign-off-fails-customers" data-toc-link="why-manual-eyeball-sign-off-fails-customers">Why Manual “Eyeball” Sign-Off Fails Both Parties</a></li>
+                <li class="toc-item toc-item--h2"><a href="#the-four-stage-15-minute-sat-architecture" data-toc-link="the-four-stage-15-minute-sat-architecture">The Four-Stage 15-Minute SAT Architecture</a></li>
+                <li class="toc-item toc-item--h2"><a href="#golden-clip-and-expected-json-assertions" data-toc-link="golden-clip-and-expected-json-assertions">Pinned Golden Clip and Expected JSON Assertions</a></li>
+                <li class="toc-item toc-item--h3"><a href="#why-frame-exact-hashing-is-too-brittle" data-toc-link="why-frame-exact-hashing-is-too-brittle">Why Frame-Exact Hashing Is Too Brittle (and What to Assert Instead)</a></li>
+                <li class="toc-item toc-item--h2"><a href="#cold-reboot-and-sustained-load-soak-validation" data-toc-link="cold-reboot-and-sustained-load-soak-validation">Cold-Reboot Recovery and Sustained-Load Validation</a></li>
+                <li class="toc-item toc-item--h2"><a href="#delivering-an-auditable-pass-fail-report-artifact" data-toc-link="delivering-an-auditable-pass-fail-report-artifact">Delivering an Auditable Pass/Fail Report Artifact</a></li>
+                <li class="toc-item toc-item--h2"><a href="#handling-site-specific-camera-and-network-variances" data-toc-link="handling-site-specific-camera-and-network-variances">Handling Site-Specific Camera and Network Variances</a></li>
+                <li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
+                <li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
+                <li class="toc-item toc-item--h3"><a href="#why-not-run-the-acceptance-test-only-against-live-camera-feeds" data-toc-link="why-not-run-the-acceptance-test-only-against-live-camera-feeds">Why not run the acceptance test only against live camera feeds?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#how-long-should-the-sustained-load-soak-portion-of-an-sat-last" data-toc-link="how-long-should-the-sustained-load-soak-portion-of-an-sat-last">How long should the sustained-load soak portion of an SAT last?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#what-tolerance-should-golden-clip-bounding-box-assertions-use" data-toc-link="what-tolerance-should-golden-clip-bounding-box-assertions-use">What tolerance should golden-clip bounding-box assertions use?</a></li>
+              </ul>
+
+              <div class="article-share-box">
+                <span class="article-share-box__label">Share this guide</span>
+                <div class="share-buttons">
+                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=How%20to%20Build%20a%20Customer-Reproducible%20Edge%20AI%20Acceptance%20Test&amp;url=https%3A//thinktechdaily.com/articles/build-customer-reproducible-edge-ai-acceptance-test.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X
+                  </a>
+                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//thinktechdaily.com/articles/build-customer-reproducible-edge-ai-acceptance-test.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg> LinkedIn
+                  </a>
+                  <button class="share-btn" id="share-copy-link" type="button">
+                    <i data-lucide="link" aria-hidden="true"></i> Copy Link
+                  </button>
+                </div>
+                <span class="share-copy-status" id="share-copy-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </aside>
+
+          <div>
+            <div class="article-prose" id="article-prose">
+<p class="article-lead">Too many edge computer vision pilots die in &ldquo;almost production&rdquo; purgatory. Your field engineer watches a live camera feed for ten minutes, declares the system ready, and drives to the airport—only for the customer&rsquo;s plant reliability team to report dropped detections or a hung reboot two weeks later. Eliminating sign-off ambiguity requires shipping a self-contained, deterministic <strong>edge AI acceptance test</strong> (Site Acceptance Test, or SAT) that the customer&rsquo;s own IT or OT engineer can trigger in 15 minutes and receive an unambiguous pass/fail artifact.</p><h2 id="why-manual-eyeball-sign-off-fails-customers">Why Manual &ldquo;Eyeball&rdquo; Sign-Off Fails Both Parties</h2><p>Subjective <a href="how-to-write-user-acceptance-criteria-examples.html" data-interlink="true">acceptance criteria</a> (&ldquo;looks accurate on Dock 2&rdquo;) punish both vendor and buyer. Without pinned inputs and hard numerical tolerances, a quiet afternoon with zero forklift traffic makes a broken detector look 100% healthy, while a single missed frame during an informal demo triggers weeks of ad-hoc threshold tweaking.</p><p>A production-grade SAT solves this by separating <em>model algorithmic behavior</em> from <em>site hardware and network integration</em> across four repeatable phases:</p><ul><li><strong>Zero external dependencies during validation:</strong> Even if the plant&rsquo;s live conveyor is idle during the maintenance window, the test injects a SHA-256-pinned golden video clip locally through the exact production decode and inference pipeline.</li><li><strong>Objective numerical thresholds:</strong> Every assertion compares measured latency, dropped-frame ratio, bounding-box IoU/count tolerance, and SoC temperature against written contract limits.</li><li><strong>Sustained load &amp; power-cut verification:</strong> A 5-minute sustained-throughput soak plus a hard cold-reboot test catches <a href="monitor-edge-ai-power-thermal-constraints-production.html" data-interlink="true">thermal throttling</a>, systemd ordering races, and <code>/dev/shm</code> leaks that a 10-second smoke test misses.</li></ul><aside class="article-callout article-callout--info" data-highlight-box="true"><div class="article-callout__title">Design the SAT for Customer Self-Execution</div><p>Your field engineers should never be the only people able to run acceptance verification. Package the SAT as a single idempotent command—such as <code>sudo edge-sat run --site-config /etc/edge/overlay.json</code>—that leaves the production configuration untouched and outputs a timestamped JSON and HTML summary report.</p></aside><h2 id="the-four-stage-15-minute-sat-architecture">The Four-Stage 15-Minute SAT Architecture</h2><p>Budgeting the full test inside 15 minutes respects plant floor schedules while exercising every failure mode common to embedded AI hardware. Structure the runner into four sequential gates.</p><div class="table-wrap"><table><thead><tr><th>SAT Stage</th><th>Time Budget</th><th>What Is Exercised</th><th>Objective Pass Criteria</th></tr></thead><tbody><tr><td>1. Pre-Flight &amp; Hardware Inventory</td><td>1 min</td><td>CUDA/TensorRT runtime, <code>nvpmodel</code> profile, NVMe free space, NTP sync, camera ping/RTSP probe</td><td>All target cameras reachable (&lt; 10 ms RTT), &ge; 25% disk headroom, correct GPU power mode locked</td></tr><tr><td>2. Pinned Golden Clip Assertion</td><td>3 min</td><td>Full decode &rarr; preprocess &rarr; TensorRT inference &rarr; post-process path using local H.264 clip</td><td>Event count &amp; class labels match expected JSON manifest (&plusmn;1 frame tolerance, IoU &ge; 0.75)</td></tr><tr><td>3. Multi-Stream Thermal &amp; Latency Soak</td><td>7 min</td><td>Synthetic multi-camera replay matching contracted stream count &amp; FPS (e.g., 4&times;15 FPS)</td><td>p95 latency &le; SLA (e.g., 45 ms), 0 OOM/SIGBUS events, GPU clock ratio &ge; 0.90, Tj &lt; 85&deg;C</td></tr><tr><td>4. Cold-Reboot &amp; Auto-Recovery</td><td>4 min</td><td>Automated reboot (or power-cycle prompt) followed by autonomous service startup check</td><td>Inference pipeline healthy within 90 s of boot with zero manual SSH intervention</td></tr></tbody></table></div>
+<aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="test-edge-ai-under-realistic-network-interruptions.html" data-interlink="true">How to Test Edge AI Under Realistic Network Interruptions</a></li>
+  <li><a href="decide-what-runs-edge-vs-cloud-customer-deployment.html" data-interlink="true">How to Decide What Runs on Edge vs. Cloud in a Customer Deployment</a></li>
+</ul>
+</aside>
+<h2 id="golden-clip-and-expected-json-assertions">Pinned Golden Clip and Expected JSON Assertions</h2><p>The cornerstone of a reproducible <strong>edge AI acceptance test</strong> is a 30-to-60-second H.264/MP4 golden clip bundled inside the release artifact (pinned by SHA-256 checksum) paired with an expected ground-truth JSON assertions file. Crucially, do not inject raw JPEG images straight into Python—feed the golden MP4 into the exact same GStreamer/FFmpeg <a href="handle-camera-network-constraints-on-premise-vision-ai.html" data-interlink="true">RTSP</a> source abstraction your production pipeline uses (for instance, via a local loopback RTSP server or <code>filesrc</code> test mode) so hardware decoding, color-space conversion, and ring-buffer queuing are tested end to end.</p><figure class="article-inline-figure"><img src="https://www.bing.com/th?id=OIP.GIRuYU5zRjgQHSpHOb0H0QHaGq&amp;w=624&amp;h=352&amp;c=7&amp;rs=1" alt="Reproducible test harness diagram validating golden video clip assertions and system health" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Feeding a checksum-pinned golden clip through the production decode and inference pipeline isolates model/runtime regressions from live camera lighting variance.</figcaption></figure><h3 id="why-frame-exact-hashing-is-too-brittle">Why Frame-Exact Hashing Is Too Brittle (and What to Assert Instead)</h3><p>Hardware video decoders and floating-point TensorRT kernels across minor L4T revisions can differ at the fifth decimal place, shifting a bounding box by 1 pixel or nudging confidence from <code>0.712</code> to <code>0.709</code>. Asserting exact byte-for-byte JSON equality causes false test failures. Instead, assert semantic detection invariants:</p><ul><li><strong>Critical event recall:</strong> Every labeled ground-truth event window in the golden clip (e.g., forklift enters Zone A between seconds 12.0 and 15.5) must emit at least one matching event within &plusmn;0.5 s.</li><li><strong>Spatial IoU &amp; count bounds:</strong> Per-checkpoint object counts match expected counts, and matched bounding boxes achieve IoU &ge; 0.75 against reference coordinates.</li><li><strong>Zero hallucinated false alarms:</strong> Empty control segments in the golden clip emit zero high-confidence alerts.</li></ul><div class="code-block"><div class="code-block__header"><span class="code-block__title">test_sat_golden.py — Deterministic Golden-Clip &amp; Soak Assertion Harness (pytest)</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-python">import hashlib, json, subprocess, time, urllib.request
+from pathlib import Path
+import pytest
+
+GOLDEN_MP4 = Path("/opt/edge-sat/fixtures/golden_dock_v3.mp4")
+EXPECTED_JSON = Path("/opt/edge-sat/fixtures/golden_dock_v3_expected.json")
+GOLDEN_SHA256 = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+
+def compute_iou(a: list[float], b: list[float]) -&gt; float:
+    x1, y1 = max(a[0], b[0]), max(a[1], b[1])
+    x2, y2 = min(a[2], b[2]), min(a[3], b[3])
+    inter = max(0.0, x2 - x1) * max(0.0, y2 - y1)
+    area_a = max(0.0, a[2] - a[0]) * max(0.0, a[3] - a[1])
+    area_b = max(0.0, b[2] - b[0]) * max(0.0, b[3] - b[1])
+    return inter / (area_a + area_b - inter + 1e-9)
+
+def test_golden_fixture_integrity():
+    digest = hashlib.sha256(GOLDEN_MP4.read_bytes()).hexdigest()
+    assert digest == GOLDEN_SHA256, f"Golden clip checksum mismatch: {digest}"
+
+def test_pipeline_golden_assertions(tmp_path):
+    out_events = tmp_path / "observed_events.json"
+    subprocess.run([
+        "/usr/local/bin/edge-pipeline-replay",
+        "--input", str(GOLDEN_MP4),
+        "--output", str(out_events),
+        "--timeout", "120"
+    ], check=True)
+
+    expected = json.loads(EXPECTED_JSON.read_text())["checkpoints"]
+    observed = json.loads(out_events.read_text())["events"]
+
+    for cp in expected:
+        matches = [
+            ev for ev in observed
+            if ev["label"] == cp["label"]
+            and abs(ev["ts_offset"] - cp["ts_offset"]) &lt;= 0.5
+            and compute_iou(ev["bbox"], cp["bbox"]) &gt;= 0.75
+        ]
+        assert matches, f"Missing expected detection at {cp['ts_offset']}s: {cp['label']}"
+
+def test_thermal_and_latency_sla():
+    with urllib.request.urlopen("http://127.0.0.1:9102/metrics/summary", timeout=3) as resp:
+        stats = json.loads(resp.read().decode())
+    assert stats["p95_inference_ms"] &lt;= 45.0, f"Latency SLA breach: {stats['p95_inference_ms']}ms"
+    assert stats["dropped_frame_ratio"] &lt;= 0.005, "Dropped frames exceeded 0.5%"
+    assert stats["gpu_clock_ratio"] &gt;= 0.90, "Thermal/power throttling detected during soak"</code></pre></div><h2 id="cold-reboot-and-sustained-load-soak-validation">Cold-Reboot Recovery and Sustained-Load Validation</h2><p>In industrial facilities, unplanned power outages and breaker trips happen regularly. A system that only boots cleanly when an engineer manually runs <code>docker compose up</code> after NTP syncs will silently fail on its first weekend power blink.</p><p>Build an explicit cold-reboot stage into the SAT CLI runner using a persisted state marker (for example, <code>/var/lib/edge-sat/state.json</code>). Phase A records pre-reboot uptime, arms a post-boot systemd verification target, and instructs the customer&rsquo;s OT technician either to toggle the smart PDU/breaker or confirm an automated <code>systemctl reboot</code>. When the unit comes back up, Phase B waits up to 90 seconds for:</p><ol><li>All configured RTSP streams to reconnect automatically even if the PoE camera switch takes 45 seconds longer than the Jetson to boot.</li><li><code>systemd</code> units and container health probes to reach <code>active (running)</code> with zero crash-loop restarts.</li><li>Local outbound heartbeat and diagnostic mTLS endpoints to re-establish connectivity without manual intervention.</li></ol><div class="code-block"><div class="code-block__header"><span class="code-block__title">edge-sat-run.sh — Customer CLI Wrapper Generating Signed Pass/Fail Report Artifact</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">#!/usr/bin/env bash
+set -euo pipefail
+
+REPORT_DIR="/var/log/edge-sat"
+TS="$(date -u +%Y%m%dT%H%M%SZ)"
+REPORT_JSON="${REPORT_DIR}/sat-report-${TS}.json"
+mkdir -p "${REPORT_DIR}"
+
+echo "[1/3] Running hardware inventory, camera probes, and golden-clip assertions..."
+pytest -q /opt/edge-sat/test_sat_golden.py --json-report --json-report-file="${REPORT_JSON}"
+
+echo "[2/3] Capturing system config &amp; thermal snapshot..."
+sha256sum /etc/edge/overlay.json &gt;&gt; "${REPORT_DIR}/sat-manifest-${TS}.sha256"
+
+echo "[3/3] SAT artifact written to ${REPORT_JSON}"
+echo "Next step: run 'sudo edge-sat reboot-verify' to validate cold-boot recovery."</code></pre></div><h2 id="delivering-an-auditable-pass-fail-report-artifact">Delivering an Auditable Pass/Fail Report Artifact</h2><p>The final output of an <strong>edge AI acceptance test</strong> should be a signed or checksummed artifact stored both locally on the appliance and uploaded to your customer deployment portal. Include the device serial number, software container digest, TensorRT model SHA-256, site overlay hash, camera reachability table, p50/p95/p99 latency percentiles, peak SoC junction temperature, and cold-reboot recovery time.</p><p>Structure the final report so non-specialist plant engineers can verify compliance in ten seconds without parsing pytest tracebacks. Lead with a top-level boolean verdict (<code>SAT_PASS</code> or <code>SAT_FAIL</code>), a plain-English table listing each gate&rsquo;s measured value against its contracted threshold, and explicit remediation hints if any check fails—for example, distinguishing &ldquo;Camera 3 RTSP timeout on VLAN 40&rdquo; from &ldquo;GPU thermal throttling above 86&deg;C.&rdquo;</p><p>When both vendor and customer archive that single JSON/PDF artifact against the site handover ticket, any future regression has an exact day-one performance baseline for comparison—turning finger-pointing into fast root-cause triage. Better yet, wire your customer success onboarding checklist so commercial go-live milestones tie directly to an uploaded <code>SAT_PASS</code> artifact rather than informal email approval.</p><h2 id="handling-site-specific-camera-and-network-variances">Handling Site-Specific Camera and Network Variances</h2><p>While the golden-clip test guarantees software and silicon parity, field installations routinely fail on site-specific plumbing: mismatched PoE+ switch budgets, camera sub-stream bitrates set to MJPEG instead of H.264, or NTP drift breaking TLS handshakes. Extend Stage 1 of your SAT runner to probe every live RTSP stream declared in <code>/etc/edge/overlay.json</code> using <code>ffprobe</code> for five seconds—asserting codec format, resolution, keyframe interval (GOP &le; 2 s), and sustained frame arrival rate before declaring the site ready for live shift traffic.</p><aside class="article-callout article-callout--tip" data-highlight-box="true"><div class="article-callout__title">Re-Run the SAT Automatically After Every OTA Ring Upgrade</div><p>Do not retire the acceptance test after initial installation. Trigger Stage 1 and Stage 2 automatically inside your maintenance window after every OTA release upgrade; if golden-clip assertions or p95 latency regress on the actual site hardware, trigger an instant automated rollback before shift start.</p></aside>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="validate-model-accuracy-lighting-shift-changes-production.html" data-interlink="true">How to Validate Model Accuracy Across Lighting and Shift Changes in Production</a></li>
+  <li><a href="build-edge-ai-rollback-plan-customer-production-lines.html" data-interlink="true">How to Build an Edge AI Rollback Plan for Customer Production Lines</a></li>
+</ul>
+</aside>
+<h2 id="conclusion">Conclusion</h2><p>An objective, customer-reproducible <strong>edge AI acceptance test</strong> closes the gap between engineering demo and operational trust. By combining checksum-pinned golden clips with IoU and latency assertions, multi-stream thermal soak validation, autonomous cold-reboot checks, and a portable pass/fail report artifact, you empower every customer IT or OT engineer to verify deployment readiness in 15 minutes flat.</p><h2 id="frequently-asked-questions">Frequently Asked Questions</h2><h3 id="why-not-run-the-acceptance-test-only-against-live-camera-feeds">Why not run the acceptance test only against live camera feeds?</h3><p>Live camera scenes vary wildly based on shift schedules, weather, or idle production lines. Pinned golden clips injected through the production decode path guarantee repeatable detection and latency assertions at any hour, while camera ping and RTSP stream-probe checks still verify live network integration.</p><h3 id="how-long-should-the-sustained-load-soak-portion-of-an-sat-last">How long should the sustained-load soak portion of an SAT last?</h3><p>For a practical 15-minute on-site test, a 7-minute multi-stream soak under full contracted camera FPS is enough to surface immediate memory leaks, <code>/dev/shm</code> exhaustion, and rapid thermal ramp. Pair that with an optional overnight 12-hour burn-in during staging before shipping hardware to the plant.</p><h3 id="what-tolerance-should-golden-clip-bounding-box-assertions-use">What tolerance should golden-clip bounding-box assertions use?</h3><p>Avoid brittle pixel-exact comparisons, which break across minor GPU driver or decoder updates. Assert expected event presence within &plusmn;0.5 seconds, object count accuracy, and bounding-box Intersection over Union (IoU) &ge; 0.75 against reference annotations.</p>
+              <div class="article-tags"><span class="badge badge--navy">Acceptance Testing</span><span class="badge badge--navy">Site Reliability</span><span class="badge badge--navy">Edge AI</span></div>
+            </div>
+
+            <section class="author-box" aria-label="About the author">
+              <div class="author-box__avatar" aria-hidden="true">TT</div>
+              <div>
+                <div class="author-box__role">Edge AI &amp; Field Engineering Desk</div>
+                <h2 class="author-box__name">Think Tech Editorial</h2>
+                <p class="author-box__bio">Production engineering playbooks on edge AI deployment, computer vision pipelines, NVIDIA Jetson operations, and field reliability.</p>
+              </div>
+            </section>
+
+            <nav class="prev-next-grid" aria-label="Article navigation">
+              <a class="prev-next-card" href="decide-what-runs-edge-vs-cloud-customer-deployment.html">
+                <span class="prev-next-card__label"><i data-lucide="arrow-left" aria-hidden="true"></i> Previous Article</span>
+                <span class="prev-next-card__title">How to Decide What Runs on Edge vs. Cloud in a Customer Deployment</span>
+              </a>
+              <a class="prev-next-card prev-next-card--next" href="complete-customer-security-review-embedded-ai-deployment.html"><span class="prev-next-card__label">Next Article <i data-lucide="arrow-right" aria-hidden="true"></i></span><span class="prev-next-card__title">How to Complete a Customer Security Review for an Embedded AI Deployment</span></a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="section section--surface" id="related-articles-section" aria-labelledby="related-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Continue Reading</span>
+            <h2 class="section-title" id="related-heading">Related Articles</h2>
+          </div>
+          <a class="section-link" href="../category.html">
+            All stories <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="articles-grid">
+          <article class="article-card" data-category="software"><a class="article-card__media" href="debug-model-works-dev-box-fails-target-device.html" aria-label="Read How to Debug a Model That Works on the Dev Box but Fails on the Target Device"><img src="https://www.bing.com/th?id=OIP.9Pw7vPVC2MEcGvYw-oDGwQHaFj&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Engineer debugging an embedded edge AI target hardware module using terminal diagnostics" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="debug-model-works-dev-box-fails-target-device.html">How to Debug a Model That Works on the Dev Box but Fails on the Target Device</a></h3><p class="article-card__excerpt">Every edge AI team hits the same wall: a detector scores 0.94 mAP on an x86 workstation, then outputs garbage boxes or crashes with cryptic CUDA errors on the target Jetson or ARM64 box. Disciplined edge AI target device debugging isolates preprocessing tensor parity, quantization drift, engine SM architecture builds, and Linux memory limits layer by layer.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="debug-model-works-dev-box-fails-target-device.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="software"><a class="article-card__media" href="manage-edge-device-fleets-across-multiple-customer-sites.html" aria-label="Read How to Manage Edge Device Fleets Across Multiple Customer Sites"><img src="https://www.bing.com/th?id=OIP.10aN0GaXT1zgZ4xx0NppXgHaHa&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Distributed edge device fleet management topology linking remote industrial sites to a central control plane" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="manage-edge-device-fleets-across-multiple-customer-sites.html">How to Manage Edge Device Fleets Across Multiple Customer Sites</a></h3><p class="article-card__excerpt">Moving an edge AI deployment from a single pilot unit to 200 devices across customer warehouses breaks manual SSH scripts, ad-hoc Docker tags, and golden disk images. Reliable multi-site edge device fleet management relies on outbound-only mTLS registration, site-grouped rollout rings, declarative config overlays, and portless remote diagnostics.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="manage-edge-device-fleets-across-multiple-customer-sites.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="artificial-intelligence"><a class="article-card__media" href="migrate-custom-agent-integration-to-mcp-server.html" aria-label="Read How to Migrate a Custom Agent Integration to an MCP Server"><img src="https://www.bing.com/th?id=OIP.PL-bgRbhTF3fXpaulFheUQHaEe&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Engineering migration from custom agent integration to an MCP server" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="migrate-custom-agent-integration-to-mcp-server.html">How to Migrate a Custom Agent Integration to an MCP Server</a></h3><p class="article-card__excerpt">Migrate bespoke AI agent tool integrations to a standardized MCP server using a strangler-fig rollout, domain-service wrappers, dual-run shadow evals, and cutover checks.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="migrate-custom-agent-integration-to-mcp-server.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="newsletter" aria-labelledby="article-newsletter-heading">
+      <div class="container">
+        <div class="newsletter-box">
+          <div>
+            <span class="newsletter-box__eyebrow">
+              <i data-lucide="mail" aria-hidden="true" style="width:14px;height:14px;"></i>
+              Daily Morning Briefing
+            </span>
+            <h2 class="newsletter-box__title" id="article-newsletter-heading">Stay Ahead of Technology.</h2>
+            <p class="newsletter-box__desc">Get the latest technology insights, AI updates, and expert guides delivered straight to your inbox.</p>
+          </div>
+
+          <form class="newsletter-form" data-newsletter-form novalidate>
+            <label class="sr-only" for="article-newsletter-email">Email address</label>
+            <div class="newsletter-form__row">
+              <input class="newsletter-form__input" id="article-newsletter-email" type="email" name="email" placeholder="Enter your email address" autocomplete="email" required>
+              <button class="btn btn--accent" type="submit">
+                Subscribe <i data-lucide="send" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="newsletter-form__hint">Curated every weekday morning. Zero spam, unsubscribe in one click.</p>
+            <div class="newsletter-form__feedback" data-newsletter-feedback role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-logo" href="../index.html">
+            <span class="brand-wordmark">
+              Think<span class="brand-wordmark__accent">Tech</span>
+              <span class="brand-wordmark__tag">Daily</span>
+            </span>
+          </a>
+          <p class="footer-brand__desc">
+            Independent technology journalism crafted for engineers, product builders, and curious minds navigating the future of software and silicon.
+          </p>
+          <div class="footer-socials" aria-label="Social Media">
+            <a class="social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on X">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a class="social-btn" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on LinkedIn">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+            <a class="social-btn" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on GitHub">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
+            </a>
+            <a class="social-btn" href="../category.html" aria-label="Browse Feed">
+              <i data-lucide="rss" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../category.html">All Articles</a></li>
+            <li><a href="../about.html">About Us</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="#newsletter">Newsletter</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Categories</h3>
+          <ul class="footer-links">
+            <li><a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a></li>
+            <li><a href="../category.html?cat=software">Software &amp; Applications</a></li>
+            <li><a href="../category.html?cat=gadgets">Gadgets &amp; Technology</a></li>
+            <li><a href="../category.html?cat=cybersecurity">Cybersecurity</a></li>
+            <li><a href="../category.html?cat=web-development">Web Development</a></li>
+            <li><a href="../category.html?cat=future-technology">Future Technology</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Publication</h3>
+          <ul class="footer-links">
+            <li><a href="../about.html#editorial-standards">Editorial Standards</a></li>
+            <li><a href="../about.html#team">Editorial Team</a></li>
+            <li><a href="../about.html#privacy-policy">Privacy Policy</a></li>
+            <li><a href="../about.html#terms-conditions">Terms &amp; Conditions</a></li>
+            <li><a href="../contact.html">Press &amp; Tips</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Think Tech Daily. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="../about.html#privacy-policy">Privacy Policy</a>
+          <a href="../about.html#terms-conditions">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" aria-hidden="true">
+    <div class="search-modal__dialog">
+      <div class="search-modal__bar">
+        <i data-lucide="search" aria-hidden="true"></i>
+        <h2 class="sr-only" id="search-modal-title">Search Think Tech Daily</h2>
+        <input class="search-modal__input" id="search-modal-input" type="search" placeholder="Search articles, topics, or tags..." autocomplete="off">
+        <button class="search-modal__close" type="button" data-search-close>ESC</button>
+      </div>
+      <div class="search-modal__body">
+        <div class="search-modal__status" id="search-results-status"></div>
+        <div class="search-results-list" id="search-results-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+    <i data-lucide="arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="../js/articles.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

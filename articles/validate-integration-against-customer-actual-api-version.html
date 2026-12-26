@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="IsaPakhNut5acW6xMLNEn-YHvqFS-6qQelJmlymGHYg">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MLC58JGV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <title>How to Validate an Integration Against a Customer’s Actual API Version | Think Tech Daily</title>
+  <meta name="description" content="Master customer API version testing using live OpenAPI schema snapshots, oasdiff breaking-change checks, version-pinned mocks, and shadow probe validation.">
+  <meta name="keywords" content="customer API version testing, OpenAPI schema diff oasdiff, enterprise API version drift, Salesforce SAP WSDL contract test, WireMock contract stubbing, Schemathesis">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://thinktechdaily.com/articles/validate-integration-against-customer-actual-api-version.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Think Tech Daily">
+  <meta property="og:title" content="How to Validate an Integration Against a Customer’s Actual API Version">
+  <meta property="og:description" content="Master customer API version testing using live OpenAPI schema snapshots, oasdiff breaking-change checks, version-pinned mocks, and shadow probe validation.">
+  <meta property="og:url" content="https://thinktechdaily.com/articles/validate-integration-against-customer-actual-api-version.html">
+  <meta property="og:image" content="https://www.bing.com/th?id=OIP.-Ceu1Ycclh9ToETf5NePdQHaDU&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+  <meta property="article:published_time" content="2026-12-26">
+  <meta property="article:section" content="Software &amp; Applications">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Validate an Integration Against a Customer’s Actual API Version">
+  <meta name="twitter:description" content="Master customer API version testing using live OpenAPI schema snapshots, oasdiff breaking-change checks, version-pinned mocks, and shadow probe validation.">
+  <meta name="twitter:image" content="https://www.bing.com/th?id=OIP.-Ceu1Ycclh9ToETf5NePdQHaDU&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "How to Validate an Integration Against a Customer’s Actual API Version",
+  "description": "Master customer API version testing using live OpenAPI schema snapshots, oasdiff breaking-change checks, version-pinned mocks, and shadow probe validation.",
+  "keywords": "customer API version testing, OpenAPI schema diff oasdiff, enterprise API version drift, Salesforce SAP WSDL contract test, WireMock contract stubbing, Schemathesis",
+  "image": [
+    "https://www.bing.com/th?id=OIP.-Ceu1Ycclh9ToETf5NePdQHaDU&w=948&h=548&c=7&rs=1"
+  ],
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "wordCount": 1712,
+  "articleSection": "Software & Applications",
+  "author": {
+    "@type": "Organization",
+    "name": "Think Tech Editorial"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Think Tech Daily",
+    "url": "https://thinktechdaily.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://thinktechdaily.com/articles/validate-integration-against-customer-actual-api-version.html"
+  }
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://thinktechdaily.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Software & Applications",
+      "item": "https://thinktechdaily.com/category.html?cat=software"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to Validate an Integration Against a Customer’s Actual API Version",
+      "item": "https://thinktechdaily.com/articles/validate-integration-against-customer-actual-api-version.html"
+    }
+  ]
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What if a customer API does not publish an OpenAPI or WSDL spec?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Capture representative HTTP request and response traffic from the customer’s sandbox using a sanitizing proxy or read-only canary probes, then infer a baseline OpenAPI 3.1 schema or strict Pydantic validation models from observed payloads. Combine those inferred contracts with version-header assertions so any future server upgrade surfaces immediately."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How should we pin API versions when connecting to enterprise SaaS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Always pass the explicit API version in the URL path or required request header (such as Stripe-Version, X-API-Version, or Salesforce’s /services/data/v59.0/) configured per tenant manifest, and verify the response’s echoed version header in your adapter so an intermediary gateway cannot silently downgrade or upgrade payloads."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do we handle customers upgrading their API version later?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Capture the new target sandbox schema ahead of the customer’s maintenance window, run oasdiff against their current production snapshot to identify breaking changes, implement a new registered adapter version behind a per-tenant config key, and validate both old and new versions in CI until cutover completes."
+      }
+    }
+  ]
+}
+</script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/article.css">
+
+  <!-- Lucide Icons -->
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-static-article="true">
+  <a class="skip-link" href="#article-page-root">Skip to article</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../index.html" aria-label="Think Tech Daily Home">
+        <span class="brand-wordmark">
+          Think<span class="brand-wordmark__accent">Tech</span>
+          <span class="brand-wordmark__tag">Daily</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="nav-link is-active" href="../category.html?cat=software">Software</a>
+        <a class="nav-link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="nav-link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="nav-link" href="../category.html?cat=tech-news">Tech News</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-search-open aria-label="Search articles">
+          <i data-lucide="search" aria-hidden="true"></i>
+          <span class="search-trigger__label">Search</span>
+          <span class="search-trigger__kbd" aria-hidden="true">/</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+      <div class="mobile-nav__list">
+        <a class="mobile-nav__link" href="../index.html">Home</a>
+        <a class="mobile-nav__link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="mobile-nav__link" href="../category.html?cat=software">Software</a>
+        <a class="mobile-nav__link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="mobile-nav__link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="mobile-nav__link" href="../category.html?cat=tech-news">Tech News</a>
+      </div>
+      <div class="mobile-nav__footer">
+        <a class="btn btn--secondary" style="flex: 1;" href="../about.html">About Us</a>
+        <a class="btn btn--primary" style="flex: 1;" href="../contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" id="reading-progress-bar"></div>
+  </div>
+
+  <main id="article-page-root">
+    <article id="article-reading-area">
+      <header class="article-header">
+        <div class="container">
+          <div class="article-header__inner">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              <a href="../index.html">Home</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <a href="../category.html?cat=software">Software &amp; Applications</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <span aria-current="page">How to Validate an Integration Against a Customer’s Actual API Version</span>
+            </nav>
+
+            <a class="badge" href="../category.html?cat=software">Software &amp; Applications</a>
+            <h1 class="article-header__headline">How to Validate an Integration Against a Customer’s Actual API Version</h1>
+            <p class="article-header__subtitle">Pinning live OpenAPI and WSDL specifications, running automated schema diff gates with oasdiff, and capturing undocumented vendor payload quirks via read-only shadow probes.</p>
+
+            <div class="article-byline">
+              <div class="article-byline__author">
+                <div class="article-byline__avatar" aria-hidden="true">TT</div>
+                <div>
+                  <div class="article-byline__name">Think Tech Editorial</div>
+                  <div class="article-byline__role">Forward Deployed Testing &amp; Simulation Desk</div>
+                </div>
+              </div>
+
+              <div class="article-byline__meta">
+                <time datetime="2026-12-26">Dec 26, 2026</time>
+                <span aria-hidden="true">•</span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>9 min read</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <figure class="article-hero-figure" id="article-hero-figure">
+        <div class="article-hero-figure__frame">
+          <img src="https://www.bing.com/th?id=OIP.-Ceu1Ycclh9ToETf5NePdQHaDU&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="API versioning contract testing workflow comparing v1 and v2 OpenAPI specifications" width="948" height="548" fetchpriority="high" referrerpolicy="no-referrer">
+          <figcaption>Detecting field renames, enum additions, and pagination differences requires testing against the customer&#x27;s actual deployed schema rather than public vendor docs.</figcaption>
+        </div>
+      </figure>
+
+      <div class="container">
+        <div class="article-layout">
+          <aside class="article-sidebar" aria-label="Article outline and sharing">
+            <div class="article-toc-card">
+              <h2 class="article-toc__title">Table of Contents</h2>
+              <ul class="toc-list" id="article-toc-list">
+                <li class="toc-item toc-item--h2"><a href="#why-public-vendor-docs-betray-enterprise-integrations" data-toc-link="why-public-vendor-docs-betray-enterprise-integrations">Why Public Vendor Docs Betray Enterprise Integrations</a></li>
+                <li class="toc-item toc-item--h2"><a href="#harvesting-the-customer-live-schema-and-version-headers" data-toc-link="harvesting-the-customer-live-schema-and-version-headers">Harvesting the Customer’s Live Schema and Version Headers</a></li>
+                <li class="toc-item toc-item--h2"><a href="#detecting-version-drift-with-automated-schema-diffs" data-toc-link="detecting-version-drift-with-automated-schema-diffs">Detecting Version Drift With Automated Schema Diffs</a></li>
+                <li class="toc-item toc-item--h2"><a href="#validating-adapters-against-version-pinned-stubs-and-probes" data-toc-link="validating-adapters-against-version-pinned-stubs-and-probes">Validating Adapters Against Version-Pinned Stubs and Read-Only Probes</a></li>
+                <li class="toc-item toc-item--h2"><a href="#managing-multi-version-customer-adapters-cleanly" data-toc-link="managing-multi-version-customer-adapters-cleanly">Managing Multi-Version Customer Adapters Without Spaghetti Code</a></li>
+                <li class="toc-item toc-item--h2"><a href="#api-version-validation-strategy-matrix" data-toc-link="api-version-validation-strategy-matrix">API Version Validation Strategy Matrix</a></li>
+                <li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
+                <li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
+                <li class="toc-item toc-item--h3"><a href="#what-if-a-customer-api-does-not-publish-an-openapi-or-wsdl-spec" data-toc-link="what-if-a-customer-api-does-not-publish-an-openapi-or-wsdl-spec">What if a customer API does not publish an OpenAPI or WSDL spec?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#how-should-we-pin-api-versions-when-connecting-to-enterprise-saas" data-toc-link="how-should-we-pin-api-versions-when-connecting-to-enterprise-saas">How should we pin API versions when connecting to enterprise SaaS?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#how-do-we-handle-customers-upgrading-their-api-version-later" data-toc-link="how-do-we-handle-customers-upgrading-their-api-version-later">How do we handle customers upgrading their API version later?</a></li>
+              </ul>
+
+              <div class="article-share-box">
+                <span class="article-share-box__label">Share this guide</span>
+                <div class="share-buttons">
+                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=How%20to%20Validate%20an%20Integration%20Against%20a%20Customer%E2%80%99s%20Actual%20API%20Version&amp;url=https%3A//thinktechdaily.com/articles/validate-integration-against-customer-actual-api-version.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X
+                  </a>
+                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//thinktechdaily.com/articles/validate-integration-against-customer-actual-api-version.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg> LinkedIn
+                  </a>
+                  <button class="share-btn" id="share-copy-link" type="button">
+                    <i data-lucide="link" aria-hidden="true"></i> Copy Link
+                  </button>
+                </div>
+                <span class="share-copy-status" id="share-copy-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </aside>
+
+          <div>
+            <div class="article-prose" id="article-prose">
+<p class="article-lead">One of the fastest ways to derail an enterprise launch is developing an integration against a vendor&rsquo;s latest public developer documentation while the customer runs an 18-month-old self-hosted release or an extended enterprise API tier. Public docs describe <code>v3</code> cursor pagination and ISO-8601 timestamps, whereas the customer&rsquo;s production Jira Data Center, SAP Gateway, or custom Salesforce org serves <code>v2</code> offset parameters, custom <code>__c</code> required fields, and XML date strings. Performing systematic <strong>customer API version testing</strong> closes the gap between vendor documentation and the exact contract running inside the customer&rsquo;s environment.</p><h2 id="why-public-vendor-docs-betray-enterprise-integrations">Why Public Vendor Docs Betray Enterprise Integrations</h2><p>In consumer SaaS, most tenants share a single rolling API version. In enterprise IT, version fragmentation is the rule rather than the exception, driven by long upgrade cycles, compliance freezes, and tenant-specific schema extensions.</p><p>Four discrepancies routinely slip past standard staging tests:</p><ul><li><strong>Minor-version silent removals and renames:</strong> Self-hosted tools (GitLab Enterprise, Confluence Server, ServiceNow Vancouver vs. Washington DC) frequently deprecate nested fields or alter error payload envelopes between point releases without changing the base URL path.</li><li><strong>Tenant-specific custom fields and validations:</strong> A standard Salesforce or Workday schema will not list the customer&rsquo;s mandatory custom fields (for example, <code>Cost_Center_Code__c</code>) or tightened picklist enums enforced by internal validation rules.</li><li><strong>Header- and query-driven version negotiation:</strong> APIs like Microsoft Graph, Stripe, and SAP OData accept or require explicit version pins (such as <code>Stripe-Version: 2023-10-16</code> or <code>Accept: application/vnd.api+json;version=2</code>). Omitting the pin silently defaults to whatever version the customer&rsquo;s admin configured in their portal—often years out of date.</li><li><strong>Undocumented behavioral quirks:</strong> Real instances sometimes return HTTP <code>200 OK</code> containing an HTML SSO login page or a body-level <code>{"error": "rate_limited"}</code> instead of standard <code>401</code> or <code>429</code> status codes.</li></ul><aside class="article-callout article-callout--warn" data-highlight-box="true"><div class="article-callout__title">Never Rely on Vendor Marketing Docs as Your Integration Contract</div><p>Treat public HTML documentation as advisory only. Your automated test harness and client code generators must bind directly to a schema snapshot—OpenAPI, GraphQL introspection, OData <code>$metadata</code>, or WSDL—exported from the customer&rsquo;s actual target instance.</p></aside><h2 id="harvesting-the-customer-live-schema-and-version-headers">Harvesting the Customer&rsquo;s Live Schema and Version Headers</h2><p>During technical discovery, ask the customer&rsquo;s admin—or run a one-time read-only discovery command—to capture the exact API surface exposed by their sandbox or production instance. Almost every modern enterprise platform provides a machine-readable introspection endpoint once authenticated.</p><div class="table-wrap"><table><thead><tr><th>Enterprise Platform</th><th>Live Contract Discovery Endpoint</th><th>How Version Drift Manifests</th><th>Pinned Artifact to Commit</th></tr></thead><tbody><tr><td>REST / OpenAPI Services</td><td><code>/openapi.json</code>, <code>/swagger/v1/swagger.json</code></td><td>Endpoint path changes, new required body keys</td><td><code>customer_openapi.json</code></td></tr><tr><td>Salesforce / CRM</td><td><code>/services/data/vXX.0/sobjects/{obj}/describe</code></td><td>Custom <code>__c</code> fields, restricted picklist values</td><td>Version-pinned SObject describe JSON</td></tr><tr><td>SAP OData / ERP</td><td><code>/sap/opu/odata/sap/{service}/$metadata</code></td><td>EDMX property precision, custom Z-fields</td><td><code>sap_metadata.xml</code></td></tr><tr><td>GraphQL APIs</td><td>Introspection query (<code>__schema</code>)</td><td>Deprecated fields, stricter non-null input types</td><td><code>customer_schema.graphql</code></td></tr></tbody></table></div><p>Store each captured snapshot in a dedicated repository directory indexed by customer ID and environment version (for example, <code>contracts/acme_corp/v2024_2/openapi.json</code>). That snapshot becomes the immutable source of truth for CI drift checks and contract stubbing.</p><p>When the customer&rsquo;s environment sits behind a strict corporate VPN or <a href="package-model-for-air-gapped-customer-environment.html" data-interlink="true">air-gapped</a> boundary without external SSH access, package the discovery script as a zero-dependency container or single curl snippet that the customer&rsquo;s administrator runs during onboarding. Always record the HTTP response headers (<code>Server</code>, <code>X-API-Version</code>, and deprecation warnings) alongside the body so subtle proxy-level version rewrites are documented from day one.</p><aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="simulate-unstable-customer-api-integration-testing.html" data-interlink="true">How to Simulate an Unstable Customer API for Integration Testing</a></li>
+  <li><a href="inject-realistic-failures-customer-integration-test-suite.html" data-interlink="true">How to Inject Realistic Failures Into a Customer Integration Test Suite</a></li>
+</ul>
+</aside>
+<h2 id="detecting-version-drift-with-automated-schema-diffs">Detecting Version Drift With Automated Schema Diffs</h2><p>Whenever your integration targets a new customer—or when an existing customer announces an upcoming platform upgrade—run an automated structural diff comparing your reference development OpenAPI spec against the customer&rsquo;s captured snapshot using <code>oasdiff</code>. Unlike text diffs, <code>oasdiff</code> understands OpenAPI semantics: it distinguishes harmless additive optional fields from breaking changes like narrowed enums, removed properties, or changed response status codes.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">check_customer_api_drift.sh — Automated Breaking-Change Detection With oasdiff</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">#!/usr/bin/env bash
+set -euo pipefail
+
+BASELINE_SPEC="contracts/vendor_baseline/openapi_v3.yaml"
+CUSTOMER_SPEC="contracts/acme_corp/openapi_2024_2.json"
+REPORT_OUT="artifacts/acme_api_diff.json"
+
+# Detect breaking changes between our assumed baseline and customer's actual version
+oasdiff breaking "${BASELINE_SPEC}" "${CUSTOMER_SPEC}" \
+  --format json \
+  --fail-on ERR \
+  &gt; "${REPORT_OUT}" || {
+    echo "BREAKING SCHEMA DRIFT DETECTED for customer instance:"
+    jq '.[] | {id, level, path, operation, text}' "${REPORT_OUT}"
+    exit 1
+  }
+
+# Also emit full changelog (warnings + additive custom fields) for adapter mapping
+oasdiff changelog "${BASELINE_SPEC}" "${CUSTOMER_SPEC}" --format markdown &gt; artifacts/acme_changelog.md
+echo "PASS: Zero unmapped breaking differences against customer schema."</code></pre></div><figure class="article-inline-figure"><img src="https://www.bing.com/th?id=OIF.1tvzD4o3cw4KHUCxszw%2BnA&amp;w=624&amp;h=352&amp;c=7&amp;rs=1" alt="OpenAPI schema diff report flagging breaking field changes between vendor baseline and customer API version" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Semantic OpenAPI diff reports expose breaking parameter removals, enum mismatches, and response type changes before adapter code runs against customer endpoints.</figcaption></figure><h2 id="validating-adapters-against-version-pinned-stubs-and-probes">Validating Adapters Against Version-Pinned Stubs and Read-Only Probes</h2><p>Schema diffs tell you what changed structurally, yet adapters still break at runtime on serialization assumptions, pagination headers, or TLS/version negotiation headers. Combine two complementary runtime verification layers:</p><ul><li><strong>Version-pinned contract mocks in CI:</strong> Feed the customer&rsquo;s exact OpenAPI spec into Prism (<code>stoplight/prism</code>) or WireMock with OpenAPI validation enabled so every outbound HTTP call made by your test suite is rejected immediately if it sends an unsupported query parameter or omits a customer-required custom field.</li><li><strong>Non-destructive read-only canary probes:</strong> Before enabling write syncs against the customer&rsquo;s sandbox or production endpoint, run a lightweight Python probe suite that hits read-only endpoints (<code>GET</code> metadata, single-record fetch, dry-run validation headers), verifies negotiated API version headers in the response, and validates live JSON payloads against strict Pydantic adapter models.</li></ul><div class="code-block"><div class="code-block__header"><span class="code-block__title">probe_customer_api_version.py — Read-Only Live Version &amp; Contract Probe</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-python">import sys
+from typing import List, Optional
+import httpx
+from pydantic import BaseModel, Field, ValidationError
+
+class CustomerTicketSchema(BaseModel):
+    id: str
+    status: str
+    # Customer v2024.2 instance mandates custom cost center &amp; uses legacy timestamp key
+    cost_center_code: str = Field(alias="Cost_Center_Code__c")
+    created_utc: str = Field(alias="createdDateLegacy")
+    tags: List[str] = []
+    assignee_email: Optional[str] = None
+
+def run_version_probe(base_url: str, token: str, expected_api_ver: str) -&gt; None:
+    headers = {
+        "Authorization": f"Bearer {token}",
+        "Accept": f"application/json;version={expected_api_ver}",
+        "X-API-Version": expected_api_ver,
+    }
+    with httpx.Client(base_url=base_url, headers=headers, timeout=10.0) as client:
+        resp = client.get("/api/tickets?limit=5")
+        if resp.status_code != 200:
+            raise SystemExit(f"Probe HTTP failure: {resp.status_code} {resp.text[:200]}")
+
+        negotiated = resp.headers.get("X-API-Version-Served", expected_api_ver)
+        if negotiated != expected_api_ver:
+            raise SystemExit(
+                f"VERSION MISMATCH: Requested {expected_api_ver}, server served {negotiated}"
+            )
+
+        records = resp.json().get("items", [])
+        if not records:
+            raise SystemExit("Probe returned empty list; cannot validate live record shape.")
+
+        for idx, rec in enumerate(records):
+            try:
+                CustomerTicketSchema.model_validate(rec)
+            except ValidationError as exc:
+                raise SystemExit(f"Schema validation failed on record {idx}:\n{exc}")
+
+    print(f"PROBE PASSED: {len(records)} live records match API v{expected_api_ver} contract.")
+
+if __name__ == "__main__":
+    run_version_probe("https://sandbox.acme.internal", sys.argv[1], "2024.2")</code></pre></div><p>Notice the explicit check on <code>X-API-Version-Served</code>. Many reverse proxies and API gateways silently ignore unknown version headers and fall back to a default version while returning HTTP <code>200</code>; checking the echoed version header catches silent downgrade behavior immediately.</p><p>To widen coverage beyond static happy-path responses without mutating customer state, pair your read-only canary probes with property-based contract fuzzing using <code>Schemathesis</code> against the customer&rsquo;s pinned OpenAPI spec in an isolated Prism mock. Schemathesis automatically generates boundary pagination cursors, empty arrays, unexpected <code>null</code> optional fields, and strict enum edge cases derived from the customer&rsquo;s exact schema—catching brittle JSON parsers before real production traffic exercises them.</p><h2 id="managing-multi-version-customer-adapters-cleanly">Managing Multi-Version Customer Adapters Without Spaghetti Code</h2><p>Once you support multiple enterprise customers pinned to different API versions, avoid scattering <code>if customer == 'acme'</code> conditionals across business logic. Normalize external payloads into an internal canonical domain model at the boundary using versioned adapter modules paired with a capability matrix.</p><p>Each tenant manifest maps a customer ID to an explicit adapter version, pagination style (cursor vs. offset), rate-limit ceiling, and custom field map. Because downstream workflow logic consumes only the strongly typed canonical model, onboarding a customer pinned to a legacy 2022 API release requires adding one isolated parser and contract fixture rather than touching core orchestration code.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">adapter_registry.py — Version-Pinned Adapter Dispatch With Canonical Output</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-python">from dataclasses import dataclass
+from typing import Callable, Dict, Any
+
+@dataclass(frozen=True)
+class CanonicalTicket:
+    ticket_id: str
+    status: str
+    cost_center: str
+
+ADAPTERS: Dict[str, Callable[[Dict[str, Any]], CanonicalTicket]] = {}
+
+def register_adapter(version: str):
+    def decorator(fn: Callable[[Dict[str, Any]], CanonicalTicket]):
+        ADAPTERS[version] = fn
+        return fn
+    return decorator
+
+@register_adapter("2024.2")
+def parse_v2024_2(raw: Dict[str, Any]) -&gt; CanonicalTicket:
+    return CanonicalTicket(
+        ticket_id=str(raw["id"]),
+        status=raw["status"].upper(),
+        cost_center=raw["Cost_Center_Code__c"],
+    )
+
+@register_adapter("2025.1")
+def parse_v2025_1(raw: Dict[str, Any]) -&gt; CanonicalTicket:
+    return CanonicalTicket(
+        ticket_id=str(raw["uuid"]),
+        status=raw["lifecycleState"].upper(),
+        cost_center=raw.get("department", {}).get("costCenter", "UNASSIGNED"),
+    )</code></pre></div><aside class="article-callout article-callout--tip" data-highlight-box="true"><div class="article-callout__title">Automate Nightly Canary Probes to Catch Silent Customer Upgrades</div><p>Customer IT teams occasionally apply minor security patches or add mandatory CRM validation rules without notifying external integration vendors. Running your read-only version and Pydantic probe on a daily cron alerts your team to schema drift hours before customer sync jobs start failing.</p></aside><h2 id="api-version-validation-strategy-matrix">API Version Validation Strategy Matrix</h2><p>Combine static schema inspection with runtime boundary checks based on your customer&rsquo;s protocol and upgrade cadence:</p><div class="table-wrap"><table><thead><tr><th>Verification Layer</th><th>When It Runs</th><th>What It Catches</th><th>Tooling Pattern</th></tr></thead><tbody><tr><td>Live Schema Harvest</td><td>Onboarding &amp; pre-upgrade</td><td>Missing fields, custom extensions, deprecated routes</td><td>OpenAPI / Describe / EDMX snapshot</td></tr><tr><td>Semantic Schema Diff</td><td>Every PR &amp; customer bump</td><td>Breaking removals, tightened constraints, enum changes</td><td><code>oasdiff breaking</code> / GraphQL Inspector</td></tr><tr><td>Contract Mock Validation</td><td>CI unit &amp; integration suite</td><td>Invalid request payloads, wrong version headers</td><td>Prism / WireMock OpenAPI validator</td></tr><tr><td>Read-Only Canary Probe</td><td>Pre-cutover &amp; daily schedule</td><td>Silent proxy downgrades, real data type quirks</td><td>Pydantic strict model + <code>GET</code> probe</td></tr></tbody></table></div><aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="test-agent-behavior-customer-api-returns-partial-data.html" data-interlink="true">How to Test an Agent’s Behavior When a Customer API Returns Partial Data</a></li>
+  <li><a href="replicate-customer-sso-permission-model-test-environment.html" data-interlink="true">How to Replicate a Customer’s SSO and Permission Model in a Test Environment</a></li>
+</ul>
+</aside>
+<h2 id="conclusion">Conclusion</h2><p>Disciplined <strong>customer API version testing</strong> eliminates the fragile assumption that every enterprise runs the latest vendor documentation. By harvesting live OpenAPI, OData, or SObject describe snapshots directly from the customer&rsquo;s environment, gating changes with semantic schema diffs, exercising version-pinned contract mocks in CI, and running non-destructive Pydantic probes against live endpoints, forward deployed engineers isolate version drift at the boundary and ship resilient integrations.</p><h2 id="frequently-asked-questions">Frequently Asked Questions</h2><h3 id="what-if-a-customer-api-does-not-publish-an-openapi-or-wsdl-spec">What if a customer API does not publish an OpenAPI or WSDL spec?</h3><p>Capture representative HTTP request and response traffic from the customer&rsquo;s sandbox using a sanitizing proxy or read-only canary probes, then infer a baseline OpenAPI 3.1 schema or strict Pydantic validation models from observed payloads. Combine those inferred contracts with version-header assertions so any future server upgrade surfaces immediately.</p><h3 id="how-should-we-pin-api-versions-when-connecting-to-enterprise-saas">How should we pin API versions when connecting to enterprise SaaS?</h3><p>Always pass the explicit API version in the URL path or required request header (such as <code>Stripe-Version</code>, <code>X-API-Version</code>, or Salesforce&rsquo;s <code>/services/data/v59.0/</code>) configured per tenant manifest, and verify the response&rsquo;s echoed version header in your adapter so an intermediary gateway cannot silently downgrade or upgrade payloads.</p><h3 id="how-do-we-handle-customers-upgrading-their-api-version-later">How do we handle customers upgrading their API version later?</h3><p>Capture the new target sandbox schema ahead of the customer&rsquo;s maintenance window, run <code>oasdiff</code> against their current production snapshot to identify breaking changes, implement a new registered adapter version behind a per-tenant config key, and validate both old and new versions in CI until cutover completes.</p>
+              <div class="article-tags"><span class="badge badge--navy">Contract Testing</span><span class="badge badge--navy">API Versioning</span><span class="badge badge--navy">Integration QA</span></div>
+            </div>
+
+            <section class="author-box" aria-label="About the author">
+              <div class="author-box__avatar" aria-hidden="true">TT</div>
+              <div>
+                <div class="author-box__role">Forward Deployed Testing &amp; Simulation Desk</div>
+                <h2 class="author-box__name">Think Tech Editorial</h2>
+                <p class="author-box__bio">Production engineering playbooks on customer-fidelity testing, synthetic environment simulation, failure recovery validation, and release gating for forward deployed teams.</p>
+              </div>
+            </section>
+
+            <nav class="prev-next-grid" aria-label="Article navigation">
+              <a class="prev-next-card" href="build-reproducible-customer-bug-report-sanitized-logs.html">
+                <span class="prev-next-card__label"><i data-lucide="arrow-left" aria-hidden="true"></i> Previous Article</span>
+                <span class="prev-next-card__title">How to Build a Reproducible Customer Bug Report From Sanitized Logs</span>
+              </a>
+              <a class="prev-next-card prev-next-card--next" href="instrument-ai-agent-log-every-tool-call-decision.html"><span class="prev-next-card__label">Next Article <i data-lucide="arrow-right" aria-hidden="true"></i></span><span class="prev-next-card__title">How to Instrument an AI Agent to Log Every Tool Call and Decision</span></a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="section section--surface" id="related-articles-section" aria-labelledby="related-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Continue Reading</span>
+            <h2 class="section-title" id="related-heading">Related Articles</h2>
+          </div>
+          <a class="section-link" href="../category.html">
+            All stories <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="articles-grid">
+          <article class="article-card" data-category="software"><a class="article-card__media" href="build-reproducible-customer-bug-report-sanitized-logs.html" aria-label="Read How to Build a Reproducible Customer Bug Report From Sanitized Logs"><img src="https://www.bing.com/th?id=OIP.efKp1auTP_9DBcKtUemRLgHaEo&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Log sanitization pipeline masking PII while preserving bug reproduction structure and trace timelines" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="build-reproducible-customer-bug-report-sanitized-logs.html">How to Build a Reproducible Customer Bug Report From Sanitized Logs</a></h3><p class="article-card__excerpt">Enterprise support tickets routinely arrive with half-redacted screenshots or raw log dumps blocked by InfoSec compliance. By running a deterministic sanitization pipeline that preserves JSON types, array lengths, nullability, and trace ordering while masking PII, engineering teams convert elusive field failures into one-command local reproduction tests.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="build-reproducible-customer-bug-report-sanitized-logs.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="software"><a class="article-card__media" href="simulate-customer-multi-step-approval-process-sandbox.html" aria-label="Read How to Simulate a Customer’s Multi-Step Approval Process in a Sandbox"><img src="https://www.bing.com/th?id=OIP.vWGHAT8Ti3Zdq4S1uoeOjAHaEK&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Enterprise multi-step approval workflow orchestration with parallel human-in-the-loop review gates" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="simulate-customer-multi-step-approval-process-sandbox.html">How to Simulate a Customer’s Multi-Step Approval Process in a Sandbox</a></h3><p class="article-card__excerpt">Enterprise procurement, clinical sign-off, and finance workflows rarely follow linear happy paths—they branch on cost centers, stall when approvers go on PTO, and trigger out-of-order webhook callbacks. By building a deterministic sandbox state machine with virtual time-skipping, scripted persona endpoints, and audit invariants, teams validate every edge case in minutes rather than weeks.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="simulate-customer-multi-step-approval-process-sandbox.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="artificial-intelligence"><a class="article-card__media" href="instrument-ai-agent-log-every-tool-call-decision.html" aria-label="Read How to Instrument an AI Agent to Log Every Tool Call and Decision"><img src="https://www.bing.com/th?id=OIP.hGJA0bMucGyV2EmYy5yTzwHaEI&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Distributed OpenTelemetry trace graph showing LLM reasoning spans and nested tool execution calls" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="instrument-ai-agent-log-every-tool-call-decision.html">How to Instrument an AI Agent to Log Every Tool Call and Decision</a></h3><p class="article-card__excerpt">Traditional API access logs tell you an agent returned HTTP 200 after 11 seconds, but hide which prompt version fired, why the planner chose a destructive tool, or where a retry loop burned 40,000 tokens. By combining OpenTelemetry GenAI spans with decision checkpoints and redaction-first exporters, engineering teams gain full causal visibility without leaking sensitive customer data.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="instrument-ai-agent-log-every-tool-call-decision.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="newsletter" aria-labelledby="article-newsletter-heading">
+      <div class="container">
+        <div class="newsletter-box">
+          <div>
+            <span class="newsletter-box__eyebrow">
+              <i data-lucide="mail" aria-hidden="true" style="width:14px;height:14px;"></i>
+              Daily Morning Briefing
+            </span>
+            <h2 class="newsletter-box__title" id="article-newsletter-heading">Stay Ahead of Technology.</h2>
+            <p class="newsletter-box__desc">Get the latest technology insights, AI updates, and expert guides delivered straight to your inbox.</p>
+          </div>
+
+          <form class="newsletter-form" data-newsletter-form novalidate>
+            <label class="sr-only" for="article-newsletter-email">Email address</label>
+            <div class="newsletter-form__row">
+              <input class="newsletter-form__input" id="article-newsletter-email" type="email" name="email" placeholder="Enter your email address" autocomplete="email" required>
+              <button class="btn btn--accent" type="submit">
+                Subscribe <i data-lucide="send" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="newsletter-form__hint">Curated every weekday morning. Zero spam, unsubscribe in one click.</p>
+            <div class="newsletter-form__feedback" data-newsletter-feedback role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-logo" href="../index.html">
+            <span class="brand-wordmark">
+              Think<span class="brand-wordmark__accent">Tech</span>
+              <span class="brand-wordmark__tag">Daily</span>
+            </span>
+          </a>
+          <p class="footer-brand__desc">
+            Independent technology journalism crafted for engineers, product builders, and curious minds navigating the future of software and silicon.
+          </p>
+          <div class="footer-socials" aria-label="Social Media">
+            <a class="social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on X">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a class="social-btn" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on LinkedIn">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+            <a class="social-btn" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on GitHub">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
+            </a>
+            <a class="social-btn" href="../category.html" aria-label="Browse Feed">
+              <i data-lucide="rss" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../category.html">All Articles</a></li>
+            <li><a href="../about.html">About Us</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="#newsletter">Newsletter</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Categories</h3>
+          <ul class="footer-links">
+            <li><a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a></li>
+            <li><a href="../category.html?cat=software">Software &amp; Applications</a></li>
+            <li><a href="../category.html?cat=gadgets">Gadgets &amp; Technology</a></li>
+            <li><a href="../category.html?cat=cybersecurity">Cybersecurity</a></li>
+            <li><a href="../category.html?cat=web-development">Web Development</a></li>
+            <li><a href="../category.html?cat=future-technology">Future Technology</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Publication</h3>
+          <ul class="footer-links">
+            <li><a href="../about.html#editorial-standards">Editorial Standards</a></li>
+            <li><a href="../about.html#team">Editorial Team</a></li>
+            <li><a href="../about.html#privacy-policy">Privacy Policy</a></li>
+            <li><a href="../about.html#terms-conditions">Terms &amp; Conditions</a></li>
+            <li><a href="../contact.html">Press &amp; Tips</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Think Tech Daily. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="../about.html#privacy-policy">Privacy Policy</a>
+          <a href="../about.html#terms-conditions">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" aria-hidden="true">
+    <div class="search-modal__dialog">
+      <div class="search-modal__bar">
+        <i data-lucide="search" aria-hidden="true"></i>
+        <h2 class="sr-only" id="search-modal-title">Search Think Tech Daily</h2>
+        <input class="search-modal__input" id="search-modal-input" type="search" placeholder="Search articles, topics, or tags..." autocomplete="off">
+        <button class="search-modal__close" type="button" data-search-close>ESC</button>
+      </div>
+      <div class="search-modal__body">
+        <div class="search-modal__status" id="search-results-status"></div>
+        <div class="search-results-list" id="search-results-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+    <i data-lucide="arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="../js/articles.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

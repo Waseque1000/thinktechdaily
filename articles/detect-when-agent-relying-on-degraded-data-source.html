@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="IsaPakhNut5acW6xMLNEn-YHvqFS-6qQelJmlymGHYg">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MLC58JGV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <title>How to Detect When an Agent Starts Relying on a Degraded Data Source | Think Tech Daily</title>
+  <meta name="description" content="Detect an agent degraded data source early using freshness watermarks, retrieval score collapse checks, tool schema contracts, and automated circuit breakers.">
+  <meta name="keywords" content="agent degraded data source, RAG staleness detection, retrieval distribution drift, knowledge base freshness SLA, data contract circuit breaker, silent empty retrieval">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://thinktechdaily.com/articles/detect-when-agent-relying-on-degraded-data-source.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Think Tech Daily">
+  <meta property="og:title" content="How to Detect When an Agent Starts Relying on a Degraded Data Source">
+  <meta property="og:description" content="Detect an agent degraded data source early using freshness watermarks, retrieval score collapse checks, tool schema contracts, and automated circuit breakers.">
+  <meta property="og:url" content="https://thinktechdaily.com/articles/detect-when-agent-relying-on-degraded-data-source.html">
+  <meta property="og:image" content="https://www.bing.com/th?id=OIP.qpAsV9WgVjevcey-wYOvQAHaEC&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+  <meta property="article:published_time" content="2026-12-26">
+  <meta property="article:section" content="Artificial Intelligence">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Detect When an Agent Starts Relying on a Degraded Data Source">
+  <meta name="twitter:description" content="Detect an agent degraded data source early using freshness watermarks, retrieval score collapse checks, tool schema contracts, and automated circuit breakers.">
+  <meta name="twitter:image" content="https://www.bing.com/th?id=OIP.qpAsV9WgVjevcey-wYOvQAHaEC&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "How to Detect When an Agent Starts Relying on a Degraded Data Source",
+  "description": "Detect an agent degraded data source early using freshness watermarks, retrieval score collapse checks, tool schema contracts, and automated circuit breakers.",
+  "keywords": "agent degraded data source, RAG staleness detection, retrieval distribution drift, knowledge base freshness SLA, data contract circuit breaker, silent empty retrieval",
+  "image": [
+    "https://www.bing.com/th?id=OIP.qpAsV9WgVjevcey-wYOvQAHaEC&w=948&h=548&c=7&rs=1"
+  ],
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "wordCount": 1656,
+  "articleSection": "Artificial Intelligence",
+  "author": {
+    "@type": "Organization",
+    "name": "Think Tech Editorial"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Think Tech Daily",
+    "url": "https://thinktechdaily.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://thinktechdaily.com/articles/detect-when-agent-relying-on-degraded-data-source.html"
+  }
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://thinktechdaily.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Artificial Intelligence",
+      "item": "https://thinktechdaily.com/category.html?cat=artificial-intelligence"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to Detect When an Agent Starts Relying on a Degraded Data Source",
+      "item": "https://thinktechdaily.com/articles/detect-when-agent-relying-on-degraded-data-source.html"
+    }
+  ]
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do you distinguish a genuine zero-result query from a broken connector?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Compare the rolling 15-minute empty-result rate against each tenant’s historical baseline and pair it with ingestion watermark checks. Individual user queries legitimately return zero matches, but a sudden multi-fold spike in empty responses across unrelated queries almost always indicates expired credentials, broken filters, or a dropped index partition."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can an LLM detect on its own when retrieved documents are stale?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not reliably unless timestamps are injected into every chunk and the model is explicitly prompted to validate them against current time—and even then, LLMs still miss silent omissions where newer records were never indexed at all. Deterministic watermark and contract monitors outside the model are mandatory."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How should an agent behave when a non-critical knowledge base is stale?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For read-only informational flows, keep the agent available in degraded mode by returning an explicit warning banner with the last verified sync timestamp and disabling any downstream state-changing actions that depend on that knowledge base until freshness recovers."
+      }
+    }
+  ]
+}
+</script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/article.css">
+
+  <!-- Lucide Icons -->
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-static-article="true">
+  <a class="skip-link" href="#article-page-root">Skip to article</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../index.html" aria-label="Think Tech Daily Home">
+        <span class="brand-wordmark">
+          Think<span class="brand-wordmark__accent">Tech</span>
+          <span class="brand-wordmark__tag">Daily</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link is-active" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="nav-link" href="../category.html?cat=software">Software</a>
+        <a class="nav-link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="nav-link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="nav-link" href="../category.html?cat=tech-news">Tech News</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-search-open aria-label="Search articles">
+          <i data-lucide="search" aria-hidden="true"></i>
+          <span class="search-trigger__label">Search</span>
+          <span class="search-trigger__kbd" aria-hidden="true">/</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+      <div class="mobile-nav__list">
+        <a class="mobile-nav__link" href="../index.html">Home</a>
+        <a class="mobile-nav__link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="mobile-nav__link" href="../category.html?cat=software">Software</a>
+        <a class="mobile-nav__link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="mobile-nav__link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="mobile-nav__link" href="../category.html?cat=tech-news">Tech News</a>
+      </div>
+      <div class="mobile-nav__footer">
+        <a class="btn btn--secondary" style="flex: 1;" href="../about.html">About Us</a>
+        <a class="btn btn--primary" style="flex: 1;" href="../contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" id="reading-progress-bar"></div>
+  </div>
+
+  <main id="article-page-root">
+    <article id="article-reading-area">
+      <header class="article-header">
+        <div class="container">
+          <div class="article-header__inner">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              <a href="../index.html">Home</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <span aria-current="page">How to Detect When an Agent Starts Relying on a Degraded Data Source</span>
+            </nav>
+
+            <a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+            <h1 class="article-header__headline">How to Detect When an Agent Starts Relying on a Degraded Data Source</h1>
+            <p class="article-header__subtitle">Instrumenting freshness watermarks, retrieval similarity collapse, tool schema contracts, and behavioral drift detectors to stop agents from hallucinating on stale or empty customer context.</p>
+
+            <div class="article-byline">
+              <div class="article-byline__author">
+                <div class="article-byline__avatar" aria-hidden="true">TT</div>
+                <div>
+                  <div class="article-byline__name">Think Tech Editorial</div>
+                  <div class="article-byline__role">Agent Observability &amp; Reliability Desk</div>
+                </div>
+              </div>
+
+              <div class="article-byline__meta">
+                <time datetime="2026-12-26">Dec 26, 2026</time>
+                <span aria-hidden="true">•</span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>8 min read</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <figure class="article-hero-figure" id="article-hero-figure">
+        <div class="article-hero-figure__frame">
+          <img src="https://www.bing.com/th?id=OIP.qpAsV9WgVjevcey-wYOvQAHaEC&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Data freshness and RAG index staleness monitoring dashboard tracking AI agent upstream pipeline health" width="948" height="548" fetchpriority="high" referrerpolicy="no-referrer">
+          <figcaption>Correlating ingestion freshness watermarks with live retrieval score distributions catches silent upstream degradation before agents act on stale records.</figcaption>
+        </div>
+      </figure>
+
+      <div class="container">
+        <div class="article-layout">
+          <aside class="article-sidebar" aria-label="Article outline and sharing">
+            <div class="article-toc-card">
+              <h2 class="article-toc__title">Table of Contents</h2>
+              <ul class="toc-list" id="article-toc-list">
+                <li class="toc-item toc-item--h2"><a href="#why-degraded-sources-produce-silent-agent-failures" data-toc-link="why-degraded-sources-produce-silent-agent-failures">Why Degraded Data Sources Produce Silent Agent Failures</a></li>
+                <li class="toc-item toc-item--h2"><a href="#four-signal-layers-for-detecting-source-degradation" data-toc-link="four-signal-layers-for-detecting-source-degradation">Four Signal Layers for Detecting Source Degradation Early</a></li>
+                <li class="toc-item toc-item--h2"><a href="#instrumenting-freshness-watermarks-and-retrieval-drift" data-toc-link="instrumenting-freshness-watermarks-and-retrieval-drift">Instrumenting Freshness Watermarks and Retrieval Drift Monitors</a></li>
+                <li class="toc-item toc-item--h2"><a href="#enforcing-tool-contracts-and-staleness-circuit-breakers" data-toc-link="enforcing-tool-contracts-and-staleness-circuit-breakers">Enforcing Tool Contracts and Staleness Circuit Breakers</a></li>
+                <li class="toc-item toc-item--h2"><a href="#automated-fallback-and-remediation-policies" data-toc-link="automated-fallback-and-remediation-policies">Automated Fallback and Safe Remediation Policies</a></li>
+                <li class="toc-item toc-item--h2"><a href="#diagnosing-behavioral-proxy-signals-in-agent-traces" data-toc-link="diagnosing-behavioral-proxy-signals-in-agent-traces">Diagnosing Behavioral Proxy Signals in Agent Traces</a></li>
+                <li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
+                <li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
+                <li class="toc-item toc-item--h3"><a href="#how-do-you-distinguish-a-genuine-zero-result-query-from-a-broken-connector" data-toc-link="how-do-you-distinguish-a-genuine-zero-result-query-from-a-broken-connector">How do you distinguish a genuine zero-result query from a broken connector?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#can-an-llm-detect-on-its-own-when-retrieved-documents-are-stale" data-toc-link="can-an-llm-detect-on-its-own-when-retrieved-documents-are-stale">Can an LLM detect on its own when retrieved documents are stale?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#how-should-an-agent-behave-when-a-non-critical-knowledge-base-is-stale" data-toc-link="how-should-an-agent-behave-when-a-non-critical-knowledge-base-is-stale">How should an agent behave when a non-critical knowledge base is stale?</a></li>
+              </ul>
+
+              <div class="article-share-box">
+                <span class="article-share-box__label">Share this guide</span>
+                <div class="share-buttons">
+                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=How%20to%20Detect%20When%20an%20Agent%20Starts%20Relying%20on%20a%20Degraded%20Data%20Source&amp;url=https%3A//thinktechdaily.com/articles/detect-when-agent-relying-on-degraded-data-source.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X
+                  </a>
+                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//thinktechdaily.com/articles/detect-when-agent-relying-on-degraded-data-source.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg> LinkedIn
+                  </a>
+                  <button class="share-btn" id="share-copy-link" type="button">
+                    <i data-lucide="link" aria-hidden="true"></i> Copy Link
+                  </button>
+                </div>
+                <span class="share-copy-status" id="share-copy-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </aside>
+
+          <div>
+            <div class="article-prose" id="article-prose">
+<p class="article-lead">Hard HTTP 500 outages from a customer database are easy to spot; PagerDuty fires and retry queues fill up within minutes. Far more dangerous is an <strong>agent degraded data source</strong> that stays online and returns HTTP 200 while quietly serving stale index snapshots, truncated search results, missing columns, or expired-scope empty arrays. Because large language models are trained to be helpful, they rarely halt when retrieved evidence thins out—instead, they fill gaps from pretraining memory, cite superseded pricing tables, or approve transactions against week-old inventory counts. Preventing these <a href="detect-silent-agent-failures-do-not-throw-errors.html" data-interlink="true">silent failures</a> requires continuous observability across ingestion freshness, retrieval quality distributions, and tool payload contracts.</p><h2 id="why-degraded-sources-produce-silent-agent-failures">Why Degraded Data Sources Produce Silent Agent Failures</h2><p>In classical software, a missing foreign key or empty lookup triggers an explicit null-pointer exception or a validation error. In an LLM-driven agent loop, the failure is masked by natural-language fluency. Four upstream degradation patterns routinely slip past conventional API uptime monitors:</p><ul><li><strong>Silent sync stalls:</strong> A customer&rsquo;s nightly Snowflake or SharePoint incremental indexer stops advancing its watermark due to a schema change or rate limit. Vector search stays fast and green, but every policy chunk is days or weeks behind reality.</li><li><strong>Empty or partial permission scopes:</strong> An expired service-account token or narrowed RBAC role causes a CRM connector to return <code>{"items": [], "total": 0}</code> with status 200. The agent interprets zero results as &ldquo;no open disputes exist&rdquo; and auto-closes a refund check.</li><li><strong>Embedding or chunking corruption:</strong> Upstream HTML template updates inject navigation headers into every document chunk, flooding top-k semantic matches with boilerplate and pushing relevant clauses out of the context window.</li><li><strong>Partial schema nullification:</strong> A warehouse migration renames <code>account_status</code> or drops currency codes, leaving tool responses structurally valid JSON with <code>null</code> critical fields that the agent guesses around.</li></ul><aside class="article-callout article-callout--warn" data-highlight-box="true"><div class="article-callout__title">HTTP 200 With Zero Records Is Not Healthy Telemetry</div><p>Never treat empty tool arrays or low-similarity RAG hits as normal misses without checking tenant baseline rates. If a connector that normally returns records on 85% of customer lookups suddenly drops to 10% non-empty responses, treat it as an active data outage.</p></aside><h2 id="four-signal-layers-for-detecting-source-degradation">Four Signal Layers for Detecting Source Degradation Early</h2><p>Relying on end-user complaints or offline LLM judges catches data rot hours too late. Production observability stacks monitor four orthogonal telemetry layers in real time, catching upstream breakage often before the first customer-facing mistake occurs.</p><div class="table-wrap"><table><thead><tr><th>Detection Layer</th><th>Key Telemetry Signals</th><th>Typical Failure Caught</th><th>Alerting Latency</th></tr></thead><tbody><tr><td>1. Ingestion &amp; index watermarks</td><td><code>now - max(source_updated_at)</code>, chunk count delta, delete-tombstone lag</td><td>Stalled ETL jobs, broken webhooks, unremoved revoked documents</td><td>Seconds to minutes</td></tr><tr><td>2. Retrieval distribution drift</td><td>Top-1 / Top-5 cosine score p50, empty-hit ratio, corpus-source entropy</td><td>Embedding model mismatch, boilerplate chunk poisoning, dropped partitions</td><td>Minutes (rolling window)</td></tr><tr><td>3. Tool payload contracts</td><td>Non-null field completeness, enum drift, pagination cursor truncation</td><td>Renamed upstream columns, narrowed OAuth scopes, partial responses</td><td>Immediate (per call)</td></tr><tr><td>4. Agent behavioral proxies</td><td>Spike in uncertainty disclaimers, repeated re-query loops, conflicting citations</td><td>Subtle semantic rot missed by schema checks</td><td>15&ndash;30 minutes</td></tr></tbody></table></div><aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="build-post-incident-review-template-ai-agent-failures.html" data-interlink="true">How to Build a Post-Incident Review Template for AI Agent Failures</a></li>
+  <li><a href="decide-when-disable-agent-feature-in-production.html" data-interlink="true">How to Decide When to Disable an Agent Feature in Production</a></li>
+</ul>
+</aside>
+<h2 id="instrumenting-freshness-watermarks-and-retrieval-drift">Instrumenting Freshness Watermarks and Retrieval Drift Monitors</h2><p>Freshness monitoring starts at ingestion time: every indexed document chunk and cached lookup record must carry both <code>source_updated_at</code> (when the customer actually modified the record) and <code>ingested_at</code> (when your pipeline processed it). During retrieval, attach those timestamps alongside similarity scores to every trace span.</p><figure class="article-inline-figure"><img src="https://www.bing.com/th?id=OIP.OdQmtoouvp4OHG2qxW8D7wHaEK&amp;w=624&amp;h=352&amp;c=7&amp;rs=1" alt="RAG knowledge base staleness and freshness circuit breaker telemetry architecture" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Tracking ingestion lag, top-k similarity percentiles, and empty-retrieval rates per customer source lets circuit breakers trip before the planner acts on stale context.</figcaption></figure><p>When a rolling 15-minute window shows either watermark lag breaching the source&rsquo;s SLA or median top-1 retrieval similarity collapsing relative to the tenant&rsquo;s 7-day baseline, a background health evaluator flags the source as <code>DEGRADED</code>. The Python monitor below computes freshness SLA breaches, empty-result surges, and cosine-similarity drift simultaneously.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">source_health_monitor.py — Rolling Freshness, Empty-Hit, and Similarity Drift Detector</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-python">from dataclasses import dataclass
+from statistics import median
+from typing import List
+
+@dataclass
+class RetrievalWindow:
+    source_id: str
+    max_age_seconds: int
+    observed_staleness_seconds: float
+    query_count: int
+    empty_hit_count: int
+    top1_scores: List[float]
+    baseline_empty_rate: float
+    baseline_top1_median: float
+
+def evaluate_source_health(window: RetrievalWindow) -&gt; dict:
+    reasons = []
+
+    # 1. Check ingestion watermark staleness against source SLA
+    if window.observed_staleness_seconds &gt; window.max_age_seconds:
+        reasons.append(
+            f"staleness_breach:{int(window.observed_staleness_seconds)}s&gt;{window.max_age_seconds}s"
+        )
+
+    # 2. Detect empty-retrieval surges even when HTTP status is 200 OK
+    if window.query_count &gt;= 20:
+        empty_rate = window.empty_hit_count / window.query_count
+        if empty_rate &gt; max(window.baseline_empty_rate * 2.5, window.baseline_empty_rate + 0.15):
+            reasons.append(f"empty_hit_surge:{empty_rate:.2f}_vs_{window.baseline_empty_rate:.2f}")
+
+    # 3. Detect cosine similarity collapse from chunk/embedding corruption
+    if len(window.top1_scores) &gt;= 20:
+        current_med = median(window.top1_scores)
+        if (window.baseline_top1_median - current_med) &gt;= 0.12:
+            reasons.append(
+                f"similarity_collapse:{current_med:.3f}_vs_{window.baseline_top1_median:.3f}"
+            )
+
+    state = "degraded" if reasons else "healthy"
+    return {"source_id": window.source_id, "state": state, "reasons": reasons}</code></pre></div><h2 id="enforcing-tool-contracts-and-staleness-circuit-breakers">Enforcing Tool Contracts and Staleness Circuit Breakers</h2><p>Detection alone is passive unless the runtime changes how the agent behaves when a source degrades. Wrapping every data connector and vector retriever inside a contract-and-freshness guard ensures that stale or incomplete data never quietly authorizes a state-changing action. Crucially, circuit breakers should distinguish between <em>advisory queries</em> (where answering with a clear staleness warning is acceptable) and <em>transactional decisions</em> (where stale inventory, pricing, or entitlement data must force an immediate safe stop or human escalation).</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">freshness_guard.py — Runtime Data Contract Validator and Action Circuit Breaker</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-python">import time
+from typing import Any, Dict, List, Set
+
+class DegradedSourceError(RuntimeError):
+    pass
+
+def validate_tool_records(
+    records: List[Dict[str, Any]],
+    required_non_null: Set[str],
+    max_record_age_sec: int,
+    source_state: str,
+    allow_stale_read_only: bool = False,
+) -&gt; Dict[str, Any]:
+    if source_state == "degraded" and not allow_stale_read_only:
+        raise DegradedSourceError("Upstream source marked degraded; blocking transactional execution.")
+
+    now = time.time()
+    stale_count = 0
+    null_violations = 0
+
+    for rec in records:
+        updated_ts = rec.get("source_updated_epoch")
+        if updated_ts is None or (now - float(updated_ts)) &gt; max_record_age_sec:
+            stale_count += 1
+        for field in required_non_null:
+            if rec.get(field) is None or rec.get(field) == "":
+                null_violations += 1
+
+    if records and (null_violations / len(records)) &gt; 0.10:
+        raise DegradedSourceError(f"Schema completeness failure: {null_violations} missing required fields.")
+
+    if stale_count &gt; 0 and not allow_stale_read_only:
+        raise DegradedSourceError(f"Detected {stale_count} stale records exceeding {max_record_age_sec}s SLA.")
+
+    return {
+        "records": records,
+        "degraded_warning": (source_state == "degraded" or stale_count &gt; 0),
+        "stale_count": stale_count,
+    }</code></pre></div><aside class="article-callout article-callout--tip" data-highlight-box="true"><div class="article-callout__title">Inject Source Freshness Metadata Directly Into Tool Output Envelopes</div><p>Return an explicit <code>data_freshness_timestamp</code> and <code>completeness_status</code> field inside every tool JSON response alongside the payload. When strict circuit breakers allow read-only fallback, the system prompt can instruct the agent to surface exact &ldquo;last synced&rdquo; caveats rather than asserting outdated figures as current.</p></aside><h2 id="automated-fallback-and-remediation-policies">Automated Fallback and Safe Remediation Policies</h2><p>Different customer workflows tolerate different levels of staleness. A policy-lookup assistant can safely fall back to cached handbook text with a visible banner when SharePoint lags by six hours, whereas an automated order-cancellation agent cannot rely on a 20-minute-old fulfillment table. Codify per-source degradation policies explicitly across your connectors:</p><div class="table-wrap"><table><thead><tr><th>Source Criticality</th><th>Example Upstream System</th><th>Freshness SLA</th><th>Automated Circuit-Breaker Action</th></tr></thead><tbody><tr><td>Transactional state</td><td>ERP inventory, billing ledger, order API</td><td>30 seconds &ndash; 5 minutes</td><td>Hard-block autonomous writes; route run to human review queue</td></tr><tr><td>Operational context</td><td>CRM tickets, incident timeline, entitlement DB</td><td>5 &ndash; 30 minutes</td><td>Allow read-only summaries with stale warning; suspend auto-closures</td></tr><tr><td>Reference knowledge</td><td>Product docs, HR wiki, compliance PDFs</td><td>6 &ndash; 24 hours</td><td>Continue serving with citation date badge; page data engineering on stall</td></tr></tbody></table></div><p>Finally, wire every source-health alert to an automated backfill verification check before resetting the <a href="handle-mcp-server-failures-retries-customer-environments.html" data-interlink="true">circuit breaker</a>. Re-enabling autonomous agent writes immediately when an API comes back 200 OK—before the backlog of missed sync events finishes indexing—recreates the exact same stale-decision failure during recovery. Require two consecutive passing checks across both ingestion watermark lag and retrieval similarity percentiles, and compare indexed document counts against upstream source row counts before lifting the write-action block. Logging every circuit-breaker transition with tenant ID, source ID, and triggering metric gives customer success teams concrete evidence when coordinating upstream data repairs with enterprise administrators.</p><h2 id="diagnosing-behavioral-proxy-signals-in-agent-traces">Diagnosing Behavioral Proxy Signals in Agent Traces</h2><p>Even when upstream ingestion watermarks look green and schemas validate cleanly, subtle semantic corruption inside a customer data source often surfaces first in the agent&rsquo;s own reasoning trajectory. Instrument trace analytics to flag three behavioral anomalies at the tenant-and-source level: sudden spikes in repetitive tool calls (the planner re-issuing slightly modified search queries three or four times because retrieved chunks lack expected keywords), abrupt increases in contradictory citations across multi-hop synthesis steps, and rising rates of hedged or apology language in final outputs.</p><p>Correlating these behavioral proxies with retrieval source IDs isolates quiet pipeline failures that traditional ETL monitors miss—such as a customer replacing live pricing PDFs with password-protected scans, a broken OCR step stripping numeric tables, or a misconfigured crawler indexing staging sandbox pages alongside production policies. Routing flagged traces automatically to a daily data-quality digest—and comparing per-source retrieval entropy against a seven-day rolling baseline—ensures platform teams detect and quarantine degraded connectors proactively before customer stakeholders notice silent accuracy erosion or downstream financial discrepancies.</p><aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="build-live-evaluation-dashboard-customer-facing-agents.html" data-interlink="true">How to Build a Live Evaluation Dashboard for Customer-Facing Agents</a></li>
+  <li><a href="build-canary-deployment-process-customer-ai-agents.html" data-interlink="true">How to Build a Canary Deployment Process for Customer AI Agents</a></li>
+</ul>
+</aside>
+<h2 id="conclusion">Conclusion</h2><p>Catching an <strong>agent degraded data source</strong> before customers experience bad decisions requires looking beyond HTTP status codes. When engineering teams track ingestion freshness watermarks, monitor rolling retrieval score and empty-hit distributions, enforce per-call schema completeness contracts, and bind transactional tools to freshness circuit breakers, <a href="ai-agents-vs-traditional-automation-businesses.html" data-interlink="true">AI agents</a> fail transparently and safely instead of hallucinating over broken upstream data.</p><h2 id="frequently-asked-questions">Frequently Asked Questions</h2><h3 id="how-do-you-distinguish-a-genuine-zero-result-query-from-a-broken-connector">How do you distinguish a genuine zero-result query from a broken connector?</h3><p>Compare the rolling 15-minute empty-result rate against each tenant&rsquo;s historical baseline and pair it with ingestion watermark checks. Individual user queries legitimately return zero matches, but a sudden multi-fold spike in empty responses across unrelated queries almost always indicates expired credentials, broken filters, or a dropped index partition.</p><h3 id="can-an-llm-detect-on-its-own-when-retrieved-documents-are-stale">Can an LLM detect on its own when retrieved documents are stale?</h3><p>Not reliably unless timestamps are injected into every chunk and the model is explicitly prompted to validate them against current time—and even then, LLMs still miss silent omissions where newer records were never indexed at all. Deterministic watermark and contract monitors outside the model are mandatory.</p><h3 id="how-should-an-agent-behave-when-a-non-critical-knowledge-base-is-stale">How should an agent behave when a non-critical knowledge base is stale?</h3><p>For read-only informational flows, keep the agent available in degraded mode by returning an explicit warning banner with the last verified sync timestamp and disabling any downstream state-changing actions that depend on that knowledge base until freshness recovers.</p>
+              <div class="article-tags"><span class="badge badge--navy">RAG Reliability</span><span class="badge badge--navy">Data Observability</span><span class="badge badge--navy">Circuit Breakers</span></div>
+            </div>
+
+            <section class="author-box" aria-label="About the author">
+              <div class="author-box__avatar" aria-hidden="true">TT</div>
+              <div>
+                <div class="author-box__role">Agent Observability &amp; Reliability Desk</div>
+                <h2 class="author-box__name">Think Tech Editorial</h2>
+                <p class="author-box__bio">Production engineering playbooks on AI agent observability, reliability, safe rollouts, and multi-tenant operational resilience.</p>
+              </div>
+            </section>
+
+            <nav class="prev-next-grid" aria-label="Article navigation">
+              <a class="prev-next-card" href="build-canary-deployment-process-customer-ai-agents.html">
+                <span class="prev-next-card__label"><i data-lucide="arrow-left" aria-hidden="true"></i> Previous Article</span>
+                <span class="prev-next-card__title">How to Build a Canary Deployment Process for Customer AI Agents</span>
+              </a>
+              <a class="prev-next-card prev-next-card--next" href="build-human-review-queue-low-confidence-agent-actions.html"><span class="prev-next-card__label">Next Article <i data-lucide="arrow-right" aria-hidden="true"></i></span><span class="prev-next-card__title">How to Build a “Human Review Queue” for Low-Confidence Agent Actions</span></a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="section section--surface" id="related-articles-section" aria-labelledby="related-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Continue Reading</span>
+            <h2 class="section-title" id="related-heading">Related Articles</h2>
+          </div>
+          <a class="section-link" href="../category.html">
+            All stories <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="articles-grid">
+          <article class="article-card" data-category="artificial-intelligence"><a class="article-card__media" href="build-human-review-queue-low-confidence-agent-actions.html" aria-label="Read How to Build a “Human Review Queue” for Low-Confidence Agent Actions"><img src="https://www.bing.com/th?id=OIP.R_Ph0Fx6eqhiqTsPX6pf2wHaEI&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Human-in-the-loop review queue dashboard routing low-confidence AI agent actions for operator verification" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="build-human-review-queue-low-confidence-agent-actions.html">How to Build a “Human Review Queue” for Low-Confidence Agent Actions</a></h3><p class="article-card__excerpt">Asking an LLM how confident it feels and pausing whenever it replies below 0.8 produces noisy queues that overwhelm human operators while still letting risky mistakes slip through. Building a production human review queue requires combining calibrated grounding and policy signals with action blast-radius tiers, durable state checkpoints, and fail-closed timeout SLAs.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="build-human-review-queue-low-confidence-agent-actions.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="artificial-intelligence"><a class="article-card__media" href="trace-agent-reasoning-path-multi-tool-workflow.html" aria-label="Read How to Trace an Agent’s Reasoning Path in a Multi-Tool Workflow"><img src="https://www.bing.com/th?id=OIP.pKROsxEpYUk_Od7IDqWpOQHaEq&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Multi-tool AI agent reasoning trace graph showing causal span relationships across planner and tool nodes" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>10 min read</span></div><h3 class="article-card__title"><a href="trace-agent-reasoning-path-multi-tool-workflow.html">How to Trace an Agent’s Reasoning Path in a Multi-Tool Workflow</a></h3><p class="article-card__excerpt">Flat request logs break down as soon as an AI agent branches across parallel retrievers, conditional tool retries, and sub-agent delegations. By structuring execution as a causal OpenTelemetry span DAG, capturing bounded state diffs instead of raw unredacted prompts, and applying tail-based sampling, engineering teams can reconstruct every decision path in seconds.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="trace-agent-reasoning-path-multi-tool-workflow.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="artificial-intelligence"><a class="article-card__media" href="compare-agent-performance-across-customer-environments.html" aria-label="Read How to Compare Agent Performance Across Customer Environments"><img src="https://www.bing.com/th?id=OIP.My7LzhKr2G73goXFqG7MaQAAAA&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Multi-tenant AI agent performance benchmark dashboard comparing accuracy and latency across customer environments" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>8 min read</span></div><h3 class="article-card__title"><a href="compare-agent-performance-across-customer-environments.html">How to Compare Agent Performance Across Customer Environments</a></h3><p class="article-card__excerpt">Comparing raw task-completion rates or p95 latencies across enterprise customers routinely leads engineering teams to chase phantom regressions. One tenant runs clean REST endpoints with five tools while another crawls through legacy SOAP proxies and dirty PDFs. Normalizing telemetry by difficulty tier, separating infra wait time from reasoning overhead, and pairing live cohorts with canonical shadow replays makes cross-tenant comparisons trustworthy.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="compare-agent-performance-across-customer-environments.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="newsletter" aria-labelledby="article-newsletter-heading">
+      <div class="container">
+        <div class="newsletter-box">
+          <div>
+            <span class="newsletter-box__eyebrow">
+              <i data-lucide="mail" aria-hidden="true" style="width:14px;height:14px;"></i>
+              Daily Morning Briefing
+            </span>
+            <h2 class="newsletter-box__title" id="article-newsletter-heading">Stay Ahead of Technology.</h2>
+            <p class="newsletter-box__desc">Get the latest technology insights, AI updates, and expert guides delivered straight to your inbox.</p>
+          </div>
+
+          <form class="newsletter-form" data-newsletter-form novalidate>
+            <label class="sr-only" for="article-newsletter-email">Email address</label>
+            <div class="newsletter-form__row">
+              <input class="newsletter-form__input" id="article-newsletter-email" type="email" name="email" placeholder="Enter your email address" autocomplete="email" required>
+              <button class="btn btn--accent" type="submit">
+                Subscribe <i data-lucide="send" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="newsletter-form__hint">Curated every weekday morning. Zero spam, unsubscribe in one click.</p>
+            <div class="newsletter-form__feedback" data-newsletter-feedback role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-logo" href="../index.html">
+            <span class="brand-wordmark">
+              Think<span class="brand-wordmark__accent">Tech</span>
+              <span class="brand-wordmark__tag">Daily</span>
+            </span>
+          </a>
+          <p class="footer-brand__desc">
+            Independent technology journalism crafted for engineers, product builders, and curious minds navigating the future of software and silicon.
+          </p>
+          <div class="footer-socials" aria-label="Social Media">
+            <a class="social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on X">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a class="social-btn" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on LinkedIn">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+            <a class="social-btn" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on GitHub">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
+            </a>
+            <a class="social-btn" href="../category.html" aria-label="Browse Feed">
+              <i data-lucide="rss" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../category.html">All Articles</a></li>
+            <li><a href="../about.html">About Us</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="#newsletter">Newsletter</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Categories</h3>
+          <ul class="footer-links">
+            <li><a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a></li>
+            <li><a href="../category.html?cat=software">Software &amp; Applications</a></li>
+            <li><a href="../category.html?cat=gadgets">Gadgets &amp; Technology</a></li>
+            <li><a href="../category.html?cat=cybersecurity">Cybersecurity</a></li>
+            <li><a href="../category.html?cat=web-development">Web Development</a></li>
+            <li><a href="../category.html?cat=future-technology">Future Technology</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Publication</h3>
+          <ul class="footer-links">
+            <li><a href="../about.html#editorial-standards">Editorial Standards</a></li>
+            <li><a href="../about.html#team">Editorial Team</a></li>
+            <li><a href="../about.html#privacy-policy">Privacy Policy</a></li>
+            <li><a href="../about.html#terms-conditions">Terms &amp; Conditions</a></li>
+            <li><a href="../contact.html">Press &amp; Tips</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Think Tech Daily. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="../about.html#privacy-policy">Privacy Policy</a>
+          <a href="../about.html#terms-conditions">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" aria-hidden="true">
+    <div class="search-modal__dialog">
+      <div class="search-modal__bar">
+        <i data-lucide="search" aria-hidden="true"></i>
+        <h2 class="sr-only" id="search-modal-title">Search Think Tech Daily</h2>
+        <input class="search-modal__input" id="search-modal-input" type="search" placeholder="Search articles, topics, or tags..." autocomplete="off">
+        <button class="search-modal__close" type="button" data-search-close>ESC</button>
+      </div>
+      <div class="search-modal__body">
+        <div class="search-modal__status" id="search-results-status"></div>
+        <div class="search-results-list" id="search-results-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+    <i data-lucide="arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="../js/articles.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

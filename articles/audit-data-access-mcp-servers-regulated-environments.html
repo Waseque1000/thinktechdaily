@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="IsaPakhNut5acW6xMLNEn-YHvqFS-6qQelJmlymGHYg">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MLC58JGV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <title>How to Audit Data Access Through MCP Servers in Regulated Environments | Think Tech Daily</title>
+  <meta name="description" content="Implement an enterprise MCP server audit pipeline for SOC 2, HIPAA, and finance with immutable append-only logs, hashed arguments, and trace correlation.">
+  <meta name="keywords" content="MCP server audit, SOC 2 AI agent logging, HIPAA MCP audit trail, immutable audit log MCP, regulated AI data access">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://thinktechdaily.com/articles/audit-data-access-mcp-servers-regulated-environments.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Think Tech Daily">
+  <meta property="og:title" content="How to Audit Data Access Through MCP Servers in Regulated Environments">
+  <meta property="og:description" content="Implement an enterprise MCP server audit pipeline for SOC 2, HIPAA, and finance with immutable append-only logs, hashed arguments, and trace correlation.">
+  <meta property="og:url" content="https://thinktechdaily.com/articles/audit-data-access-mcp-servers-regulated-environments.html">
+  <meta property="og:image" content="https://www.bing.com/th?id=OIP.FnnvgUkiYzJNzOaMRgW4kAHaLH&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+  <meta property="article:published_time" content="2026-12-26">
+  <meta property="article:section" content="Cybersecurity">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Audit Data Access Through MCP Servers in Regulated Environments">
+  <meta name="twitter:description" content="Implement an enterprise MCP server audit pipeline for SOC 2, HIPAA, and finance with immutable append-only logs, hashed arguments, and trace correlation.">
+  <meta name="twitter:image" content="https://www.bing.com/th?id=OIP.FnnvgUkiYzJNzOaMRgW4kAHaLH&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "How to Audit Data Access Through MCP Servers in Regulated Environments",
+  "description": "Implement an enterprise MCP server audit pipeline for SOC 2, HIPAA, and finance with immutable append-only logs, hashed arguments, and trace correlation.",
+  "keywords": "MCP server audit, SOC 2 AI agent logging, HIPAA MCP audit trail, immutable audit log MCP, regulated AI data access",
+  "image": [
+    "https://www.bing.com/th?id=OIP.FnnvgUkiYzJNzOaMRgW4kAHaLH&w=948&h=548&c=7&rs=1"
+  ],
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "wordCount": 1745,
+  "articleSection": "Cybersecurity",
+  "author": {
+    "@type": "Organization",
+    "name": "Think Tech Editorial"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Think Tech Daily",
+    "url": "https://thinktechdaily.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://thinktechdaily.com/articles/audit-data-access-mcp-servers-regulated-environments.html"
+  }
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://thinktechdaily.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Cybersecurity",
+      "item": "https://thinktechdaily.com/category.html?cat=cybersecurity"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to Audit Data Access Through MCP Servers in Regulated Environments",
+      "item": "https://thinktechdaily.com/articles/audit-data-access-mcp-servers-regulated-environments.html"
+    }
+  ]
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Should MCP audit logs store raw prompt and response text?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. In regulated environments, storing raw tool arguments and full API responses inside audit logs often duplicates PII, PHI, or payment data into less restricted logging tools. Instead, store a canonical SHA-256 hash of arguments alongside the list of returned record IDs and projected field names."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if the MCP audit log pipeline goes down?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Regulated MCP tools should fail closed. If the server cannot durably persist the audit record to its append-only buffer or sink, it must abort returning the sensitive payload and respond to the agent with a transient error rather than allowing unaudited data access."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do you attribute an MCP tool call to a specific human user?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use OAuth 2.0 Token Exchange (RFC 8693) or signed delegation JWTs so the agent presents a token containing both its own client identity and the delegating user's <code>sub</code> claim. The MCP server validates the token signature and writes both identities into every audit event."
+      }
+    }
+  ]
+}
+</script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/article.css">
+
+  <!-- Lucide Icons -->
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-static-article="true">
+  <a class="skip-link" href="#article-page-root">Skip to article</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../index.html" aria-label="Think Tech Daily Home">
+        <span class="brand-wordmark">
+          Think<span class="brand-wordmark__accent">Tech</span>
+          <span class="brand-wordmark__tag">Daily</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="nav-link" href="../category.html?cat=software">Software</a>
+        <a class="nav-link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="nav-link is-active" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="nav-link" href="../category.html?cat=tech-news">Tech News</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-search-open aria-label="Search articles">
+          <i data-lucide="search" aria-hidden="true"></i>
+          <span class="search-trigger__label">Search</span>
+          <span class="search-trigger__kbd" aria-hidden="true">/</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+      <div class="mobile-nav__list">
+        <a class="mobile-nav__link" href="../index.html">Home</a>
+        <a class="mobile-nav__link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="mobile-nav__link" href="../category.html?cat=software">Software</a>
+        <a class="mobile-nav__link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="mobile-nav__link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="mobile-nav__link" href="../category.html?cat=tech-news">Tech News</a>
+      </div>
+      <div class="mobile-nav__footer">
+        <a class="btn btn--secondary" style="flex: 1;" href="../about.html">About Us</a>
+        <a class="btn btn--primary" style="flex: 1;" href="../contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" id="reading-progress-bar"></div>
+  </div>
+
+  <main id="article-page-root">
+    <article id="article-reading-area">
+      <header class="article-header">
+        <div class="container">
+          <div class="article-header__inner">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              <a href="../index.html">Home</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <a href="../category.html?cat=cybersecurity">Cybersecurity</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <span aria-current="page">How to Audit Data Access Through MCP Servers in Regulated Environments</span>
+            </nav>
+
+            <a class="badge" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+            <h1 class="article-header__headline">How to Audit Data Access Through MCP Servers in Regulated Environments</h1>
+            <p class="article-header__subtitle">Designing immutable, tamper-evident audit trails for SOC 2, HIPAA, and financial AI deployments without leaking regulated payloads into your logging pipeline.</p>
+
+            <div class="article-byline">
+              <div class="article-byline__author">
+                <div class="article-byline__avatar" aria-hidden="true">TT</div>
+                <div>
+                  <div class="article-byline__name">Think Tech Editorial</div>
+                  <div class="article-byline__role">AI Systems &amp; MCP Engineering Desk</div>
+                </div>
+              </div>
+
+              <div class="article-byline__meta">
+                <time datetime="2026-12-26">Dec 26, 2026</time>
+                <span aria-hidden="true">•</span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>9 min read</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <figure class="article-hero-figure" id="article-hero-figure">
+        <div class="article-hero-figure__frame">
+          <img src="https://www.bing.com/th?id=OIP.FnnvgUkiYzJNzOaMRgW4kAHaLH&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Enterprise security governance and immutable audit logging controls for regulated AI systems" width="948" height="548" fetchpriority="high" referrerpolicy="no-referrer">
+          <figcaption>Regulated MCP deployments require separating operational debug logs from cryptographically chained, append-only compliance audit records.</figcaption>
+        </div>
+      </figure>
+
+      <div class="container">
+        <div class="article-layout">
+          <aside class="article-sidebar" aria-label="Article outline and sharing">
+            <div class="article-toc-card">
+              <h2 class="article-toc__title">Table of Contents</h2>
+              <ul class="toc-list" id="article-toc-list">
+                <li class="toc-item toc-item--h2"><a href="#regulatory-requirements-for-ai-tool-access" data-toc-link="regulatory-requirements-for-ai-tool-access">Why Regulated Audits Treat MCP Differently from Human Clicks</a></li>
+                <li class="toc-item toc-item--h2"><a href="#the-immutable-mcp-audit-event-schema" data-toc-link="the-immutable-mcp-audit-event-schema">The Immutable MCP Audit Event Schema</a></li>
+                <li class="toc-item toc-item--h2"><a href="#structured-audit-event-and-tamper-evident-middleware" data-toc-link="structured-audit-event-and-tamper-evident-middleware">Structured Audit Event and Tamper-Evident Middleware</a></li>
+                <li class="toc-item toc-item--h2"><a href="#tamper-evident-storage-and-worm-retention" data-toc-link="tamper-evident-storage-and-worm-retention">Tamper-Evident Storage and WORM Retention</a></li>
+                <li class="toc-item toc-item--h2"><a href="#compliance-control-mapping-for-mcp-servers" data-toc-link="compliance-control-mapping-for-mcp-servers">Compliance Control Mapping for MCP Servers</a></li>
+                <li class="toc-item toc-item--h2"><a href="#verifying-audit-completeness-and-handling-failures" data-toc-link="verifying-audit-completeness-and-handling-failures">Verifying Audit Completeness and Handling Failures</a></li>
+                <li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
+                <li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
+                <li class="toc-item toc-item--h3"><a href="#should-mcp-audit-logs-store-raw-prompt-and-response-text" data-toc-link="should-mcp-audit-logs-store-raw-prompt-and-response-text">Should MCP audit logs store raw prompt and response text?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#what-happens-if-the-mcp-audit-log-pipeline-goes-down" data-toc-link="what-happens-if-the-mcp-audit-log-pipeline-goes-down">What happens if the MCP audit log pipeline goes down?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#how-do-you-attribute-an-mcp-tool-call-to-a-specific-human-user" data-toc-link="how-do-you-attribute-an-mcp-tool-call-to-a-specific-human-user">How do you attribute an MCP tool call to a specific human user?</a></li>
+              </ul>
+
+              <div class="article-share-box">
+                <span class="article-share-box__label">Share this guide</span>
+                <div class="share-buttons">
+                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=How%20to%20Audit%20Data%20Access%20Through%20MCP%20Servers%20in%20Regulated%20Environments&amp;url=https%3A//thinktechdaily.com/articles/audit-data-access-mcp-servers-regulated-environments.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X
+                  </a>
+                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//thinktechdaily.com/articles/audit-data-access-mcp-servers-regulated-environments.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg> LinkedIn
+                  </a>
+                  <button class="share-btn" id="share-copy-link" type="button">
+                    <i data-lucide="link" aria-hidden="true"></i> Copy Link
+                  </button>
+                </div>
+                <span class="share-copy-status" id="share-copy-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </aside>
+
+          <div>
+            <div class="article-prose" id="article-prose">
+<p class="article-lead">Operational application logs are built for developers debugging latency; compliance audit trails are built for external assessors investigating unauthorized data exposure. When an AI agent reads patient charts, wire transfer histories, or HR compensation tables through <a href="rag-llms-mcp-ai-agents-modern-ai-products.html" data-interlink="true">Model Context Protocol</a> tools, standard stdout logging falls short immediately. A production-grade <strong>MCP server audit</strong> architecture proves who delegated access, exactly which records left the boundary, and that no insider altered the log afterward.</p><h2 id="regulatory-requirements-for-ai-tool-access">Why Regulated Audits Treat MCP Differently from Human Clicks</h2><p>Across SOC 2 Type II (CC6.1, CC7.2), HIPAA Security Rule (&sect;164.312(b) Audit Controls), PCI DSS Requirement 10, and SEC/FINRA books-and-records rules, auditors evaluate access accountability around individual human attribution and minimum-necessary disclosure.</p><p>MCP introduces two structural ambiguities that fail audits out of the box:</p><ul><li><strong>Service-account collapse:</strong> If your MCP server authenticates to <a href="postgresql-vs-mongodb-which-database-choose.html" data-interlink="true">PostgreSQL</a>, Epic, or Stripe using a single shared service principal, the downstream database log only records <code>svc_mcp_prod</code>. When a user asks an agent to inspect an account, downstream logs cannot distinguish an authorized analyst from a compromised support bot.</li><li><strong>Non-deterministic query scope:</strong> In a traditional UI, clicking <em>View Invoice #401</em> touches one predictable row. An LLM invoking <code>search_claims</code> with broad parameters might pull 50 patient records into context when the user only asked about one. Without recording returned record identifiers, you cannot scope a breach notification.</li></ul><figure class="article-inline-figure"><img src="https://www.bing.com/th?id=OIP.3Z9PxNVRHVLYnenfTB_r7AHaEC&amp;w=624&amp;h=352&amp;c=7&amp;rs=1" alt="SOC 2 and HIPAA immutable audit trail architecture for enterprise tool calls" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Dual-identity binding links the autonomous agent session to the delegating human principal while storing record IDs instead of raw PHI or PAN.</figcaption></figure><h2 id="the-immutable-mcp-audit-event-schema">The Immutable MCP Audit Event Schema</h2><p>Never mix compliance audit events into noisy debug logs that engineers rotate every 7 days or filter dynamically under load. Emit a dedicated, strongly typed audit event for every <code>tools/call</code>, <code>resources/read</code>, and authorization denial. Every record must capture eight mandatory dimensions:</p><ol><li><strong>Event Identity &amp; Monotonic Timestamp:</strong> Globally unique UUIDv7 plus UTC ISO-8601 timestamp synchronized via NTP.</li><li><strong>Dual Actor Attribution:</strong> Both the non-human actor (<code>agent_id</code>, <code>mcp_client_id</code>, <code>model_id</code>) and the <strong>delegating human identity</strong> (<code>delegated_by_sub</code>, <code>idp_issuer</code>, <code>auth_session_id</code>) extracted from verified OAuth/OIDC token exchange claims.</li><li><strong>Tenant &amp; Environment Scope:</strong> Explicit <code>tenant_id</code>, <code>workspace_id</code>, and deployment environment (<code>prod-us-east</code>).</li><li><strong>Operation &amp; Policy Decision:</strong> MCP method (<code>tools/call</code>), namespaced tool name, policy decision (<code>ALLOW</code> or <code>DENY</code>), and matched RBAC/ABAC rule ID.</li><li><strong>Redacted Argument Digest:</strong> A SHA-256 hash of canonicalized tool arguments paired with a non-PII structural summary (e.g., parameter keys and filter types, never raw SSNs or clinical notes).</li><li><strong>Returned Record Identifiers &amp; Count:</strong> The exact primary keys or URIs returned to the agent (such as <code>[&quot;pat_9912&quot;, &quot;pat_9940&quot;]</code>) and total row count—proving precisely what data entered the LLM context without duplicating PHI/PII inside the audit store.</li><li><strong>Distributed Trace Correlation:</strong> The W3C <code>trace_id</code> and <code>span_id</code> so investigators can pivot from a compliance event to latency or error diagnostics.</li><li><strong>Tamper-Evidence Hash Chain:</strong> <code>prev_event_hash</code> and <code>event_hash</code> computed over the serialized canonical payload, allowing offline verification that no rows were deleted or reordered.</li></ol><aside class="article-callout article-callout--warn" data-highlight-box="true"><div class="article-callout__title">Warning: Never Store Unredacted PHI or Cardholder Data in Audit Logs</div><p>Auditors under HIPAA and PCI DSS expect you to prove <em>who accessed which record</em>, not to replicate the medical record or credit card number inside Splunk or S3. Log immutable foreign keys (<code>patient_id</code>, <code>encounter_id</code>, <code>account_id</code>) and SHA-256 argument digests so your audit bucket never becomes an unencrypted compliance liability.</p></aside>
+<aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="enforce-least-privilege-access-mcp-server-deployment.html" data-interlink="true">How to Enforce Least-Privilege Access in an MCP Server Deployment</a></li>
+  <li><a href="connect-mcp-server-customer-identity-provider-sso.html" data-interlink="true">How to Connect an MCP Server to a Customer’s Identity Provider for SSO</a></li>
+</ul>
+</aside>
+<h2 id="structured-audit-event-and-tamper-evident-middleware">Structured Audit Event and Tamper-Evident Middleware</h2><p>The JSON schema and TypeScript middleware below demonstrate a fail-closed MCP audit emitter. Notice two critical reliability details: first, the MCP tool result is withheld if the synchronous audit write to the durable queue or append-only sink fails; second, canonical JSON serialization guarantees reproducible cryptographic hashes.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">audit-event-sample.json — Immutable MCP Compliance Record</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-json">{
+  &quot;schema_version&quot;: &quot;mcp.audit.v1&quot;,
+  &quot;event_id&quot;: &quot;0194b8c2-7f1a-7d30-9a14-6e3f0199a812&quot;,
+  &quot;timestamp_utc&quot;: &quot;2026-12-26T08:15:42.318Z&quot;,
+  &quot;tenant_id&quot;: &quot;org_meridian_health&quot;,
+  &quot;actor&quot;: {
+    &quot;agent_id&quot;: &quot;clinical-triage-agent-v3&quot;,
+    &quot;delegating_user_sub&quot;: &quot;okta|00u8x91m2k&quot;,
+    &quot;delegating_user_role&quot;: &quot;rn_care_coordinator&quot;,
+    &quot;auth_grant_id&quot;: &quot;jti_9a82f10c&quot;
+  },
+  &quot;mcp&quot;: {
+    &quot;method&quot;: &quot;tools/call&quot;,
+    &quot;tool_name&quot;: &quot;ehr__get_discharge_summaries&quot;,
+    &quot;decision&quot;: &quot;ALLOW&quot;,
+    &quot;policy_id&quot;: &quot;hipaa-care-team-read-v4&quot;,
+    &quot;args_sha256&quot;: &quot;4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a&quot;,
+    &quot;args_shape&quot;: [&quot;patient_id&quot;, &quot;lookback_days&quot;]
+  },
+  &quot;data_access&quot;: {
+    &quot;source_system&quot;: &quot;epic_fhir_r4&quot;,
+    &quot;returned_record_ids&quot;: [&quot;enc_772104&quot;, &quot;enc_772199&quot;],
+    &quot;record_count&quot;: 2,
+    &quot;fields_projected&quot;: [&quot;encounter_id&quot;, &quot;discharge_date&quot;, &quot;followup_instructions&quot;],
+    &quot;is_error&quot;: false
+  },
+  &quot;trace&quot;: {
+    &quot;trace_id&quot;: &quot;4bf92f3577b34da6a3ce929d0e0e4736&quot;,
+    &quot;span_id&quot;: &quot;00f067aa0ba902b7&quot;
+  },
+  &quot;integrity&quot;: {
+    &quot;prev_event_hash&quot;: &quot;9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08&quot;,
+    &quot;event_hash&quot;: &quot;e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855&quot;
+  }
+}</code></pre></div><div class="code-block"><div class="code-block__header"><span class="code-block__title">audit-middleware.ts — Fail-Closed Audit Pipeline with Hash Chaining</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-typescript">import { createHash, randomUUID } from 'node:crypto';
+
+export interface AuditContext {
+  tenantId: string;
+  agentId: string;
+  delegatingUserSub: string;
+  delegatingUserRole: string;
+  authGrantId: string;
+  traceId: string;
+  spanId: string;
+}
+
+function canonicalStringify(obj: unknown): string {
+  if (obj === null || typeof obj !== 'object') return JSON.stringify(obj);
+  if (Array.isArray(obj)) return `[${obj.map(canonicalStringify).join(',')}]`;
+  const keys = Object.keys(obj as Record&lt;string, unknown&gt;).sort();
+  return `{${keys.map((k) =&gt; `${JSON.stringify(k)}:${canonicalStringify((obj as Record&lt;string, unknown&gt;)[k])}`).join(',')}}`;
+}
+
+export async function executeWithAudit&lt;T extends { content: unknown[]; isError?: boolean }&gt;(
+  ctx: AuditContext,
+  toolName: string,
+  args: Record&lt;string, unknown&gt;,
+  policyDecision: { allowed: boolean; policyId: string },
+  auditSink: {
+    getLastHash: (tenantId: string) =&gt; Promise&lt;string&gt;;
+    appendImmutable: (event: Record&lt;string, unknown&gt;) =&gt; Promise&lt;void&gt;;
+  },
+  runTool: () =&gt; Promise&lt;{ result: T; recordIds: string[]; fieldsProjected: string[] }&gt;
+): Promise&lt;T&gt; {
+  const argsHash = createHash('sha256').update(canonicalStringify(args)).digest('hex');
+
+  if (!policyDecision.allowed) {
+    const prevHash = await auditSink.getLastHash(ctx.tenantId);
+    const denyBody = {
+      schema_version: 'mcp.audit.v1',
+      event_id: randomUUID(),
+      timestamp_utc: new Date().toISOString(),
+      tenant_id: ctx.tenantId,
+      actor: ctx,
+      mcp: { method: 'tools/call', tool_name: toolName, decision: 'DENY', policy_id: policyDecision.policyId, args_sha256: argsHash },
+      data_access: { returned_record_ids: [], record_count: 0, is_error: true },
+    };
+    const eventHash = createHash('sha256').update(`${prevHash}:${canonicalStringify(denyBody)}`).digest('hex');
+    await auditSink.appendImmutable({ ...denyBody, integrity: { prev_event_hash: prevHash, event_hash: eventHash } });
+    return { isError: true, content: [{ type: 'text', text: 'Policy denied tool execution.' }] } as T;
+  }
+
+  const { result, recordIds, fieldsProjected } = await runTool();
+  const prevHash = await auditSink.getLastHash(ctx.tenantId);
+
+  const allowBody = {
+    schema_version: 'mcp.audit.v1',
+    event_id: randomUUID(),
+    timestamp_utc: new Date().toISOString(),
+    tenant_id: ctx.tenantId,
+    actor: ctx,
+    mcp: {
+      method: 'tools/call',
+      tool_name: toolName,
+      decision: 'ALLOW',
+      policy_id: policyDecision.policyId,
+      args_sha256: argsHash,
+      args_shape: Object.keys(args).sort(),
+    },
+    data_access: {
+      returned_record_ids: recordIds.slice(0, 500),
+      record_count: recordIds.length,
+      fields_projected: fieldsProjected,
+      is_error: Boolean(result.isError),
+    },
+  };
+
+  const eventHash = createHash('sha256').update(`${prevHash}:${canonicalStringify(allowBody)}`).digest('hex');
+  // Fail closed: if durable audit append fails, withhold data from the agent
+  await auditSink.appendImmutable({ ...allowBody, integrity: { prev_event_hash: prevHash, event_hash: eventHash } });
+  return result;
+}</code></pre></div><h2 id="tamper-evident-storage-and-worm-retention">Tamper-Evident Storage and WORM Retention</h2><p>Generating a clean JSON event is only half the compliance story; an auditor will immediately ask what prevents a production administrator—or an attacker who compromises the MCP Kubernetes cluster—from deleting or rewriting audit rows.</p><p>Follow a two-stage write-once-read-many (WORM) storage pipeline:</p><ol><li><strong>Write-Only Ingestion Role:</strong> Grant the MCP server IAM permissions solely to append events to an encrypted streaming buffer (Kafka / AWS Kinesis / Pub/Sub) or an append-only ledger table (such as Amazon QLDB patterns or PostgreSQL with a role restricted to <code>INSERT</code> only—no <code>UPDATE</code> or <code>DELETE</code> grants).</li><li><strong>Cross-Account S3 Object Lock (Compliance Mode):</strong> Flush micro-batches every 60 seconds into a separate security-owned AWS account bucket configured with <strong>S3 Object Lock in Compliance Mode</strong> (or Azure Immutable Blob Storage) for your required retention window—typically 1 to 3 years for SOC 2 and 6 to 7 years for HIPAA and FINRA. Even the root user of the workload account cannot delete locked objects before expiration.</li></ol><aside class="article-callout article-callout--tip" data-highlight-box="true"><div class="article-callout__title">Engineering Tip: Isolate Audit Storage in a Dedicated Security Account</div><p>Never store compliance audit buckets inside the same cloud account where your MCP compute nodes run. Streaming events cross-account to an Object-Locked bucket owned by your security team ensures that even full administrative compromise of the AI workload environment cannot erase forensic evidence.</p></aside><h2 id="compliance-control-mapping-for-mcp-servers">Compliance Control Mapping for MCP Servers</h2><p>Use the matrix below during security architecture reviews and external audit walkthroughs to map concrete MCP engineering controls directly to auditor evidence requests.</p><div class="table-wrap"><table><thead><tr><th>Framework Control</th><th>Audit Question</th><th>MCP Technical Implementation</th><th>Automated Evidence Artifact</th></tr></thead><tbody><tr><td>SOC 2 CC6.1 / CC6.3</td><td>How do you verify a user was authorized when the agent called a tool?</td><td>RFC 8693 OAuth Token Exchange binding <code>delegating_user_sub</code>; RBAC check logged per call</td><td>Audit events showing <code>ALLOW</code>/<code>DENY</code> decisions with <code>policy_id</code></td></tr><tr><td>SOC 2 CC7.2</td><td>How are anomalous data pulls detected in real time?</td><td>SIEM rule alerting when <code>record_count</code> or hourly tool volume exceeds baseline</td><td>Alert ticket history + correlated <code>trace_id</code> waterfall</td></tr><tr><td>HIPAA &sect;164.312(b)</td><td>Can you list every human/agent view of a specific patient record?</td><td>Log <code>returned_record_ids</code> and <code>fields_projected</code> on every EHR tool response</td><td>Athena/BigQuery report querying <code>returned_record_ids</code> by patient ID</td></tr><tr><td>PCI DSS Req. 10.5</td><td>How are audit trails protected from modification or deletion?</td><td>Cross-account S3 Object Lock (Compliance Mode) + SHA-256 hash chain</td><td>Bucket Lock configuration + periodic hash-chain verification job output</td></tr><tr><td>FINRA 4511 / SEC 17a-4</td><td>Are AI-assisted client communications and tool outputs preserved?</td><td>Immutable WORM archive of tool inputs (hashed/masked), policy state, and outputs</td><td>7-year WORM retention policy &amp; cryptographic archive manifest</td></tr></tbody></table></div><h2 id="verifying-audit-completeness-and-handling-failures">Verifying Audit Completeness and Handling Failures</h2><p>Two operational pitfalls commonly derail regulated MCP deployments. First, teams accidentally allow <strong>fail-open auditing</strong>: when the logging broker experiences backpressure, a background queue drops events silently while the MCP server continues returning sensitive customer records. In regulated tools, classify audit logging as a synchronous critical path—if the durable append fails after a short retry, return a transient <code>isError: true</code> to the agent rather than serving unaudited data.</p><p>Second, run a nightly reconciliation job comparing total <code>mcp.server.tool.duration</code> metric counts from OpenTelemetry against total ingested records in your WORM audit store, partitioned by <code>tenant_id</code>. Any discrepancy above 0.01% triggers a high-priority integrity investigation before an annual audit discovers silent drops.</p>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="build-read-only-mcp-server-sensitive-enterprise-data.html" data-interlink="true">How to Build a Read-Only MCP Server for Sensitive Enterprise Data</a></li>
+  <li><a href="test-mcp-server-real-customer-workflows-before-rollout.html" data-interlink="true">How to Test an MCP Server Against Real Customer Workflows Before Rollout</a></li>
+</ul>
+</aside>
+<h2 id="conclusion">Conclusion</h2><p>Building a trustworthy <strong>MCP server audit</strong> capability requires treating compliance telemetry as a first-class security boundary rather than an afterthought glued onto developer logs. By binding every tool invocation to both the autonomous agent and the delegating human identity, recording exact returned record IDs instead of raw sensitive payloads, hashing arguments deterministically, and shipping hash-chained records fail-closed into cross-account WORM storage, engineering teams satisfy SOC 2, HIPAA, and financial auditors without stalling AI adoption.</p><h2 id="frequently-asked-questions">Frequently Asked Questions</h2><h3 id="should-mcp-audit-logs-store-raw-prompt-and-response-text">Should MCP audit logs store raw prompt and response text?</h3><p>No. In regulated environments, storing raw tool arguments and full API responses inside audit logs often duplicates PII, PHI, or payment data into less restricted logging tools. Instead, store a canonical SHA-256 hash of arguments alongside the list of returned record IDs and projected field names.</p><h3 id="what-happens-if-the-mcp-audit-log-pipeline-goes-down">What happens if the MCP audit log pipeline goes down?</h3><p>Regulated MCP tools should fail closed. If the server cannot durably persist the audit record to its append-only buffer or sink, it must abort returning the sensitive payload and respond to the agent with a transient error rather than allowing unaudited data access.</p><h3 id="how-do-you-attribute-an-mcp-tool-call-to-a-specific-human-user">How do you attribute an MCP tool call to a specific human user?</h3><p>Use <a href="jwt-vs-oauth-authentication-modern-web-apps.html" data-interlink="true">OAuth 2.0</a> Token Exchange (RFC 8693) or signed delegation JWTs so the agent presents a token containing both its own client identity and the delegating user's <code>sub</code> claim. The MCP server validates the token signature and writes both identities into every audit event.</p>
+              <div class="article-tags"><span class="badge badge--navy">MCP Security</span><span class="badge badge--navy">Compliance Auditing</span><span class="badge badge--navy">SOC 2 &amp; HIPAA</span></div>
+            </div>
+
+            <section class="author-box" aria-label="About the author">
+              <div class="author-box__avatar" aria-hidden="true">TT</div>
+              <div>
+                <div class="author-box__role">AI Systems &amp; MCP Engineering Desk</div>
+                <h2 class="author-box__name">Think Tech Editorial</h2>
+                <p class="author-box__bio">Production engineering playbooks on Model Context Protocol servers, enterprise agent security, and AI systems integration.</p>
+              </div>
+            </section>
+
+            <nav class="prev-next-grid" aria-label="Article navigation">
+              <a class="prev-next-card" href="build-mcp-gateway-multi-customer-ai-deployments.html">
+                <span class="prev-next-card__label"><i data-lucide="arrow-left" aria-hidden="true"></i> Previous Article</span>
+                <span class="prev-next-card__title">How to Build an MCP Gateway for Multi-Customer AI Deployments</span>
+              </a>
+              <a class="prev-next-card prev-next-card--next" href="handle-mcp-server-failures-retries-customer-environments.html"><span class="prev-next-card__label">Next Article <i data-lucide="arrow-right" aria-hidden="true"></i></span><span class="prev-next-card__title">How to Handle MCP Server Failures and Retries in Customer Environments</span></a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="section section--surface" id="related-articles-section" aria-labelledby="related-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Continue Reading</span>
+            <h2 class="section-title" id="related-heading">Related Articles</h2>
+          </div>
+          <a class="section-link" href="../category.html">
+            All stories <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="articles-grid">
+          <article class="article-card" data-category="cybersecurity"><a class="article-card__media" href="expose-customer-crm-mcp-server-without-violating-boundaries.html" aria-label="Read How to Expose a Customer CRM as an MCP Server Without Violating Data Boundaries"><img src="https://www.bing.com/th?id=OIP.r-q_HiE3b6xsUnpulNV-8wHaF7&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Enterprise CRM security boundary and row-level access architecture for AI agents" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=cybersecurity">Cybersecurity</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>10 min read</span></div><h3 class="article-card__title"><a href="expose-customer-crm-mcp-server-without-violating-boundaries.html">How to Expose a Customer CRM as an MCP Server Without Violating Data Boundaries</a></h3><p class="article-card__excerpt">Giving an AI agent direct access to Salesforce SOQL or HubSpot search APIs is one of the fastest ways to leak cross-account data or trigger unauthorized deal edits via prompt injection. Learn how to architect a CRM MCP server that enforces row-level ownership, field allowlists, and human-approved write staging.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="expose-customer-crm-mcp-server-without-violating-boundaries.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="cybersecurity"><a class="article-card__media" href="connect-mcp-server-customer-identity-provider-sso.html" aria-label="Read How to Connect an MCP Server to a Customer’s Identity Provider for SSO"><img src="https://www.bing.com/th?id=OIP.X1Y2sQWUnGpZyG8zKburKwHaFj&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Enterprise SSO authentication flow connecting an OAuth 2.1 MCP server with Okta, Microsoft Entra ID, and Auth0 identity providers" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=cybersecurity">Cybersecurity</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>10 min read</span></div><h3 class="article-card__title"><a href="connect-mcp-server-customer-identity-provider-sso.html">How to Connect an MCP Server to a Customer’s Identity Provider for SSO</a></h3><p class="article-card__excerpt">Enterprise buyers reject AI integrations that rely on shared static API keys or service accounts with broad access. Connecting your remote MCP server to a customer’s existing Identity Provider via OAuth 2.1, Protected Resource Metadata, and strict claim-to-tool authorization delivers per-user attribution, instant offboarding, and least-privilege control.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="connect-mcp-server-customer-identity-provider-sso.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="cybersecurity"><a class="article-card__media" href="build-read-only-mcp-server-sensitive-enterprise-data.html" aria-label="Read How to Build a Read-Only MCP Server for Sensitive Enterprise Data"><img src="https://www.bing.com/th?id=OIP.0Aw6a4aKPxFuboz_RCBaFQHaD-&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Database read replica and least-privilege SQL security architecture for a read-only MCP server" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=cybersecurity">Cybersecurity</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="build-read-only-mcp-server-sensitive-enterprise-data.html">How to Build a Read-Only MCP Server for Sensitive Enterprise Data</a></h3><p class="article-card__excerpt">Telling an LLM in a system prompt to only write SELECT statements is not a security control. Building a production read-only MCP server for sensitive enterprise data requires layered enforcement across read replicas, least-privilege database roles, parameterized templates or AST validation, Row-Level Security, and strict output masking.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="build-read-only-mcp-server-sensitive-enterprise-data.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="newsletter" aria-labelledby="article-newsletter-heading">
+      <div class="container">
+        <div class="newsletter-box">
+          <div>
+            <span class="newsletter-box__eyebrow">
+              <i data-lucide="mail" aria-hidden="true" style="width:14px;height:14px;"></i>
+              Daily Morning Briefing
+            </span>
+            <h2 class="newsletter-box__title" id="article-newsletter-heading">Stay Ahead of Technology.</h2>
+            <p class="newsletter-box__desc">Get the latest technology insights, AI updates, and expert guides delivered straight to your inbox.</p>
+          </div>
+
+          <form class="newsletter-form" data-newsletter-form novalidate>
+            <label class="sr-only" for="article-newsletter-email">Email address</label>
+            <div class="newsletter-form__row">
+              <input class="newsletter-form__input" id="article-newsletter-email" type="email" name="email" placeholder="Enter your email address" autocomplete="email" required>
+              <button class="btn btn--accent" type="submit">
+                Subscribe <i data-lucide="send" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="newsletter-form__hint">Curated every weekday morning. Zero spam, unsubscribe in one click.</p>
+            <div class="newsletter-form__feedback" data-newsletter-feedback role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-logo" href="../index.html">
+            <span class="brand-wordmark">
+              Think<span class="brand-wordmark__accent">Tech</span>
+              <span class="brand-wordmark__tag">Daily</span>
+            </span>
+          </a>
+          <p class="footer-brand__desc">
+            Independent technology journalism crafted for engineers, product builders, and curious minds navigating the future of software and silicon.
+          </p>
+          <div class="footer-socials" aria-label="Social Media">
+            <a class="social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on X">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a class="social-btn" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on LinkedIn">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+            <a class="social-btn" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on GitHub">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
+            </a>
+            <a class="social-btn" href="../category.html" aria-label="Browse Feed">
+              <i data-lucide="rss" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../category.html">All Articles</a></li>
+            <li><a href="../about.html">About Us</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="#newsletter">Newsletter</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Categories</h3>
+          <ul class="footer-links">
+            <li><a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a></li>
+            <li><a href="../category.html?cat=software">Software &amp; Applications</a></li>
+            <li><a href="../category.html?cat=gadgets">Gadgets &amp; Technology</a></li>
+            <li><a href="../category.html?cat=cybersecurity">Cybersecurity</a></li>
+            <li><a href="../category.html?cat=web-development">Web Development</a></li>
+            <li><a href="../category.html?cat=future-technology">Future Technology</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Publication</h3>
+          <ul class="footer-links">
+            <li><a href="../about.html#editorial-standards">Editorial Standards</a></li>
+            <li><a href="../about.html#team">Editorial Team</a></li>
+            <li><a href="../about.html#privacy-policy">Privacy Policy</a></li>
+            <li><a href="../about.html#terms-conditions">Terms &amp; Conditions</a></li>
+            <li><a href="../contact.html">Press &amp; Tips</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Think Tech Daily. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="../about.html#privacy-policy">Privacy Policy</a>
+          <a href="../about.html#terms-conditions">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" aria-hidden="true">
+    <div class="search-modal__dialog">
+      <div class="search-modal__bar">
+        <i data-lucide="search" aria-hidden="true"></i>
+        <h2 class="sr-only" id="search-modal-title">Search Think Tech Daily</h2>
+        <input class="search-modal__input" id="search-modal-input" type="search" placeholder="Search articles, topics, or tags..." autocomplete="off">
+        <button class="search-modal__close" type="button" data-search-close>ESC</button>
+      </div>
+      <div class="search-modal__body">
+        <div class="search-modal__status" id="search-results-status"></div>
+        <div class="search-results-list" id="search-results-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+    <i data-lucide="arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="../js/articles.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

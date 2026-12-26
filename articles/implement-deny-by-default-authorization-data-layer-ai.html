@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="IsaPakhNut5acW6xMLNEn-YHvqFS-6qQelJmlymGHYg">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MLC58JGV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <title>How to Implement Deny-by-Default Authorization at the Data Layer | Think Tech Daily</title>
+  <meta name="description" content="Enforce deny-by-default data layer authorization AI pipelines using PostgreSQL Row-Level Security, pre-filtered vector metadata, and fail-closed checks.">
+  <meta name="keywords" content="data layer authorization AI, PostgreSQL RLS RAG, pre-filtering vector search ACL, OpenFGA RAG authorization, fail-closed AI retrieval, prevent RAG data leakage">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://thinktechdaily.com/articles/implement-deny-by-default-authorization-data-layer-ai.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Think Tech Daily">
+  <meta property="og:title" content="How to Implement Deny-by-Default Authorization at the Data Layer">
+  <meta property="og:description" content="Enforce deny-by-default data layer authorization AI pipelines using PostgreSQL Row-Level Security, pre-filtered vector metadata, and fail-closed checks.">
+  <meta property="og:url" content="https://thinktechdaily.com/articles/implement-deny-by-default-authorization-data-layer-ai.html">
+  <meta property="og:image" content="https://www.bing.com/th?id=OIP.Mp_PWjuMpKktAUmxV4LNyAHaDl&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+  <meta property="article:published_time" content="2026-12-26">
+  <meta property="article:section" content="Cybersecurity">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Implement Deny-by-Default Authorization at the Data Layer">
+  <meta name="twitter:description" content="Enforce deny-by-default data layer authorization AI pipelines using PostgreSQL Row-Level Security, pre-filtered vector metadata, and fail-closed checks.">
+  <meta name="twitter:image" content="https://www.bing.com/th?id=OIP.Mp_PWjuMpKktAUmxV4LNyAHaDl&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "How to Implement Deny-by-Default Authorization at the Data Layer",
+  "description": "Enforce deny-by-default data layer authorization AI pipelines using PostgreSQL Row-Level Security, pre-filtered vector metadata, and fail-closed checks.",
+  "keywords": "data layer authorization AI, PostgreSQL RLS RAG, pre-filtering vector search ACL, OpenFGA RAG authorization, fail-closed AI retrieval, prevent RAG data leakage",
+  "image": [
+    "https://www.bing.com/th?id=OIP.Mp_PWjuMpKktAUmxV4LNyAHaDl&w=948&h=548&c=7&rs=1"
+  ],
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "wordCount": 1712,
+  "articleSection": "Cybersecurity",
+  "author": {
+    "@type": "Organization",
+    "name": "Think Tech Editorial"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Think Tech Daily",
+    "url": "https://thinktechdaily.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://thinktechdaily.com/articles/implement-deny-by-default-authorization-data-layer-ai.html"
+  }
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://thinktechdaily.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Cybersecurity",
+      "item": "https://thinktechdaily.com/category.html?cat=cybersecurity"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to Implement Deny-by-Default Authorization at the Data Layer",
+      "item": "https://thinktechdaily.com/articles/implement-deny-by-default-authorization-data-layer-ai.html"
+    }
+  ]
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does PostgreSQL Row-Level Security slow down pgvector similarity search?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On properly indexed tables, RLS overhead is minimal—often 1 to 4 milliseconds—when tenant_id and allowed_principals have supporting B-tree or GIN indexes and pgvector HNSW iterative scans (available in pgvector 0.8+) are enabled. Without iterative scans, restrictive RLS filters on small ACL subsets can under-fill LIMIT k results, so enable hnsw.iterative_scan = relaxed_order on filtered queries."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do we handle connection pooling like PgBouncer with RLS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "PgBouncer in transaction pooling mode works cleanly with RLS as long as you set claims using SELECT set_config('app.tenant_id', ..., true) or SET LOCAL inside an explicit BEGIN and COMMIT transaction block. Never use session-level SET statements with pooled connections, as claims will persist across subsequent tenants."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if a customer already uses Pinecone or Qdrant instead of pgvector?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can still enforce deny-by-default authorization by using separate namespaces per tenant alongside mandatory metadata pre-filtering on allowed_principals inside a single audited retrieval gateway. Enforce that any empty principal list fails closed in the gateway before dispatching the vector query, and periodically reconcile ACL metadata against your ReBAC or identity provider."
+      }
+    }
+  ]
+}
+</script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/article.css">
+
+  <!-- Lucide Icons -->
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-static-article="true">
+  <a class="skip-link" href="#article-page-root">Skip to article</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../index.html" aria-label="Think Tech Daily Home">
+        <span class="brand-wordmark">
+          Think<span class="brand-wordmark__accent">Tech</span>
+          <span class="brand-wordmark__tag">Daily</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="nav-link" href="../category.html?cat=software">Software</a>
+        <a class="nav-link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="nav-link is-active" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="nav-link" href="../category.html?cat=tech-news">Tech News</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-search-open aria-label="Search articles">
+          <i data-lucide="search" aria-hidden="true"></i>
+          <span class="search-trigger__label">Search</span>
+          <span class="search-trigger__kbd" aria-hidden="true">/</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+      <div class="mobile-nav__list">
+        <a class="mobile-nav__link" href="../index.html">Home</a>
+        <a class="mobile-nav__link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="mobile-nav__link" href="../category.html?cat=software">Software</a>
+        <a class="mobile-nav__link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="mobile-nav__link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="mobile-nav__link" href="../category.html?cat=tech-news">Tech News</a>
+      </div>
+      <div class="mobile-nav__footer">
+        <a class="btn btn--secondary" style="flex: 1;" href="../about.html">About Us</a>
+        <a class="btn btn--primary" style="flex: 1;" href="../contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" id="reading-progress-bar"></div>
+  </div>
+
+  <main id="article-page-root">
+    <article id="article-reading-area">
+      <header class="article-header">
+        <div class="container">
+          <div class="article-header__inner">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              <a href="../index.html">Home</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <a href="../category.html?cat=cybersecurity">Cybersecurity</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <span aria-current="page">How to Implement Deny-by-Default Authorization at the Data Layer</span>
+            </nav>
+
+            <a class="badge" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+            <h1 class="article-header__headline">How to Implement Deny-by-Default Authorization at the Data Layer</h1>
+            <p class="article-header__subtitle">Preventing cross-tenant RAG leakage and SQL agent over-fetching using PostgreSQL Row-Level Security, pre-filtered vector metadata, ReBAC ACL synchronization, and fail-closed query enforcement.</p>
+
+            <div class="article-byline">
+              <div class="article-byline__author">
+                <div class="article-byline__avatar" aria-hidden="true">TT</div>
+                <div>
+                  <div class="article-byline__name">Think Tech Editorial</div>
+                  <div class="article-byline__role">Enterprise AI Security &amp; Compliance Desk</div>
+                </div>
+              </div>
+
+              <div class="article-byline__meta">
+                <time datetime="2026-12-26">Dec 26, 2026</time>
+                <span aria-hidden="true">•</span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>9 min read</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <figure class="article-hero-figure" id="article-hero-figure">
+        <div class="article-hero-figure__frame">
+          <img src="https://www.bing.com/th?id=OIP.Mp_PWjuMpKktAUmxV4LNyAHaDl&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Database and vector index enforcing deny-by-default row-level security before returning chunks to an AI model" width="948" height="548" fetchpriority="high" referrerpolicy="no-referrer">
+          <figcaption>Authorization checks must execute inside the database query plan before similarity scoring or LLM prompt assembly ever occurs.</figcaption>
+        </div>
+      </figure>
+
+      <div class="container">
+        <div class="article-layout">
+          <aside class="article-sidebar" aria-label="Article outline and sharing">
+            <div class="article-toc-card">
+              <h2 class="article-toc__title">Table of Contents</h2>
+              <ul class="toc-list" id="article-toc-list">
+                <li class="toc-item toc-item--h2"><a href="#why-prompt-and-middleware-filtering-fail-in-ai" data-toc-link="why-prompt-and-middleware-filtering-fail-in-ai">Why Prompt-Level and Post-Query Filtering Fail in AI Systems</a></li>
+                <li class="toc-item toc-item--h2"><a href="#comparing-data-layer-enforcement-patterns" data-toc-link="comparing-data-layer-enforcement-patterns">Comparing Data-Layer Authorization Patterns</a></li>
+                <li class="toc-item toc-item--h2"><a href="#implementing-postgresql-rls-for-rag-and-sql-agents" data-toc-link="implementing-postgresql-rls-for-rag-and-sql-agents">Implementing PostgreSQL RLS with Deny-by-Default Semantics</a></li>
+                <li class="toc-item toc-item--h2"><a href="#binding-verified-identity-claims-per-transaction" data-toc-link="binding-verified-identity-claims-per-transaction">Binding Verified Identity Claims per Transaction</a></li>
+                <li class="toc-item toc-item--h2"><a href="#handling-rebac-acl-sync-and-stale-permissions" data-toc-link="handling-rebac-acl-sync-and-stale-permissions">Handling ReBAC ACL Synchronization and Stale Permissions</a></li>
+                <li class="toc-item toc-item--h2"><a href="#securing-text-to-sql-agents-at-the-database-layer" data-toc-link="securing-text-to-sql-agents-at-the-database-layer">Securing Text-to-SQL Agents with Read-Only Views and Quotas</a></li>
+                <li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
+                <li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
+                <li class="toc-item toc-item--h3"><a href="#does-postgresql-row-level-security-slow-down-pgvector-similarity-search" data-toc-link="does-postgresql-row-level-security-slow-down-pgvector-similarity-search">Does PostgreSQL Row-Level Security slow down pgvector similarity search?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#how-do-we-handle-connection-pooling-like-pgbouncer-with-rls" data-toc-link="how-do-we-handle-connection-pooling-like-pgbouncer-with-rls">How do we handle connection pooling like PgBouncer with RLS?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#what-if-a-customer-already-uses-pinecone-or-qdrant-instead-of-pgvector" data-toc-link="what-if-a-customer-already-uses-pinecone-or-qdrant-instead-of-pgvector">What if a customer already uses Pinecone or Qdrant instead of pgvector?</a></li>
+              </ul>
+
+              <div class="article-share-box">
+                <span class="article-share-box__label">Share this guide</span>
+                <div class="share-buttons">
+                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=How%20to%20Implement%20Deny-by-Default%20Authorization%20at%20the%20Data%20Layer&amp;url=https%3A//thinktechdaily.com/articles/implement-deny-by-default-authorization-data-layer-ai.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X
+                  </a>
+                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//thinktechdaily.com/articles/implement-deny-by-default-authorization-data-layer-ai.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg> LinkedIn
+                  </a>
+                  <button class="share-btn" id="share-copy-link" type="button">
+                    <i data-lucide="link" aria-hidden="true"></i> Copy Link
+                  </button>
+                </div>
+                <span class="share-copy-status" id="share-copy-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </aside>
+
+          <div>
+            <div class="article-prose" id="article-prose">
+<p class="article-lead">Enterprise AI deployments routinely fail security reviews for one architectural reason: authorization lives too high in the stack. Teams enforce tenant or department permissions inside an API gateway, yet grant the RAG retrieval worker or text-to-SQL agent a superuser database role that can read every document chunk in the index. When an agent generates a query or summarizes retrieved passages, a single missing <code>WHERE</code> clause leaks executive compensation or M&amp;A drafts straight into the prompt. True <strong>data layer authorization AI</strong> pushes deny-by-default enforcement down into the storage engine itself so unauthorized rows are invisible before retrieval or ranking ever runs.</p><h2 id="why-prompt-and-middleware-filtering-fail-in-ai">Why Prompt-Level and Post-Query Filtering Fail in AI Systems</h2><p>Three anti-patterns account for the vast majority of cross-tenant and cross-department data leaks in enterprise AI applications:</p><ul><li><strong>Prompt-level access instructions:</strong> Telling an LLM &ldquo;Only reveal HR records if the user is a manager&rdquo; fails trivially under roleplay or indirect <a href="test-prompt-injection-across-customer-tool-boundaries.html" data-interlink="true">prompt injection</a>. If a restricted document enters the model&rsquo;s context window, it is already compromised.</li><li><strong>Post-filtering top-k vector results:</strong> Fetching the top 20 nearest vector neighbors globally and filtering out unauthorized chunks in Python creates both a security risk and a severe recall failure. If all 20 closest matches belong to an executive folder the user cannot read, post-filtering returns zero context—and an engineering bug in the filter leaks the entire batch.</li><li><strong>Shared superuser connection pools:</strong> Running a multi-tenant AI backend with a single privileged DB role means every SQL-generating agent bug, ORM misconfiguration, or forgotten tenant parameter turns into a full-database breach.</li></ul><aside class="article-callout article-callout--warn" data-highlight-box="true"><div class="article-callout__title">Never Post-Filter Vector Search Results for Access Control</div><p>Post-filtering after Approximate Nearest Neighbor (ANN) search breaks both security isolation and search relevance. Always push tenant IDs and principal ACL predicates into the vector query filter <em>before</em> distance ranking—or co-locate embeddings inside PostgreSQL with <code>pgvector</code> under strict Row-Level Security.</p></aside><h2 id="comparing-data-layer-enforcement-patterns">Comparing Data-Layer Authorization Patterns</h2><p>Selecting the right enforcement architecture depends on whether your enterprise permissions follow flat tenant boundaries, hierarchical org trees, or fine-grained document ACLs synchronized from Google Drive, SharePoint, or Confluence.</p><div class="table-wrap"><table><thead><tr><th>Authorization Pattern</th><th>Enforcement Point</th><th>Security Guarantee</th><th>Ideal AI Workload</th></tr></thead><tbody><tr><td>Application Middleware Filter</td><td>Python / Node service after DB query</td><td>Weak (fail-open if dev forgets filter)</td><td>Not recommended for multi-tenant or confidential data</td></tr><tr><td>Pre-Filtered Vector Metadata</td><td>Qdrant / Pinecone / Milvus filter predicate</td><td>Moderate (requires strict query wrapper)</td><td>Flat tenant isolation with coarse group tags</td></tr><tr><td>PostgreSQL Row-Level Security (RLS)</td><td>Postgres query planner &amp; executor</td><td>Strong (DB refuses rows without session claims)</td><td>Unified relational + <code>pgvector</code> RAG and text-to-SQL agents</td></tr><tr><td>ReBAC Graph + Pre-Filtered Index</td><td>OpenFGA / SpiceDB resolves IDs into DB/vector filter</td><td>Strongest for complex SharePoint/Drive ACLs</td><td>Enterprise search across thousands of nested folders and groups</td></tr></tbody></table></div><p>Notice the strategic advantage of consolidating metadata and embeddings in <a href="postgresql-vs-mongodb-which-database-choose.html" data-interlink="true">PostgreSQL</a> with <code>pgvector</code>: one database transaction evaluates relational ACLs, tenant boundaries, and vector similarity simultaneously without eventual-consistency gaps between two separate storage engines.</p>
+<aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="verify-ai-agent-cannot-escalate-own-permissions.html" data-interlink="true">How to Verify That an AI Agent Cannot Escalate Its Own Permissions</a></li>
+  <li><a href="handle-customer-requested-data-deletion-deployed-ai-system.html" data-interlink="true">How to Handle Customer-Requested Data Deletion in a Deployed AI System</a></li>
+</ul>
+</aside>
+<h2 id="implementing-postgresql-rls-for-rag-and-sql-agents">Implementing PostgreSQL RLS with Deny-by-Default Semantics</h2><p>PostgreSQL Row-Level Security transforms authorization from an optional developer convention into a kernel-level database invariant. When RLS is enabled on a table without any matching permissive policy—or when session variables are unset—PostgreSQL defaults to <strong>returning zero rows</strong> and rejecting all writes.</p><figure class="article-inline-figure"><img src="https://www.bing.com/th?id=OIP.5JOPuHNHVyAWUnE14kBwWgHaHQ&amp;w=624&amp;h=352&amp;c=7&amp;rs=1" alt="PostgreSQL Row-Level Security query pipeline filtering document embeddings by tenant and group claims" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Binding verified OIDC tenant and group claims to each PostgreSQL transaction with SET LOCAL guarantees fail-closed retrieval for both RAG and SQL agents.</figcaption></figure><p>Two guardrails are mandatory in production: use a non-superuser role without the <code>BYPASSRLS</code> attribute for all AI workers, and run <code>ALTER TABLE ... FORCE ROW LEVEL SECURITY</code> so even the table owner cannot accidentally bypass policies. Furthermore, wrap session claim lookups with <code>current_setting('app.tenant_id', true)</code> and check for non-empty values so missing claims fail closed rather than throwing unhandled exceptions or matching empty strings.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">rls_document_chunks.sql — Deny-by-Default PostgreSQL RLS for Vector Chunks</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-sql">CREATE EXTENSION IF NOT EXISTS vector;
+
+CREATE TABLE document_chunks (
+    chunk_id UUID PRIMARY KEY,
+    tenant_id TEXT NOT NULL,
+    doc_id TEXT NOT NULL,
+    allowed_principals TEXT[] NOT NULL DEFAULT '{}',
+    content TEXT NOT NULL,
+    embedding vector(1536) NOT NULL
+);
+
+CREATE INDEX idx_chunks_tenant_principals
+    ON document_chunks USING GIN (allowed_principals);
+
+-- Dedicated least-privilege runtime role (must NOT be superuser or BYPASSRLS)
+CREATE ROLE ai_rag_reader NOINHERIT LOGIN;
+GRANT USAGE ON SCHEMA public TO ai_rag_reader;
+GRANT SELECT ON document_chunks TO ai_rag_reader;
+
+-- Enable and FORCE deny-by-default Row-Level Security
+ALTER TABLE document_chunks ENABLE ROW LEVEL SECURITY;
+ALTER TABLE document_chunks FORCE ROW LEVEL SECURITY;
+
+-- Deny-by-default policy: requires both matching tenant_id and principal overlap
+CREATE POLICY rag_chunk_read_policy ON document_chunks
+    FOR SELECT
+    TO ai_rag_reader
+    USING (
+        NULLIF(current_setting('app.tenant_id', true), '') IS NOT NULL
+        AND tenant_id = current_setting('app.tenant_id', true)
+        AND allowed_principals &amp;&amp; string_to_array(
+            COALESCE(NULLIF(current_setting('app.principals', true), ''), '__none__'),
+            ','
+        )
+    );</code></pre></div><p>In that policy, if an upstream bug fails to populate <code>app.tenant_id</code>, <code>NULLIF(..., '')</code> evaluates to <code>NULL</code>, causing the predicate to return false for every row. If <code>app.principals</code> is missing, it falls back to <code>['__none__']</code>, which matches zero documents unless explicitly granted—guaranteeing fail-closed behavior.</p><h2 id="binding-verified-identity-claims-per-transaction">Binding Verified Identity Claims per Transaction</h2><p>Connection pools like PgBouncer or SQLAlchemy&rsquo;s <code>AsyncEngine</code> reuse TCP connections across requests from different users. Setting session parameters with global <code>SET</code> leaks one user&rsquo;s claims onto the next user&rsquo;s pooled connection. Always bind claims exclusively with <code>SET LOCAL</code> inside an explicit transaction block so PostgreSQL wipes them automatically on <code>COMMIT</code> or <code>ROLLBACK</code>.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">scoped_retrieval.py — Fail-Closed Scoped Vector Retrieval with SET LOCAL</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-python">from dataclasses import dataclass
+import json
+import psycopg
+
+@dataclass(frozen=True)
+class VerifiedClaims:
+    tenant_id: str
+    user_id: str
+    group_ids: tuple[str, ...]
+
+    def principal_csv(self) -&gt; str:
+        principals = [f"user:{self.user_id}", *(f"group:{g}" for g in self.group_ids)]
+        return ",".join(principals)
+
+def retrieve_authorized_chunks(
+    dsn: str,
+    claims: VerifiedClaims,
+    query_embedding: list[float],
+    limit: int = 8,
+) -&gt; list[dict]:
+    if not claims.tenant_id or not claims.user_id:
+        raise ValueError("Missing mandatory verified tenant or user claims.")
+
+    vec_literal = json.dumps(query_embedding)
+
+    with psycopg.connect(dsn) as conn:
+        with conn.transaction():
+            # Scoped strictly to this transaction; cleared on exit even under pooling
+            conn.execute("SELECT set_config('app.tenant_id', %s, true)", (claims.tenant_id,))
+            conn.execute("SELECT set_config('app.principals', %s, true)", (claims.principal_csv(),))
+            # Hard timeout prevents complex agent SQL/vector scans from starving pool
+            conn.execute("SET LOCAL statement_timeout = '1500ms'")
+
+            rows = conn.execute(
+                """
+                SELECT chunk_id::text, doc_id, content,
+                       1 - (embedding &lt;=&gt; %s::vector) AS cosine_sim
+                FROM document_chunks
+                ORDER BY embedding &lt;=&gt; %s::vector
+                LIMIT %s
+                """,
+                (vec_literal, vec_literal, limit),
+            ).fetchall()
+
+    return [
+        {"chunk_id": r[0], "doc_id": r[1], "content": r[2], "score": float(r[3])}
+        for r in rows
+    ]</code></pre></div><p>Notice that the Python <code>SELECT</code> query does not even need a manual <code>WHERE tenant_id = ...</code> clause to remain secure—though adding explicit filters helps the query planner select partial indexes faster. Even if a text-to-SQL agent generates an arbitrary <code>SELECT * FROM document_chunks</code>, PostgreSQL enforces the exact same RLS filter automatically.</p><h2 id="handling-rebac-acl-sync-and-stale-permissions">Handling ReBAC ACL Synchronization and Stale Permissions</h2><p>In real enterprise rollouts, documents live in SharePoint, Google Drive, or Jira, where permissions change hourly as employees switch teams or leave the company. Storing static principal arrays inside vector chunks introduces a dangerous window of <em>permission drift</em> if a user loses access to a Drive folder at 10:00 AM while the nightly batch job waits until midnight.</p><p>Prevent authorization drift with three concrete practices:</p><ol><li><strong>Event-driven ACL webhooks:</strong> Subscribe to SharePoint, Okta, or Google Workspace audit/change webhooks so membership removals update the principal mapping table or OpenFGA tuple store within seconds rather than waiting for full document re-indexing.</li><li><strong>Normalized join or ReBAC resolution at query time:</strong> Keep document text/embeddings immutable while storing dynamic ACLs in a lightweight <code>doc_permissions</code> table (or querying OpenFGA&rsquo;s <code>ListObjects</code>) so permission revocations take effect on the very next query without re-embedding a single vector.</li><li><strong>Fail-closed revocation on sync lag:</strong> If the ACL sync worker exceeds its freshness SLA (for example, more than 15 minutes behind upstream IdP events), mark affected tenant indices read-degraded or fall back to live source-system permission checks before passing retrieved passages to the LLM.</li></ol><aside class="article-callout article-callout--tip" data-highlight-box="true"><div class="article-callout__title">Write Negative Cross-Tenant Tests Against Real Database Roles</div><p>Never test RLS policies using your migration admin user—migrations commonly own the tables or carry <code>BYPASSRLS</code>. Always run automated integration tests using the exact <code>ai_rag_reader</code> runtime role, verifying that missing claims return zero rows and User A never retrieves chunks owned by Tenant B or restricted groups.</p></aside><h2 id="securing-text-to-sql-agents-at-the-database-layer">Securing Text-to-SQL Agents with Read-Only Views and Quotas</h2><p>Text-to-SQL agents present an even sharper risk surface than vector RAG because the model constructs arbitrary joins, subqueries, and function calls. Combine RLS with strict database-layer sandboxing:</p><div class="table-wrap"><table><thead><tr><th>Text-to-SQL Threat</th><th>Database-Layer Defense</th><th>Configuration Detail</th></tr></thead><tbody><tr><td>Unauthorized table read (<code>pg_shadow</code>, <code>users_pii</code>)</td><td>Schema-scoped role + curated SQL views</td><td>Grant <code>SELECT</code> strictly on dedicated <code>ai_analytics.*</code> views; revoke <code>PUBLIC</code> schema access</td></tr><tr><td>Data modification (<code>DROP</code>, <code>UPDATE</code>, <code>COPY</code>)</td><td>Read-only role + transaction mode</td><td><code>SET LOCAL default_transaction_read_only = on</code> inside a dedicated read-only replica connection</td></tr><tr><td>Resource exhaustion / Cartesian join DoS</td><td>Statement and memory ceilings</td><td><code>SET LOCAL statement_timeout = '2000ms'</code> and <code>work_mem = '16MB'</code> per agent transaction</td></tr></tbody></table></div><p>Even if an attacker tricks the agent into emitting a syntactically valid <code>DELETE</code> or <code>SELECT * FROM pg_catalog.pg_authid</code>, PostgreSQL rejects the statement immediately at parse/permission check time.</p>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="implement-break-glass-access-production-ai-emergencies.html" data-interlink="true">How to Implement Break-Glass Access for Production AI Emergencies</a></li>
+  <li><a href="rotate-customer-secrets-without-downtime-fde-deployment.html" data-interlink="true">How to Rotate Customer Secrets Without Downtime in an FDE Deployment</a></li>
+</ul>
+</aside>
+<h2 id="conclusion">Conclusion</h2><p>Building trustworthy <strong>data layer authorization AI</strong> systems means assuming application code and LLM prompts will eventually make mistakes—and ensuring the underlying database refuses to leak data anyway. By pairing PostgreSQL Row-Level Security (with <code>FORCE ROW LEVEL SECURITY</code> and transaction-scoped <code>set_config</code>), pre-filtered vector search, real-time ACL synchronization, and read-only view sandboxing, engineering teams give enterprise security teams mathematical confidence that unauthorized records never enter the model&rsquo;s context window.</p><h2 id="frequently-asked-questions">Frequently Asked Questions</h2><h3 id="does-postgresql-row-level-security-slow-down-pgvector-similarity-search">Does PostgreSQL Row-Level Security slow down pgvector similarity search?</h3><p>On properly indexed tables, RLS overhead is minimal—often 1 to 4 milliseconds—when tenant_id and allowed_principals have supporting B-tree or GIN indexes and pgvector HNSW iterative scans (available in pgvector 0.8+) are enabled. Without iterative scans, restrictive RLS filters on small ACL subsets can under-fill LIMIT k results, so enable hnsw.iterative_scan = relaxed_order on filtered queries.</p><h3 id="how-do-we-handle-connection-pooling-like-pgbouncer-with-rls">How do we handle connection pooling like PgBouncer with RLS?</h3><p>PgBouncer in transaction pooling mode works cleanly with RLS as long as you set claims using SELECT set_config('app.tenant_id', ..., true) or SET LOCAL inside an explicit BEGIN and COMMIT transaction block. Never use session-level SET statements with pooled connections, as claims will persist across subsequent tenants.</p><h3 id="what-if-a-customer-already-uses-pinecone-or-qdrant-instead-of-pgvector">What if a customer already uses Pinecone or Qdrant instead of pgvector?</h3><p>You can still enforce deny-by-default authorization by using separate namespaces per tenant alongside mandatory metadata pre-filtering on allowed_principals inside a single audited retrieval gateway. Enforce that any empty principal list fails closed in the gateway before dispatching the vector query, and periodically reconcile ACL metadata against your ReBAC or <a href="connect-mcp-server-customer-identity-provider-sso.html" data-interlink="true">identity provider</a>.</p>
+              <div class="article-tags"><span class="badge badge--navy">Data Security</span><span class="badge badge--navy">RAG Authorization</span><span class="badge badge--navy">PostgreSQL RLS</span></div>
+            </div>
+
+            <section class="author-box" aria-label="About the author">
+              <div class="author-box__avatar" aria-hidden="true">TT</div>
+              <div>
+                <div class="author-box__role">Enterprise AI Security &amp; Compliance Desk</div>
+                <h2 class="author-box__name">Think Tech Editorial</h2>
+                <p class="author-box__bio">Production engineering playbooks on enterprise AI security reviews, agent threat modeling, PII redaction, data-layer authorization, and zero-downtime secret management.</p>
+              </div>
+            </section>
+
+            <nav class="prev-next-grid" aria-label="Article navigation">
+              <a class="prev-next-card" href="handle-customer-pii-redaction-deployment-logs-agent-traces.html">
+                <span class="prev-next-card__label"><i data-lucide="arrow-left" aria-hidden="true"></i> Previous Article</span>
+                <span class="prev-next-card__title">How to Handle Customer PII Redaction in Deployment Logs and Agent Traces</span>
+              </a>
+              <a class="prev-next-card prev-next-card--next" href="rotate-customer-secrets-without-downtime-fde-deployment.html"><span class="prev-next-card__label">Next Article <i data-lucide="arrow-right" aria-hidden="true"></i></span><span class="prev-next-card__title">How to Rotate Customer Secrets Without Downtime in an FDE Deployment</span></a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="section section--surface" id="related-articles-section" aria-labelledby="related-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Continue Reading</span>
+            <h2 class="section-title" id="related-heading">Related Articles</h2>
+          </div>
+          <a class="section-link" href="../category.html">
+            All stories <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="articles-grid">
+          <article class="article-card" data-category="cybersecurity"><a class="article-card__media" href="rotate-customer-secrets-without-downtime-fde-deployment.html" aria-label="Read How to Rotate Customer Secrets Without Downtime in an FDE Deployment"><img src="https://www.bing.com/th?id=OIP.6TifSPW1vb2HiMLv9gMQ_QHaEF&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Zero-downtime dual-slot secret rotation lifecycle showing overlapping primary and secondary credential validity" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=cybersecurity">Cybersecurity</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>8 min read</span></div><h3 class="article-card__title"><a href="rotate-customer-secrets-without-downtime-fde-deployment.html">How to Rotate Customer Secrets Without Downtime in an FDE Deployment</a></h3><p class="article-card__excerpt">Restarting GPU-heavy inference pods to pick up rotated environment variables causes multi-minute cold-start outages and dropped customer traffic. Implementing dual-slot credential overlap, dynamic short-lived leases, and lock-free in-memory credential hot-reloading lets forward-deployed teams rotate secrets mid-flight with zero failed requests.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="rotate-customer-secrets-without-downtime-fde-deployment.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="cybersecurity"><a class="article-card__media" href="handle-customer-pii-redaction-deployment-logs-agent-traces.html" aria-label="Read How to Handle Customer PII Redaction in Deployment Logs and Agent Traces"><img src="https://www.bing.com/th?id=OIP.eQ77o98UMPmS7hzeAqlKswHaEg&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Telemetry pipeline scrubbing customer PII from OpenTelemetry agent traces before log storage" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=cybersecurity">Cybersecurity</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="handle-customer-pii-redaction-deployment-logs-agent-traces.html">How to Handle Customer PII Redaction in Deployment Logs and Agent Traces</a></h3><p class="article-card__excerpt">LLM agent traces and debug logs routinely capture full prompts, tool outputs, and database rows, turning observability platforms into unencrypted shadow PII stores. Implementing pre-emission OpenTelemetry redaction, keyed HMAC trace correlation, and collector DLP rules preserves debugging speed while satisfying GDPR and HIPAA.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="handle-customer-pii-redaction-deployment-logs-agent-traces.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="cybersecurity"><a class="article-card__media" href="meet-data-residency-requirements-multi-region-ai-deployment.html" aria-label="Read How to Meet Data Residency Requirements for a Multi-Region AI Deployment"><img src="https://www.bing.com/th?id=OIP.5_t5WSL-Sz6yjdzTNw_WywHaEK&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Multi-region cloud infrastructure enforcing regional data residency boundaries for enterprise AI workloads" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=cybersecurity">Cybersecurity</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>10 min read</span></div><h3 class="article-card__title"><a href="meet-data-residency-requirements-multi-region-ai-deployment.html">How to Meet Data Residency Requirements for a Multi-Region AI Deployment</a></h3><p class="article-card__excerpt">Enterprise AI deployments frequently leak regulated customer payloads across borders through global model routers, cross-region failover queues, shared semantic caches, and centralized observability traces. By pinning inference endpoints with fail-closed gateway policies, isolating regional vector and KMS stacks, and scrubbing telemetry at the regional edge, teams satisfy strict EU, UK, and sovereign residency mandates.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="meet-data-residency-requirements-multi-region-ai-deployment.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="newsletter" aria-labelledby="article-newsletter-heading">
+      <div class="container">
+        <div class="newsletter-box">
+          <div>
+            <span class="newsletter-box__eyebrow">
+              <i data-lucide="mail" aria-hidden="true" style="width:14px;height:14px;"></i>
+              Daily Morning Briefing
+            </span>
+            <h2 class="newsletter-box__title" id="article-newsletter-heading">Stay Ahead of Technology.</h2>
+            <p class="newsletter-box__desc">Get the latest technology insights, AI updates, and expert guides delivered straight to your inbox.</p>
+          </div>
+
+          <form class="newsletter-form" data-newsletter-form novalidate>
+            <label class="sr-only" for="article-newsletter-email">Email address</label>
+            <div class="newsletter-form__row">
+              <input class="newsletter-form__input" id="article-newsletter-email" type="email" name="email" placeholder="Enter your email address" autocomplete="email" required>
+              <button class="btn btn--accent" type="submit">
+                Subscribe <i data-lucide="send" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="newsletter-form__hint">Curated every weekday morning. Zero spam, unsubscribe in one click.</p>
+            <div class="newsletter-form__feedback" data-newsletter-feedback role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-logo" href="../index.html">
+            <span class="brand-wordmark">
+              Think<span class="brand-wordmark__accent">Tech</span>
+              <span class="brand-wordmark__tag">Daily</span>
+            </span>
+          </a>
+          <p class="footer-brand__desc">
+            Independent technology journalism crafted for engineers, product builders, and curious minds navigating the future of software and silicon.
+          </p>
+          <div class="footer-socials" aria-label="Social Media">
+            <a class="social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on X">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a class="social-btn" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on LinkedIn">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+            <a class="social-btn" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on GitHub">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
+            </a>
+            <a class="social-btn" href="../category.html" aria-label="Browse Feed">
+              <i data-lucide="rss" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../category.html">All Articles</a></li>
+            <li><a href="../about.html">About Us</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="#newsletter">Newsletter</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Categories</h3>
+          <ul class="footer-links">
+            <li><a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a></li>
+            <li><a href="../category.html?cat=software">Software &amp; Applications</a></li>
+            <li><a href="../category.html?cat=gadgets">Gadgets &amp; Technology</a></li>
+            <li><a href="../category.html?cat=cybersecurity">Cybersecurity</a></li>
+            <li><a href="../category.html?cat=web-development">Web Development</a></li>
+            <li><a href="../category.html?cat=future-technology">Future Technology</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Publication</h3>
+          <ul class="footer-links">
+            <li><a href="../about.html#editorial-standards">Editorial Standards</a></li>
+            <li><a href="../about.html#team">Editorial Team</a></li>
+            <li><a href="../about.html#privacy-policy">Privacy Policy</a></li>
+            <li><a href="../about.html#terms-conditions">Terms &amp; Conditions</a></li>
+            <li><a href="../contact.html">Press &amp; Tips</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Think Tech Daily. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="../about.html#privacy-policy">Privacy Policy</a>
+          <a href="../about.html#terms-conditions">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" aria-hidden="true">
+    <div class="search-modal__dialog">
+      <div class="search-modal__bar">
+        <i data-lucide="search" aria-hidden="true"></i>
+        <h2 class="sr-only" id="search-modal-title">Search Think Tech Daily</h2>
+        <input class="search-modal__input" id="search-modal-input" type="search" placeholder="Search articles, topics, or tags..." autocomplete="off">
+        <button class="search-modal__close" type="button" data-search-close>ESC</button>
+      </div>
+      <div class="search-modal__body">
+        <div class="search-modal__status" id="search-results-status"></div>
+        <div class="search-results-list" id="search-results-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+    <i data-lucide="arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="../js/articles.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

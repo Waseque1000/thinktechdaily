@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="IsaPakhNut5acW6xMLNEn-YHvqFS-6qQelJmlymGHYg">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MLC58JGV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <title>How to Design a Degradation Strategy for Edge AI When Compute Is Exhausted | Think Tech Daily</title>
+  <meta name="description" content="Design a resilient edge AI degradation strategy with bounded ring buffers, deterministic load-shedding ladders, frame skipping, and secondary model shedding.">
+  <meta name="keywords" content="edge AI degradation, graceful degradation computer vision, bounded ring buffer drop oldest, adaptive inference scheduler, edge OOM prevention, thermal load shedding">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://thinktechdaily.com/articles/design-degradation-strategy-edge-ai-compute-exhausted.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Think Tech Daily">
+  <meta property="og:title" content="How to Design a Degradation Strategy for Edge AI When Compute Is Exhausted">
+  <meta property="og:description" content="Design a resilient edge AI degradation strategy with bounded ring buffers, deterministic load-shedding ladders, frame skipping, and secondary model shedding.">
+  <meta property="og:url" content="https://thinktechdaily.com/articles/design-degradation-strategy-edge-ai-compute-exhausted.html">
+  <meta property="og:image" content="https://www.bing.com/th?id=OIP.E9g-e1FyW7GGQcgXi48EcgHaD4&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+  <meta property="article:published_time" content="2026-12-26">
+  <meta property="article:section" content="Artificial Intelligence">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Design a Degradation Strategy for Edge AI When Compute Is Exhausted">
+  <meta name="twitter:description" content="Design a resilient edge AI degradation strategy with bounded ring buffers, deterministic load-shedding ladders, frame skipping, and secondary model shedding.">
+  <meta name="twitter:image" content="https://www.bing.com/th?id=OIP.E9g-e1FyW7GGQcgXi48EcgHaD4&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "How to Design a Degradation Strategy for Edge AI When Compute Is Exhausted",
+  "description": "Design a resilient edge AI degradation strategy with bounded ring buffers, deterministic load-shedding ladders, frame skipping, and secondary model shedding.",
+  "keywords": "edge AI degradation, graceful degradation computer vision, bounded ring buffer drop oldest, adaptive inference scheduler, edge OOM prevention, thermal load shedding",
+  "image": [
+    "https://www.bing.com/th?id=OIP.E9g-e1FyW7GGQcgXi48EcgHaD4&w=948&h=548&c=7&rs=1"
+  ],
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "wordCount": 1853,
+  "articleSection": "Artificial Intelligence",
+  "author": {
+    "@type": "Organization",
+    "name": "Think Tech Editorial"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Think Tech Daily",
+    "url": "https://thinktechdaily.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://thinktechdaily.com/articles/design-degradation-strategy-edge-ai-compute-exhausted.html"
+  }
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://thinktechdaily.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Artificial Intelligence",
+      "item": "https://thinktechdaily.com/category.html?cat=artificial-intelligence"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to Design a Degradation Strategy for Edge AI When Compute Is Exhausted",
+      "item": "https://thinktechdaily.com/articles/design-degradation-strategy-edge-ai-compute-exhausted.html"
+    }
+  ]
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Should I drop frames at the RTSP decoder or before inference?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Always decode the full H.264/H.265 stream continuously and drop frames immediately after decoding (right before preprocessing or inference). Skipping compressed network packets before decoding breaks inter-frame P/B-frame dependencies and creates corrupted green artifacts until the next keyframe arrives."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many frames should a bounded edge ring buffer hold?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For live alerting pipelines, hold 1 to 2 frames per camera stream with a drop-oldest policy. Larger buffers (such as 16 or 32 frames) waste gigabytes of unified RAM and add hundreds of milliseconds of stale queue lag without improving throughput."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When should degradation trigger an alert to operations?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Log Tier 1 transitions locally as informational telemetry, emit a warning metric if Tier 2 persists for more than five minutes, and trigger an urgent operational alert if the node enters Tier 3 or Tier 4—indicating either failed cooling fans, blocked cabinet vents, or an unapproved camera addition."
+      }
+    }
+  ]
+}
+</script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/article.css">
+
+  <!-- Lucide Icons -->
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-static-article="true">
+  <a class="skip-link" href="#article-page-root">Skip to article</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../index.html" aria-label="Think Tech Daily Home">
+        <span class="brand-wordmark">
+          Think<span class="brand-wordmark__accent">Tech</span>
+          <span class="brand-wordmark__tag">Daily</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link is-active" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="nav-link" href="../category.html?cat=software">Software</a>
+        <a class="nav-link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="nav-link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="nav-link" href="../category.html?cat=tech-news">Tech News</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-search-open aria-label="Search articles">
+          <i data-lucide="search" aria-hidden="true"></i>
+          <span class="search-trigger__label">Search</span>
+          <span class="search-trigger__kbd" aria-hidden="true">/</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+      <div class="mobile-nav__list">
+        <a class="mobile-nav__link" href="../index.html">Home</a>
+        <a class="mobile-nav__link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="mobile-nav__link" href="../category.html?cat=software">Software</a>
+        <a class="mobile-nav__link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="mobile-nav__link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="mobile-nav__link" href="../category.html?cat=tech-news">Tech News</a>
+      </div>
+      <div class="mobile-nav__footer">
+        <a class="btn btn--secondary" style="flex: 1;" href="../about.html">About Us</a>
+        <a class="btn btn--primary" style="flex: 1;" href="../contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" id="reading-progress-bar"></div>
+  </div>
+
+  <main id="article-page-root">
+    <article id="article-reading-area">
+      <header class="article-header">
+        <div class="container">
+          <div class="article-header__inner">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              <a href="../index.html">Home</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <span aria-current="page">How to Design a Degradation Strategy for Edge AI When Compute Is Exhausted</span>
+            </nav>
+
+            <a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+            <h1 class="article-header__headline">How to Design a Degradation Strategy for Edge AI When Compute Is Exhausted</h1>
+            <p class="article-header__subtitle">Architectural patterns for preventing OOM kills, runaway queue latency, and cascading pipeline crashes on edge devices through deterministic load-shedding ladders and bounded ring buffers.</p>
+
+            <div class="article-byline">
+              <div class="article-byline__author">
+                <div class="article-byline__avatar" aria-hidden="true">TT</div>
+                <div>
+                  <div class="article-byline__name">Think Tech Editorial</div>
+                  <div class="article-byline__role">Edge AI &amp; Field Engineering Desk</div>
+                </div>
+              </div>
+
+              <div class="article-byline__meta">
+                <time datetime="2026-12-26">Dec 26, 2026</time>
+                <span aria-hidden="true">•</span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>9 min read</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <figure class="article-hero-figure" id="article-hero-figure">
+        <div class="article-hero-figure__frame">
+          <img src="https://www.bing.com/th?id=OIP.E9g-e1FyW7GGQcgXi48EcgHaD4&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Edge AI workload shedding and graceful degradation architecture diagram" width="948" height="548" fetchpriority="high" referrerpolicy="no-referrer">
+          <figcaption>Deterministic load-shedding ladders trade auxiliary analytics and temporal resolution for guaranteed real-time responsiveness on critical detectors.</figcaption>
+        </div>
+      </figure>
+
+      <div class="container">
+        <div class="article-layout">
+          <aside class="article-sidebar" aria-label="Article outline and sharing">
+            <div class="article-toc-card">
+              <h2 class="article-toc__title">Table of Contents</h2>
+              <ul class="toc-list" id="article-toc-list">
+                <li class="toc-item toc-item--h2"><a href="#why-unbounded-queues-cause-catastrophic-edge-failures" data-toc-link="why-unbounded-queues-cause-catastrophic-edge-failures">Why Unbounded Queues Cause Catastrophic Edge Failures</a></li>
+                <li class="toc-item toc-item--h2"><a href="#bounded-ring-buffers-with-drop-oldest-policy" data-toc-link="bounded-ring-buffers-with-drop-oldest-policy">Bounded Ring Buffers with Drop-Oldest Semantics</a></li>
+                <li class="toc-item toc-item--h2"><a href="#designing-a-deterministic-load-shedding-ladder" data-toc-link="designing-a-deterministic-load-shedding-ladder">Designing a Deterministic Load-Shedding Ladder</a></li>
+                <li class="toc-item toc-item--h2"><a href="#hysteresis-and-cooldown-windows-prevent-oscillation" data-toc-link="hysteresis-and-cooldown-windows-prevent-oscillation">Hysteresis and Cooldown Windows Prevent Oscillation</a></li>
+                <li class="toc-item toc-item--h2"><a href="#implementing-an-adaptive-edge-scheduler-in-python" data-toc-link="implementing-an-adaptive-edge-scheduler-in-python">Implementing an Adaptive Edge Scheduler</a></li>
+                <li class="toc-item toc-item--h2"><a href="#resolution-downscaling-vs-frame-skipping" data-toc-link="resolution-downscaling-vs-frame-skipping">Choosing Between Frame Skipping and Resolution Downscaling</a></li>
+                <li class="toc-item toc-item--h2"><a href="#testing-degradation-before-field-deployment" data-toc-link="testing-degradation-before-field-deployment">Validating Degradation Under Synthetic Overload</a></li>
+                <li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
+                <li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
+                <li class="toc-item toc-item--h3"><a href="#should-i-drop-frames-at-the-rtsp-decoder-or-before-inference" data-toc-link="should-i-drop-frames-at-the-rtsp-decoder-or-before-inference">Should I drop frames at the RTSP decoder or before inference?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#how-many-frames-should-a-bounded-edge-ring-buffer-hold" data-toc-link="how-many-frames-should-a-bounded-edge-ring-buffer-hold">How many frames should a bounded edge ring buffer hold?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#when-should-degradation-trigger-an-alert-to-operations" data-toc-link="when-should-degradation-trigger-an-alert-to-operations">When should degradation trigger an alert to operations?</a></li>
+              </ul>
+
+              <div class="article-share-box">
+                <span class="article-share-box__label">Share this guide</span>
+                <div class="share-buttons">
+                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=How%20to%20Design%20a%20Degradation%20Strategy%20for%20Edge%20AI%20When%20Compute%20Is%20Exhausted&amp;url=https%3A//thinktechdaily.com/articles/design-degradation-strategy-edge-ai-compute-exhausted.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X
+                  </a>
+                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//thinktechdaily.com/articles/design-degradation-strategy-edge-ai-compute-exhausted.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg> LinkedIn
+                  </a>
+                  <button class="share-btn" id="share-copy-link" type="button">
+                    <i data-lucide="link" aria-hidden="true"></i> Copy Link
+                  </button>
+                </div>
+                <span class="share-copy-status" id="share-copy-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </aside>
+
+          <div>
+            <div class="article-prose" id="article-prose">
+<p class="article-lead">In cloud inference, traffic spikes trigger horizontal autoscaling. On a factory floor or retail backroom, an edge node has fixed silicon, fixed unified memory, and zero elastic spillover. When ambient enclosure temperatures rise past 45&deg;C, four loading-dock cameras simultaneously trigger dense motion scenes, or a background OTA container unpacks weights, an unguarded vision pipeline enters a death spiral: decode buffers back up, end-to-end latency climbs from 40 ms to 12 seconds, and the Linux OOM killer terminates the process. A disciplined <strong>edge AI degradation</strong> architecture keeps primary detection alive and timely under worst-case saturation.</p><h2 id="why-unbounded-queues-cause-catastrophic-edge-failures">Why Unbounded Queues Cause Catastrophic Edge Failures</h2><p>Most naive vision pipelines wire camera capture threads to GPU inference workers using unbounded FIFO queues (<code>queue.Queue()</code> in Python or unconstrained GStreamer <code>queue</code> elements). That design feels harmless during light testing, when inference finishes faster than frames arrive. The moment inference latency slips even 2 ms past the inter-frame arrival interval, two destructive behaviors compound rapidly:</p><ul><li><strong>Runaway queue lag (stale reality):</strong> At 30 FPS across 6 streams, just 5 seconds of 10% compute deficit leaves 90 buffered frames sitting ahead of newly captured video. An automated gate or forklift proximity alarm now acts on events that happened seconds ago—worse than dropping frames because it triggers late false interventions.</li><li><strong>Memory exhaustion and OOM kills:</strong> Each uncompressed 1080p RGB frame occupies ~6.2 MB in host RAM (or ~8.3 MB in RGBA). Buffering 400 stalled frames across multiple streams silently consumes 2.5 to 3.3 GB of memory, starving CUDA allocators and killing the inference daemon cleanly via <code>SIGKILL</code>.</li></ul><aside class="article-callout article-callout--warn" data-highlight-box="true"><div class="article-callout__title">Never Use FIFO Blocking Queues Between Camera Capture and Inference</div><p>Blocking the RTSP reader thread when the GPU stalls forces TCP backpressure onto IP cameras or triggers H.264/H.265 ring-buffer drops inside the decoder—corrupting P-frames and stalling recovery for several seconds until the next IDR keyframe arrives. Always decouple capture and inference with fixed-capacity drop-oldest buffers.</p></aside><h2 id="bounded-ring-buffers-with-drop-oldest-policy">Bounded Ring Buffers with Drop-Oldest Semantics</h2><p>The foundation of graceful edge degradation is replacing FIFO queues with a fixed-capacity ring buffer (often depth 1 or 2 per camera stream) configured with a strict <strong>drop-oldest</strong> (leaky upstream) eviction policy. The camera decoder continuously overwrites the oldest unconsumed slot so the GPU inference worker always pulls the freshest frame available at the exact millisecond compute becomes free.</p><p>In GStreamer pipelines, this corresponds to setting <code>leaky=downstream max-size-buffers=2</code> on the queue feeding your TensorRT inference bin. In custom Python or C++ pipelines, implement a lock-free or mutex-protected ring slot per stream that tracks dropped frame counters for observability while capping memory allocation statically at startup.</p><figure class="article-inline-figure"><img src="https://www.bing.com/th?id=OIP.Nk4qoonvcTjiVIJ8IkcOFQHaDX&amp;w=624&amp;h=352&amp;c=7&amp;rs=1" alt="Bounded ring buffer video processing queue shedding stale frames under GPU load" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>A drop-oldest ring buffer bounds memory usage statically at startup and ensures inference always evaluates the newest physical frame.</figcaption></figure>
+<aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="test-edge-ai-under-realistic-network-interruptions.html" data-interlink="true">How to Test Edge AI Under Realistic Network Interruptions</a></li>
+  <li><a href="run-multiple-inference-tasks-edge-device-without-contention.html" data-interlink="true">How to Run Multiple Inference Tasks on One Edge Device Without Contention</a></li>
+</ul>
+</aside>
+<h2 id="designing-a-deterministic-load-shedding-ladder">Designing a Deterministic Load-Shedding Ladder</h2><p>Dropping random frames solves memory bloat, but uncontrolled frame starvation across all models equally can still hurt business SLAs. Instead, organize pipeline features into a prioritized <strong>load-shedding ladder</strong> driven by two continuous signals: moving-window inference queue latency (<code>ema_latency_ms</code>) and SoC thermal/memory pressure (temperature or RAM percentage).</p><p>Every edge vision application has a clear hierarchy of value. In a warehouse safety deployment, detecting a pedestrian near a moving forklift is safety-critical; running an auxiliary pose estimator, reading pallet OCR barcodes, or encoding high-bitrate annotated debug MP4 clips is secondary. Your degradation ladder must shed secondary compute deterministically before touching primary detection recall.</p><div class="table-wrap"><table><thead><tr><th>Degradation Tier</th><th>Trigger Threshold (Hysteresis Protected)</th><th>Deterministic Shedding Actions</th><th>Preserved Guarantees</th></tr></thead><tbody><tr><td><strong>Tier 0: Nominal</strong></td><td>p95 latency &lt; 70% frame budget; temp &lt; 78&deg;C; RAM &lt; 75%</td><td>Full configured FPS (e.g., 15 FPS), full resolution, all secondary classifiers &amp; debug clips enabled</td><td>100% feature set and full temporal fidelity</td></tr><tr><td><strong>Tier 1: Auxiliary Shed</strong></td><td>p95 latency 70&ndash;90% budget OR temp 78&ndash;83&deg;C for 10s</td><td>Disable annotated video clip recording, pause dashboard MJPEG preview encoding, switch tracker from ReID embeddings to IoU-only</td><td>Primary detector FPS and accuracy untouched</td></tr><tr><td><strong>Tier 2: Secondary Model Shed</strong></td><td>p95 latency &gt; 90% budget OR temp 83&ndash;87&deg;C OR RAM &gt; 82%</td><td>Pause secondary classifiers (PPE color, OCR, license plate cropper); keep only primary safety/defect detector active</td><td>Real-time primary alerts remain &lt; 100 ms</td></tr><tr><td><strong>Tier 3: Temporal Throttle</strong></td><td>Sustained queue backlog &gt; 3 frames OR temp &gt; 87&deg;C</td><td>Stride primary detector sampling (e.g., 15 FPS &rarr; 7.5 FPS or 5 FPS on low-priority zones) while keeping high-risk zones at full rate</td><td>Zero OOM risk; critical zones retain real-time response</td></tr><tr><td><strong>Tier 4: Survival Fallback</strong></td><td>Thermal critical (&gt; 92&deg;C) or RAM &gt; 90%</td><td>Downscale inference input or suspend non-critical camera streams; emit high-priority telemetry alert to operations control plane</td><td>Node stays reachable for remote recovery</td></tr></tbody></table></div><h2 id="hysteresis-and-cooldown-windows-prevent-oscillation">Hysteresis and Cooldown Windows Prevent Oscillation</h2><p>A common implementation bug in adaptive schedulers is flapping rapidly between Tier 1 and Tier 2 every few frames. When you shed a secondary classifier, GPU latency immediately drops below threshold—causing a naive controller to re-enable the classifier 500 ms later, immediately spiking latency again. Always enforce asymmetric thresholds and minimum dwell timers:</p><ul><li><strong>Fast escalation, slow recovery:</strong> Escalate up a tier after 3 to 5 seconds of sustained overload, but require 20 to 30 seconds of healthy margin well below the trigger threshold (e.g., recover from Tier 2 back to Tier 0 only when latency stays under 60% budget and temperature drops 5&deg;C below the escalation trigger).</li><li><strong>Per-camera criticality weights:</strong> Never throttle every stream identically. Assign each <a href="handle-camera-network-constraints-on-premise-vision-ai.html" data-interlink="true">RTSP</a> feed a priority weight (<code>critical</code> for loading-bay gates vs. <code>standard</code> for perimeter parking) so Tier 3 frame-skipping targets low-risk zones first.</li></ul><h2 id="implementing-an-adaptive-edge-scheduler-in-python">Implementing an Adaptive Edge Scheduler</h2><p>The Python scheduler below demonstrates a production-ready bounded frame slot combined with a hysteresis-protected state machine. It continuously tracks loop cycle time, thermal sensor readings from Linux sysfs (<code>/sys/devices/virtual/thermal/...</code>), and memory pressure to compute the active degradation tier before dispatching each batch.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">adaptive_scheduler.py — Bounded Ring Slot and Hysteresis Degradation Controller</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-python">from collections import deque
+from dataclasses import dataclass
+from enum import IntEnum
+import glob
+import threading
+import time
+import psutil
+
+class Tier(IntEnum):
+    NOMINAL = 0
+    SHED_AUX = 1
+    SHED_SECONDARY = 2
+    THROTTLE_FPS = 3
+
+class LatestFrameSlot:
+    """Thread-safe single/bounded drop-oldest buffer per camera stream."""
+    def __init__(self, maxsize: int = 2):
+        self._buf = deque(maxlen=maxsize)
+        self._lock = threading.Lock()
+        self.dropped_total = 0
+
+    def push(self, frame) -&gt; None:
+        with self._lock:
+            if len(self._buf) == self._buf.maxlen:
+                self.dropped_total += 1
+            self._buf.append((time.monotonic(), frame))
+
+    def pop_latest(self):
+        with self._lock:
+            if not self._buf:
+                return None
+            # Discard stale queued frames to guarantee minimum lag
+            while len(self._buf) &gt; 1:
+                self._buf.popleft()
+                self.dropped_total += 1
+            return self._buf.popleft()
+
+@dataclass
+class SchedulerConfig:
+    budget_ms: float = 66.0
+    escalate_hold_s: float = 4.0
+    recover_hold_s: float = 25.0
+
+class DegradationController:
+    def __init__(self, cfg: SchedulerConfig):
+        self.cfg = cfg
+        self.tier = Tier.NOMINAL
+        self._ema_ms = 0.0
+        self._last_change = time.monotonic()
+        self._hot_since = None
+        self._cool_since = None
+
+    def _read_max_temp_c(self) -&gt; float:
+        temps = []
+        for path in glob.glob("/sys/devices/virtual/thermal/thermal_zone*/temp"):
+            try:
+                temps.append(int(open(path).read().strip()) / 1000.0)
+            except OSError:
+                pass
+        return max(temps, default=50.0)
+
+    def update(self, cycle_ms: float) -&gt; Tier:
+        now = time.monotonic()
+        self._ema_ms = cycle_ms if self._ema_ms == 0 else (0.2 * cycle_ms + 0.8 * self._ema_ms)
+        temp_c = self._read_max_temp_c()
+        ram_pct = psutil.virtual_memory().percent
+
+        overloaded = (self._ema_ms &gt; self.cfg.budget_ms * 0.90) or (temp_c &gt; 84.0) or (ram_pct &gt; 83.0)
+        healthy = (self._ema_ms &lt; self.cfg.budget_ms * 0.65) and (temp_c &lt; 78.0) and (ram_pct &lt; 75.0)
+
+        if overloaded:
+            self._cool_since = None
+            self._hot_since = self._hot_since or now
+            if now - self._hot_since &gt;= self.cfg.escalate_hold_s and self.tier &lt; Tier.THROTTLE_FPS:
+                self.tier = Tier(self.tier + 1)
+                self._hot_since = now
+                self._last_change = now
+        elif healthy:
+            self._hot_since = None
+            self._cool_since = self._cool_since or now
+            if now - self._cool_since &gt;= self.cfg.recover_hold_s and self.tier &gt; Tier.NOMINAL:
+                self.tier = Tier(self.tier - 1)
+                self._cool_since = now
+                self._last_change = now
+        else:
+            self._hot_since = None
+            self._cool_since = None
+        return self.tier</code></pre></div><p>In the worker loop, check the returned <code>Tier</code> before running optional stages: skip secondary crop classification when <code>tier &gt;= Tier.SHED_SECONDARY</code>, and skip every odd frame on non-critical cameras when <code>tier &gt;= Tier.THROTTLE_FPS</code>. Equally important, emit a structured telemetry event on every tier transition so fleet dashboards surface chronic overload before hardware wears out.</p><aside class="article-callout article-callout--tip" data-highlight-box="true"><div class="article-callout__title">Pre-Allocate Static Tensors at Startup Instead of Dynamic Resizing</div><p>Downscaling input resolution dynamically (for example dropping from 1280&times;720 to 640&times;360 inside Tier 4) only saves compute cleanly if your TensorRT engine was compiled with explicit optimization profiles for both shapes. Otherwise TensorRT re-allocates activation scratchpads mid-flight, causing latency spikes during the exact moment you need stability.</p></aside><h2 id="resolution-downscaling-vs-frame-skipping">Choosing Between Frame Skipping and Resolution Downscaling</h2><p>Teams often debate whether to cut frame rate or cut input resolution when compute saturates. The right choice depends on object physics:</p><ul><li><strong>Prefer frame skipping (temporal throttling)</strong> when targets are small or distant—such as perimeter intrusion or tiny conveyor defects—because halving spatial resolution drops pixel area by 4x and immediately destroys recall on small bounding boxes.</li><li><strong>Prefer spatial downscaling (using pre-compiled dual profiles)</strong> when tracking fast-moving objects across short distances—such as high-speed vehicles or robotic arm pick-and-place—where missing three consecutive frames creates dangerous blind gaps, while targets remain large enough to survive lower resolution.</li></ul><h2 id="testing-degradation-before-field-deployment">Validating Degradation Under Synthetic Overload</h2><p>Do not wait for a heatwave on a customer loading dock to discover whether your shedding logic actually recovers. In QA testing, deliberately induce compute exhaustion using <code>stress-ng</code> or an artificial CUDA spin kernel while streaming recorded video. Verify that latency stabilizes within 5 seconds of load injection, zero OOM kills occur, primary safety alerts continue emitting inside SLA bounds, and the pipeline steps back cleanly to Tier 0 within 30 seconds after the synthetic stress stops.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">soak_overload_test.sh — Injecting CPU/Memory Stress to Verify Load-Shedding</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">#!/usr/bin/env bash
+set -euo pipefail
+
+# Start edge vision pipeline against replayed 8-camera local stream
+docker compose up -d vision-engine
+sleep 15
+
+# Inject 45 seconds of CPU + memory pressure to force Tier 2/3 escalation
+stress-ng --cpu 4 --vm 1 --vm-bytes 1536M --timeout 45s &amp;
+STRESS_PID=$!
+
+# Sample health endpoint and active degradation tier every 5 seconds
+for i in $(seq 1 18); do
+  curl -sf http://127.0.0.1:9102/metrics | grep -E 'edge_tier|edge_e2e_p95_ms|edge_frames_dropped'
+  sleep 5
+done
+wait "${STRESS_PID}" || true</code></pre></div>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="validate-model-accuracy-lighting-shift-changes-production.html" data-interlink="true">How to Validate Model Accuracy Across Lighting and Shift Changes in Production</a></li>
+  <li><a href="debug-model-works-dev-box-fails-target-device.html" data-interlink="true">How to Debug a Model That Works on the Dev Box but Fails on the Target Device</a></li>
+</ul>
+</aside>
+<h2 id="conclusion">Conclusion</h2><p>An effective <strong>edge AI degradation</strong> strategy acknowledges physical limits rather than pretending fixed edge hardware can absorb infinite workload spikes. By replacing unbounded queues with drop-oldest ring buffers, prioritizing safety-critical detectors along a deterministic shedding ladder, enforcing hysteresis timers, and validating transitions under synthetic stress, teams turn brittle edge prototypes into industrial appliances that bend gracefully under pressure without crashing.</p><h2 id="frequently-asked-questions">Frequently Asked Questions</h2><h3 id="should-i-drop-frames-at-the-rtsp-decoder-or-before-inference">Should I drop frames at the RTSP decoder or before inference?</h3><p>Always decode the full H.264/H.265 stream continuously and drop frames immediately after decoding (right before preprocessing or inference). Skipping compressed network packets before decoding breaks inter-frame P/B-frame dependencies and creates corrupted green artifacts until the next keyframe arrives.</p><h3 id="how-many-frames-should-a-bounded-edge-ring-buffer-hold">How many frames should a bounded edge ring buffer hold?</h3><p>For live alerting pipelines, hold 1 to 2 frames per camera stream with a drop-oldest policy. Larger buffers (such as 16 or 32 frames) waste gigabytes of unified RAM and add hundreds of milliseconds of stale queue lag without improving throughput.</p><h3 id="when-should-degradation-trigger-an-alert-to-operations">When should degradation trigger an alert to operations?</h3><p>Log Tier 1 transitions locally as informational telemetry, emit a warning metric if Tier 2 persists for more than five minutes, and trigger an urgent operational alert if the node enters Tier 3 or Tier 4—indicating either failed cooling fans, blocked cabinet vents, or an unapproved camera addition.</p>
+              <div class="article-tags"><span class="badge badge--navy">Edge AI</span><span class="badge badge--navy">Reliability</span><span class="badge badge--navy">Systems Architecture</span></div>
+            </div>
+
+            <section class="author-box" aria-label="About the author">
+              <div class="author-box__avatar" aria-hidden="true">TT</div>
+              <div>
+                <div class="author-box__role">Edge AI &amp; Field Engineering Desk</div>
+                <h2 class="author-box__name">Think Tech Editorial</h2>
+                <p class="author-box__bio">Production engineering playbooks on edge AI deployment, computer vision pipelines, NVIDIA Jetson operations, and field reliability.</p>
+              </div>
+            </section>
+
+            <nav class="prev-next-grid" aria-label="Article navigation">
+              <a class="prev-next-card" href="benchmark-latency-memory-customer-hardware-before-deployment.html">
+                <span class="prev-next-card__label"><i data-lucide="arrow-left" aria-hidden="true"></i> Previous Article</span>
+                <span class="prev-next-card__title">How to Benchmark Latency and Memory on the Customer’s Actual Hardware Before Deployment</span>
+              </a>
+              <a class="prev-next-card prev-next-card--next" href="deploy-vision-model-nvidia-jetson-customer-facility.html"><span class="prev-next-card__label">Next Article <i data-lucide="arrow-right" aria-hidden="true"></i></span><span class="prev-next-card__title">How to Deploy a Vision Model to an NVIDIA Jetson in a Customer Facility</span></a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="section section--surface" id="related-articles-section" aria-labelledby="related-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Continue Reading</span>
+            <h2 class="section-title" id="related-heading">Related Articles</h2>
+          </div>
+          <a class="section-link" href="../category.html">
+            All stories <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="articles-grid">
+          <article class="article-card" data-category="artificial-intelligence"><a class="article-card__media" href="quantize-vision-model-edge-device-without-losing-recall.html" aria-label="Read How to Quantize a Vision Model for a Customer’s Edge Device Without Losing Recall"><img src="https://www.bing.com/th?id=OIP.8bNEB1NreyCW3SbaDYNxcQHaD4&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="INT8 neural network quantization pipeline reducing floating point weights for edge computer vision inference" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>10 min read</span></div><h3 class="article-card__title"><a href="quantize-vision-model-edge-device-without-losing-recall.html">How to Quantize a Vision Model for a Customer’s Edge Device Without Losing Recall</a></h3><p class="article-card__excerpt">Naive INT8 post-training quantization routinely cuts edge inference latency in half while quietly dropping recall on small defects, occluded workers, or low-contrast pallets. By calibrating on real facility footage, keeping sensitive detection heads in FP16, and gating builds on IoU-specific recall rather than mAP alone, engineering teams ship quantized vision models that hold production SLAs.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="quantize-vision-model-edge-device-without-losing-recall.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="artificial-intelligence"><a class="article-card__media" href="run-multiple-inference-tasks-edge-device-without-contention.html" aria-label="Read How to Run Multiple Inference Tasks on One Edge Device Without Contention"><img src="https://www.bing.com/th?id=OIP.mwhMCkEVP5mvtJD6e9JTEgHaEH&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Multiple concurrent AI inference workloads sharing GPU compute and memory queues on an edge device" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>10 min read</span></div><h3 class="article-card__title"><a href="run-multiple-inference-tasks-edge-device-without-contention.html">How to Run Multiple Inference Tasks on One Edge Device Without Contention</a></h3><p class="article-card__excerpt">Co-locating an object detector, attribute classifier, and OCR or pose model inside separate processes on a single edge node triggers CUDA context bloat, VRAM fragmentation, and unpredictable tail latency. Running a shared execution pipeline with Triton Inference Server or DeepStream, bounded CUDA MPS partitions, and ROI-gated staggered intervals keeps multi-model pipelines deterministic under load.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="run-multiple-inference-tasks-edge-device-without-contention.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="artificial-intelligence"><a class="article-card__media" href="migrate-custom-agent-integration-to-mcp-server.html" aria-label="Read How to Migrate a Custom Agent Integration to an MCP Server"><img src="https://www.bing.com/th?id=OIP.PL-bgRbhTF3fXpaulFheUQHaEe&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Engineering migration from custom agent integration to an MCP server" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="migrate-custom-agent-integration-to-mcp-server.html">How to Migrate a Custom Agent Integration to an MCP Server</a></h3><p class="article-card__excerpt">Migrate bespoke AI agent tool integrations to a standardized MCP server using a strangler-fig rollout, domain-service wrappers, dual-run shadow evals, and cutover checks.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="migrate-custom-agent-integration-to-mcp-server.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="newsletter" aria-labelledby="article-newsletter-heading">
+      <div class="container">
+        <div class="newsletter-box">
+          <div>
+            <span class="newsletter-box__eyebrow">
+              <i data-lucide="mail" aria-hidden="true" style="width:14px;height:14px;"></i>
+              Daily Morning Briefing
+            </span>
+            <h2 class="newsletter-box__title" id="article-newsletter-heading">Stay Ahead of Technology.</h2>
+            <p class="newsletter-box__desc">Get the latest technology insights, AI updates, and expert guides delivered straight to your inbox.</p>
+          </div>
+
+          <form class="newsletter-form" data-newsletter-form novalidate>
+            <label class="sr-only" for="article-newsletter-email">Email address</label>
+            <div class="newsletter-form__row">
+              <input class="newsletter-form__input" id="article-newsletter-email" type="email" name="email" placeholder="Enter your email address" autocomplete="email" required>
+              <button class="btn btn--accent" type="submit">
+                Subscribe <i data-lucide="send" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="newsletter-form__hint">Curated every weekday morning. Zero spam, unsubscribe in one click.</p>
+            <div class="newsletter-form__feedback" data-newsletter-feedback role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-logo" href="../index.html">
+            <span class="brand-wordmark">
+              Think<span class="brand-wordmark__accent">Tech</span>
+              <span class="brand-wordmark__tag">Daily</span>
+            </span>
+          </a>
+          <p class="footer-brand__desc">
+            Independent technology journalism crafted for engineers, product builders, and curious minds navigating the future of software and silicon.
+          </p>
+          <div class="footer-socials" aria-label="Social Media">
+            <a class="social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on X">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a class="social-btn" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on LinkedIn">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+            <a class="social-btn" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on GitHub">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
+            </a>
+            <a class="social-btn" href="../category.html" aria-label="Browse Feed">
+              <i data-lucide="rss" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../category.html">All Articles</a></li>
+            <li><a href="../about.html">About Us</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="#newsletter">Newsletter</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Categories</h3>
+          <ul class="footer-links">
+            <li><a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a></li>
+            <li><a href="../category.html?cat=software">Software &amp; Applications</a></li>
+            <li><a href="../category.html?cat=gadgets">Gadgets &amp; Technology</a></li>
+            <li><a href="../category.html?cat=cybersecurity">Cybersecurity</a></li>
+            <li><a href="../category.html?cat=web-development">Web Development</a></li>
+            <li><a href="../category.html?cat=future-technology">Future Technology</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Publication</h3>
+          <ul class="footer-links">
+            <li><a href="../about.html#editorial-standards">Editorial Standards</a></li>
+            <li><a href="../about.html#team">Editorial Team</a></li>
+            <li><a href="../about.html#privacy-policy">Privacy Policy</a></li>
+            <li><a href="../about.html#terms-conditions">Terms &amp; Conditions</a></li>
+            <li><a href="../contact.html">Press &amp; Tips</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Think Tech Daily. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="../about.html#privacy-policy">Privacy Policy</a>
+          <a href="../about.html#terms-conditions">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" aria-hidden="true">
+    <div class="search-modal__dialog">
+      <div class="search-modal__bar">
+        <i data-lucide="search" aria-hidden="true"></i>
+        <h2 class="sr-only" id="search-modal-title">Search Think Tech Daily</h2>
+        <input class="search-modal__input" id="search-modal-input" type="search" placeholder="Search articles, topics, or tags..." autocomplete="off">
+        <button class="search-modal__close" type="button" data-search-close>ESC</button>
+      </div>
+      <div class="search-modal__body">
+        <div class="search-modal__status" id="search-results-status"></div>
+        <div class="search-results-list" id="search-results-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+    <i data-lucide="arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="../js/articles.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

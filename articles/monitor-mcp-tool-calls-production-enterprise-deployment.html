@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="IsaPakhNut5acW6xMLNEn-YHvqFS-6qQelJmlymGHYg">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MLC58JGV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <title>How to Monitor MCP Tool Calls in a Production Enterprise Deployment | Think Tech Daily</title>
+  <meta name="description" content="Master MCP tool call monitoring in production with OpenTelemetry tracing, tool latency and token-bloat metrics, PII redaction, and clear SLO targets.">
+  <meta name="keywords" content="MCP tool call monitoring, Model Context Protocol observability, OpenTelemetry MCP tracing, enterprise AI agent monitoring, MCP metrics SLO">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://thinktechdaily.com/articles/monitor-mcp-tool-calls-production-enterprise-deployment.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Think Tech Daily">
+  <meta property="og:title" content="How to Monitor MCP Tool Calls in a Production Enterprise Deployment">
+  <meta property="og:description" content="Master MCP tool call monitoring in production with OpenTelemetry tracing, tool latency and token-bloat metrics, PII redaction, and clear SLO targets.">
+  <meta property="og:url" content="https://thinktechdaily.com/articles/monitor-mcp-tool-calls-production-enterprise-deployment.html">
+  <meta property="og:image" content="https://www.bing.com/th?id=OIF.ZMEoEBu2XVPMHmhzWNz8Ow&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+  <meta property="article:published_time" content="2026-12-26">
+  <meta property="article:section" content="Artificial Intelligence">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Monitor MCP Tool Calls in a Production Enterprise Deployment">
+  <meta name="twitter:description" content="Master MCP tool call monitoring in production with OpenTelemetry tracing, tool latency and token-bloat metrics, PII redaction, and clear SLO targets.">
+  <meta name="twitter:image" content="https://www.bing.com/th?id=OIF.ZMEoEBu2XVPMHmhzWNz8Ow&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "How to Monitor MCP Tool Calls in a Production Enterprise Deployment",
+  "description": "Master MCP tool call monitoring in production with OpenTelemetry tracing, tool latency and token-bloat metrics, PII redaction, and clear SLO targets.",
+  "keywords": "MCP tool call monitoring, Model Context Protocol observability, OpenTelemetry MCP tracing, enterprise AI agent monitoring, MCP metrics SLO",
+  "image": [
+    "https://www.bing.com/th?id=OIF.ZMEoEBu2XVPMHmhzWNz8Ow&w=948&h=548&c=7&rs=1"
+  ],
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "wordCount": 1978,
+  "articleSection": "Artificial Intelligence",
+  "author": {
+    "@type": "Organization",
+    "name": "Think Tech Editorial"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Think Tech Daily",
+    "url": "https://thinktechdaily.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://thinktechdaily.com/articles/monitor-mcp-tool-calls-production-enterprise-deployment.html"
+  }
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://thinktechdaily.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Artificial Intelligence",
+      "item": "https://thinktechdaily.com/category.html?cat=artificial-intelligence"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to Monitor MCP Tool Calls in a Production Enterprise Deployment",
+      "item": "https://thinktechdaily.com/articles/monitor-mcp-tool-calls-production-enterprise-deployment.html"
+    }
+  ]
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do you trace MCP tool calls across agent and server boundaries?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Inject W3C Trace Context fields (<code>traceparent</code> and <code>tracestate</code>) into the JSON-RPC <code>params._meta</code> object at the MCP Client layer and extract them inside your MCP Server middleware. This preserves a single parent-child span hierarchy across Streamable HTTP, SSE, and stdio transports."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the most important metric for MCP tool call monitoring?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Beyond basic latency and error rates, tracking response payload size in bytes (and estimated tokens) alongside schema validation failure rate is critical. Oversized responses silently inflate LLM inference latency and cost, while schema validation spikes immediately reveal model drift or unclear tool definitions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How should PII be handled in MCP observability logs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Redact sensitive fields such as emails, tokens, and government IDs inside the MCP server process before emitting spans, replacing raw values with salted SHA-256 prefixes for correlation. Pair in-process scrubbing with an OpenTelemetry Collector attribute processor that strips authorization headers and truncates large response bodies."
+      }
+    }
+  ]
+}
+</script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/article.css">
+
+  <!-- Lucide Icons -->
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-static-article="true">
+  <a class="skip-link" href="#article-page-root">Skip to article</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../index.html" aria-label="Think Tech Daily Home">
+        <span class="brand-wordmark">
+          Think<span class="brand-wordmark__accent">Tech</span>
+          <span class="brand-wordmark__tag">Daily</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link is-active" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="nav-link" href="../category.html?cat=software">Software</a>
+        <a class="nav-link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="nav-link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="nav-link" href="../category.html?cat=tech-news">Tech News</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-search-open aria-label="Search articles">
+          <i data-lucide="search" aria-hidden="true"></i>
+          <span class="search-trigger__label">Search</span>
+          <span class="search-trigger__kbd" aria-hidden="true">/</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+      <div class="mobile-nav__list">
+        <a class="mobile-nav__link" href="../index.html">Home</a>
+        <a class="mobile-nav__link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="mobile-nav__link" href="../category.html?cat=software">Software</a>
+        <a class="mobile-nav__link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="mobile-nav__link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="mobile-nav__link" href="../category.html?cat=tech-news">Tech News</a>
+      </div>
+      <div class="mobile-nav__footer">
+        <a class="btn btn--secondary" style="flex: 1;" href="../about.html">About Us</a>
+        <a class="btn btn--primary" style="flex: 1;" href="../contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" id="reading-progress-bar"></div>
+  </div>
+
+  <main id="article-page-root">
+    <article id="article-reading-area">
+      <header class="article-header">
+        <div class="container">
+          <div class="article-header__inner">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              <a href="../index.html">Home</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <span aria-current="page">How to Monitor MCP Tool Calls in a Production Enterprise Deployment</span>
+            </nav>
+
+            <a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+            <h1 class="article-header__headline">How to Monitor MCP Tool Calls in a Production Enterprise Deployment</h1>
+            <p class="article-header__subtitle">Instrumenting Model Context Protocol pipelines end to end with OpenTelemetry distributed tracing, token-bloat telemetry, PII log redaction, and actionable SLOs.</p>
+
+            <div class="article-byline">
+              <div class="article-byline__author">
+                <div class="article-byline__avatar" aria-hidden="true">TT</div>
+                <div>
+                  <div class="article-byline__name">Think Tech Editorial</div>
+                  <div class="article-byline__role">AI Systems &amp; MCP Engineering Desk</div>
+                </div>
+              </div>
+
+              <div class="article-byline__meta">
+                <time datetime="2026-12-26">Dec 26, 2026</time>
+                <span aria-hidden="true">•</span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>10 min read</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <figure class="article-hero-figure" id="article-hero-figure">
+        <div class="article-hero-figure__frame">
+          <img src="https://www.bing.com/th?id=OIF.ZMEoEBu2XVPMHmhzWNz8Ow&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Enterprise production observability dashboard tracking distributed traces and MCP server metrics" width="948" height="548" fetchpriority="high" referrerpolicy="no-referrer">
+          <figcaption>End-to-end telemetry links every model tool decision to downstream API latency, schema validation errors, and context window bloat.</figcaption>
+        </div>
+      </figure>
+
+      <div class="container">
+        <div class="article-layout">
+          <aside class="article-sidebar" aria-label="Article outline and sharing">
+            <div class="article-toc-card">
+              <h2 class="article-toc__title">Table of Contents</h2>
+              <ul class="toc-list" id="article-toc-list">
+                <li class="toc-item toc-item--h2"><a href="#why-standard-api-apm-breaks-on-mcp" data-toc-link="why-standard-api-apm-breaks-on-mcp">Why Standard API APM Breaks on MCP Workloads</a></li>
+                <li class="toc-item toc-item--h2"><a href="#distributed-tracing-across-the-four-hop-mcp-path" data-toc-link="distributed-tracing-across-the-four-hop-mcp-path">Distributed Tracing Across the Four-Hop MCP Path</a></li>
+                <li class="toc-item toc-item--h3"><a href="#span-hierarchy-and-semantic-attributes" data-toc-link="span-hierarchy-and-semantic-attributes">Span Hierarchy and Semantic Attributes</a></li>
+                <li class="toc-item toc-item--h2"><a href="#core-metrics-every-enterprise-mcp-server-must-emit" data-toc-link="core-metrics-every-enterprise-mcp-server-must-emit">Core Metrics Every Enterprise MCP Server Must Emit</a></li>
+                <li class="toc-item toc-item--h3"><a href="#p95-and-p99-tool-execution-latency" data-toc-link="p95-and-p99-tool-execution-latency">1. p95 and p99 Tool Latency by Tool Name and Transport</a></li>
+                <li class="toc-item toc-item--h3"><a href="#schema-validation-failure-rate" data-toc-link="schema-validation-failure-rate">2. Schema Validation Failure Rate</a></li>
+                <li class="toc-item toc-item--h3"><a href="#downstream-4xx-and-5xx-breakdown" data-toc-link="downstream-4xx-and-5xx-breakdown">3. Downstream 4xx vs. 5xx Error Rates</a></li>
+                <li class="toc-item toc-item--h3"><a href="#token-bloat-and-response-payload-bytes" data-toc-link="token-bloat-and-response-payload-bytes">4. Token Bloat from Oversized Tool Responses</a></li>
+                <li class="toc-item toc-item--h2"><a href="#production-opentelemetry-instrumentation-for-mcp" data-toc-link="production-opentelemetry-instrumentation-for-mcp">Production OpenTelemetry Instrumentation for MCP</a></li>
+                <li class="toc-item toc-item--h2"><a href="#pii-redaction-and-payload-hygiene-in-telemetry" data-toc-link="pii-redaction-and-payload-hygiene-in-telemetry">PII Redaction and Payload Hygiene in Telemetry</a></li>
+                <li class="toc-item toc-item--h2"><a href="#defining-mcp-observability-slos-and-alert-thresholds" data-toc-link="defining-mcp-observability-slos-and-alert-thresholds">Defining MCP Observability SLOs and Alert Thresholds</a></li>
+                <li class="toc-item toc-item--h2"><a href="#correlating-otel-traces-with-agent-evaluation-pipelines" data-toc-link="correlating-otel-traces-with-agent-evaluation-pipelines">Correlating OTel Traces with Agent Evaluation Pipelines</a></li>
+                <li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
+                <li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
+                <li class="toc-item toc-item--h3"><a href="#how-do-you-trace-mcp-tool-calls-across-agent-and-server-boundaries" data-toc-link="how-do-you-trace-mcp-tool-calls-across-agent-and-server-boundaries">How do you trace MCP tool calls across agent and server boundaries?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#what-is-the-most-important-metric-for-mcp-tool-call-monitoring" data-toc-link="what-is-the-most-important-metric-for-mcp-tool-call-monitoring">What is the most important metric for MCP tool call monitoring?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#how-should-pii-be-handled-in-mcp-observability-logs" data-toc-link="how-should-pii-be-handled-in-mcp-observability-logs">How should PII be handled in MCP observability logs?</a></li>
+              </ul>
+
+              <div class="article-share-box">
+                <span class="article-share-box__label">Share this guide</span>
+                <div class="share-buttons">
+                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=How%20to%20Monitor%20MCP%20Tool%20Calls%20in%20a%20Production%20Enterprise%20Deployment&amp;url=https%3A//thinktechdaily.com/articles/monitor-mcp-tool-calls-production-enterprise-deployment.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X
+                  </a>
+                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//thinktechdaily.com/articles/monitor-mcp-tool-calls-production-enterprise-deployment.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg> LinkedIn
+                  </a>
+                  <button class="share-btn" id="share-copy-link" type="button">
+                    <i data-lucide="link" aria-hidden="true"></i> Copy Link
+                  </button>
+                </div>
+                <span class="share-copy-status" id="share-copy-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </aside>
+
+          <div>
+            <div class="article-prose" id="article-prose">
+<p class="article-lead">When an enterprise AI agent takes fourteen seconds to answer a routine support question—or silently drops an account update—traditional web monitoring tells you almost nothing. Your Streamable HTTP endpoint returned <code>200 OK</code>, CPU utilization stayed flat, and yet the user abandoned the session. True <strong>MCP tool call monitoring</strong> requires treating <a href="rag-llms-mcp-ai-agents-modern-ai-products.html" data-interlink="true">Model Context Protocol</a> traffic as a multi-hop distributed system that spans non-deterministic model reasoning, JSON-RPC 2.0 tool execution, and rate-limited downstream SaaS or internal APIs.</p><h2 id="why-standard-api-apm-breaks-on-mcp">Why Standard API APM Breaks on MCP Workloads</h2><p>Conventional Application Performance Monitoring (APM) assumes deterministic request-response lifecycles: a client hits <code>POST /orders</code>, a handler queries <a href="postgresql-vs-mongodb-which-database-choose.html" data-interlink="true">PostgreSQL</a>, and the server emits an HTTP status code. MCP breaks three core assumptions of that model.</p><p>First, MCP decouples transport status from tool failure. Over Streamable HTTP or Server-Sent Events (SSE), an MCP server returns HTTP <code>200</code> even when a tool hits a downstream <code>403 Forbidden</code>, signaling failure inside the JSON-RPC result via <code>isError: true</code>. Standard APM reports 100% availability while agents spin in retry loops. Second, latency is recursive: a single prompt can chain five sequential <code>tools/call</code> hops where bloated output from call two inflates LLM prefill time on call three. Third, tool arguments are generated probabilistically by a model, so schema drift and hallucinated enums must be separated from backend crashes.</p><h2 id="distributed-tracing-across-the-four-hop-mcp-path">Distributed Tracing Across the Four-Hop MCP Path</h2><p>To debug production incidents in under five minutes, every trace must stitch together four distinct execution boundaries: the <strong>Agent Orchestrator</strong>, the <strong>MCP Client</strong>, the <strong>MCP Server</strong>, and the <strong>Downstream Enterprise API</strong>.</p><figure class="article-inline-figure"><img src="https://www.bing.com/th?id=OIP.rRsO7YIYr7UuXZ9W1uXBUQHaER&amp;w=624&amp;h=352&amp;c=7&amp;rs=1" alt="Distributed tracing waterfall showing spans across agent, MCP client, MCP server, and downstream API" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>A single W3C traceparent propagated through MCP JSON-RPC _meta fields links model reasoning spans with downstream database and API calls.</figcaption></figure><p>W3C Trace Context (<code>traceparent</code> and <code>tracestate</code>) works cleanly over HTTP headers, yet MCP tools also run over stdio, WebSockets, or queued workers. The MCP specification reserves the <code>_meta</code> object inside JSON-RPC request parameters specifically for out-of-band protocol metadata. Passing <code>_meta.traceparent</code> and <code>_meta.baggage</code> (containing <code>tenant.id</code> and <code>agent.session_id</code>) ensures trace continuity regardless of transport.</p><h3 id="span-hierarchy-and-semantic-attributes">Span Hierarchy and Semantic Attributes</h3><p>Structure your OpenTelemetry span tree so engineers can immediately isolate whether latency belongs to the model, the MCP wrapper, or the external system of record:</p><ul><li><strong>Root Span (<code>agent.turn</code>):</strong> Captures model name, prompt template version, total turn duration, and cumulative input/output tokens.</li><li><strong>Child Span (<code>mcp.client.call_tool</code>):</strong> Measures serialization, transport round-trip, and client-side timeout enforcement.</li><li><strong>Server Span (<code>mcp.server.tools.call</code>):</strong> Records <code>mcp.tool.name</code>, <code>mcp.protocol.version</code>, <code>tenant.id</code>, <code>schema.valid</code>, and <code>mcp.result.is_error</code>.</li><li><strong>Exit Span (<code>http.client</code> or <code>db.query</code>):</strong> Tracks the downstream ERP, CRM, or SQL call using standard OpenTelemetry semantic conventions.</li></ul><aside class="article-callout article-callout--tip" data-highlight-box="true"><div class="article-callout__title">Engineering Tip: Propagate Trace Context in JSON-RPC _meta</div><p>Never rely solely on HTTP headers for MCP trace propagation. Inject <code>traceparent</code> into <code>params._meta.traceparent</code> at the MCP Client layer and extract it in your MCP Server middleware. When a customer deployment switches from Streamable HTTP to an internal stdio or message-bus transport, your distributed traces stay intact without changing a line of business logic.</p></aside>
+<aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="build-mcp-gateway-multi-customer-ai-deployments.html" data-interlink="true">How to Build an MCP Gateway for Multi-Customer AI Deployments</a></li>
+  <li><a href="handle-mcp-server-failures-retries-customer-environments.html" data-interlink="true">How to Handle MCP Server Failures and Retries in Customer Environments</a></li>
+</ul>
+</aside>
+<h2 id="core-metrics-every-enterprise-mcp-server-must-emit">Core Metrics Every Enterprise MCP Server Must Emit</h2><p>Traces tell you why one request was slow; aggregated metrics tell you when a fleet-wide regression started. Instrument every MCP server with four high-signal metric families, keeping label cardinality strictly bounded (never use raw <code>user_id</code> or <code>record_id</code> as Prometheus metric labels).</p><h3 id="p95-and-p99-tool-execution-latency">1. p95 and p99 Tool Latency by Tool Name and Transport</h3><p>Record an OpenTelemetry histogram (<code>mcp.server.tool.duration</code> in milliseconds) partitioned by <code>tool_name</code>, <code>outcome</code> (<code>ok</code>, <code>tool_error</code>, <code>protocol_error</code>), and <code>tier</code>. Separating <code>mcp.server.overhead_ms</code> (auth check + Zod/Pydantic validation + serialization) from <code>downstream.duration_ms</code> proves immediately whether your MCP layer or the customer's Salesforce sandbox caused a timeout.</p><h3 id="schema-validation-failure-rate">2. Schema Validation Failure Rate</h3><p>Track <code>mcp.server.schema_validation.failures_total</code> by <code>tool_name</code> and <code>invalid_field</code> (bounded to schema property names). A sudden spike from 0.2% to 8% after a model upgrade—for example, switching from one reasoning checkpoint to a smaller model—signals that your tool JSON Schema descriptions or <code>enum</code> constraints are ambiguous for the new model.</p><h3 id="downstream-4xx-and-5xx-breakdown">3. Downstream 4xx vs. 5xx Error Rates</h3><p>Map downstream HTTP responses into distinct counters: <code>401/403</code> (stale OAuth refresh tokens or missing tenant scopes), <code>429</code> (rate limit exhaustion), <code>400/404</code> (hallucinated IDs or invalid filters), and <code>5xx</code> (upstream outage). Grouping these under a generic <code>error</code> label blinds your reliability team to expiring tenant credentials.</p><h3 id="token-bloat-and-response-payload-bytes">4. Token Bloat from Oversized Tool Responses</h3><p>One of the most expensive silent bugs in enterprise MCP deployments is <strong>response token bloat</strong>. A developer exposes <code>get_account_tickets</code> without pagination limits, and for a single enterprise customer the downstream API returns 480 KB of raw JSON custom fields and HTML email bodies—roughly 120,000 tokens injected straight into the agent's context window. Track <code>mcp.server.response.bytes</code> and estimated <code>mcp.server.response.tokens_est</code> (using <code>bytes / 4</code> as a cheap constant-time proxy) on every tool return.</p><h2 id="production-opentelemetry-instrumentation-for-mcp">Production OpenTelemetry Instrumentation for MCP</h2><p>The TypeScript middleware below wraps an MCP server's <code>CallToolRequest</code> handler. It extracts W3C context from <code>params._meta</code>, measures validation and execution separately, estimates token bloat, hashes or redacts sensitive arguments before logging, and records structured span attributes.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">mcp-otel-middleware.ts — OpenTelemetry Tracing, Metrics, and PII Redaction</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-typescript">import { context, propagation, SpanKind, SpanStatusCode, trace, metrics } from '@opentelemetry/api';
+import { createHash } from 'node:crypto';
+
+const tracer = trace.getTracer('enterprise-mcp-server', '1.4.0');
+const meter = metrics.getMeter('enterprise-mcp-server', '1.4.0');
+
+const toolDurationMs = meter.createHistogram('mcp.server.tool.duration', { unit: 'ms' });
+const responseBytesHist = meter.createHistogram('mcp.server.response.bytes', { unit: 'By' });
+const validationFailures = meter.createCounter('mcp.server.schema_validation.failures');
+
+const SENSITIVE_KEYS = new Set(['email', 'ssn', 'tax_id', 'phone', 'access_token', 'authorization', 'secret']);
+
+export function redactArgs(input: unknown, depth = 0): unknown {
+  if (depth &gt; 4 || input === null || typeof input !== 'object') return input;
+  if (Array.isArray(input)) return input.slice(0, 10).map((v) =&gt; redactArgs(v, depth + 1));
+  const out: Record&lt;string, unknown&gt; = {};
+  for (const [k, v] of Object.entries(input as Record&lt;string, unknown&gt;)) {
+    if (SENSITIVE_KEYS.has(k.toLowerCase())) {
+      const digest = createHash('sha256').update(String(v ?? '')).digest('hex').slice(0, 12);
+      out[k] = `[REDACTED:${digest}]`;
+    } else {
+      out[k] = redactArgs(v, depth + 1);
+    }
+  }
+  return out;
+}
+
+export async function instrumentToolCall&lt;T extends { content: unknown[]; isError?: boolean }&gt;(
+  toolName: string,
+  tenantId: string,
+  rawArgs: Record&lt;string, unknown&gt;,
+  meta: Record&lt;string, string&gt; | undefined,
+  validateArgs: (args: Record&lt;string, unknown&gt;) =&gt; { ok: boolean; errorField?: string },
+  handler: () =&gt; Promise&lt;T&gt;
+): Promise&lt;T&gt; {
+  const parentCtx = propagation.extract(context.active(), meta ?? {});
+  const start = performance.now();
+
+  return tracer.startActiveSpan(
+    `mcp.tools.call ${toolName}`,
+    {
+      kind: SpanKind.SERVER,
+      attributes: {
+        'mcp.tool.name': toolName,
+        'tenant.id': tenantId,
+        'mcp.args.redacted': JSON.stringify(redactArgs(rawArgs)),
+      },
+    },
+    parentCtx,
+    async (span) =&gt; {
+      let outcome = 'ok';
+      try {
+        const validation = validateArgs(rawArgs);
+        if (!validation.ok) {
+          outcome = 'schema_error';
+          validationFailures.add(1, { tool_name: toolName, invalid_field: validation.errorField ?? 'unknown' });
+          span.setAttribute('mcp.schema.valid', false);
+          throw new Error(`Invalid argument: ${validation.errorField}`);
+        }
+        span.setAttribute('mcp.schema.valid', true);
+        const result = await handler();
+        const bytes = Buffer.byteLength(JSON.stringify(result.content), 'utf8');
+        responseBytesHist.record(bytes, { tool_name: toolName });
+        span.setAttribute('mcp.response.bytes', bytes);
+        span.setAttribute('mcp.response.tokens_est', Math.ceil(bytes / 4));
+        span.setAttribute('mcp.result.is_error', Boolean(result.isError));
+        if (result.isError) outcome = 'tool_error';
+        span.setStatus({ code: result.isError ? SpanStatusCode.ERROR : SpanStatusCode.OK });
+        return result;
+      } catch (err) {
+        if (outcome === 'ok') outcome = 'runtime_error';
+        span.recordException(err as Error);
+        span.setStatus({ code: SpanStatusCode.ERROR, message: (err as Error).message });
+        throw err;
+      } finally {
+        toolDurationMs.record(performance.now() - start, { tool_name: toolName, outcome });
+        span.end();
+      }
+    }
+  );
+}</code></pre></div><h2 id="pii-redaction-and-payload-hygiene-in-telemetry">PII Redaction and Payload Hygiene in Telemetry</h2><p>Observability pipelines frequently become accidental shadow data lakes. If your MCP tool accepts a customer support inquiry, an employee SSN, or a raw CRM note, dumping unredacted <code>params.arguments</code> or tool outputs into OpenTelemetry span events violates GDPR, SOC 2 confidentiality controls, and HIPAA minimum-necessary rules.</p><p>Enforce a strict three-tier telemetry hygiene policy before any span or log leaves the MCP container:</p><ol><li><strong>Structural Key Redaction plus Deterministic Hashing:</strong> Replace keys matching sensitive patterns (<code>email</code>, <code>ssn</code>, <code>token</code>, <code>iban</code>, <code>phone</code>) with <code>[REDACTED:&lt;sha256-12&gt;]</code>. A daily rotating salt lets engineers correlate repeated failures across spans without storing cleartext PII.</li><li><strong>Pattern-Based Regex Scrubbing on Unstructured Strings:</strong> Because LLMs often pack emails, JWTs, or card numbers inside free-text <code>query</code> or <code>note</code> fields, run an OpenTelemetry Collector <code>redaction</code> processor before export.</li><li><strong>Payload Length Caps:</strong> Truncate logged outputs at 512 bytes in telemetry attributes; keep full payloads out of Datadog or Tempo unless a time-boxed, tenant-scoped debug session is explicitly enabled.</li></ol><aside class="article-callout article-callout--warn" data-highlight-box="true"><div class="article-callout__title">Warning: Never Log Raw Bearer Tokens or OAuth Refresh Payloads</div><p>When downstream APIs return <code>401 Unauthorized</code>, standard HTTP client debug interceptors often dump request headers into error logs. Disable header logging or explicitly strip <code>Authorization</code>, <code>Cookie</code>, and <code>X-Api-Key</code> in both your HTTP client and your OpenTelemetry Collector pipeline so leaked traces never grant lateral access to customer tenants.</p></aside><h2 id="defining-mcp-observability-slos-and-alert-thresholds">Defining MCP Observability SLOs and Alert Thresholds</h2><p>Metrics without Service Level Objectives (SLOs) create alert fatigue. Unlike human-driven REST APIs where a single 3-second spike is noticeable, <a href="ai-agents-vs-traditional-automation-businesses.html" data-interlink="true">AI agents</a> absorb moderate jitter but collapse quickly when error rates or token bloat cascade across multi-step tool chains. The table below outlines baseline production SLOs and burn-rate alerts for enterprise MCP servers.</p><div class="table-wrap"><table><thead><tr><th>Telemetry Signal</th><th>Production SLO Target</th><th>Page / Alert Trigger</th><th>Primary Root Causes</th></tr></thead><tbody><tr><td>Tool Execution Availability (excl. LLM 400s)</td><td>99.9% successful or actionable <code>isError</code> over 30 days</td><td>Error budget burn &gt; 5% in 1 hour (<code>5xx</code> or unhandled exceptions)</td><td>Downstream SaaS outage, expired OAuth credentials, container OOM</td></tr><tr><td>MCP Wrapper Overhead Latency (p95)</td><td>&le; 45 ms excluding downstream I/O</td><td>p95 wrapper latency &gt; 120 ms for 10 min</td><td>Synchronous JSON schema compilation, DNS stalls, event-loop blocking</td></tr><tr><td>End-to-End Read Tool Latency (p95)</td><td>&le; 1,200 ms per tool call</td><td>p95 &gt; 2,500 ms across 3 consecutive 5-min windows</td><td>Unindexed downstream queries, missing connection pooling, <code>429</code> backoff</td></tr><tr><td>Schema Validation Failure Rate</td><td>&le; 1.0% of total <code>tools/call</code> invocations</td><td>Rate &gt; 3.5% for 15 min on any single tool</td><td>LLM model checkpoint drift, ambiguous JSON Schema descriptions</td></tr><tr><td>Oversized Response Rate (&gt; 16 KB)</td><td>&le; 0.5% of tool responses</td><td>p99 <code>response.bytes</code> &gt; 64 KB (approx. 16K tokens)</td><td>Missing pagination defaults, unbounded SQL <code>SELECT *</code>, unprojected CRM fields</td></tr></tbody></table></div><h2 id="correlating-otel-traces-with-agent-evaluation-pipelines">Correlating OTel Traces with Agent Evaluation Pipelines</h2><p>Production monitoring does not stop at uptime dashboards. Once your MCP server exports clean OpenTelemetry spans tagged with <code>prompt.version</code>, <code>model.id</code>, and <code>mcp.tool.name</code>, stream a sampled 5% of production traces (plus 100% of traces where <code>schema_error</code> or <code>tool_error</code> occurred) into your offline evaluation dataset.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">otel-collector-mcp.yaml — Collector Pipeline for Redaction and Tail Sampling</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-yaml">processors:
+  attributes/scrub_pii:
+    actions:
+      - key: http.request.header.authorization
+        action: delete
+      - key: mcp.raw_response
+        action: delete
+
+  tail_sampling:
+    decision_wait: 10s
+    policies:
+      - name: always-keep-errors
+        type: status_code
+        status_code: { status_codes: [ERROR] }
+      - name: always-keep-token-bloat
+        type: numeric_attribute
+        numeric_attribute: { key: mcp.response.tokens_est, min_value: 8000, max_value: 10000000 }
+      - name: baseline-sample
+        type: probabilistic
+        probabilistic: { sampling_percentage: 5 }
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [attributes/scrub_pii, tail_sampling]
+      exporters: [otlp/tempo]</code></pre></div><p>Tail-based sampling ensures you pay ingestion costs for only 5% of routine healthy traffic while capturing 100% of slow, failing, or token-bloated MCP calls for post-mortem debugging and regression test generation.</p>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="version-mcp-tools-without-breaking-customer-agents.html" data-interlink="true">How to Version MCP Tools Without Breaking Customer Agents</a></li>
+  <li><a href="test-mcp-tool-selection-accuracy-before-production.html" data-interlink="true">How to Test MCP Tool Selection Accuracy Before Production</a></li>
+</ul>
+</aside>
+<h2 id="conclusion">Conclusion</h2><p>Reliability starts with seeing every hop between prompt reasoning and backend state changes. By propagating W3C trace context inside JSON-RPC <code>_meta</code> fields, tracking schema validation failures separately from downstream errors, capping response token bloat, and scrubbing PII before spans leave the process, your team gains deterministic visibility over probabilistic agent workflows.</p><h2 id="frequently-asked-questions">Frequently Asked Questions</h2><h3 id="how-do-you-trace-mcp-tool-calls-across-agent-and-server-boundaries">How do you trace MCP tool calls across agent and server boundaries?</h3><p>Inject W3C Trace Context fields (<code>traceparent</code> and <code>tracestate</code>) into the JSON-RPC <code>params._meta</code> object at the MCP Client layer and extract them inside your MCP Server middleware. This preserves a single parent-child span hierarchy across Streamable HTTP, SSE, and stdio transports.</p><h3 id="what-is-the-most-important-metric-for-mcp-tool-call-monitoring">What is the most important metric for MCP tool call monitoring?</h3><p>Beyond basic latency and error rates, tracking response payload size in bytes (and estimated tokens) alongside schema validation failure rate is critical. Oversized responses silently inflate LLM inference latency and cost, while schema validation spikes immediately reveal model drift or unclear tool definitions.</p><h3 id="how-should-pii-be-handled-in-mcp-observability-logs">How should PII be handled in MCP observability logs?</h3><p>Redact sensitive fields such as emails, tokens, and government IDs inside the MCP server process before emitting spans, replacing raw values with salted SHA-256 prefixes for correlation. Pair in-process scrubbing with an OpenTelemetry Collector attribute processor that strips authorization headers and truncates large response bodies.</p>
+              <div class="article-tags"><span class="badge badge--navy">MCP Observability</span><span class="badge badge--navy">OpenTelemetry</span><span class="badge badge--navy">Production AI</span></div>
+            </div>
+
+            <section class="author-box" aria-label="About the author">
+              <div class="author-box__avatar" aria-hidden="true">TT</div>
+              <div>
+                <div class="author-box__role">AI Systems &amp; MCP Engineering Desk</div>
+                <h2 class="author-box__name">Think Tech Editorial</h2>
+                <p class="author-box__bio">Production engineering playbooks on Model Context Protocol servers, enterprise agent security, and AI systems integration.</p>
+              </div>
+            </section>
+
+            <nav class="prev-next-grid" aria-label="Article navigation">
+              <a class="prev-next-card" href="version-mcp-tools-without-breaking-customer-agents.html">
+                <span class="prev-next-card__label"><i data-lucide="arrow-left" aria-hidden="true"></i> Previous Article</span>
+                <span class="prev-next-card__title">How to Version MCP Tools Without Breaking Customer Agents</span>
+              </a>
+              <a class="prev-next-card prev-next-card--next" href="build-mcp-gateway-multi-customer-ai-deployments.html"><span class="prev-next-card__label">Next Article <i data-lucide="arrow-right" aria-hidden="true"></i></span><span class="prev-next-card__title">How to Build an MCP Gateway for Multi-Customer AI Deployments</span></a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="section section--surface" id="related-articles-section" aria-labelledby="related-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Continue Reading</span>
+            <h2 class="section-title" id="related-heading">Related Articles</h2>
+          </div>
+          <a class="section-link" href="../category.html">
+            All stories <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="articles-grid">
+          <article class="article-card" data-category="artificial-intelligence"><a class="article-card__media" href="test-mcp-server-real-customer-workflows-before-rollout.html" aria-label="Read How to Test an MCP Server Against Real Customer Workflows Before Rollout"><img src="https://www.bing.com/th?id=OIP.Pw7DgbQLyRE_oL_cYt9GeQHaCf&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Automated CI/CD testing pipeline verifying MCP server workflows before production rollout" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="test-mcp-server-real-customer-workflows-before-rollout.html">How to Test an MCP Server Against Real Customer Workflows Before Rollout</a></h3><p class="article-card__excerpt">Unit testing individual handler functions leaves the hardest MCP production bugs uncovered: schema ambiguity, multi-turn state drift, and brittle upstream error handling. Effective MCP server testing pairs protocol contract checks with anonymized golden-workflow replay harnesses and deliberate fault injection before any customer agent goes live.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="test-mcp-server-real-customer-workflows-before-rollout.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="artificial-intelligence"><a class="article-card__media" href="design-mcp-tool-schemas-customer-business-logic.html" aria-label="Read How to Design MCP Tool Schemas for Customer-Specific Business Logic"><img src="https://www.bing.com/th?id=OIP.J-h5yJdXIKtIRJmw_fs_kwHaIM&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Developer designing structured JSON Schema definitions for MCP tools on screen" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="design-mcp-tool-schemas-customer-business-logic.html">How to Design MCP Tool Schemas for Customer-Specific Business Logic</a></h3><p class="article-card__excerpt">Exposing raw CRUD endpoints and open-ended JSON parameters forces an LLM to guess your customer-specific business logic on every turn. Strong MCP tool schema design combines coarse-grained workflow tools, tight enum constraints, and server-side policy injection so agents make accurate tool calls without trusting model arguments for business invariants.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="design-mcp-tool-schemas-customer-business-logic.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="web-development"><a class="article-card__media" href="build-mcp-gateway-multi-customer-ai-deployments.html" aria-label="Read How to Build an MCP Gateway for Multi-Customer AI Deployments"><img src="https://www.bing.com/th?id=OIP.c1ENaxLNBwVRPTL64Uy6XQHaER&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Cloud architecture diagram of a multi-tenant MCP gateway routing requests to backend tool servers" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=web-development">Web Development</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="build-mcp-gateway-multi-customer-ai-deployments.html">How to Build an MCP Gateway for Multi-Customer AI Deployments</a></h3><p class="article-card__excerpt">Point-to-point MCP connections collapse as soon as you onboard dozens of enterprise customers with heterogeneous tool entitlements and credentials. An MCP gateway centralizes authentication, tenant-scoped tools/list filtering, secret injection, circuit breaking, and payload guardrails in a single control plane.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="build-mcp-gateway-multi-customer-ai-deployments.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="newsletter" aria-labelledby="article-newsletter-heading">
+      <div class="container">
+        <div class="newsletter-box">
+          <div>
+            <span class="newsletter-box__eyebrow">
+              <i data-lucide="mail" aria-hidden="true" style="width:14px;height:14px;"></i>
+              Daily Morning Briefing
+            </span>
+            <h2 class="newsletter-box__title" id="article-newsletter-heading">Stay Ahead of Technology.</h2>
+            <p class="newsletter-box__desc">Get the latest technology insights, AI updates, and expert guides delivered straight to your inbox.</p>
+          </div>
+
+          <form class="newsletter-form" data-newsletter-form novalidate>
+            <label class="sr-only" for="article-newsletter-email">Email address</label>
+            <div class="newsletter-form__row">
+              <input class="newsletter-form__input" id="article-newsletter-email" type="email" name="email" placeholder="Enter your email address" autocomplete="email" required>
+              <button class="btn btn--accent" type="submit">
+                Subscribe <i data-lucide="send" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="newsletter-form__hint">Curated every weekday morning. Zero spam, unsubscribe in one click.</p>
+            <div class="newsletter-form__feedback" data-newsletter-feedback role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-logo" href="../index.html">
+            <span class="brand-wordmark">
+              Think<span class="brand-wordmark__accent">Tech</span>
+              <span class="brand-wordmark__tag">Daily</span>
+            </span>
+          </a>
+          <p class="footer-brand__desc">
+            Independent technology journalism crafted for engineers, product builders, and curious minds navigating the future of software and silicon.
+          </p>
+          <div class="footer-socials" aria-label="Social Media">
+            <a class="social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on X">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a class="social-btn" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on LinkedIn">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+            <a class="social-btn" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on GitHub">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
+            </a>
+            <a class="social-btn" href="../category.html" aria-label="Browse Feed">
+              <i data-lucide="rss" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../category.html">All Articles</a></li>
+            <li><a href="../about.html">About Us</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="#newsletter">Newsletter</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Categories</h3>
+          <ul class="footer-links">
+            <li><a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a></li>
+            <li><a href="../category.html?cat=software">Software &amp; Applications</a></li>
+            <li><a href="../category.html?cat=gadgets">Gadgets &amp; Technology</a></li>
+            <li><a href="../category.html?cat=cybersecurity">Cybersecurity</a></li>
+            <li><a href="../category.html?cat=web-development">Web Development</a></li>
+            <li><a href="../category.html?cat=future-technology">Future Technology</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Publication</h3>
+          <ul class="footer-links">
+            <li><a href="../about.html#editorial-standards">Editorial Standards</a></li>
+            <li><a href="../about.html#team">Editorial Team</a></li>
+            <li><a href="../about.html#privacy-policy">Privacy Policy</a></li>
+            <li><a href="../about.html#terms-conditions">Terms &amp; Conditions</a></li>
+            <li><a href="../contact.html">Press &amp; Tips</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Think Tech Daily. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="../about.html#privacy-policy">Privacy Policy</a>
+          <a href="../about.html#terms-conditions">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" aria-hidden="true">
+    <div class="search-modal__dialog">
+      <div class="search-modal__bar">
+        <i data-lucide="search" aria-hidden="true"></i>
+        <h2 class="sr-only" id="search-modal-title">Search Think Tech Daily</h2>
+        <input class="search-modal__input" id="search-modal-input" type="search" placeholder="Search articles, topics, or tags..." autocomplete="off">
+        <button class="search-modal__close" type="button" data-search-close>ESC</button>
+      </div>
+      <div class="search-modal__body">
+        <div class="search-modal__status" id="search-results-status"></div>
+        <div class="search-results-list" id="search-results-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+    <i data-lucide="arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="../js/articles.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>
