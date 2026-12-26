@@ -284,14 +284,14 @@ docker ps --format 'table {{.Names}}	{{.Ports}}'
 
 # 2. Verify host listening sockets
 sudo ss -lntup | grep -E 'docker-proxy|0\.0\.0\.0|:::'</code></pre></div>
-<p>Every database (PostgreSQL, MariaDB, Redis) should have <strong>zero</strong> published host ports unless an external host genuinely needs to query it. Put the app and its database on a private Docker network so they talk container-to-container without touching the host network.</p>
+<p>Every database (<a href="postgresql-vs-mongodb-which-database-choose.html" data-interlink="true">PostgreSQL</a>, MariaDB, Redis) should have <strong>zero</strong> published host ports unless an external host genuinely needs to query it. Put the app and its database on a private Docker network so they talk container-to-container without touching the host network.</p>
 <h2 id="defense-in-depth-with-docker-user-or-ufw-docker">Defense in Depth With <code>DOCKER-USER</code></h2>
 <p>If your home server also sits on a VPS with a public IP, or on an untrusted guest VLAN, add a cloud firewall in front of the server or configure rules in the <code>DOCKER-USER</code> iptables chain (or an audited tool like <code>ufw-docker</code>) so forwarded traffic cannot bypass your perimeter policy.</p>
 <aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
+  <li><a href="cloudflare-tunnel-self-hosted-apps-setup-limits.html" data-interlink="true">Cloudflare Tunnel for Self-Hosted Apps: Setup and Limits</a></li>
   <li><a href="invoiceshelf-docker-compose.html" data-interlink="true">InvoiceShelf Docker Compose: Start to Verified Backups</a></li>
-  <li><a href="how-to-install-nextcloud-safely-docker.html" data-interlink="true">How to Install Nextcloud Safely with Docker</a></li>
 </ul>
 </aside>
 <h2 id="conclusion">Conclusion</h2>

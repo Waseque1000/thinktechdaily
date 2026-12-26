@@ -283,8 +283,8 @@
 <aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
 <div class="article-callout__title">Related Guides</div>
 <ul class="article-callout__list">
-  <li><a href="n8n-webhook-413-payload-too-large.html" data-interlink="true">n8n webhook 413 Payload Too Large: find limit, fix safely</a></li>
   <li><a href="n8n-econnrefused-vs-timeout-fix.html" data-interlink="true">n8n ECONNREFUSED vs timeout: fix connections safely</a></li>
+  <li><a href="n8n-webhook-413-payload-too-large.html" data-interlink="true">n8n webhook 413 Payload Too Large: find limit, fix safely</a></li>
 </ul>
 </aside>
 <h2 id="trace-the-request-before-changing-a-timeout">Trace the request before changing a timeout</h2>
@@ -305,7 +305,7 @@
 <p>For a synchronous webhook:</p>
 <ol><li>Put validation and authentication near the start of the workflow.</li><li>Remove unnecessary API calls, polling, file processing, and human waits from the request path.</li><li>Set the Webhook node’s response behavior to match the workflow design. n8n versions and node options differ, so confirm the labels in your installed version.</li><li>Use immediate response mode only when the required response does not depend on later work. For a verification callback, return the supplied challenge after validating the request. A minimal n8n Cloud example did this but still timed out. That suggests the issue can occur before or around the webhook endpoint, rather than in later workflow nodes.</li><li>Test through the real Cloudflare URL and inspect the execution record. You want a prompt HTTP response and an execution that finishes within the caller’s timeout.</li></ol>
 <p>For long-running work, use an asynchronous pattern:</p>
-<ol><li>Validate and authenticate the request.</li><li>Create a durable job or idempotency record before acknowledging acceptance.</li><li>Return an acknowledgement with a job identifier. The status code and response body must match the caller’s contract.</li><li>Let a queue or worker perform API calls, polling, file operations, and notifications. Redis, PostgreSQL, or a queue supported by your deployment may provide job state. The n8n queue-mode and worker setup must match your current n8n version and hosting model.</li><li>Provide a status endpoint, callback, or later delivery mechanism when the caller needs the final result.</li></ol>
+<ol><li>Validate and authenticate the request.</li><li>Create a durable job or idempotency record before acknowledging acceptance.</li><li>Return an acknowledgement with a job identifier. The status code and response body must match the caller’s contract.</li><li>Let a queue or worker perform API calls, polling, file operations, and notifications. Redis, <a href="postgresql-vs-mongodb-which-database-choose.html" data-interlink="true">PostgreSQL</a>, or a queue supported by your deployment may provide job state. The n8n queue-mode and worker setup must match your current n8n version and hosting model.</li><li>Provide a status endpoint, callback, or later delivery mechanism when the caller needs the final result.</li></ol>
 <p>Persist the job before telling the caller it was accepted. If the process acknowledges the request and crashes before saving the job, the caller receives a false success. Keeping the original connection open is not a substitute for durable job state.</p>
 <figure class="article-inline-figure"><img src="https://tse1.mm.bing.net/th?q=n8n%20webhook%20immediate%20response%20workflow&amp;w=624&amp;h=352&amp;c=7" alt="An n8n webhook workflow displays an immediate response step on a monitor." width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>An n8n webhook workflow displays an immediate response step on a monitor.</figcaption></figure>
 <h2 id="decide-whether-a-timeout-change-is-appropriate">Decide whether a timeout change is appropriate</h2>
@@ -324,7 +324,7 @@
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
   <li><a href="n8n-webhook-duplicate.html" data-interlink="true">n8n webhook triggering twice: prove cause, stop repeats</a></li>
-  <li><a href="n8n-google-oauth-token-expired-7-days.html" data-interlink="true">n8n Google OAuth token expired after 7 days: fix it</a></li>
+  <li><a href="self-hosted-n8n-backup-s3.html" data-interlink="true">Back Up Self-Hosted n8n to S3 Without Losing Your Instance</a></li>
 </ul>
 </aside>
 <h2 id="conclusion">Conclusion</h2>

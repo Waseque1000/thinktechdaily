@@ -288,7 +288,7 @@
 </ul>
 </aside>
 <h2 id="databases-and-api-integrations-across-messy-boundaries">Databases and API integrations across messy boundaries</h2>
-<p>Most production failures in client delivery happen when data crosses a database boundary or an external API contract. Treating PostgreSQL and HTTP as first-class debugging skills eliminates weeks of guesswork.</p>
+<p>Most production failures in client delivery happen when data crosses a database boundary or an external API contract. Treating <a href="postgresql-vs-mongodb-which-database-choose.html" data-interlink="true">PostgreSQL</a> and HTTP as first-class debugging skills eliminates weeks of guesswork.</p>
 <p><strong>Database fundamentals you actually use in the field:</strong></p>
 <ul><li><strong>PostgreSQL fluency:</strong> Beyond basic ORM queries, know how to read <code>EXPLAIN ANALYZE</code>, choose composite indexes, enforce uniqueness constraints to stop duplicate webhook writes, and model JSONB columns cleanly when client metadata varies by tenant.</li><li><strong>Safe schema evolution:</strong> Use versioned migrations (Prisma, Drizzle, Alembic, or Flyway) with expand-and-contract patterns so deploying a new column never breaks running containers mid-cutover.</li><li><strong>Tenant and audit modeling:</strong> Every customer-facing workflow eventually asks, <em>"Who changed this record, from which source, and when?"</em> Store <code>tenant_id</code>, <code>source_system</code>, <code>external_id</code>, and immutable audit events from week one.</li></ul>
 <p><strong>API integration patterns that survive production:</strong></p>
@@ -328,7 +328,7 @@
   }
 }</code></pre></div>
 <h2 id="docker-ci-cd-and-cloud-deployment">Docker, CI/CD, and cloud deployment across client environments</h2>
-<p>Unlike a typical web developer who deploys only to one company-managed Vercel or Kubernetes pipeline, an FDE-minded engineer often deploys into whatever environment the client allows—from managed PaaS platforms and AWS/GCP VPCs to self-hosted Ubuntu VMs running <a href="install-coolify-hostinger-vps.html" data-interlink="true">Coolify</a> or <a href="install-dokploy-hetzner-ubuntu.html" data-interlink="true">Dokploy</a>.</p>
+<p>Unlike a typical web developer who deploys only to one company-managed Vercel or Kubernetes pipeline, an FDE-minded engineer often deploys into whatever environment the client allows—from managed PaaS platforms and AWS/GCP VPCs to self-hosted Ubuntu VMs running <a href="install-coolify-hostinger-vps.html" data-interlink="true">Coolify</a> or Dokploy.</p>
 <p><strong>Core container and delivery skills:</strong></p>
 <ul><li><strong>Production Dockerfiles and Compose:</strong> Write slim multi-stage <code>Dockerfile</code> builds, run containers as non-root users, strip secrets from build layers, pin base image tags, and define explicit <code>HEALTHCHECK</code> probes so orchestrators know when an app is genuinely ready—not merely started.</li><li><strong>CI/CD guardrails (GitHub Actions / GitLab CI):</strong> Automate linting, typechecking, unit/integration tests against ephemeral Postgres containers, and container vulnerability scanning on every pull request. A 3-minute CI check prevents pushing broken migrations directly into a client demo.</li><li><strong>Reverse proxies, TLS, and networking:</strong> Understand how Nginx, Caddy, or Traefik terminates TLS, forwards <code>X-Forwarded-For</code>/<code>X-Forwarded-Proto</code> headers, enforces body size limits (<code>413</code>), and applies proxy read timeouts (<code>504</code>/<code>524</code>). Know how private tunnels (Tailscale, WireGuard, SSH bastions, or AWS PrivateLink) connect services without exposing database ports to the public internet.</li><li><strong>Controlled cutover and rollback:</strong> Always separate infrastructure configuration from application code (the Twelve-Factor App pattern) so reverting a broken release takes one command rather than manual server surgery.</li></ul>
 <h2 id="authentication-and-enterprise-security-fundamentals">Authentication and enterprise security fundamentals</h2>
@@ -346,7 +346,7 @@
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
   <li><a href="fde-capability-model.html" data-interlink="true">FDE Capability Model: Technical, Product, Communication</a></li>
-  <li><a href="build-production-ready-ai-apps-full-stack.html" data-interlink="true">How to Build Production-Ready AI Applications as a Full Stack Developer</a></li>
+  <li><a href="fde-minded-vs-conventional-full-stack.html" data-interlink="true">FDE-Minded vs Conventional Full-Stack: One Client Problem</a></li>
 </ul>
 </aside>
 <h2 id="conclusion">Conclusion</h2>

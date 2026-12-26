@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="IsaPakhNut5acW6xMLNEn-YHvqFS-6qQelJmlymGHYg">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MLC58JGV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <title>How to Write User Acceptance Criteria With Examples | Think Tech Daily</title>
+  <meta name="description" content="Learn how to write clear user acceptance criteria examples using checklist rules and Given-When-Then formats across auth, billing, CSV, and webhook flows.">
+  <meta name="keywords" content="user acceptance criteria examples, acceptance criteria template, Given When Then Gherkin, definition of done vs acceptance criteria, testable product requirements, QA acceptance testing">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://thinktechdaily.com/articles/how-to-write-user-acceptance-criteria-examples.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Think Tech Daily">
+  <meta property="og:title" content="How to Write User Acceptance Criteria With Examples">
+  <meta property="og:description" content="Learn how to write clear user acceptance criteria examples using checklist rules and Given-When-Then formats across auth, billing, CSV, and webhook flows.">
+  <meta property="og:url" content="https://thinktechdaily.com/articles/how-to-write-user-acceptance-criteria-examples.html">
+  <meta property="og:image" content="https://tse1.mm.bing.net/th?q=software%20product%20manager%20engineer%20qa%20reviewing%20acceptance%20criteria&amp;w=948&amp;h=548&amp;c=7">
+  <meta property="article:published_time" content="2026-12-26">
+  <meta property="article:section" content="Software &amp; Applications">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Write User Acceptance Criteria With Examples">
+  <meta name="twitter:description" content="Learn how to write clear user acceptance criteria examples using checklist rules and Given-When-Then formats across auth, billing, CSV, and webhook flows.">
+  <meta name="twitter:image" content="https://tse1.mm.bing.net/th?q=software%20product%20manager%20engineer%20qa%20reviewing%20acceptance%20criteria&amp;w=948&amp;h=548&amp;c=7">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "How to Write User Acceptance Criteria With Examples",
+  "description": "Learn how to write clear user acceptance criteria examples using checklist rules and Given-When-Then formats across auth, billing, CSV, and webhook flows.",
+  "keywords": "user acceptance criteria examples, acceptance criteria template, Given When Then Gherkin, definition of done vs acceptance criteria, testable product requirements, QA acceptance testing",
+  "image": [
+    "https://tse1.mm.bing.net/th?q=software%20product%20manager%20engineer%20qa%20reviewing%20acceptance%20criteria&w=948&h=548&c=7"
+  ],
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "wordCount": 1856,
+  "articleSection": "Software & Applications",
+  "author": {
+    "@type": "Organization",
+    "name": "Think Tech Editorial"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Think Tech Daily",
+    "url": "https://thinktechdaily.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://thinktechdaily.com/articles/how-to-write-user-acceptance-criteria-examples.html"
+  }
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://thinktechdaily.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Software & Applications",
+      "item": "https://thinktechdaily.com/category.html?cat=software"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to Write User Acceptance Criteria With Examples",
+      "item": "https://thinktechdaily.com/articles/how-to-write-user-acceptance-criteria-examples.html"
+    }
+  ]
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Who is responsible for writing user acceptance criteria?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Product Manager typically drafts the initial acceptance criteria to capture business rules, user flows, and scope boundaries, then refines them collaboratively with Engineering, Design, and QA during backlog refinement. Finalizing edge cases—especially timeouts, retries, and permission checks—works best as a shared three-amigos review rather than a solo PM handoff."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How detailed should user acceptance criteria be?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Write enough detail to eliminate ambiguity around observable behaviors, boundary limits, permissions, and error states without micromanaging internal code architecture. Most stories need three to seven crisp criteria; if a single ticket requires twenty-five criteria, split it into smaller independently shippable vertical slices."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between acceptance criteria and Definition of Done?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Acceptance criteria are feature-specific functional requirements that define when a particular user story behaves correctly for users and systems. Definition of Done is a team-wide quality checklist—such as peer code review, passing CI tests, documentation updates, and monitoring—applied uniformly to every ticket shipped."
+      }
+    }
+  ]
+}
+</script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/article.css">
+
+  <!-- Lucide Icons -->
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-static-article="true">
+  <a class="skip-link" href="#article-page-root">Skip to article</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../index.html" aria-label="Think Tech Daily Home">
+        <span class="brand-wordmark">
+          Think<span class="brand-wordmark__accent">Tech</span>
+          <span class="brand-wordmark__tag">Daily</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="nav-link is-active" href="../category.html?cat=software">Software</a>
+        <a class="nav-link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="nav-link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="nav-link" href="../category.html?cat=tech-news">Tech News</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-search-open aria-label="Search articles">
+          <i data-lucide="search" aria-hidden="true"></i>
+          <span class="search-trigger__label">Search</span>
+          <span class="search-trigger__kbd" aria-hidden="true">/</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+      <div class="mobile-nav__list">
+        <a class="mobile-nav__link" href="../index.html">Home</a>
+        <a class="mobile-nav__link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="mobile-nav__link" href="../category.html?cat=software">Software</a>
+        <a class="mobile-nav__link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="mobile-nav__link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="mobile-nav__link" href="../category.html?cat=tech-news">Tech News</a>
+      </div>
+      <div class="mobile-nav__footer">
+        <a class="btn btn--secondary" style="flex: 1;" href="../about.html">About Us</a>
+        <a class="btn btn--primary" style="flex: 1;" href="../contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" id="reading-progress-bar"></div>
+  </div>
+
+  <main id="article-page-root">
+    <article id="article-reading-area">
+      <header class="article-header">
+        <div class="container">
+          <div class="article-header__inner">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              <a href="../index.html">Home</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <a href="../category.html?cat=software">Software &amp; Applications</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <span aria-current="page">How to Write User Acceptance Criteria With Examples</span>
+            </nav>
+
+            <a class="badge" href="../category.html?cat=software">Software &amp; Applications</a>
+            <h1 class="article-header__headline">How to Write User Acceptance Criteria With Examples</h1>
+            <p class="article-header__subtitle">How crisp acceptance criteria align product, design, engineering, and QA—plus rule-based checklists, Given-When-Then templates, and four production-ready examples.</p>
+
+            <div class="article-byline">
+              <div class="article-byline__author">
+                <div class="article-byline__avatar" aria-hidden="true">TT</div>
+                <div>
+                  <div class="article-byline__name">Think Tech Editorial</div>
+                  <div class="article-byline__role">GTM &amp; Product Growth Desk</div>
+                </div>
+              </div>
+
+              <div class="article-byline__meta">
+                <time datetime="2026-12-26">Dec 26, 2026</time>
+                <span aria-hidden="true">•</span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>9 min read</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <figure class="article-hero-figure" id="article-hero-figure">
+        <div class="article-hero-figure__frame">
+          <img src="https://tse1.mm.bing.net/th?q=software%20product%20manager%20engineer%20qa%20reviewing%20acceptance%20criteria&amp;w=948&amp;h=548&amp;c=7" alt="Product manager and developer reviewing testable user acceptance criteria on screen" width="948" height="548" fetchpriority="high" referrerpolicy="no-referrer">
+          <figcaption>Well-written acceptance criteria create an unambiguous contract between product, design, engineering, and QA.</figcaption>
+        </div>
+      </figure>
+
+      <div class="container">
+        <div class="article-layout">
+          <aside class="article-sidebar" aria-label="Article outline and sharing">
+            <div class="article-toc-card">
+              <h2 class="article-toc__title">Table of Contents</h2>
+              <ul class="toc-list" id="article-toc-list">
+                <li class="toc-item toc-item--h2"><a href="#how-uac-bridge-product-design-eng-qa" data-toc-link="how-uac-bridge-product-design-eng-qa">How User Acceptance Criteria Bridge Product, Design, Engineering, and QA</a></li>
+                <li class="toc-item toc-item--h2"><a href="#rule-oriented-checklist-vs-given-when-then" data-toc-link="rule-oriented-checklist-vs-given-when-then">Rule-Oriented Checklist vs. Given-When-Then (Gherkin) Format</a></li>
+                <li class="toc-item toc-item--h2"><a href="#four-real-world-user-acceptance-criteria-examples" data-toc-link="four-real-world-user-acceptance-criteria-examples">Four Concrete Real-World User Acceptance Criteria Examples</a></li>
+                <li class="toc-item toc-item--h3"><a href="#example-1-saas-login-and-mfa" data-toc-link="example-1-saas-login-and-mfa">1. SaaS Login and TOTP Multi-Factor Authentication (Rule-Oriented)</a></li>
+                <li class="toc-item toc-item--h3"><a href="#example-2-stripe-subscription-upgrade" data-toc-link="example-2-stripe-subscription-upgrade">2. Stripe Self-Serve Subscription Upgrade (Given-When-Then)</a></li>
+                <li class="toc-item toc-item--h3"><a href="#example-3-csv-import-error-handling" data-toc-link="example-3-csv-import-error-handling">3. Bulk CSV Import and Partial Error Handling (Hybrid Format)</a></li>
+                <li class="toc-item toc-item--h3"><a href="#example-4-outbound-webhook-retry" data-toc-link="example-4-outbound-webhook-retry">4. Outbound Webhook Delivery and Exponential Retry (Given-When-Then)</a></li>
+                <li class="toc-item toc-item--h2"><a href="#weak-vs-testable-criteria-comparison" data-toc-link="weak-vs-testable-criteria-comparison">Weak vs. Testable Acceptance Criteria Comparison</a></li>
+                <li class="toc-item toc-item--h2"><a href="#pre-sprint-uac-review-checklist" data-toc-link="pre-sprint-uac-review-checklist">Pre-Sprint UAC Review Checklist</a></li>
+                <li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
+                <li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
+                <li class="toc-item toc-item--h3"><a href="#who-is-responsible-for-writing-user-acceptance-criteria" data-toc-link="who-is-responsible-for-writing-user-acceptance-criteria">Who is responsible for writing user acceptance criteria?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#how-detailed-should-acceptance-criteria-be" data-toc-link="how-detailed-should-acceptance-criteria-be">How detailed should user acceptance criteria be?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#what-is-the-difference-between-acceptance-criteria-and-definition-of-done" data-toc-link="what-is-the-difference-between-acceptance-criteria-and-definition-of-done">What is the difference between acceptance criteria and Definition of Done?</a></li>
+              </ul>
+
+              <div class="article-share-box">
+                <span class="article-share-box__label">Share this guide</span>
+                <div class="share-buttons">
+                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=How%20to%20Write%20User%20Acceptance%20Criteria%20With%20Examples&amp;url=https%3A//thinktechdaily.com/articles/how-to-write-user-acceptance-criteria-examples.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X
+                  </a>
+                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//thinktechdaily.com/articles/how-to-write-user-acceptance-criteria-examples.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg> LinkedIn
+                  </a>
+                  <button class="share-btn" id="share-copy-link" type="button">
+                    <i data-lucide="link" aria-hidden="true"></i> Copy Link
+                  </button>
+                </div>
+                <span class="share-copy-status" id="share-copy-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </aside>
+
+          <div>
+            <div class="article-prose" id="article-prose">
+<p class="article-lead">Looking at practical <strong>user acceptance criteria examples</strong> is the fastest way to see why some engineering teams ship cleanly on the first pass while others burn sprints bouncing tickets back and forth from QA. User Acceptance Criteria (UAC) are the explicit, binary conditions a software feature must satisfy before a product owner, stakeholder, or automated test suite accepts the work as complete.</p><p>In high-velocity product teams, UAC act as the shared contract bridging a <a href="how-to-write-product-requirements-document-prd.html" data-interlink="true">Product Requirements Document</a> (PRD), Figma designs, <a href="how-to-design-scalable-backend-architecture-mvp.html" data-interlink="true">backend architecture</a>, and QA test plans. Whereas a PRD explains <em>why</em> a capability matters and a user story frames <em>who</em> wants it, acceptance criteria define the exact observable behaviors—including permissions, boundary limits, and error states—that make the ticket objectively pass or fail.</p><h2 id="how-uac-bridge-product-design-eng-qa">How User Acceptance Criteria Bridge Product, Design, Engineering, and QA</h2><p>Ambiguous tickets fail silently in predictable ways. A story reading <em>"As an admin, I want to upload a CSV of team members so I can invite everyone quickly"</em> leaves dozens of expensive decisions unstated: maximum file size, duplicate email handling, partial-failure behavior, role assignment, and audit logging. Without UAC, engineers guess one behavior, designers mock another, and QA files three bugs on release day.</p><p>Strong acceptance criteria align every discipline before a single line of code is merged:</p><ul><li><strong>Product Managers</strong> clarify exact business rules, edge cases, and explicit out-of-scope boundaries so scope creep stays visible.</li><li><strong>Designers</strong> verify that loading skeletons, inline validation copy, and empty or error states match real system constraints.</li><li><strong>Engineers</strong> discover hidden edge cases—such as race conditions, idempotency, rate limits, and third-party API failures—during grooming rather than post-deploy.</li><li><strong>QA &amp; Test Automation</strong> translate each criterion directly into deterministic unit, integration, or end-to-end test assertions.</li></ul><p>Note the distinction between Acceptance Criteria and a team's <strong>Definition of Done (DoD)</strong>. Your Definition of Done applies globally to every ticket (unit tests pass, code reviewed, telemetry added, docs updated). Acceptance Criteria are unique to the specific feature and define its exact functional behavior.</p><h2 id="rule-oriented-checklist-vs-given-when-then">Rule-Oriented Checklist vs. Given-When-Then (Gherkin) Format</h2><p>Most software teams rely on two proven formats. Choosing the right one depends on whether the feature is primarily rule-dense (permissions, validation, UI thresholds) or state-transition-driven (multi-step workflows, webhooks, asynchronous billing states).</p><ul><li><strong>Rule-Oriented Checklist:</strong> Short, scannable bullet points stating deterministic system constraints. Best for validation rules, form constraints, permission matrices, and UI state specifications where concise readability wins.</li><li><strong>Given-When-Then (Gherkin):</strong> Behavioral scenarios structured as <code>Given [precondition]</code>, <code>When [user or system action]</code>, <code>Then [observable outcome]</code>. Best for multi-step flows, API state transitions, retry logic, and automated Behavior-Driven Development (BDD) test suites.</li></ul><p>You do not have to pick one format religiously across an entire company. In practice, combining a short Rule-Oriented Checklist for static constraints with 2 to 4 Given-When-Then scenarios for critical transitions gives engineers and QA maximum clarity with minimal prose.</p><aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="how-to-build-b2b-sales-pipeline-lead-to-closed.html" data-interlink="true">How to Build a B2B Sales Pipeline From Lead to Closed Customer</a></li>
+  <li><a href="b2b-vs-b2c-vs-b2b2c-business-models-examples.html" data-interlink="true">B2B vs B2C vs B2B2C: Business Models Explained With Examples</a></li>
+</ul>
+</aside>
+<h2 id="four-real-world-user-acceptance-criteria-examples">Four Concrete Real-World User Acceptance Criteria Examples</h2><p>Abstract advice rarely survives contact with production code. Below are four copy-ready <strong>user acceptance criteria examples</strong> covering authentication, billing upgrades, bulk data ingestion, and resilient webhook delivery.</p><h3 id="example-1-saas-login-and-mfa">1. SaaS Login and TOTP Multi-Factor Authentication (Rule-Oriented)</h3><p>Security flows break most often on lockout edges and vague error messages that leak account existence. A rule-oriented checklist makes every boundary testable.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">UAC Example 1: Login + MFA Verification (Checklist Format)</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-text">Story: Enforce TOTP MFA verification for workspaces with MFA required.
+
+Acceptance Criteria:
+- [ ] Valid email + password for an MFA-enrolled user returns a short-lived
+      pending_mfa session token (TTL: 5 minutes) and redirects to /mfa-verify;
+      no full workspace access token is issued prior to MFA verification.
+- [ ] Entering a valid 6-digit TOTP code (within +/- 1 30-second clock skew
+      window) or an unused 10-character backup recovery code issues a full
+      session cookie and marks the backup code as consumed.
+- [ ] Entering 5 consecutive invalid TOTP codes locks MFA attempts for that
+      user for 15 minutes, logs an auth.mfa_locked security event, and
+      returns HTTP 429 with a countdown timer in the UI.
+- [ ] Incorrect email or password returns the generic message "Invalid email
+      or password" without revealing whether the email exists.
+- [ ] Out of Scope: SMS fallback and hardware WebAuthn keys (tracked separately).</code></pre></div><h3 id="example-2-stripe-subscription-upgrade">2. Stripe Self-Serve Subscription Upgrade (Given-When-Then)</h3><p>Billing upgrades involve proration, immediate payment capture, and webhook synchronization. Writing these in Given-When-Then ensures finance logic and UI state stay synchronized.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">UAC Example 2: Mid-Cycle Plan Upgrade (Given-When-Then)</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-gherkin">Feature: Workspace Plan Upgrade from Starter ($49/mo) to Pro ($149/mo)
+
+Scenario: Successful mid-cycle upgrade with prorated invoice
+  Given an authenticated Workspace Owner on an active Starter plan
+  And a valid default payment method is attached in Stripe
+  When the Owner confirms upgrading to Pro in Billing Settings
+  Then Stripe creates an immediate prorated invoice for the remaining cycle
+  And upon payment_intent.succeeded, the workspace tier updates to "Pro"
+  And Pro feature flags unlock within 5 seconds without requiring re-login.
+
+Scenario: Card declined during upgrade attempt
+  Given an authenticated Workspace Owner on an active Starter plan
+  When the upgrade payment fails with card_declined
+  Then the workspace remains on the Starter tier with zero Pro entitlements
+  And the UI displays the card decline reason with a "Update Card" action
+  And no duplicate Stripe subscription records are created.
+
+Scenario: Non-owner attempts to access upgrade action
+  Given a logged-in user with the "Member" or "Editor" role
+  When they view Billing Settings or POST to /api/billing/upgrade
+  Then the API returns HTTP 403 Forbidden and the Upgrade button is hidden.</code></pre></div><h3 id="example-3-csv-import-error-handling">3. Bulk CSV Import and Partial Error Handling (Hybrid Format)</h3><p>Bulk importers are notorious sources of silent data corruption. Notice how clear thresholds prevent browser timeouts and make partial-row error reporting explicit.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">UAC Example 3: Contact CSV Import Validation</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-text">Story: Allow workspace admins to import up to 5,000 contacts via CSV.
+
+Rule-Based Constraints:
+- [ ] Accepts UTF-8 .csv files up to 5 MB and 5,000 data rows; larger files
+      fail client-side before upload with "Max 5,000 rows / 5 MB per import."
+- [ ] Required header columns: email, full_name (case-insensitive);
+      missing required headers halt import immediately with column names.
+- [ ] Duplicate emails within the CSV or existing workspace contacts are
+      skipped (not overwritten) and counted under "Skipped Duplicates."
+
+Scenario: Partial row validation failure does not block valid rows
+  Given a 100-row CSV where 94 rows are valid and 6 have malformed emails
+  When the admin confirms the import mapping
+  Then the 94 valid contacts are persisted atomically within 15 seconds
+  And the summary modal shows: "94 imported, 0 skipped, 6 failed"
+  And a "Download Error CSV" button exports only the 6 failed rows with
+      an appended error_reason column explaining each failure.</code></pre></div><h3 id="example-4-outbound-webhook-retry">4. Outbound Webhook Delivery and Exponential Retry (Given-When-Then)</h3><p>Backend infrastructure stories need UAC just as much as user-facing screens. Explicit retry schedules, timeout limits, and dead-letter handling turn vague "make webhooks reliable" tasks into verifiable engineering specs.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">UAC Example 4: Webhook Delivery &amp; Retry Policy</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-gherkin">Feature: Resilient Outbound Webhook Delivery
+
+Scenario: Signed payload delivery on 2xx response
+  Given a workspace has an active webhook endpoint with signing secret S
+  When an invoice.paid event occurs
+  Then the worker sends a POST request with X-Webhook-Signature (HMAC-SHA256)
+  And enforces a strict 5-second connection and read timeout
+  And marks delivery status as "delivered" on any HTTP 200-299 response.
+
+Scenario: Exponential backoff on 5xx or timeout failure
+  Given the customer endpoint returns HTTP 503 or times out after 5s
+  When the delivery attempt fails
+  Then the worker retries up to 5 times with exponential backoff
+      (1m, 5m, 30m, 2h, 12h) using the same idempotency event_id
+  And if attempt 5 fails, marks the event "dead_lettered" and triggers
+      an in-app alert banner to Workspace Owners.
+
+Scenario: Permanent 4xx error stops wasteful retries
+  Given the customer endpoint returns HTTP 404 or HTTP 410 Gone
+  When the response is received
+  Then no further automatic retries are scheduled for that event
+  And the failure log records the HTTP status and truncated response body.</code></pre></div><h2 id="weak-vs-testable-criteria-comparison">Weak vs. Testable Acceptance Criteria Comparison</h2><p>Before finalizing a ticket, scan every bullet for subjective adjectives like <em>fast</em>, <em>user-friendly</em>, <em>secure</em>, or <em>clean</em>. Those words mean different things to every reader and cannot be asserted in an automated test. Replace them with concrete latency ceilings, HTTP codes, character counts, and observable state transitions.</p><div class="table-wrap"><table><thead><tr><th>Dimension</th><th>Weak / Untestable Criterion</th><th>Strong / Testable Criterion</th></tr></thead><tbody><tr><td>Performance</td><td>"The search results page should load fast."</td><td>"Filtered search queries return the first 25 results in under 400ms at P95 across 100k indexed rows."</td></tr><tr><td>Error Handling</td><td>"Show a helpful error if the upload fails."</td><td>"Files exceeding 10 MB display inline error 'File exceeds 10 MB limit' and disable the Submit button."</td></tr><tr><td>Permissions</td><td>"Only managers should be able to delete records."</td><td>"Users without Admin or Manager roles receive HTTP 403 on DELETE /api/records/:id and see no Delete menu item."</td></tr><tr><td>Side Effects</td><td>"Send an email when a user signs up."</td><td>"Trigger welcome_v2 transactional email within 30 seconds of verified signup; suppress duplicates on retry."</td></tr><tr><td>UI States</td><td>"Support empty states cleanly."</td><td>"When zero projects exist, render empty state illustration, headline, and primary 'Create Project' CTA."</td></tr></tbody></table></div><h2 id="pre-sprint-uac-review-checklist">Pre-Sprint UAC Review Checklist</h2><p>Run every high-impact ticket through a two-minute pre-grooming check before engineering pulls it into a sprint:</p><ol><li><strong>Independent &amp; Binary:</strong> Can a QA engineer—or an automated test—mark every single bullet unambiguously Pass or Fail without asking the PM what was meant?</li><li><strong>All Four States Covered:</strong> Have you specified the Happy Path, Permission/Auth boundary, Empty/Boundary state, and Failure/Timeout state?</li><li><strong>Implementation-Agnostic:</strong> Do criteria describe <em>observable outcomes</em> rather than dictating database column names or internal React component state (unless an explicit API contract is the deliverable)?</li><li><strong>Explicit Non-Goals:</strong> Did you include a short "Out of Scope" line so future nice-to-haves do not derail sprint velocity mid-week?</li><li><strong>Instrumentation Included:</strong> If growth or product analytics depends on the launch, does one criterion specify the exact event name and properties emitted on completion?</li></ol><aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="how-to-build-automated-saas-welcome-email-sequence.html" data-interlink="true">How to Build an Automated SaaS Welcome Email Sequence</a></li>
+  <li><a href="from-idea-to-mvp-market-ready-product.html" data-interlink="true">From Idea to MVP: A Step-by-Step Guide to Building a Market-Ready Product</a></li>
+</ul>
+</aside>
+<h2 id="conclusion">Conclusion</h2><p>Strong <strong>user acceptance criteria examples</strong> demonstrate a simple truth: clarity before coding is ten times cheaper than debugging ambiguity after deployment. Whether you choose concise rule-oriented checklists for validation logic or Given-When-Then scenarios for complex state transitions, insisting on measurable thresholds, explicit failure behavior, and verifiable outcomes turns acceptance criteria into one of the highest-leverage quality habits a software team can build.</p><h2 id="frequently-asked-questions">Frequently Asked Questions</h2><h3 id="who-is-responsible-for-writing-user-acceptance-criteria">Who is responsible for writing user acceptance criteria?</h3><p>The Product Manager typically drafts the initial acceptance criteria to capture business rules, user flows, and scope boundaries, then refines them collaboratively with Engineering, Design, and QA during backlog refinement. Finalizing edge cases—especially timeouts, retries, and permission checks—works best as a shared three-amigos review rather than a solo PM handoff.</p><h3 id="how-detailed-should-acceptance-criteria-be">How detailed should user acceptance criteria be?</h3><p>Write enough detail to eliminate ambiguity around observable behaviors, boundary limits, permissions, and error states without micromanaging internal code architecture. Most stories need three to seven crisp criteria; if a single ticket requires twenty-five criteria, split it into smaller independently shippable vertical slices.</p><h3 id="what-is-the-difference-between-acceptance-criteria-and-definition-of-done">What is the difference between acceptance criteria and Definition of Done?</h3><p>Acceptance criteria are feature-specific functional requirements that define when a particular user story behaves correctly for users and systems. Definition of Done is a team-wide quality checklist—such as peer code review, passing CI tests, documentation updates, and monitoring—applied uniformly to every ticket shipped.</p>
+              <div class="article-tags"><span class="badge badge--navy">Product Management</span><span class="badge badge--navy">Engineering Specs</span><span class="badge badge--navy">QA Testing</span></div>
+            </div>
+
+            <section class="author-box" aria-label="About the author">
+              <div class="author-box__avatar" aria-hidden="true">TT</div>
+              <div>
+                <div class="author-box__role">GTM &amp; Product Growth Desk</div>
+                <h2 class="author-box__name">Think Tech Editorial</h2>
+                <p class="author-box__bio">Practical playbooks on go-to-market strategy, customer discovery, SaaS unit economics, and scalable revenue systems.</p>
+              </div>
+            </section>
+
+            <nav class="prev-next-grid" aria-label="Article navigation">
+              <a class="prev-next-card" href="aarrr-metrics-explained-measure-improve-saas-growth.html">
+                <span class="prev-next-card__label"><i data-lucide="arrow-left" aria-hidden="true"></i> Previous Article</span>
+                <span class="prev-next-card__title">AARRR Metrics Explained: How to Measure and Improve SaaS Growth</span>
+              </a>
+              <a class="prev-next-card prev-next-card--next" href="how-to-create-landing-page-value-proposition.html"><span class="prev-next-card__label">Next Article <i data-lucide="arrow-right" aria-hidden="true"></i></span><span class="prev-next-card__title">How to Create a Landing Page Value Proposition</span></a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="section section--surface" id="related-articles-section" aria-labelledby="related-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Continue Reading</span>
+            <h2 class="section-title" id="related-heading">Related Articles</h2>
+          </div>
+          <a class="section-link" href="../category.html">
+            All stories <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="articles-grid">
+          <article class="article-card" data-category="software"><a class="article-card__media" href="how-to-create-landing-page-value-proposition.html" aria-label="Read How to Create a Landing Page Value Proposition"><img src="https://tse1.mm.bing.net/th?q=product%20marketer%20writing%20landing%20page%20headline%20wireframe%20on%20laptop%20screen&amp;w=948&amp;h=548&amp;c=7" alt="Product marketer refining a SaaS landing page value proposition and hero wireframe on a laptop" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>10 min read</span></div><h3 class="article-card__title"><a href="how-to-create-landing-page-value-proposition.html">How to Create a Landing Page Value Proposition</a></h3><p class="article-card__excerpt">A landing page value proposition is the specific promise above the fold that explains who your product is for, what measurable outcome it delivers, and why a buyer should care right now. When your hero copy forces visitors to decode clever metaphors, bounce rates climb before they ever scroll to your pricing or demo form.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="how-to-create-landing-page-value-proposition.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="software"><a class="article-card__media" href="aarrr-metrics-explained-measure-improve-saas-growth.html" aria-label="Read AARRR Metrics Explained: How to Measure and Improve SaaS Growth"><img src="https://tse1.mm.bing.net/th?q=product%20growth%20funnel%20analytics%20dashboard%20conversion%20metrics%20screen&amp;w=948&amp;h=548&amp;c=7" alt="A SaaS analytics dashboard tracking AARRR acquisition, activation, and cohort retention" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="aarrr-metrics-explained-measure-improve-saas-growth.html">AARRR Metrics Explained: How to Measure and Improve SaaS Growth</a></h3><p class="article-card__excerpt">AARRR metrics—Acquisition, Activation, Retention, Referral, and Revenue—give SaaS teams a unified lens across the entire customer lifecycle. Adapting each stage with crisp product events, cohort retention curves, and bottleneck diagnostics stops teams from pouring paid traffic into a leaky bucket.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="aarrr-metrics-explained-measure-improve-saas-growth.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="software"><a class="article-card__media" href="how-to-automate-lead-collection-website-forms-google-sheets.html" aria-label="Read How to Automate Lead Collection From Website Forms to Google Sheets"><img src="https://tse1.mm.bing.net/th?q=developer%20configuring%20webhook%20automation%20from%20web%20form%20to%20spreadsheet%20dashboard&amp;w=948&amp;h=548&amp;c=7" alt="Developer connecting website lead capture forms to an automated Google Sheets pipeline" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="how-to-automate-lead-collection-website-forms-google-sheets.html">How to Automate Lead Collection From Website Forms to Google Sheets</a></h3><p class="article-card__excerpt">Learning how to automate website leads to Google Sheets eliminates slow CSV exports and copy-paste errors so founders and sales teams can respond to high-intent prospects in minutes. Whether you use Google Apps Script, webhook automation in n8n or Zapier, or the official Google Sheets API, a structured pipeline turns a simple spreadsheet into a fast, zero-cost lead inbox.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="how-to-automate-lead-collection-website-forms-google-sheets.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="newsletter" aria-labelledby="article-newsletter-heading">
+      <div class="container">
+        <div class="newsletter-box">
+          <div>
+            <span class="newsletter-box__eyebrow">
+              <i data-lucide="mail" aria-hidden="true" style="width:14px;height:14px;"></i>
+              Daily Morning Briefing
+            </span>
+            <h2 class="newsletter-box__title" id="article-newsletter-heading">Stay Ahead of Technology.</h2>
+            <p class="newsletter-box__desc">Get the latest technology insights, AI updates, and expert guides delivered straight to your inbox.</p>
+          </div>
+
+          <form class="newsletter-form" data-newsletter-form novalidate>
+            <label class="sr-only" for="article-newsletter-email">Email address</label>
+            <div class="newsletter-form__row">
+              <input class="newsletter-form__input" id="article-newsletter-email" type="email" name="email" placeholder="Enter your email address" autocomplete="email" required>
+              <button class="btn btn--accent" type="submit">
+                Subscribe <i data-lucide="send" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="newsletter-form__hint">Curated every weekday morning. Zero spam, unsubscribe in one click.</p>
+            <div class="newsletter-form__feedback" data-newsletter-feedback role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-logo" href="../index.html">
+            <span class="brand-wordmark">
+              Think<span class="brand-wordmark__accent">Tech</span>
+              <span class="brand-wordmark__tag">Daily</span>
+            </span>
+          </a>
+          <p class="footer-brand__desc">
+            Independent technology journalism crafted for engineers, product builders, and curious minds navigating the future of software and silicon.
+          </p>
+          <div class="footer-socials" aria-label="Social Media">
+            <a class="social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on X">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a class="social-btn" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on LinkedIn">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+            <a class="social-btn" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on GitHub">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
+            </a>
+            <a class="social-btn" href="../category.html" aria-label="Browse Feed">
+              <i data-lucide="rss" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../category.html">All Articles</a></li>
+            <li><a href="../about.html">About Us</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="#newsletter">Newsletter</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Categories</h3>
+          <ul class="footer-links">
+            <li><a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a></li>
+            <li><a href="../category.html?cat=software">Software &amp; Applications</a></li>
+            <li><a href="../category.html?cat=gadgets">Gadgets &amp; Technology</a></li>
+            <li><a href="../category.html?cat=cybersecurity">Cybersecurity</a></li>
+            <li><a href="../category.html?cat=web-development">Web Development</a></li>
+            <li><a href="../category.html?cat=future-technology">Future Technology</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Publication</h3>
+          <ul class="footer-links">
+            <li><a href="../about.html#editorial-standards">Editorial Standards</a></li>
+            <li><a href="../about.html#team">Editorial Team</a></li>
+            <li><a href="../about.html#privacy-policy">Privacy Policy</a></li>
+            <li><a href="../about.html#terms-conditions">Terms &amp; Conditions</a></li>
+            <li><a href="../contact.html">Press &amp; Tips</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Think Tech Daily. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="../about.html#privacy-policy">Privacy Policy</a>
+          <a href="../about.html#terms-conditions">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" aria-hidden="true">
+    <div class="search-modal__dialog">
+      <div class="search-modal__bar">
+        <i data-lucide="search" aria-hidden="true"></i>
+        <h2 class="sr-only" id="search-modal-title">Search Think Tech Daily</h2>
+        <input class="search-modal__input" id="search-modal-input" type="search" placeholder="Search articles, topics, or tags..." autocomplete="off">
+        <button class="search-modal__close" type="button" data-search-close>ESC</button>
+      </div>
+      <div class="search-modal__body">
+        <div class="search-modal__status" id="search-results-status"></div>
+        <div class="search-results-list" id="search-results-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+    <i data-lucide="arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="../js/articles.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

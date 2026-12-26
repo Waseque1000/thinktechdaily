@@ -266,7 +266,7 @@
             <div class="article-prose" id="article-prose">
               <p class="article-lead">Immich has rapidly become the gold standard for self-hosted photo and video management. Setting it up cleanly from day one takes about 15 minutes and ensures your original photos stay organized in human-readable folders while your database stays easy to back up.</p>
 <h2 id="step-1-prepare-your-immich-directory-and-env">Step 1: Prepare Your Immich Directory and <code>.env</code></h2>
-<p>Always pull the official <code>docker-compose.yml</code> and <code>example.env</code> directly from the Immich release repository rather than random blog snippets, because Immich pins specific PostgreSQL vector extensions (<code>pgvecto.rs</code> / <code>VectorChord</code>).</p>
+<p>Always pull the official <code>docker-compose.yml</code> and <code>example.env</code> directly from the Immich release repository rather than random blog snippets, because Immich pins specific <a href="postgresql-vs-mongodb-which-database-choose.html" data-interlink="true">PostgreSQL</a> vector extensions (<code>pgvecto.rs</code> / <code>VectorChord</code>).</p>
 <div class="code-block"><div class="code-block__header"><span class="code-block__title">Prepare Immich Stack</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">mkdir -p /opt/stacks/immich && cd /opt/stacks/immich
 wget -O compose.yaml https://github.com/immich-app/immich/releases/latest/download/docker-compose.yml
 wget -O .env https://github.com/immich-app/immich/releases/latest/download/example.env</code></pre></div>
@@ -286,7 +286,7 @@ wget -O .env https://github.com/immich-app/immich/releases/latest/download/examp
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
   <li><a href="how-to-back-up-self-hosted-server-properly.html" data-interlink="true">How to Back Up a Self-Hosted Server Properly</a></li>
-  <li><a href="home-server-security-and-remote-access.html" data-interlink="true">Home-Server Security and Remote Access: Safe Architecture Guide</a></li>
+  <li><a href="how-to-choose-nas-for-self-hosting.html" data-interlink="true">How to Choose a NAS for Self-Hosting</a></li>
 </ul>
 </aside>
 <h2 id="conclusion">Conclusion</h2>

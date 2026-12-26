@@ -268,7 +268,7 @@
 
           <div>
             <div class="article-prose" id="article-prose">
-              <p class="article-lead">To deploy n8n on Hetzner with <a href="install-coolify-hostinger-vps.html" data-interlink="true">Coolify</a>, start with one n8n container. Give it a persistent <code>/home/node/.n8n</code> volume, HTTPS, a fixed <code>N8N_ENCRYPTION_KEY</code>, and a backup you have restored successfully. Choose PostgreSQL when the installation is business-critical or likely to grow. Add queue mode when separate workers fit the workload. This guide covers deployment, testing, upgrades, and recovery.</p>
+              <p class="article-lead">To deploy n8n on Hetzner with <a href="install-coolify-hostinger-vps.html" data-interlink="true">Coolify</a>, start with one n8n container. Give it a persistent <code>/home/node/.n8n</code> volume, HTTPS, a fixed <code>N8N_ENCRYPTION_KEY</code>, and a backup you have restored successfully. Choose <a href="postgresql-vs-mongodb-which-database-choose.html" data-interlink="true">PostgreSQL</a> when the installation is business-critical or likely to grow. Add queue mode when separate workers fit the workload. This guide covers deployment, testing, upgrades, and recovery.</p>
 <h2 id="choose-the-n8n-setup-before-opening-coolify">Choose the n8n setup before opening Coolify</h2>
 <p>Start with the smallest design that meets your workload and availability needs. A single container is easiest to operate, but it still needs durable storage and backups. PostgreSQL provides a separate database foundation. Queue mode separates the editor from workers, but it also needs Redis, PostgreSQL, shared settings, and more monitoring.</p>
 <div class="table-wrap"><table><thead><tr><th>Setup</th><th>Use it when</th><th>You need to manage</th></tr></thead><tbody><tr><td>Single n8n container</td><td>Personal automations and low volume</td><td>Persistent n8n data, encryption key, backups</td></tr><tr><td>n8n with PostgreSQL</td><td>Business workflows or a larger database workload</td><td>PostgreSQL storage, credentials, backups, compatibility</td></tr><tr><td>Queue mode</td><td>Heavy or bursty executions or separate workers</td><td>Redis, workers, PostgreSQL, shared configuration, monitoring</td></tr></tbody></table></div>
@@ -305,8 +305,8 @@
 <aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
+  <li><a href="install-dokploy-hetzner-ubuntu.html" data-interlink="true">Install Dokploy Hetzner Ubuntu: A Verified Setup Runbook</a></li>
   <li><a href="migrate-vercel-to-coolify-nextjs.html" data-interlink="true">Migrate Vercel to Coolify for Next.js: controlled cutover</a></li>
-  <li><a href="coolify-503-no-available-server-fix.html" data-interlink="true">Coolify 503 No Available Server Fix: Find the Fault</a></li>
 </ul>
 </aside>
 <h2 id="conclusion">Conclusion</h2>

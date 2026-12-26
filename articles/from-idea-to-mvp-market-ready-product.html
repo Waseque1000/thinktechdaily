@@ -286,16 +286,15 @@
 <div class="table-wrap"><table><thead><tr><th>Priority Bucket</th><th>Inclusion Rule</th><th>Examples in a SaaS MVP</th><th>Target Engineering Share</th></tr></thead><tbody><tr><td><strong>Core Path (Must-Have)</strong></td><td>Product cannot deliver its primary promise without it</td><td>Data ingestion, AI/core transformation, export or action output, basic auth</td><td>70% to 80% of sprint time</td></tr><tr><td><strong>Concierge (Handle Manually)</strong></td><td>Needed for first 10 users, but infrequent or edge-case</td><td>Custom CSV imports, manual onboarding setup, invoice billing via Stripe links</td><td>10% or less (use scripts/ops)</td></tr><tr><td><strong>Defer (Post-MVP)</strong></td><td>Improves polish or enterprise scale, not core utility</td><td>Self-serve team RBAC, SSO, custom themes, public API webhooks, analytics suites</td><td>0% before first active retention</td></tr></tbody></table></div>
 
 <p>Write a strict one-page MVP spec containing three items: the single target persona, the single end-to-end job to be done, and the maximum four-to-six week ship deadline. If a proposed feature does not directly serve that single job, move it straight to a post-launch backlog.</p>
-
 <aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
 <div class="article-callout__title">Related Guides</div>
 <ul class="article-callout__list">
+  <li><a href="how-to-validate-startup-idea-before-building-product.html" data-interlink="true">How to Validate a Startup Idea Before Building a Product</a></li>
   <li><a href="validate-saas-business-idea-before-development.html" data-interlink="true">How to Validate a SaaS Business Idea Before Investing in Development</a></li>
-  <li><a href="product-market-fit-build-product-people-want.html" data-interlink="true">Product-Market Fit: How to Build a Product People Actually Want</a></li>
 </ul>
 </aside>
 <h2 id="step-3-lean-mvp-architecture">Step 3: Lean MVP Architecture Built for Speed and Change</h2>
-<p>An MVP should be architected for iteration velocity, not hypothetical million-user concurrency. Over-engineering microservices, multi-region Kubernetes clusters, and custom event buses for ten beta users creates maintenance drag when you inevitably need to pivot core data models after week three of user testing.</p>
+<p>An MVP should be architected for iteration velocity, not hypothetical million-user concurrency. Over-engineering microservices, multi-region Kubernetes clusters, and custom event buses for ten <a href="how-to-get-first-10-beta-users-saas-product.html" data-interlink="true">beta users</a> creates maintenance drag when you inevitably need to pivot core data models after week three of user testing.</p>
 <p>Follow four pragmatic architecture principles when building a modern SaaS or AI MVP:</p>
 <ol>
 <li><strong>Favor a Modular Monolith:</strong> Keep frontend, API routes, and background workers inside one clean repository (such as Next.js with TypeScript, or FastAPI plus a modern React frontend) backed by a single managed Postgres database.</li>
@@ -318,7 +317,7 @@
 
 <h2 id="step-5-early-customer-feedback-and-launch-readiness">Step 5: Turning Early Customer Feedback Into Market Readiness</h2>
 <p>Shipping Version 1 is the starting line of product discovery, not the finish line. The critical shift from &ldquo;working MVP&rdquo; to &ldquo;market-ready product&rdquo; happens through structured observation of your first five to fifteen design partners.</p>
-<p>Avoid passive feedback forms that collect scattered wish lists. Run a disciplined feedback loop instead:</p>
+<p>Avoid passive feedback forms that collect scattered wish lists. Run a disciplined <a href="how-to-build-customer-feedback-loop-saas-mvp.html" data-interlink="true">feedback loop</a> instead:</p>
 <ol>
 <li><strong>Live Onboarding Without Coaching:</strong> Sit silently on a 20-minute video call while a brand-new user connects their real account and tries to complete the core workflow. Every awkward pause, misunderstood label, or error state reveals exactly what blocks self-serve activation.</li>
 <li><strong>Track Time-to-First-Value (TTFV):</strong> Measure how many minutes pass between signup and the user seeing their first accurate result. Cutting TTFV from two hours to five minutes routinely doubles Week-1 retention.</li>
@@ -326,12 +325,11 @@
 <li><strong>Test Willingness to Pay Early:</strong> Transition design partners onto paid pilot plans or standard monthly tiers as soon as the core workflow delivers repeatable weekly value. Real invoices expose remaining product gaps faster than any survey.</li>
 </ol>
 <p>Before opening public signups or launching broadly, verify a clear market-readiness checklist: core onboarding succeeds without hand-holding, critical failure paths show helpful recovery messages, basic security and data backups are active, and at least three early users return organically week after week without founder reminders.</p>
-
 <aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
-  <li><a href="turn-early-users-into-paying-customers-saas.html" data-interlink="true">How to Turn Early Users into Paying Customers: A Practical SaaS Monetization Guide</a></li>
-  <li><a href="how-to-position-saas-product-competitive-market.html" data-interlink="true">How to Position Your SaaS Product in a Competitive Market</a></li>
+  <li><a href="product-market-fit-build-product-people-want.html" data-interlink="true">Product-Market Fit: How to Build a Product People Actually Want</a></li>
+  <li><a href="buying-signals-intent-data-high-quality-leads.html" data-interlink="true">How to Use Buying Signals and Intent Data to Find High-Quality Leads</a></li>
 </ul>
 </aside>
 <h2 id="conclusion">Conclusion</h2>

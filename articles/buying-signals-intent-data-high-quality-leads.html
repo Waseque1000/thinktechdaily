@@ -281,7 +281,7 @@
   <li><strong>Third-party intent (directional context):</strong> Aggregated publisher bidstream or IP topic surges (such as Bombora or 6sense) showing that employees at an account are reading more articles about a broad topic category than their historical baseline.</li>
 </ul>
 <p>Treat third-party topic surges as an account-selection multiplier rather than a standalone trigger for immediate cold calls. An account surging on "cloud cost optimization" is only actionable once paired with ICP fit and either a first-party touchpoint or a concrete company trigger.</p>
-<p>Equally important is signal deduplication across channels. If three employees at the same company visit your pricing page in one afternoon, or if a single G2 comparison triggers both a daily digest and a real-time webhook, do not award triple points. Normalize every incoming signal into a canonical event stream keyed by <code>(company_domain, signal_type, calendar_day)</code> so repeated clicks within a 24-hour window collapse into a single counted event while still preserving session depth metadata for sales context.</p>
+<p>Equally important is signal deduplication across channels. If three employees at the same company visit your <a href="what-should-a-saas-pricing-page-include.html" data-interlink="true">pricing page</a> in one afternoon, or if a single G2 comparison triggers both a daily digest and a real-time webhook, do not award triple points. Normalize every incoming signal into a canonical event stream keyed by <code>(company_domain, signal_type, calendar_day)</code> so repeated clicks within a 24-hour window collapse into a single counted event while still preserving session depth metadata for sales context.</p>
 
 <h2 id="buying-signals">High-Leverage Buying Signals That Predict Pipeline</h2>
 <p>While intent data tracks research behavior, buying signals capture discrete business events that create urgency, budget, or executive mandate. Unlike anonymous research clicks, structural buying signals give your team an explicit, factual reason to reach out.</p>
@@ -336,7 +336,6 @@
   </table>
 </div>
 <p>Stacking signals matters far more than reacting to a single isolated event. A company adopting a complementary tool (+20) while hiring two engineers to maintain it (+25) and visiting your documentation (+35) signals an active build-versus-buy window that converts at multiples above cold ICP outreach.</p>
-
 <aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
 <div class="article-callout__title">Related Guides</div>
 <ul class="article-callout__list">
@@ -375,12 +374,11 @@ else -> Nurture_And_Retargeting</code></pre>
 <p>Run this scoring recalculation nightly in your warehouse or n8n orchestration layer (and immediately on high-priority first-party webhooks). Include a mandatory <strong>signal explanation string</strong> on the CRM account record—for example, <code>"Score 78: +35 Pricing revisit (2d ago), +25 Hiring 3 RevOps Analysts (11d ago), +18 G2 category view (5d ago)"</code>—so reps immediately see <em>why</em> an account surfaced rather than staring at an opaque number.</p>
 <h3 id="calibrating-signal-weights-with-pipeline-feedback">Calibrating Signal Weights with Pipeline Feedback</h3>
 <p>Initial point weights are hypotheses, not permanent truths. Every quarter, join your historical signal snapshots against HubSpot or Salesforce Opportunity creation and closed-won conversion rates. Promote signals that correlate strongly with qualified meetings—often champion job changes and API documentation depth—and down-weight or retire noisy third-party topic alerts that generate high click-to-alert volume without pipeline conversion.</p>
-
 <aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
-  <li><a href="how-to-position-saas-product-competitive-market.html" data-interlink="true">How to Position Your SaaS Product in a Competitive Market</a></li>
-  <li><a href="from-idea-to-mvp-market-ready-product.html" data-interlink="true">From Idea to MVP: A Step-by-Step Guide to Building a Market-Ready Product</a></li>
+  <li><a href="how-to-build-automated-saas-welcome-email-sequence.html" data-interlink="true">How to Build an Automated SaaS Welcome Email Sequence</a></li>
+  <li><a href="how-to-calculate-tam-sam-som-startup.html" data-interlink="true">How to Calculate TAM, SAM, and SOM for a Startup</a></li>
 </ul>
 </aside>
 <h2 id="conclusion">Conclusion</h2>

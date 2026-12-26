@@ -298,7 +298,7 @@
 <div class="article-callout__title">Related Guides</div>
 <ul class="article-callout__list">
   <li><a href="coolify-server-crash-build.html" data-interlink="true">Coolify Server Crash During Build: Diagnose Safely</a></li>
-  <li><a href="coolify-4-2-security-update-checklist.html" data-interlink="true">Coolify 4.2 Security Update: Checklist and Verification</a></li>
+  <li><a href="deploy-n8n-hetzner-coolify.html" data-interlink="true">Deploy n8n on Hetzner with Coolify, Recoverably</a></li>
 </ul>
 </aside>
 <h2 id="3-test-runtime-behavior-and-external-services">3. Test runtime behavior and external services</h2>
@@ -324,7 +324,7 @@
 <h2 id="5-transfer-production-data-and-cut-over-traffic">5. Transfer production data and cut over traffic</h2>
 <p>Cut over only after staging passes and production data has a tested backup. Move application data and object storage separately, prepare the production hostname, change DNS, and watch the verification window. Keep Vercel available until critical paths and callbacks work through Coolify.</p>
 <ol><li>Prepare the production configuration.</li></ol>
-<p>Copy reviewed production variables into Coolify’s secret settings. Restore the database from a verified dump or connect to the existing managed database. For PostgreSQL, preserve roles, extensions, ownership, and connection permissions. Move object storage separately. Verify object keys, public URLs, and access policies.</p>
+<p>Copy reviewed production variables into Coolify’s secret settings. Restore the database from a verified dump or connect to the existing managed database. For <a href="postgresql-vs-mongodb-which-database-choose.html" data-interlink="true">PostgreSQL</a>, preserve roles, extensions, ownership, and connection permissions. Move object storage separately. Verify object keys, public URLs, and access policies.</p>
 <ol start="2"><li>Plan the write transition.</li></ol>
 <p>Database migrations and new writes complicate rollback. Take a final backup and apply compatible schema changes. Choose a write-free or dual-write window when the data model requires it. Failing a deployment is safer than starting new code against an old schema. Redeploying the old Vercel build won’t reverse data written by Coolify.</p>
 <ol start="3"><li>Configure the production hostname in Coolify.</li></ol>
@@ -345,7 +345,7 @@
 <aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
-  <li><a href="deploy-n8n-hetzner-coolify.html" data-interlink="true">Deploy n8n on Hetzner with Coolify, Recoverably</a></li>
+  <li><a href="coolify-4-2-security-update-checklist.html" data-interlink="true">Coolify 4.2 Security Update: Checklist and Verification</a></li>
   <li><a href="coolify-503-no-available-server-fix.html" data-interlink="true">Coolify 503 No Available Server Fix: Find the Fault</a></li>
 </ul>
 </aside>

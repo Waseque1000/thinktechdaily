@@ -296,14 +296,14 @@ restic forget --keep-daily 7 --keep-weekly 4 --keep-monthly 6 --prune</code></pr
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
   <li><a href="nextcloud-vs-synology-drive-self-host.html" data-interlink="true">Nextcloud vs Synology Drive: Which Should You Self-Host?</a></li>
-  <li><a href="practical-self-hosting-for-non-developers.html" data-interlink="true">Practical Self-Hosting for Non-Developers: Start Safely Without Coding</a></li>
+  <li><a href="home-server-security-and-remote-access.html" data-interlink="true">Home-Server Security and Remote Access: Safe Architecture Guide</a></li>
 </ul>
 </aside>
 <h2 id="conclusion">Conclusion</h2>
 <p>Dump databases cleanly before backing up, let Restic or Borg deduplicate and encrypt your snapshots automatically, prune old snapshots with a retention policy, and test a real restore onto a scratch directory before an emergency forces you to.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
 <h3 id="why-cant-i-just-rsync-a-running-docker-volume">Why can't I just rsync a running Docker volume?</h3>
-<p>Databases like PostgreSQL, MariaDB, and SQLite keep active writes in memory and WAL files. Copying them while running can capture a torn, unbootable database state. Dump databases cleanly or stop containers briefly first.</p>
+<p>Databases like <a href="postgresql-vs-mongodb-which-database-choose.html" data-interlink="true">PostgreSQL</a>, MariaDB, and SQLite keep active writes in memory and WAL files. Copying them while running can capture a torn, unbootable database state. Dump databases cleanly or stop containers briefly first.</p>
 <h3 id="what-is-the-best-backup-tool-for-a-linux-home-server">What is the best backup tool for a Linux home server?</h3>
 <p>Restic and BorgBackup are both fast, encrypted, and deduplicated. Restic shines if you back up to S3/Backblaze B2 or Hetzner Storage Box; Borg shines for SSH-to-SSH NAS backups.</p>
 <h3 id="how-often-should-i-test-restoring-my-backups">How often should I test restoring my backups?</h3>

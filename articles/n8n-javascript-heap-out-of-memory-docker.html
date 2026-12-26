@@ -303,7 +303,7 @@ docker stats --no-stream n8n</code></pre></div>
 </aside>
 <h2 id="raise-node-js-heap-in-docker">Raise Node.js heap in Docker</h2>
 <p>Raise the heap only when the checks point to V8 exhaustion and the container and host have headroom. --max-old-space-size uses megabytes. A value of 2048 asks Node.js to allow about 2 GB for its V8 old-generation heap. It does not reserve that amount. It also excludes memory used by n8n, Node.js, libraries, buffers, the operating system, and other processes.</p>
-<p>Do not copy 2048 blindly. The heap value must fit within the container’s available memory. Leave room for non-heap memory and services such as PostgreSQL, Redis, workers, and the reverse proxy. If the host is already short of RAM, a larger heap can cause an OOM kill, heavy swapping, or a wider outage.</p>
+<p>Do not copy 2048 blindly. The heap value must fit within the container’s available memory. Leave room for non-heap memory and services such as <a href="postgresql-vs-mongodb-which-database-choose.html" data-interlink="true">PostgreSQL</a>, Redis, workers, and the reverse proxy. If the host is already short of RAM, a larger heap can cause an OOM kill, heavy swapping, or a wider outage.</p>
 <ol><li>For <a href="docker-compose-beginners-safe-template.html" data-interlink="true">Docker Compose</a>, place the setting under the n8n service’s environment section.</li></ol>
 <div class="code-block"><div class="code-block__header"><span class="code-block__title">compose.yaml</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-yaml">services:
   n8n:
@@ -345,8 +345,8 @@ docker exec n8n node -e &quot;console.log(process.env.NODE_OPTIONS); console.log
 <aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
-  <li><a href="n8n-econnrefused-vs-timeout-fix.html" data-interlink="true">n8n ECONNREFUSED vs timeout: fix connections safely</a></li>
-  <li><a href="n8n-credentials-lost-after-restart.html" data-interlink="true">n8n credentials lost after restart: diagnose, recover safely</a></li>
+  <li><a href="n8n-ollama-local-ai-workflow.html" data-interlink="true">n8n Ollama Local AI: Verify Private Document Triage</a></li>
+  <li><a href="n8n-vs-zapier-vs-make-best-automation-tool.html" data-interlink="true">n8n vs Zapier vs Make: Which Automation Tool Is Best for Your Business?</a></li>
 </ul>
 </aside>
 <h2 id="conclusion">Conclusion</h2>

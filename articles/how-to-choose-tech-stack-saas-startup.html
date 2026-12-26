@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="IsaPakhNut5acW6xMLNEn-YHvqFS-6qQelJmlymGHYg">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MLC58JGV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <title>How to Choose the Right Tech Stack for a SaaS Startup | Think Tech Daily</title>
+  <meta name="description" content="Choose the right SaaS tech stack for your startup using a practical framework covering velocity, multi-tenancy, hosting cost, databases, and scaling trade-offs.">
+  <meta name="keywords" content="SaaS tech stack, startup technology stack, B2B SaaS architecture, Next.js PostgreSQL stack, multi-tenant SaaS stack, SaaS infrastructure">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://thinktechdaily.com/articles/how-to-choose-tech-stack-saas-startup.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Think Tech Daily">
+  <meta property="og:title" content="How to Choose the Right Tech Stack for a SaaS Startup">
+  <meta property="og:description" content="Choose the right SaaS tech stack for your startup using a practical framework covering velocity, multi-tenancy, hosting cost, databases, and scaling trade-offs.">
+  <meta property="og:url" content="https://thinktechdaily.com/articles/how-to-choose-tech-stack-saas-startup.html">
+  <meta property="og:image" content="https://tse1.mm.bing.net/th?q=software%20engineering%20architecture%20diagram%20laptop%20dark%20desk&amp;w=948&amp;h=548&amp;c=7">
+  <meta property="article:published_time" content="2026-12-26">
+  <meta property="article:section" content="Software &amp; Applications">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Choose the Right Tech Stack for a SaaS Startup">
+  <meta name="twitter:description" content="Choose the right SaaS tech stack for your startup using a practical framework covering velocity, multi-tenancy, hosting cost, databases, and scaling trade-offs.">
+  <meta name="twitter:image" content="https://tse1.mm.bing.net/th?q=software%20engineering%20architecture%20diagram%20laptop%20dark%20desk&amp;w=948&amp;h=548&amp;c=7">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "How to Choose the Right Tech Stack for a SaaS Startup",
+  "description": "Choose the right SaaS tech stack for your startup using a practical framework covering velocity, multi-tenancy, hosting cost, databases, and scaling trade-offs.",
+  "keywords": "SaaS tech stack, startup technology stack, B2B SaaS architecture, Next.js PostgreSQL stack, multi-tenant SaaS stack, SaaS infrastructure",
+  "image": [
+    "https://tse1.mm.bing.net/th?q=software%20engineering%20architecture%20diagram%20laptop%20dark%20desk&w=948&h=548&c=7"
+  ],
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "wordCount": 1790,
+  "articleSection": "Software & Applications",
+  "author": {
+    "@type": "Organization",
+    "name": "Think Tech Editorial"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Think Tech Daily",
+    "url": "https://thinktechdaily.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://thinktechdaily.com/articles/how-to-choose-tech-stack-saas-startup.html"
+  }
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://thinktechdaily.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Software & Applications",
+      "item": "https://thinktechdaily.com/category.html?cat=software"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to Choose the Right Tech Stack for a SaaS Startup",
+      "item": "https://thinktechdaily.com/articles/how-to-choose-tech-stack-saas-startup.html"
+    }
+  ]
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the best tech stack for a B2B SaaS MVP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For most B2B SaaS teams, a full-stack TypeScript setup using React or Next.js on the frontend, a modular Node.js API (Fastify or Express), PostgreSQL for relational and JSONB data, Redis for queues and rate limiting, and Stripe for billing delivers the fastest shipping speed with the lowest migration risk."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should a SaaS startup use serverless or containers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Serverless works well at the earliest validation stage because it eliminates server patching and scales to zero. Once you run persistent background workers, WebSockets, or steady daily traffic, containerized deployments on Coolify, Fly.io, or AWS ECS typically reduce monthly cloud spend and remove cold-start and timeout constraints."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When should a SaaS startup move away from a monolith?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Keep a modular monolith until independent teams step on each other’s deployments or one subsystem has radically different scaling or runtime needs—such as a high-throughput telemetry ingestor or GPU inference worker. Extract only that specific bottleneck service while keeping core billing, auth, and tenant metadata unified."
+      }
+    }
+  ]
+}
+</script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/article.css">
+
+  <!-- Lucide Icons -->
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-static-article="true">
+  <a class="skip-link" href="#article-page-root">Skip to article</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../index.html" aria-label="Think Tech Daily Home">
+        <span class="brand-wordmark">
+          Think<span class="brand-wordmark__accent">Tech</span>
+          <span class="brand-wordmark__tag">Daily</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="nav-link is-active" href="../category.html?cat=software">Software</a>
+        <a class="nav-link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="nav-link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="nav-link" href="../category.html?cat=tech-news">Tech News</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-search-open aria-label="Search articles">
+          <i data-lucide="search" aria-hidden="true"></i>
+          <span class="search-trigger__label">Search</span>
+          <span class="search-trigger__kbd" aria-hidden="true">/</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+      <div class="mobile-nav__list">
+        <a class="mobile-nav__link" href="../index.html">Home</a>
+        <a class="mobile-nav__link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
+        <a class="mobile-nav__link" href="../category.html?cat=software">Software</a>
+        <a class="mobile-nav__link" href="../category.html?cat=gadgets">Gadgets</a>
+        <a class="mobile-nav__link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="mobile-nav__link" href="../category.html?cat=tech-news">Tech News</a>
+      </div>
+      <div class="mobile-nav__footer">
+        <a class="btn btn--secondary" style="flex: 1;" href="../about.html">About Us</a>
+        <a class="btn btn--primary" style="flex: 1;" href="../contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" id="reading-progress-bar"></div>
+  </div>
+
+  <main id="article-page-root">
+    <article id="article-reading-area">
+      <header class="article-header">
+        <div class="container">
+          <div class="article-header__inner">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              <a href="../index.html">Home</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <a href="../category.html?cat=software">Software &amp; Applications</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <span aria-current="page">How to Choose the Right Tech Stack for a SaaS Startup</span>
+            </nav>
+
+            <a class="badge" href="../category.html?cat=software">Software &amp; Applications</a>
+            <h1 class="article-header__headline">How to Choose the Right Tech Stack for a SaaS Startup</h1>
+            <p class="article-header__subtitle">A production-tested engineering framework for picking frontend, backend, database, auth, and infrastructure layers without over-engineering or painting yourself into a corner.</p>
+
+            <div class="article-byline">
+              <div class="article-byline__author">
+                <div class="article-byline__avatar" aria-hidden="true">TT</div>
+                <div>
+                  <div class="article-byline__name">Think Tech Editorial</div>
+                  <div class="article-byline__role">Backend &amp; Product Engineering Desk</div>
+                </div>
+              </div>
+
+              <div class="article-byline__meta">
+                <time datetime="2026-12-26">Dec 26, 2026</time>
+                <span aria-hidden="true">•</span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>9 min read</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <figure class="article-hero-figure" id="article-hero-figure">
+        <div class="article-hero-figure__frame">
+          <img src="https://tse1.mm.bing.net/th?q=software%20engineering%20architecture%20diagram%20laptop%20dark%20desk&amp;w=948&amp;h=548&amp;c=7" alt="Senior software engineer reviewing SaaS tech stack architecture and cloud infrastructure diagrams" width="948" height="548" fetchpriority="high" referrerpolicy="no-referrer">
+          <figcaption>A disciplined SaaS tech stack trades speculative scale for fast shipping loops, strict data isolation, and low operational overhead.</figcaption>
+        </div>
+      </figure>
+
+      <div class="container">
+        <div class="article-layout">
+          <aside class="article-sidebar" aria-label="Article outline and sharing">
+            <div class="article-toc-card">
+              <h2 class="article-toc__title">Table of Contents</h2>
+              <ul class="toc-list" id="article-toc-list">
+                <li class="toc-item toc-item--h2"><a href="#the-five-criteria-decision-framework" data-toc-link="the-five-criteria-decision-framework">The Five-Criteria Decision Framework</a></li>
+                <li class="toc-item toc-item--h3"><a href="#hiring-pool-and-team-velocity" data-toc-link="hiring-pool-and-team-velocity">1. Hiring Pool and Team Velocity</a></li>
+                <li class="toc-item toc-item--h3"><a href="#ecosystem-maturity-and-boring-primitives" data-toc-link="ecosystem-maturity-and-boring-primitives">2. Ecosystem Maturity and Boring Primitives</a></li>
+                <li class="toc-item toc-item--h3"><a href="#hosting-cost-and-unit-economics" data-toc-link="hosting-cost-and-unit-economics">3. Hosting Cost and Unit Economics</a></li>
+                <li class="toc-item toc-item--h3"><a href="#multi-tenancy-and-data-isolation" data-toc-link="multi-tenancy-and-data-isolation">4. Multi-Tenancy and Data Isolation</a></li>
+                <li class="toc-item toc-item--h3"><a href="#compliance-and-audit-readiness" data-toc-link="compliance-and-audit-readiness">5. Compliance and Enterprise Readiness</a></li>
+                <li class="toc-item toc-item--h2"><a href="#layer-by-layer-recommendations-by-stage" data-toc-link="layer-by-layer-recommendations-by-stage">Layer-by-Layer Stack Recommendations by Stage</a></li>
+                <li class="toc-item toc-item--h3"><a href="#frontend-and-application-shell" data-toc-link="frontend-and-application-shell">Frontend: Next.js, React, and TypeScript</a></li>
+                <li class="toc-item toc-item--h3"><a href="#backend-runtime-nodejs-python-or-go" data-toc-link="backend-runtime-nodejs-python-or-go">Backend: Node.js, Python, or Go</a></li>
+                <li class="toc-item toc-item--h3"><a href="#database-and-caching-postgres-plus-redis" data-toc-link="database-and-caching-postgres-plus-redis">Database &amp; Cache: PostgreSQL and Redis</a></li>
+                <li class="toc-item toc-item--h3"><a href="#auth-and-billing-primitives" data-toc-link="auth-and-billing-primitives">Authentication &amp; Billing</a></li>
+                <li class="toc-item toc-item--h3"><a href="#deployment-and-infrastructure-vercel-vs-coolify" data-toc-link="deployment-and-infrastructure-vercel-vs-coolify">Infrastructure: Managed PaaS vs. Self-Hosted Containers</a></li>
+                <li class="toc-item toc-item--h2"><a href="#popular-saas-tech-stacks-compared" data-toc-link="popular-saas-tech-stacks-compared">Popular SaaS Tech Stacks Compared</a></li>
+                <li class="toc-item toc-item--h2"><a href="#costly-saas-tech-stack-mistakes-to-avoid" data-toc-link="costly-saas-tech-stack-mistakes-to-avoid">Costly SaaS Tech Stack Mistakes to Avoid</a></li>
+                <li class="toc-item toc-item--h2"><a href="#total-cost-and-migration-exit-paths" data-toc-link="total-cost-and-migration-exit-paths">Total Cost of Ownership and Clean Exit Paths</a></li>
+                <li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
+                <li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
+                <li class="toc-item toc-item--h3"><a href="#what-is-the-best-tech-stack-for-a-b2b-saas-mvp" data-toc-link="what-is-the-best-tech-stack-for-a-b2b-saas-mvp">What is the best tech stack for a B2B SaaS MVP?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#should-a-saas-startup-use-serverless-or-containers" data-toc-link="should-a-saas-startup-use-serverless-or-containers">Should a SaaS startup use serverless or containers?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#when-should-a-saas-startup-move-away-from-a-monolith" data-toc-link="when-should-a-saas-startup-move-away-from-a-monolith">When should a SaaS startup move away from a monolith?</a></li>
+              </ul>
+
+              <div class="article-share-box">
+                <span class="article-share-box__label">Share this guide</span>
+                <div class="share-buttons">
+                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=How%20to%20Choose%20the%20Right%20Tech%20Stack%20for%20a%20SaaS%20Startup&amp;url=https%3A//thinktechdaily.com/articles/how-to-choose-tech-stack-saas-startup.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X
+                  </a>
+                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//thinktechdaily.com/articles/how-to-choose-tech-stack-saas-startup.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg> LinkedIn
+                  </a>
+                  <button class="share-btn" id="share-copy-link" type="button">
+                    <i data-lucide="link" aria-hidden="true"></i> Copy Link
+                  </button>
+                </div>
+                <span class="share-copy-status" id="share-copy-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </aside>
+
+          <div>
+            <div class="article-prose" id="article-prose">
+<p class="article-lead">Selecting a <strong>SaaS tech stack</strong> is rarely an exercise in squeezing microseconds out of synthetic benchmarks. For an early-stage software company, your architecture exists to ship reliable product iterations fast, keep cloud bills predictable, isolate customer data cleanly, and stay maintainable as your team grows from two founders to thirty engineers.</p><h2 id="the-five-criteria-decision-framework">The Five-Criteria Decision Framework</h2><p>Before debating frameworks, evaluate every candidate technology against five operational constraints. Weighting these explicitly stops teams from adopting hype-driven tools that introduce permanent maintenance drag.</p><h3 id="hiring-pool-and-team-velocity">1. Hiring Pool and Team Velocity</h3><p>Your first priority is cycle time from product specification to verified production deployment. A familiar stack that your founding engineers already debug fluently outperforms an unfamiliar &ldquo;faster&rdquo; runtime every single week. Beyond your founding team, consider local and remote hiring liquidity: TypeScript, Python, Go, and <a href="postgresql-vs-mongodb-which-database-choose.html" data-interlink="true">PostgreSQL</a> give you deep senior talent pools, whereas niche functional languages or bleeding-edge ORMs slow onboarding by months.</p><h3 id="ecosystem-maturity-and-boring-primitives">2. Ecosystem Maturity and Boring Primitives</h3><p>SaaS products share 70% of their plumbing: billing webhooks, transactional emails, PDF exports, OAuth callbacks, rate limiters, and background job retries. Mature ecosystems ship battle-tested SDKs for Stripe, OpenTelemetry, S3-compatible object storage, and SSO providers. When an ecosystem lacks official vendor libraries, your engineers end up maintaining homegrown webhook parsers instead of building differentiating features.</p><h3 id="hosting-cost-and-unit-economics">3. Hosting Cost and Unit Economics</h3><p>Cloud expenses can silently compress gross margins, especially for data-heavy or AI-augmented SaaS. Serverless platforms accelerate day-one launches, yet per-invocation pricing, NAT gateway egress fees, and managed database markups climb steeply at steady traffic. Evaluate both initial fixed cost (can you run staging and production for under $50/month?) and marginal cost per active tenant at 10,000 paying accounts.</p><h3 id="multi-tenancy-and-data-isolation">4. Multi-Tenancy and Data Isolation</h3><p>Every B2B SaaS application is fundamentally a multi-tenant system. Your database and API framework must make tenant scoping impossible to forget accidentally. PostgreSQL Row-Level Security (RLS), explicit <code>tenant_id</code> composite indexes, and typed request contexts ensure a missed <code>WHERE</code> clause never leaks data across organizations.</p><h3 id="compliance-and-audit-readiness">5. Compliance and Enterprise Readiness</h3><p>Even if you sell to small teams today, moving upmarket triggers SOC 2 Type II, GDPR data-residency requests, and SAML SSO requirements. Choosing stacks with first-class audit logging hooks, strict schema migrations, encrypted secrets management, and portable Docker deployment targets prevents painful rewrites when your first enterprise prospect sends a 200-question security questionnaire.</p><h2 id="layer-by-layer-recommendations-by-stage">Layer-by-Layer Stack Recommendations by Stage</h2><p>A stack should evolve deliberately across three phases: Pre-PMF Validation (0 to 50 customers), Growth (50 to 2,000 customers), and Scale (2,000+ customers or enterprise contracts). Here is how each layer maps across those stages.</p><h3 id="frontend-and-application-shell">Frontend: Next.js, React, and TypeScript</h3><p>React with TypeScript remains the undisputed standard for SaaS interfaces because component libraries (Radix, shadcn/ui), rich data-grid tooling, and state managers (TanStack Query) solve complex dashboard UX out of the box. For full-stack TypeScript teams, <strong>Next.js</strong> (App Router) works well when your marketing site and authenticated web app benefit from unified deployment, server-side rendering for SEO, and React Server Components.</p><p>However, if your product is a pure behind-login workbench with zero public SEO surface inside the app, separating a lean Vite + React SPA from a standalone backend API eliminates Next.js caching quirks and keeps frontend builds snappy.</p><h3 id="backend-runtime-nodejs-python-or-go">Backend: Node.js, Python, or Go</h3><ul><li><strong>Node.js / TypeScript (Fastify, Express, or NestJS):</strong> Ideal when sharing Zod validation schemas, domain types, and API contracts with a React frontend cuts context switching in half. Handles high-concurrency I/O effortlessly; pair with worker processes for CPU-heavy jobs.</li><li><strong>Python (FastAPI or Django):</strong> The default choice if your core product relies on LLM orchestration, vector pipelines, pandas analytics, or scientific computing. Django remains unmatched for admin-heavy B2B workflows when you want batteries-included ORM, migrations, and auth.</li><li><strong>Go (Chi, Echo, or Gin):</strong> Best when your SaaS builds high-throughput telemetry ingestion, real-time proxies, CLI agents, or infrastructure tooling where low memory footprint, predictable p99 latency, and static single-binary builds matter.</li></ul><h3 id="database-and-caching-postgres-plus-redis">Database &amp; Cache: PostgreSQL and Redis</h3><p>Start with <strong>PostgreSQL</strong> as your single source of truth. Relational constraints protect billing and permissions integrity, <code>JSONB</code> handles semi-structured webhook payloads or custom tenant fields, and extensions like <code>pgvector</code> eliminate the need for a separate vector store during year one. Add <strong>Redis</strong> (or Valkey) once you need distributed rate limiting, idempotency locks, short-lived session caches, or BullMQ/Celery job queues.</p><h3 id="auth-and-billing-primitives">Authentication &amp; Billing</h3><p>Never roll custom password hashing, OAuth state machines, or SAML XML parsers from scratch unless auth is your core product. Early on, managed providers like Clerk or Auth0 (or self-hosted/library options like Better Auth or Lucia patterns backed by Postgres) save weeks. Just watch pricing tiers carefully: per-MAU (monthly active user) billing works effortlessly for high-ACV B2B products with 500 seats, yet can hurt freemium consumer or prosumer apps once you cross 50,000 free accounts.</p><p>On billing, <strong>Stripe</strong> Billing + Checkout + Customer Portal remains the standard for subscriptions, usage metering, tax calculation, and dunning retries. Treat Stripe webhooks as an asynchronous state machine rather than trusting client-side redirect parameters: always verify the <code>Stripe-Signature</code> header against the raw request buffer, persist processed <code>event.id</code> values in Postgres for idempotency, and synchronize entitlements into a local <code>subscriptions</code> table so authorization checks never depend on live Stripe API calls.</p><h3 id="deployment-and-infrastructure-vercel-vs-coolify">Infrastructure: Managed PaaS vs. Self-Hosted Containers</h3><p>At Pre-PMF, deploying Next.js on <strong>Vercel</strong> paired with a managed Postgres instance (Neon, Supabase, or RDS) removes DevOps distraction completely. As background workers, WebSockets, and steady compute grow, moving backend services and databases onto dedicated Hetzner or AWS instances orchestrated with <strong><a href="install-coolify-hostinger-vps.html" data-interlink="true">Coolify</a></strong>, Kamal, or ECS routinely trims infrastructure bills by 60% to 80% while keeping git-push deployment ergonomics.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">docker-compose.prod.yml — Lean Self-Hosted SaaS Core (Coolify / VPS)</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-yaml">services:
+  api:
+    build: ./apps/api
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: ${DATABASE_URL}
+      REDIS_URL: redis://redis:6379
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    deploy:
+      resources:
+        limits:
+          memory: 1024M
+
+  worker:
+    build: ./apps/api
+    command: ["node", "dist/worker.js"]
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: ${DATABASE_URL}
+      REDIS_URL: redis://redis:6379
+    depends_on:
+      - postgres
+      - redis
+
+  postgres:
+    image: postgres:16-alpine
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d saas"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redisdata:/data
+
+volumes:
+  pgdata:
+  redisdata:</code></pre></div><aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+<div class="article-callout__title">Related Guides</div>
+<ul class="article-callout__list">
+  <li><a href="how-to-build-rest-apis-saas-nodejs.html" data-interlink="true">How to Build REST APIs for a SaaS Application Using Node.js</a></li>
+  <li><a href="how-to-design-scalable-backend-architecture-mvp.html" data-interlink="true">How to Design a Scalable Backend Architecture for an MVP</a></li>
+</ul>
+</aside>
+<h2 id="popular-saas-tech-stacks-compared">Popular SaaS Tech Stacks Compared</h2><p>Each proven combination below optimizes for a distinct team profile and product shape. Compare operational overhead, typing guarantees, and scaling triggers before locking in your baseline.</p><div class="table-wrap"><table><thead><tr><th>Stack Profile</th><th>Core Components</th><th>Best For</th><th>Operational Complexity</th><th>Primary Bottleneck</th></tr></thead><tbody><tr><td>Full-Stack TypeScript</td><td>Next.js, Node/Fastify, Postgres, Prisma/Drizzle, Redis</td><td>B2B SaaS dashboards, collaborative tools, fast shared-type teams</td><td>Low&ndash;Medium</td><td>CPU-bound tasks must offload to worker processes</td></tr><tr><td>AI &amp; Data SaaS</td><td>React/Next.js, Python FastAPI, Postgres + pgvector, Celery, Redis</td><td>LLM workflows, document pipelines, ML-backed analytics</td><td>Medium</td><td>Async concurrency discipline &amp; memory per Python worker</td></tr><tr><td>Batteries-Included Monolith</td><td>Django or Rails, Hotwire/React, Postgres, Sidekiq/Celery</td><td>Solo founders, workflow-heavy vertical SaaS, rapid CRUD + admin</td><td>Low</td><td>Rich client-side interactivity if relying purely on server templates</td></tr><tr><td>High-Throughput Infra SaaS</td><td>React SPA, Go API, Postgres + ClickHouse, NATS/Redis</td><td>Observability, API gateways, real-time event ingestion</td><td>Medium&ndash;High</td><td>Slower initial CRUD boilerplate compared to TypeScript or Rails</td></tr></tbody></table></div><h2 id="costly-saas-tech-stack-mistakes-to-avoid">Costly SaaS Tech Stack Mistakes to Avoid</h2><p>Most architectural regrets happen not from picking Postgres over MySQL or React over Vue, but from structural mismatches between company stage and system complexity.</p><ul><li><strong>Adopting Kubernetes and microservices at seed stage:</strong> Splitting a five-table domain across eight repositories, gRPC meshes, and Helm charts consumes two full-time engineers on CI/CD plumbing before you have ten paying customers. Start with a modular monolith and clear internal package boundaries.</li><li><strong>Treating NoSQL or serverless timeouts as free lunches:</strong> Putting relational billing, seat counts, and role permissions into schemaless document stores forces fragile application-side joins later. Similarly, running long webhook syncs or PDF rendering inside 10-second serverless functions triggers silent timeouts; offload anything over 500ms to a durable queue.</li><li><strong>Under-investing in schema migrations and observability:</strong> Skipping automated forward-only migrations (Drizzle Kit, Prisma Migrate, Alembic, or Flyway) and structured JSON logging creates deployment fear. Add request IDs, error tracking (Sentry), and slow-query logging in week one.</li><li><strong>Locking into proprietary BaaS query layers:</strong> Heavy reliance on vendor-specific client-side database SDKs makes custom authorization rules, complex reporting queries, and eventual cloud migration painful. Keep SQL and business logic behind an explicit API boundary you control.</li></ul><h2 id="total-cost-and-migration-exit-paths">Total Cost of Ownership and Clean Exit Paths</h2><p>Smart founders optimize both day-one launch speed and 24-month portability. At seed stage, your entire staging and production footprint—a Vercel frontend, a single Hetzner or Railway container, and managed PostgreSQL—typically costs $25 to $100 per month. By growth stage (500+ active teams), hidden SaaS margin leaks rarely come from raw compute; they come from managed auth MAU cliffs, third-party log ingestion overages, NAT gateway bandwidth fees on AWS, and over-provisioned managed databases.</p><p>Protect your gross margins by building clean exit seams into your initial stack without adding upfront complexity:</p><ul><li><strong>Standard SQL over proprietary query DSLs:</strong> Writing standard PostgreSQL migrations and parameterized queries lets you move seamlessly between Neon, Supabase Postgres, AWS RDS, and self-hosted containers with a single connection string change.</li><li><strong>S3-compatible object storage:</strong> Target the standard S3 SDK for user uploads and exports so you can switch between AWS S3, Cloudflare R2 (zero egress fees), and MinIO via environment variables.</li><li><strong>Portable Dockerfiles from week one:</strong> Even if you deploy to a PaaS today, packaging your backend API and background worker as standard multi-stage Docker images ensures you can migrate to Coolify, Fly.io, or ECS in an afternoon if hosting economics shift.</li></ul><aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="jwt-vs-oauth-authentication-modern-web-apps.html" data-interlink="true">JWT vs OAuth: Understanding Authentication for Modern Web Applications</a></li>
+  <li><a href="open-source-alternatives-to-paid-saas.html" data-interlink="true">Open-Source Alternatives to Paid SaaS for Teams &amp; Homes</a></li>
+</ul>
+</aside>
+<h2 id="conclusion">Conclusion</h2><p>The best <strong>SaaS tech stack</strong> is boring, cohesive, and aligned with your team&rsquo;s existing strengths. For most modern startups, TypeScript across React/Next.js and a modular Node.js (or Python FastAPI for AI-heavy workloads) backend paired with PostgreSQL, Redis, Stripe, and containerized deployments on Vercel or Coolify hits the sweet spot between rapid iteration and multi-year durability. Optimize for clean boundaries today so you can scale individual hot paths only when real production metrics justify the complexity.</p><h2 id="frequently-asked-questions">Frequently Asked Questions</h2><h3 id="what-is-the-best-tech-stack-for-a-b2b-saas-mvp">What is the best tech stack for a B2B SaaS MVP?</h3><p>For most B2B SaaS teams, a full-stack TypeScript setup using React or Next.js on the frontend, a modular Node.js API (Fastify or Express), PostgreSQL for relational and JSONB data, Redis for queues and rate limiting, and Stripe for billing delivers the fastest shipping speed with the lowest migration risk.</p><h3 id="should-a-saas-startup-use-serverless-or-containers">Should a SaaS startup use serverless or containers?</h3><p>Serverless works well at the earliest validation stage because it eliminates server patching and scales to zero. Once you run persistent background workers, WebSockets, or steady daily traffic, containerized deployments on Coolify, Fly.io, or AWS ECS typically reduce monthly cloud spend and remove cold-start and timeout constraints.</p><h3 id="when-should-a-saas-startup-move-away-from-a-monolith">When should a SaaS startup move away from a monolith?</h3><p>Keep a modular monolith until independent teams step on each other&rsquo;s deployments or one subsystem has radically different scaling or runtime needs—such as a high-throughput telemetry ingestor or GPU inference worker. Extract only that specific bottleneck service while keeping core billing, auth, and tenant metadata unified.</p>
+              <div class="article-tags"><span class="badge badge--navy">SaaS Architecture</span><span class="badge badge--navy">Tech Stack</span><span class="badge badge--navy">Startup Engineering</span></div>
+            </div>
+
+            <section class="author-box" aria-label="About the author">
+              <div class="author-box__avatar" aria-hidden="true">TT</div>
+              <div>
+                <div class="author-box__role">Backend &amp; Product Engineering Desk</div>
+                <h2 class="author-box__name">Think Tech Editorial</h2>
+                <p class="author-box__bio">Deep-dive engineering playbooks on SaaS architecture, databases, REST APIs, authentication, and production scalability.</p>
+              </div>
+            </section>
+
+            <nav class="prev-next-grid" aria-label="Article navigation">
+              <a class="prev-next-card" href="how-to-create-content-strategy-new-saas-product.html">
+                <span class="prev-next-card__label"><i data-lucide="arrow-left" aria-hidden="true"></i> Previous Article</span>
+                <span class="prev-next-card__title">How to Create a Content Strategy for a New SaaS Product</span>
+              </a>
+              <a class="prev-next-card prev-next-card--next" href="postgresql-vs-mongodb-which-database-choose.html"><span class="prev-next-card__label">Next Article <i data-lucide="arrow-right" aria-hidden="true"></i></span><span class="prev-next-card__title">PostgreSQL vs MongoDB: Which Database Should You Choose for Your Product?</span></a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="section section--surface" id="related-articles-section" aria-labelledby="related-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Continue Reading</span>
+            <h2 class="section-title" id="related-heading">Related Articles</h2>
+          </div>
+          <a class="section-link" href="../category.html">
+            All stories <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="articles-grid">
+          <article class="article-card" data-category="software"><a class="article-card__media" href="postgresql-vs-mongodb-which-database-choose.html" aria-label="Read PostgreSQL vs MongoDB: Which Database Should You Choose for Your Product?"><img src="https://tse1.mm.bing.net/th?q=database%20architecture%20server%20storage%20relational%20document%20schema&amp;w=948&amp;h=548&amp;c=7" alt="Engineering comparison of PostgreSQL relational tables and MongoDB document collections" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="postgresql-vs-mongodb-which-database-choose.html">PostgreSQL vs MongoDB: Which Database Should You Choose for Your Product?</a></h3><p class="article-card__excerpt">Choosing between PostgreSQL vs MongoDB shapes how you model domain invariants, execute analytical queries, and scale writes for years. Understanding where relational ACID guarantees outperform document flexibility—and vice versa—prevents costly mid-growth data migrations.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="postgresql-vs-mongodb-which-database-choose.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="software"><a class="article-card__media" href="how-to-create-content-strategy-new-saas-product.html" aria-label="Read How to Create a Content Strategy for a New SaaS Product"><img src="https://tse1.mm.bing.net/th?q=saas%20content%20marketing%20strategy%20editorial%20planning&amp;w=948&amp;h=548&amp;c=7" alt="Team planning a buyer-intent SaaS content strategy" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>8 min read</span></div><h3 class="article-card__title"><a href="how-to-create-content-strategy-new-saas-product.html">How to Create a Content Strategy for a New SaaS Product</a></h3><p class="article-card__excerpt">Learn how to build a SaaS content strategy for a new product by prioritizing buyer-intent topics, comparison pages, and distribution loops over vanity traffic.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="how-to-create-content-strategy-new-saas-product.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="software"><a class="article-card__media" href="how-to-build-simple-crm-pipeline-small-business.html" aria-label="Read How to Build a Simple CRM Pipeline for a Small Business"><img src="https://tse1.mm.bing.net/th?q=small%20business%20owner%20organizing%20sales%20kanban%20board%20CRM%20pipeline%20on%20laptop&amp;w=948&amp;h=548&amp;c=7" alt="A small business owner reviewing a five-stage CRM deal pipeline on a laptop" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="how-to-build-simple-crm-pipeline-small-business.html">How to Build a Simple CRM Pipeline for a Small Business</a></h3><p class="article-card__excerpt">A simple CRM pipeline helps small businesses stop losing warm leads in email inboxes without drowning in enterprise software setup. By structuring five clear deal stages, tracking only essential contact and next-step fields, choosing a lightweight tool, and running a 15-minute weekly pipeline review, owners keep deals moving consistently.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="how-to-build-simple-crm-pipeline-small-business.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="newsletter" aria-labelledby="article-newsletter-heading">
+      <div class="container">
+        <div class="newsletter-box">
+          <div>
+            <span class="newsletter-box__eyebrow">
+              <i data-lucide="mail" aria-hidden="true" style="width:14px;height:14px;"></i>
+              Daily Morning Briefing
+            </span>
+            <h2 class="newsletter-box__title" id="article-newsletter-heading">Stay Ahead of Technology.</h2>
+            <p class="newsletter-box__desc">Get the latest technology insights, AI updates, and expert guides delivered straight to your inbox.</p>
+          </div>
+
+          <form class="newsletter-form" data-newsletter-form novalidate>
+            <label class="sr-only" for="article-newsletter-email">Email address</label>
+            <div class="newsletter-form__row">
+              <input class="newsletter-form__input" id="article-newsletter-email" type="email" name="email" placeholder="Enter your email address" autocomplete="email" required>
+              <button class="btn btn--accent" type="submit">
+                Subscribe <i data-lucide="send" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="newsletter-form__hint">Curated every weekday morning. Zero spam, unsubscribe in one click.</p>
+            <div class="newsletter-form__feedback" data-newsletter-feedback role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-logo" href="../index.html">
+            <span class="brand-wordmark">
+              Think<span class="brand-wordmark__accent">Tech</span>
+              <span class="brand-wordmark__tag">Daily</span>
+            </span>
+          </a>
+          <p class="footer-brand__desc">
+            Independent technology journalism crafted for engineers, product builders, and curious minds navigating the future of software and silicon.
+          </p>
+          <div class="footer-socials" aria-label="Social Media">
+            <a class="social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on X">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a class="social-btn" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on LinkedIn">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+            <a class="social-btn" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on GitHub">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
+            </a>
+            <a class="social-btn" href="../category.html" aria-label="Browse Feed">
+              <i data-lucide="rss" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../category.html">All Articles</a></li>
+            <li><a href="../about.html">About Us</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="#newsletter">Newsletter</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Categories</h3>
+          <ul class="footer-links">
+            <li><a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a></li>
+            <li><a href="../category.html?cat=software">Software &amp; Applications</a></li>
+            <li><a href="../category.html?cat=gadgets">Gadgets &amp; Technology</a></li>
+            <li><a href="../category.html?cat=cybersecurity">Cybersecurity</a></li>
+            <li><a href="../category.html?cat=web-development">Web Development</a></li>
+            <li><a href="../category.html?cat=future-technology">Future Technology</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title">Publication</h3>
+          <ul class="footer-links">
+            <li><a href="../about.html#editorial-standards">Editorial Standards</a></li>
+            <li><a href="../about.html#team">Editorial Team</a></li>
+            <li><a href="../about.html#privacy-policy">Privacy Policy</a></li>
+            <li><a href="../about.html#terms-conditions">Terms &amp; Conditions</a></li>
+            <li><a href="../contact.html">Press &amp; Tips</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Think Tech Daily. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="../about.html#privacy-policy">Privacy Policy</a>
+          <a href="../about.html#terms-conditions">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" aria-hidden="true">
+    <div class="search-modal__dialog">
+      <div class="search-modal__bar">
+        <i data-lucide="search" aria-hidden="true"></i>
+        <h2 class="sr-only" id="search-modal-title">Search Think Tech Daily</h2>
+        <input class="search-modal__input" id="search-modal-input" type="search" placeholder="Search articles, topics, or tags..." autocomplete="off">
+        <button class="search-modal__close" type="button" data-search-close>ESC</button>
+      </div>
+      <div class="search-modal__body">
+        <div class="search-modal__status" id="search-results-status"></div>
+        <div class="search-results-list" id="search-results-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+    <i data-lucide="arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="../js/articles.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

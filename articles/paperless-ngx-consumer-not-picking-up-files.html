@@ -273,7 +273,7 @@
 <p>A missing document can fail at several layers. The file may stay on the host, fail to mount, remain unseen by the consumer, or fail after discovery. A file that disappears may have entered OCR, parsing, or import without producing a searchable document.</p>
 <p>Use one small PDF created locally on the same host as Docker. Name it something simple, such as paperless-test.pdf. Keep the original outside the consume directory until the result is clear. Do not use a scanner or network share for this first test. Do not use a file that is still being written.</p>
 <p>Follow the evidence in order:</p>
-<ul><li>The file is absent on the host: check the transfer or source application.</li><li>The file exists on the host but not inside the container: check the active path and volume mount.</li><li>The container can see it but the consumer does nothing: check consumer settings, polling, permissions, and logs.</li><li>The file disappears but no document appears: check consumer, worker, OCR, parser, Redis, and PostgreSQL logs before retrying it.</li><li>The test document appears and is searchable: ingestion works. Compare the original source, filename, timing, and share with the known-good test.</li></ul>
+<ul><li>The file is absent on the host: check the transfer or source application.</li><li>The file exists on the host but not inside the container: check the active path and volume mount.</li><li>The container can see it but the consumer does nothing: check consumer settings, polling, permissions, and logs.</li><li>The file disappears but no document appears: check consumer, worker, OCR, parser, Redis, and <a href="postgresql-vs-mongodb-which-database-choose.html" data-interlink="true">PostgreSQL</a> logs before retrying it.</li><li>The test document appears and is searchable: ingestion works. Compare the original source, filename, timing, and share with the known-good test.</li></ul>
 <h2 id="before-you-start-prove-the-active-consume-path-and-mount">Before you start: prove the active consume path and mount</h2>
 <p>This workflow assumes a self-hosted installation that you can inspect, commonly <a href="docker-compose-beginners-safe-template.html" data-interlink="true">Docker Compose</a>. Deployment details vary, so use the running configuration instead of an old Compose file or a browser directory name. If you do not use Compose, use your platform&#x27;s equivalent commands.</p>
 <ol><li>From the directory containing the active Compose file, render the resolved configuration. This includes substitutions from environment files.</li></ol>
@@ -323,8 +323,8 @@ docker ps --format &#x27;table {{.Names}}\t{{.Image}}\t{{.Status}}&#x27;</code><
 <aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
-  <li><a href="automate-client-onboarding-self-hosted.html" data-interlink="true">Automate Client Onboarding Self-Hosted: Intake to Approval</a></li>
-  <li><a href="small-business-automation-without-code.html" data-interlink="true">Small-Business Automation Without Code: Practical Workflows</a></li>
+  <li><a href="n8n-javascript-heap-out-of-memory-docker.html" data-interlink="true">n8n JavaScript Heap Out of Memory Docker: Diagnose &amp; Fix</a></li>
+  <li><a href="n8n-ollama-local-ai-workflow.html" data-interlink="true">n8n Ollama Local AI: Verify Private Document Triage</a></li>
 </ul>
 </aside>
 <h2 id="conclusion">Conclusion</h2>
