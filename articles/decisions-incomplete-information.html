@@ -42,8 +42,8 @@
     "https://tse1.mm.bing.net/th?q=software%20engineer%20reviewing%20client%20workflow&w=948&h=548&c=7"
   ],
   "datePublished": "2026-12-07",
-  "dateModified": "2026-12-07",
-  "wordCount": 1692,
+  "dateModified": "2026-12-26",
+  "wordCount": 1783,
   "articleSection": "Software & Applications",
   "author": {
     "@type": "Organization",
@@ -273,6 +273,10 @@
 <p>Use this decision loop:</p>
 <ol><li><strong>Frame</strong> the decision around an outcome, deadline, and owner.</li><li><strong>Classify</strong> each relevant claim as a fact, assumption, unknown, constraint, or preference.</li><li><strong>Learn</strong> the unknown that could most change the next decision, considering its learning cost.</li><li><strong>Commit</strong> to a proportionate option with clear trade-offs, dissent paths, and a stopping rule.</li><li><strong>Verify</strong> the choice through a spike, experiment, staged rollout, or production feedback. Then record what happened.</li></ol>
 <p>A reversible step is often safer than an early final commitment. A spike can answer an integration question without putting prototype shortcuts into production. A feature flag can limit exposure, but it still needs an owner, observable signals, and a rollback condition.</p>
+<aside class="article-callout article-callout--tip" data-highlight-box="true" aria-label="Key Operational Takeaway">
+<div class="article-callout__title">Key Operational Takeaway</div>
+<p>For an FDE, decision-making under uncertainty is part of delivery. Frame the real decision, separate what is known from what is assumed, learn the highest-impact unknown, and commit at a level you can safely reverse. Then let production feedback update the...</p>
+</aside>
 <h2 id="frame-the-decision-before-you-investigate-solutions">Frame the decision before you investigate solutions</h2>
 <p>Define the decision before you choose tools or write code. A request such as “The client wants an automated approval feature” is vague. A decision is clearer: “Should we add an approval step to the existing workflow, and what is the smallest safe version we can release by the client’s deadline?”</p>
 <p>A common case is a client asking for a dashboard because support staff cannot tell which customer cases need attention. The dashboard may not solve the real problem. Status data might be unreliable, ownership might be unclear, or the query might be too slow. Building the screen first could produce a polished view of bad information.</p>
@@ -280,11 +284,12 @@
 <ul><li><strong>Facts:</strong> Observations you can point to, such as an existing workflow, a confirmed integration, or a stated deadline.</li><li><strong>Assumptions:</strong> Claims you rely on but have not verified, such as users having a stable identifier across systems.</li><li><strong>Unknowns:</strong> Questions whose answers could change the design or rollout, such as data freshness or permission behavior.</li><li><strong>Constraints:</strong> Limits you cannot casually ignore, including a launch date, available access, security rules, support capacity, or a fixed system boundary.</li><li><strong>Preferences:</strong> Negotiable desires, such as a familiar framework, a particular layout, or avoiding a new vendor.</li></ul>
 <p>State the outcome that matters. It might be fewer manual checks, faster case handling, fewer incorrect alerts, or evidence that the workflow is viable. Add the decision deadline and the cost of missing it. A feature that can wait for a month deserves a different investigation from a production issue affecting today’s operations.</p>
 <p>Ask the client and stakeholders to correct the framing before discovery expands. This keeps the team from collecting detail about a solution nobody needs.</p>
+<figure class="article-inline-figure" data-bing-enriched="true"><img src="https://tse1.mm.bing.net/th?q=Decisions%20incomplete%20information%20FDE%20decision%20loop%20workflow%20diagram%20workspace&amp;w=624&amp;h=352&amp;c=7" alt="Visual overview for Decisions with incomplete information: an FDE decision loop" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Use an FDE decision loop to make decisions with incomplete information: separate assumptions, weigh trade-offs, choose reversible...</figcaption></figure>
 <aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
 <div class="article-callout__title">Related Guides</div>
 <ul class="article-callout__list">
-  <li><a href="fde-problem-solving-ambiguous-requests.html" data-interlink="true">FDE Problem-Solving: Turn Ambiguous Requests Into Solutions</a></li>
   <li><a href="adapting-delivery-client-context.html" data-interlink="true">Adapting Delivery to Client Context: Discovery to Production</a></li>
+  <li><a href="changing-requirements-responsibility.html" data-interlink="true">Managing responsibility across changing requirements</a></li>
 </ul>
 </aside>
 <h2 id="choose-the-smallest-safe-next-step">Choose the smallest safe next step</h2>
@@ -321,7 +326,7 @@
 <aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
-  <li><a href="changing-requirements-responsibility.html" data-interlink="true">Managing responsibility across changing requirements</a></li>
+  <li><a href="fde-problem-solving-ambiguous-requests.html" data-interlink="true">FDE Problem-Solving: Turn Ambiguous Requests Into Solutions</a></li>
   <li><a href="balancing-technical-quality-client-value.html" data-interlink="true">Balancing Technical Quality and Client Value</a></li>
 </ul>
 </aside>

@@ -42,8 +42,8 @@
     "https://tse1.mm.bing.net/th?q=engineering%20team%20root%20cause%20whiteboard%20session&w=948&h=548&c=7"
   ],
   "datePublished": "2026-12-07",
-  "dateModified": "2026-12-07",
-  "wordCount": 2034,
+  "dateModified": "2026-12-26",
+  "wordCount": 2125,
   "articleSection": "Software & Applications",
   "author": {
     "@type": "Organization",
@@ -272,6 +272,10 @@
 <h2 id="before-you-start-gather-the-people-and-evidence-you-need">Before you start: gather the people and evidence you need</h2>
 <p>Start by identifying the people and evidence needed for discovery. Find the requester, people who experience the problem, the system owner, and anyone responsible for operational mitigation. Gather examples, records, logs, screenshots, or workflow notes. Do not treat an unverified explanation as fact.</p>
 <p>Record discovery notes, decisions, assumptions, non-goals, and open questions in one place. If the issue is active in production, agree who can carry out an approved temporary mitigation before discussing a long-term change.</p>
+<aside class="article-callout article-callout--tip" data-highlight-box="true" aria-label="Key Operational Takeaway">
+<div class="article-callout__title">Key Operational Takeaway</div>
+<p>Good FDE discovery keeps technical skill aimed at the right target. Separate what users observe from what they request. Treat causes as hypotheses, validate impact with affected people, and record the work boundary. This reduces the chance of delivering a...</p>
+</aside>
 <h2 id="start-by-separating-what-happened-from-what-someone-wants-built">Start by separating what happened from what someone wants built</h2>
 <p>Start with what happened, then separate it from what someone wants built. A symptom is observable: a webhook fails, a report arrives late, or users repeat a manual step. A request names a change, such as “replace the webhook,” “add retries,” or “build a dashboard.” An assumed cause still needs evidence. A root problem has evidence, meaningful impact, and a clear action. The desired outcome says what should change for users or the business.</p>
 <p>Keep impact and affected users separate. “Orders are not reaching the warehouse” is an observation. “Warehouse staff start fulfillment late” is an impact. “Warehouse staff” identifies an affected group. “The API integration is broken” is an interpretation. “Add a queue” is a solution request.</p>
@@ -279,11 +283,12 @@
 <div class="table-wrap"><table><thead><tr><th>Statement part</th><th>Example</th><th>How to treat it</th></tr></thead><tbody><tr><td>Symptom</td><td>Some orders never appear</td><td>Verify with logs or records</td></tr><tr><td>Request</td><td>Replace the webhook</td><td>Capture as a proposed solution</td></tr><tr><td>Assumed cause</td><td>The provider drops events</td><td>Test as a hypothesis</td></tr><tr><td>Impact</td><td>Fulfillment starts late</td><td>Confirm with affected users</td></tr><tr><td>Desired outcome</td><td>Every eligible order is visible promptly</td><td>Turn into a measurable target</td></tr></tbody></table></div>
 <p>Repeat the request without endorsing its cause: “I’ve captured replacing the webhook as one possible fix. Before we commit to it, can we confirm which orders are missing, what happens next, and what evidence points to the webhook?” This preserves trust and keeps discovery open.</p>
 <p>The request may still be right. If the current integration has a known platform limitation, replacement could be the proper scope. The point is to earn that decision with evidence, rather than treating a familiar tool as the problem.</p>
+<figure class="article-inline-figure" data-bing-enriched="true"><img src="https://tse1.mm.bing.net/th?q=Separating%20symptoms%20requests%20root%20problems%20workflow%20diagram%20workspace&amp;w=624&amp;h=352&amp;c=7" alt="Visual overview for Separating symptoms, requests, and root problems" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Learn how FDEs separate symptoms, requests, and root problems, validate stakeholder needs, and turn discovery into scoped...</figcaption></figure>
 <aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
 <div class="article-callout__title">Related Guides</div>
 <ul class="article-callout__list">
   <li><a href="fde-problem-solving-ambiguous-requests.html" data-interlink="true">FDE Problem-Solving: Turn Ambiguous Requests Into Solutions</a></li>
-  <li><a href="hypothesis-driven-client-investigation.html" data-interlink="true">Hypothesis-driven investigation: complaint to solution</a></li>
+  <li><a href="fde-skill-development.html" data-interlink="true">FDE Skill Development: Prove End-to-End Delivery</a></li>
 </ul>
 </aside>
 <h2 id="ask-questions-that-uncover-the-problem-without-dismissing-the-request">Ask questions that uncover the problem without dismissing the request</h2>
@@ -329,8 +334,8 @@ Open questions and next review point:</code></pre></div>
 <aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
+  <li><a href="hypothesis-driven-client-investigation.html" data-interlink="true">Hypothesis-driven investigation: complaint to solution</a></li>
   <li><a href="beyond-coding-fde-solve-business-problems.html" data-interlink="true">Beyond Coding: How FDE-Minded Engineers Solve Real Business Problems</a></li>
-  <li><a href="fde-skill-development.html" data-interlink="true">FDE Skill Development: Prove End-to-End Delivery</a></li>
 </ul>
 </aside>
 <h2 id="conclusion">Conclusion</h2>

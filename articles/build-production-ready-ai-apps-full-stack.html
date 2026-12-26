@@ -42,8 +42,8 @@
     "https://tse1.mm.bing.net/th?q=full%20stack%20developer%20building%20AI%20agent%20architecture&w=948&h=548&c=7"
   ],
   "datePublished": "2026-12-07",
-  "dateModified": "2026-12-07",
-  "wordCount": 1721,
+  "dateModified": "2026-12-26",
+  "wordCount": 1813,
   "articleSection": "Artificial Intelligence",
   "author": {
     "@type": "Organization",
@@ -274,6 +274,10 @@
 <p>Traditional web APIs are deterministic: given the same database state and request body, they return the same shape every time. AI applications introduce probabilistic components inside deterministic workflows—meaning inputs, latency, token costs, and outputs all vary under real traffic.</p>
 <p>Prototypes fail in production for predictable architectural reasons: raw prompt strings live inside UI handlers, RAG queries skip user permissions, agents invoke side-effecting tools without step limits or confirmations, and nobody runs automated evaluations before deploying a prompt edit. Fixing those gaps requires applying familiar full-stack discipline across every AI boundary.</p>
 <div class="table-wrap"><table><thead><tr><th>Production Layer</th><th>Core Responsibility</th><th>Common Prototype Failure</th><th>Production Mitigation</th></tr></thead><tbody><tr><td>LLM Integration</td><td>Model calls, schemas, streaming, fallbacks</td><td>Unbounded timeouts and unparsed markdown JSON</td><td>Strict JSON Schema/Zod validation, abort signals, fallback models</td></tr><tr><td>RAG Pipeline</td><td>Grounding answers in current internal data</td><td>Missing exact IDs and leaking cross-tenant chunks</td><td>Pre-retrieval ACL filters plus hybrid vector + full-text search</td></tr><tr><td>Agents &amp; MCP</td><td>Multi-step tool execution across systems</td><td>Infinite tool loops or unauthorized writes</td><td>MCP server boundaries, step caps, and human confirmation</td></tr><tr><td>Prompts &amp; Evals</td><td>Predictable behavior across edge cases</td><td>"Vibe-checking" edits straight in production</td><td>Versioned prompts and CI eval suites on golden test cases</td></tr><tr><td>Monitoring</td><td>Detecting hallucinations, drift, and cost spikes</td><td>No trace linking prompt, retrieved docs, and output</td><td>OpenTelemetry traces, entity checks, and sampled faithfulness scoring</td></tr></tbody></table></div>
+<aside class="article-callout article-callout--tip" data-highlight-box="true" aria-label="Key Operational Takeaway">
+<div class="article-callout__title">Key Operational Takeaway</div>
+<p>Building production-ready AI applications as a full-stack developer has less to do with chasing every new model release and everything to do with engineering discipline at the boundaries. Put typed schemas and timeouts around LLM calls, enforce permissions...</p>
+</aside>
 <h2 id="llm-integration-structured-contracts-and-resilience">LLM integration: structured contracts, streaming, and resilience</h2>
 <p>Treat every LLM call the way you treat a third-party payment or shipping API: isolate it behind a typed server-side adapter, enforce a strict output schema, and plan for timeouts and rate limits.</p>
 <ul><li><strong>Enforce structured outputs at the boundary:</strong> Use provider-native JSON Schema responses paired with runtime validation (Zod in TypeScript or Pydantic in Python). Never trust regex-stripping markdown code fences in production code.</li><li><strong>Stream UX-critical text, queue heavy jobs:</strong> For interactive copilots, stream tokens over Server-Sent Events (SSE) with an <code>AbortController</code> wired to client disconnect so cancelled requests stop burning tokens. For batch document extraction or multi-step analysis, push work onto a background queue and notify the UI via webhook or polling.</li><li><strong>Bound latency, cost, and retries:</strong> Set explicit timeouts (for example, 10–25 seconds depending on model tier), cap <code>max_tokens</code>, retry only transient <code>429</code>/<code>5xx</code> errors with exponential backoff, and keep a fallback model or deterministic error state ready if an upstream provider degrades.</li></ul>
@@ -341,7 +345,7 @@ export async function runBoundedTriage(
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
   <li><a href="mvp-to-production-software-real-world.html" data-interlink="true">From MVP to Production: How to Build Software That Actually Works in the Real World</a></li>
-  <li><a href="t-shaped-fde-capability-plan.html" data-interlink="true">Building breadth without losing depth: T-shaped FDE plan</a></li>
+  <li><a href="fde-readiness-assessment.html" data-interlink="true">Assessing FDE readiness with an evidence-based checklist</a></li>
 </ul>
 </aside>
 <h2 id="conclusion">Conclusion</h2>

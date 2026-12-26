@@ -42,8 +42,8 @@
     "https://tse1.mm.bing.net/th?q=Docker%20Node.js%20server%20memory%20monitor&w=948&h=548&c=7"
   ],
   "datePublished": "2026-11-28",
-  "dateModified": "2026-11-28",
-  "wordCount": 1832,
+  "dateModified": "2026-12-26",
+  "wordCount": 1941,
   "articleSection": "Software & Applications",
   "author": {
     "@type": "Organization",
@@ -284,6 +284,10 @@
 <p>A climb toward the container limit supports a container-budget or workload-capacity problem. A fatal V8 message while Docker still shows room can mean Node.js hit its heap limit first. Both conditions can occur in one deployment.</p>
 <ol start="4"><li>Check the host as well. Look for low available RAM, swapping, and kernel OOM messages. The host can be under pressure even when n8n is below its container limit. If the host begins swapping heavily, unrelated services are killed, or the container repeatedly restarts, stop the workload. Save the evidence before changing more settings.</li></ol>
 <div class="table-wrap"><table><thead><tr><th>Signal</th><th>More likely explanation</th><th>Next check</th></tr></thead><tbody><tr><td>Fatal JavaScript heap message</td><td>Node.js V8 heap limit</td><td>Verify NODE_OPTIONS and inspect the workflow peak</td></tr><tr><td>OOMKilled is true</td><td>Container or host memory kill</td><td>Check the Docker limit, docker stats, and host pressure</td></tr><tr><td>Memory reaches the container limit</td><td>Container budget is too small for the peak</td><td>Reduce workload or concurrency before raising limits</td></tr><tr><td>Host swaps or other services fail</td><td>Insufficient host RAM or competing services</td><td>Stop the test and review the total host budget</td></tr></tbody></table></div>
+<aside class="article-callout article-callout--tip" data-highlight-box="true" aria-label="Key Operational Takeaway">
+<div class="article-callout__title">Key Operational Takeaway</div>
+<p>Start with the evidence. Distinguish a V8 heap failure from a container or host memory kill. Then apply NODE_OPTIONS through the Docker deployment configuration, recreate and verify the container, and retest the real workload. If the workload remains too...</p>
+</aside>
 <h2 id="before-changing-the-heap-setting">Before changing the heap setting</h2>
 <p>Use the deployment configuration that creates the n8n container. Changing an environment variable in your current shell or in a running process does not change an existing container. First, check the current setting, memory limit, and rollback path.</p>
 <ol><li>Inspect the environment received by the existing container.</li></ol>
@@ -294,6 +298,7 @@
 docker stats --no-stream n8n</code></pre></div>
 <p>A zero value for the configured memory field can mean Docker has no explicit container memory limit. It does not mean the host has unlimited usable RAM.</p>
 <ol start="3"><li>Preserve a rollback path. Keep the previous Compose file or deployment definition. Do not remove containers or volumes as a first response. They may contain configuration or execution data. Adjust execution-data retention only with reference to your recovery requirements and the current n8n documentation. Do not delete execution data blindly.</li></ol>
+<figure class="article-inline-figure" data-bing-enriched="true"><img src="https://tse1.mm.bing.net/th?q=n8n%20JavaScript%20Heap%20Out%20Memory%20Docker%20workflow%20diagram%20workspace&amp;w=624&amp;h=352&amp;c=7" alt="Visual overview for n8n JavaScript Heap Out of Memory Docker: Diagnose &amp; Fix" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Diagnose n8n JavaScript heap out of memory in Docker, set NODE_OPTIONS safely, verify the limit, and separate heap errors clearly...</figcaption></figure>
 <aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
 <div class="article-callout__title">Related Guides</div>
 <ul class="article-callout__list">
@@ -345,8 +350,8 @@ docker exec n8n node -e &quot;console.log(process.env.NODE_OPTIONS); console.log
 <aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
-  <li><a href="n8n-ollama-local-ai-workflow.html" data-interlink="true">n8n Ollama Local AI: Verify Private Document Triage</a></li>
-  <li><a href="n8n-vs-zapier-vs-make-best-automation-tool.html" data-interlink="true">n8n vs Zapier vs Make: Which Automation Tool Is Best for Your Business?</a></li>
+  <li><a href="paperless-ngx-consumer-not-picking-up-files.html" data-interlink="true">Paperless-ngx consumer not picking up files: trace and fix</a></li>
+  <li><a href="how-to-build-ai-content-automation-workflow-n8n.html" data-interlink="true">How to Build an AI Content Automation Workflow Using n8n</a></li>
 </ul>
 </aside>
 <h2 id="conclusion">Conclusion</h2>

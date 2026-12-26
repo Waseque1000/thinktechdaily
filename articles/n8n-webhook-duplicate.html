@@ -42,8 +42,8 @@
     "https://tse1.mm.bing.net/th?q=n8n%20webhook%20workflow%20triggering%20twice&w=948&h=548&c=7"
   ],
   "datePublished": "2026-11-23",
-  "dateModified": "2026-11-23",
-  "wordCount": 1927,
+  "dateModified": "2026-12-26",
+  "wordCount": 2010,
   "articleSection": "Software & Applications",
   "author": {
     "@type": "Organization",
@@ -275,6 +275,10 @@
 <p>First, determine whether the duplicate involves requests, executions, or actions. One business event can produce two visible executions, two emails or records, or two actions inside one execution. These cases differ, so each needs a different fix.</p>
 <p>A browser can submit twice after a refresh, double-click, repeated form submission, or client-side code that calls the submit handler twice. An OPTIONS request is usually a CORS preflight, not another business event. Compare its method and payload with the POST request before counting it as a duplicate. A sender may also retry when the first response is slow or unsuccessful, while the original n8n execution continues.</p>
 <p>Before changing the workflow, check one controlled event. Count n8n executions, then count downstream actions separately. Two executions with different execution IDs mean two deliveries reached n8n, or infrastructure exposed the request twice. One execution with multiple items may come from a split, loop, merge, or branch. One execution with one incoming item but duplicate emails or records usually means a later node ran twice, branch or merge logic is wrong, or a downstream retry occurred.</p>
+<aside class="article-callout article-callout--tip" data-highlight-box="true" aria-label="Key Operational Takeaway">
+<div class="article-callout__title">Key Operational Takeaway</div>
+<p>Start with the logs, not a delay. Identify whether the sender, URL, infrastructure, n8n execution, or workflow path produced the duplicate. Then make the smallest reversible fix and keep an atomic idempotency check before every irreversible action.</p>
+</aside>
 <h2 id="before-you-start">Before you start</h2>
 <p>First, stop tests that could create real effects. Pause production tests that might send another email, charge a customer, create a booking, or write another record. Use a test destination or diagnostic table until you understand the duplicate path.</p>
 <p>Save the current workflow and relevant endpoint or proxy settings. This lets you roll back a change. Redact secrets from screenshots and logs. If both test and production endpoints might be configured, identify them before sending another request.</p>

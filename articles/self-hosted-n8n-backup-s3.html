@@ -42,8 +42,8 @@
     "https://tse1.mm.bing.net/th?q=S3%20cloud%20backup%20server%20terminal&w=948&h=548&c=7"
   ],
   "datePublished": "2026-12-03",
-  "dateModified": "2026-12-03",
-  "wordCount": 1933,
+  "dateModified": "2026-12-26",
+  "wordCount": 2009,
   "articleSection": "Software & Applications",
   "author": {
     "@type": "Organization",
@@ -276,6 +276,10 @@
 <p>The n8n template research describes exporting workflows and credentials to S3-compatible storage. Credential export needs a self-hosted installation with filesystem access. Confirm its behavior for the n8n release you run. An ordinary workflow export may not contain usable credential secrets. Encrypted credential data also needs the matching encryption key.</p>
 <p>Treat workflow export as one layer. Independent backups of the database, configuration, key, and dependencies support full-instance recovery.</p>
 <figure class="article-inline-figure"><img src="https://tse1.mm.bing.net/th?q=n8n%20server%20with%20database%20backup%20files&amp;w=624&amp;h=352&amp;c=7" alt="A self-hosted n8n server is shown with database backup files for preserving the instance." width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>A self-hosted n8n server is shown with database backup files for preserving the instance.</figcaption></figure>
+<aside class="article-callout article-callout--tip" data-highlight-box="true" aria-label="Key Operational Takeaway">
+<div class="article-callout__title">Key Operational Takeaway</div>
+<p>A sound self-hosted n8n backup has two layers. The first is a portable workflow export for quick recovery. The second is an independent disaster-recovery set with the database, encryption key, credential strategy, deployment configuration, and queue or...</p>
+</aside>
 <h2 id="decide-what-your-n8n-backup-must-contain">Decide what your n8n backup must contain</h2>
 <p>First, choose the recovery result you need. The source and restore method differ for Docker with SQLite, Docker with PostgreSQL, and queue mode.</p>
 <div class="table-wrap"><table><thead><tr><th>Recovery outcome</th><th>Data to preserve</th><th>Suitable source</th></tr></thead><tbody><tr><td>Recover one workflow</td><td>That workflow&#x27;s JSON and referenced credential names</td><td>CLI or API export</td></tr><tr><td>Rebuild workflows on a clean instance</td><td>All workflow JSON, deployment settings, and safely recreated credentials</td><td>CLI or API plus secret management</td></tr><tr><td>Recover the n8n application</td><td>Database, encryption key, configuration, and application version</td><td>Database dump plus configuration backup</td></tr><tr><td>Recover queue mode</td><td>PostgreSQL, Redis configuration, workers, main process, and deployment files</td><td>Database and infrastructure backup</td></tr><tr><td>Investigate past runs</td><td>Execution data and files referenced by those runs</td><td>Database and separate file backup</td></tr></tbody></table></div>

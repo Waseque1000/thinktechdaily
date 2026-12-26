@@ -10,7 +10,7 @@
     gtag('js', new Date());
   </script>
   <title>How to Choose a NAS for Self-Hosting | Think Tech Daily</title>
-  <meta name="description" content="How to choose a NAS for self-hosting: Synology vs UGREEN vs DIY TrueNAS/Unraid, 2-bay vs 4-bay sizing, RAID vs backups, and 2.5GbE networking.">
+  <meta name="description" content="Learn how to choose a NAS for self-hosting: compare Synology, UGREEN, and DIY TrueNAS builds, calculate RAID bays, avoid SMR drives, and plan UPS backups.">
   <meta name="keywords" content="how to choose a nas for self-hosting, NAS, Storage, Self-Hosting">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://thinktechdaily.com/articles/how-to-choose-nas-for-self-hosting.html">
@@ -20,14 +20,14 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Think Tech Daily">
   <meta property="og:title" content="How to Choose a NAS for Self-Hosting">
-  <meta property="og:description" content="How to choose a NAS for self-hosting: Synology vs UGREEN vs DIY TrueNAS/Unraid, 2-bay vs 4-bay sizing, RAID vs backups, and 2.5GbE networking.">
+  <meta property="og:description" content="Learn how to choose a NAS for self-hosting: compare Synology, UGREEN, and DIY TrueNAS builds, calculate RAID bays, avoid SMR drives, and plan UPS backups.">
   <meta property="og:url" content="https://thinktechdaily.com/articles/how-to-choose-nas-for-self-hosting.html">
   <meta property="og:image" content="https://www.bing.com/th?id=OIP.OfODxVGhbG3gofHFo8-M2QHaE8&amp;w=1200&amp;h=675&amp;c=7&amp;rs=1">
   <meta property="article:published_time" content="2026-12-06">
   <meta property="article:section" content="Gadgets &amp; Technology">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="How to Choose a NAS for Self-Hosting">
-  <meta name="twitter:description" content="How to choose a NAS for self-hosting: Synology vs UGREEN vs DIY TrueNAS/Unraid, 2-bay vs 4-bay sizing, RAID vs backups, and 2.5GbE networking.">
+  <meta name="twitter:description" content="Learn how to choose a NAS for self-hosting: compare Synology, UGREEN, and DIY TrueNAS builds, calculate RAID bays, avoid SMR drives, and plan UPS backups.">
   <meta name="twitter:image" content="https://www.bing.com/th?id=OIP.OfODxVGhbG3gofHFo8-M2QHaE8&amp;w=1200&amp;h=675&amp;c=7&amp;rs=1">
 
   <script type="application/ld+json">
@@ -35,14 +35,14 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "How to Choose a NAS for Self-Hosting",
-  "description": "How to choose a NAS for self-hosting: Synology vs UGREEN vs DIY TrueNAS/Unraid, 2-bay vs 4-bay sizing, RAID vs backups, and 2.5GbE networking.",
+  "description": "Learn how to choose a NAS for self-hosting: compare Synology, UGREEN, and DIY TrueNAS builds, calculate RAID bays, avoid SMR drives, and plan UPS backups.",
   "keywords": "how to choose a nas for self-hosting, NAS, Storage, Self-Hosting",
   "image": [
     "https://www.bing.com/th?id=OIP.OfODxVGhbG3gofHFo8-M2QHaE8&w=1200&h=675&c=7&rs=1"
   ],
   "datePublished": "2026-12-06",
-  "dateModified": "2026-12-06",
-  "wordCount": 573,
+  "dateModified": "2026-12-26",
+  "wordCount": 1769,
   "articleSection": "Gadgets & Technology",
   "author": {
     "@type": "Organization",
@@ -58,7 +58,7 @@
     "@id": "https://thinktechdaily.com/articles/how-to-choose-nas-for-self-hosting.html"
   }
 }
-  </script>
+</script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -92,31 +92,31 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Should I buy a 2-bay or 4-bay NAS?",
+      "name": "Should I buy a 2-bay or 4-bay NAS for self-hosting?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "If you only store documents and family photos under 8–12 TB, a 2-bay NAS in RAID 1 (mirroring) works well. If you host 4K media, surveillance video, or plan to expand without replacing all drives at once, a 4-bay NAS saves money long term."
+        "text": "Choose a 2-bay NAS in RAID 1 only if your storage needs stay comfortably under 10 to 12 TB for documents and family photos. If you host 4K media, RAW photography, or multiple device backups, a 4-bay NAS delivers 75% usable capacity efficiency and lets you add drives later without replacing existing disks."
       }
     },
     {
       "@type": "Question",
-      "name": "Does RAID replace backups?",
+      "name": "Does RAID or ZFS replace an external backup?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. RAID protects uptime if one physical drive dies; it will not save you from accidental deletion, ransomware, fire, or a corrupted filesystem. You still need external or cloud backups."
+        "text": "No. RAID and ZFS keep your server online when a single physical drive dies, but they immediately mirror accidental deletions, filesystem bugs, or ransomware across every disk. You still need an independent local USB or encrypted off-site cloud backup."
       }
     },
     {
       "@type": "Question",
-      "name": "Should I run Docker containers directly on my NAS or on a separate mini PC?",
+      "name": "Should I run Docker containers on my NAS or on a separate mini PC?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Both work. Appliances with weak ARM CPUs should stick to file storage while a mini PC runs apps over SMB/NFS. Intel-based 4-bay NAS units with upgraded RAM can run containers directly."
+        "text": "If your NAS uses an ARM CPU or has 4 GB of soldered RAM, keep it strictly as a file server and run Docker apps on a separate Intel N100 mini PC over NFS. An x86 4-bay NAS with 16 GB+ RAM and an NVMe app pool can comfortably run both storage and containers in one box."
       }
     }
   ]
 }
-  </script>
+</script>
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -200,7 +200,7 @@
 
             <a class="badge" href="../category.html?cat=gadgets">Gadgets &amp; Technology</a>
             <h1 class="article-header__headline">How to Choose a NAS for Self-Hosting</h1>
-            <p class="article-header__subtitle">Pre-built Synology/UGREEN appliances vs DIY TrueNAS or Unraid builds, bay counts, RAID pitfalls, ECC memory, and networking explained.</p>
+            <p class="article-header__subtitle">A practical engineering guide to picking NAS bay counts, CMR drives, CPU platforms, 2.5GbE networking, and UPS protection for reliable self-hosting.</p>
 
             <div class="article-byline">
               <div class="article-byline__author">
@@ -214,7 +214,7 @@
               <div class="article-byline__meta">
                 <time datetime="2026-12-06">Dec 6, 2026</time>
                 <span aria-hidden="true">•</span>
-                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>3 min read</span></span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>9 min read</span></span>
               </div>
             </div>
           </div>
@@ -234,15 +234,25 @@
             <div class="article-toc-card">
               <h2 class="article-toc__title">Table of Contents</h2>
               <ul class="toc-list" id="article-toc-list">
-                <li class="toc-item toc-item--h2"><a href="#appliance-nas-vs-diy-nas-which-fits-you" data-toc-link="appliance-nas-vs-diy-nas-which-fits-you">Appliance NAS vs. DIY NAS: Which Fits You?</a></li>
-<li class="toc-item toc-item--h2"><a href="#size-your-bays-and-drives-correctly" data-toc-link="size-your-bays-and-drives-correctly">Size Your Bays and Drives Correctly</a></li>
-<li class="toc-item toc-item--h2"><a href="#separate-compute-from-storage-when-needed" data-toc-link="separate-compute-from-storage-when-needed">Separate Compute From Storage When Needed</a></li>
-<li class="toc-item toc-item--h2"><a href="#networking-and-ups-checklist" data-toc-link="networking-and-ups-checklist">Networking and UPS Checklist</a></li>
+                <li class="toc-item toc-item--h2"><a href="#appliance-nas-vs-diy-nas-choosing-your-platform" data-toc-link="appliance-nas-vs-diy-nas-choosing-your-platform">Appliance NAS vs. DIY NAS: Choosing Your Platform</a></li>
+<li class="toc-item toc-item--h3"><a href="#turnkey-appliances-synology-and-qnap" data-toc-link="turnkey-appliances-synology-and-qnap">Turnkey Appliances (Synology and QNAP)</a></li>
+<li class="toc-item toc-item--h3"><a href="#modern-hardware-appliances-ugreen-and-terramaster" data-toc-link="modern-hardware-appliances-ugreen-and-terramaster">Modern Hardware Appliances (UGREEN NASync and TerraMaster)</a></li>
+<li class="toc-item toc-item--h3"><a href="#diy-nas-builds-truenas-scale-unraid-and-openmediavault" data-toc-link="diy-nas-builds-truenas-scale-unraid-and-openmediavault">DIY NAS Builds (TrueNAS Scale, Unraid, and OpenMediaVault)</a></li>
+<li class="toc-item toc-item--h2"><a href="#bay-count-raid-math-and-drive-selection" data-toc-link="bay-count-raid-math-and-drive-selection">Bay Count, RAID Math, and Drive Selection</a></li>
+<li class="toc-item toc-item--h3"><a href="#why-4-bays-usually-beat-2-bays-over-three-years" data-toc-link="why-4-bays-usually-beat-2-bays-over-three-years">Why 4 Bays Usually Beat 2 Bays Over Three Years</a></li>
+<li class="toc-item toc-item--h3"><a href="#cmr-vs-smr-the-non-negotiable-drive-rule" data-toc-link="cmr-vs-smr-the-non-negotiable-drive-rule">CMR vs. SMR: The Non-Negotiable Drive Rule</a></li>
+<li class="toc-item toc-item--h2"><a href="#capacity-parity-and-power-budget-calculator" data-toc-link="capacity-parity-and-power-budget-calculator">Capacity, Parity, and Power Budget Reference</a></li>
+<li class="toc-item toc-item--h2"><a href="#compute-vs-storage-all-in-one-nas-or-nas-plus-mini-pc" data-toc-link="compute-vs-storage-all-in-one-nas-or-nas-plus-mini-pc">Compute vs. Storage: All-in-One NAS or NAS Plus Mini PC?</a></li>
+<li class="toc-item toc-item--h2"><a href="#networking-ups-protection-and-clean-nfs-mounts" data-toc-link="networking-ups-protection-and-clean-nfs-mounts">Networking, UPS Protection, and Clean NFS Mounts</a></li>
+<li class="toc-item toc-item--h3"><a href="#upgrade-your-lan-bottleneck-to-2-5gbe" data-toc-link="upgrade-your-lan-bottleneck-to-2-5gbe">Upgrade Your LAN Bottleneck to 2.5GbE</a></li>
+<li class="toc-item toc-item--h3"><a href="#wire-a-usb-ups-for-graceful-shutdowns" data-toc-link="wire-a-usb-ups-for-graceful-shutdowns">Wire a USB UPS for Graceful Shutdowns</a></li>
+<li class="toc-item toc-item--h3"><a href="#mount-nas-shares-reliably-on-a-separate-compute-node" data-toc-link="mount-nas-shares-reliably-on-a-separate-compute-node">Mount NAS Shares Reliably on a Separate Compute Node</a></li>
+<li class="toc-item toc-item--h2"><a href="#the-3-2-1-rule-raid-is-uptime-not-backup" data-toc-link="the-3-2-1-rule-raid-is-uptime-not-backup">The 3-2-1 Rule: RAID Is Uptime, Not Backup</a></li>
 <li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
 <li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
-<li class="toc-item toc-item--h3"><a href="#should-i-buy-a-2-bay-or-4-bay-nas" data-toc-link="should-i-buy-a-2-bay-or-4-bay-nas">Should I buy a 2-bay or 4-bay NAS?</a></li>
-<li class="toc-item toc-item--h3"><a href="#does-raid-replace-backups" data-toc-link="does-raid-replace-backups">Does RAID replace backups?</a></li>
-<li class="toc-item toc-item--h3"><a href="#should-i-run-docker-containers-directly-on-my-nas-or-on-a-separate-mini-pc" data-toc-link="should-i-run-docker-containers-directly-on-my-nas-or-on-a-separate-mini-pc">Should I run Docker containers directly on my NAS or on a separate mini PC?</a></li>
+<li class="toc-item toc-item--h3"><a href="#should-i-buy-a-2-bay-or-4-bay-nas-for-self-hosting" data-toc-link="should-i-buy-a-2-bay-or-4-bay-nas-for-self-hosting">Should I buy a 2-bay or 4-bay NAS for self-hosting?</a></li>
+<li class="toc-item toc-item--h3"><a href="#does-raid-or-zfs-replace-an-external-backup" data-toc-link="does-raid-or-zfs-replace-an-external-backup">Does RAID or ZFS replace an external backup?</a></li>
+<li class="toc-item toc-item--h3"><a href="#should-i-run-docker-containers-on-my-nas-or-on-a-separate-mini-pc" data-toc-link="should-i-run-docker-containers-on-my-nas-or-on-a-separate-mini-pc">Should I run Docker containers on my NAS or on a separate mini PC?</a></li>
               </ul>
 
               <div class="article-share-box">
@@ -265,39 +275,40 @@
 
           <div>
             <div class="article-prose" id="article-prose">
-              <p class="article-lead">A Network Attached Storage (NAS) box is the backbone of many self-hosted setups—holding terabytes of photos, movies, and backups reliably on your local network. Choosing the wrong bay count, CPU architecture, or drive type quickly becomes expensive, so it pays to plan for three years ahead.</p>
-<h2 id="appliance-nas-vs-diy-nas-which-fits-you">Appliance NAS vs. DIY NAS: Which Fits You?</h2>
-<div class="table-wrap"><table><thead><tr><th>Approach</th><th>Examples</th><th>Pros</th><th>Cons</th></tr></thead><tbody><tr><td>Turnkey Appliance</td><td>Synology DS224+ / DS423+</td><td>Polished DSM software, Snapshots, Hyper Backup, low effort</td><td>Hardware markup, 1GbE on older models, strict vendor drive lists on newer lines</td></tr><tr><td>Modern Hardware Appliance</td><td>UGREEN NASync, TerraMaster (with custom OS option)</td><td>2.5GbE/10GbE ports, faster Intel CPUs, NVMe cache slots</td><td>Stock software matures slower than Synology DSM</td></tr><tr><td>DIY NAS Build</td><td>TrueNAS Scale, Unraid, OpenMediaVault on tower/mini-ITX</td><td>Total hardware freedom, ZFS snapshots, huge RAM/PCIe headroom</td><td>Larger chassis, higher idle wattage, you own hardware troubleshooting</td></tr></tbody></table></div>
-<h2 id="size-your-bays-and-drives-correctly">Size Your Bays and Drives Correctly</h2>
-<p>Always calculate usable capacity after parity:</p>
-<ul><li><strong>2-Bay NAS (RAID 1 / SHR):</strong> Two 12 TB drives give you 12 TB usable storage with 1-drive fault tolerance (50% overhead).</li><li><strong>4-Bay NAS (RAID 5 / RAIDZ1 / SHR):</strong> Four 12 TB drives give you 36 TB usable storage with 1-drive fault tolerance (only 25% overhead).</li><li><strong>Avoid SMR drives:</strong> Always buy <strong>CMR (Conventional Magnetic Recording)</strong> NAS drives such as WD Red Plus, Seagate IronWolf, or Toshiba N300. Shingled (SMR) drives crawl during RAID rebuilds.</li></ul>
+              <p class="article-lead">A Network Attached Storage (NAS) box is the storage backbone of most self-hosted setups—holding terabytes of family photos, media libraries, and encrypted backups on your local network. Choosing the wrong bay count, drive recording technology, or CPU architecture quickly becomes expensive, so it pays to size your NAS for three years of growth.</p><h2 id="appliance-nas-vs-diy-nas-choosing-your-platform">Appliance NAS vs. DIY NAS: Choosing Your Platform</h2><p>Before comparing bay counts or gigabit ports, decide whether you want to manage a storage appliance or maintain a general-purpose Linux server. Your choice sets your ceiling for software polish, hardware upgradability, and future container workloads.</p><h3 id="turnkey-appliances-synology-and-qnap">Turnkey Appliances (Synology and QNAP)</h3><p>Turnkey NAS units such as the Synology DS224+ and DS423+ charge a clear hardware premium—you pay more per gigahertz and gigabit port than on raw PC parts. What you actually buy is <strong>DSM (DiskStation Manager)</strong>: mature Btrfs snapshots, predictable drive-health alerting, Hyper Backup for encrypted off-site sync, and Hybrid RAID (SHR) that lets you mix drive sizes gracefully. The catch on newer Synology lines is conservative 1GbE networking on entry models and tighter drive-compatibility lists on enterprise SKUs.</p><h3 id="modern-hardware-appliances-ugreen-and-terramaster">Modern Hardware Appliances (UGREEN NASync and TerraMaster)</h3><p>Challengers like UGREEN NASync and TerraMaster pack noticeably stronger hardware for the same money: Intel 12th/13th-gen or N100 processors, dual 2.5GbE or 10GbE ports, expandable DDR5 RAM, and dual M.2 NVMe slots. Their stock operating systems are improving quickly, though they still lag Synology DSM in backup maturity. Crucially, many of these units allow booting TrueNAS Scale, Unraid, or <a href="proxmox-and-virtualization-for-home-labs.html" data-interlink="true">Proxmox</a> directly from internal NVMe or USB if you ever outgrow the vendor OS.</p><h3 id="diy-nas-builds-truenas-scale-unraid-and-openmediavault">DIY NAS Builds (TrueNAS Scale, Unraid, and OpenMediaVault)</h3><p>Building your own NAS inside a compact Fractal Node 304 or Jonsbo N2/N3 chassis gives you ECC memory options, PCIe slots for 10GbE SFP+ cards or LSI HBAs, and zero vendor lock-in. <strong>TrueNAS Scale</strong> gives you ZFS copy-on-write data integrity and instant snapshots (ideal if you have 16–32 GB RAM and matched drives), while <strong>Unraid</strong> lets you add mismatched drives one at a time while spinning down idle disks to save power.</p><div class="table-wrap"><table><thead><tr><th>Platform Tier</th><th>Representative Options</th><th>Best For</th><th>Hardware Value</th><th>Key Trade-Off</th></tr></thead><tbody><tr><td>Turnkey Appliance</td><td>Synology DS224+ / DS423+</td><td>Hands-off backups, family photos, quiet reliability</td><td>Moderate</td><td>Higher cost per spec, mostly 1GbE on older models</td></tr><tr><td>Hardware-Forward Appliance</td><td>UGREEN NASync DXP4800 / TerraMaster F4-424</td><td>2.5GbE/10GbE speed, optional custom OS</td><td>High</td><td>Stock OS ecosystem smaller than Synology DSM</td></tr><tr><td>DIY ZFS Server</td><td>TrueNAS Scale on Mini-ITX / Jonsbo N3</td><td>Bit-rot protection, ZFS snapshots, heavy VMs</td><td>Highest</td><td>Higher idle wattage; expanding ZFS vdevs requires planning</td></tr><tr><td>DIY Flexible Array</td><td>Unraid on recycled tower or N100 NAS board</td><td>Mixed drive sizes, media servers, easy growth</td><td>High</td><td>Single-drive read/write speed without NVMe cache</td></tr></tbody></table></div><figure class="article-inline-figure"><img src="https://tse1.mm.bing.net/th?q=4%20bay%20NAS%20home%20server%20desk%20network%20switch&amp;w=624&amp;h=352&amp;c=7" alt="Four-bay NAS unit connected to a multi-gigabit network switch on a home server shelf" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>A 4-bay NAS paired with a 2.5GbE switch removes the 110 MB/s gigabit bottleneck for multi-gigabyte photo and video transfers.</figcaption></figure><h2 id="bay-count-raid-math-and-drive-selection">Bay Count, RAID Math, and Drive Selection</h2><p>Most first-time buyers underestimate both how fast raw photos and 4K media accumulate and how much raw disk capacity disappears to parity and filesystem formatting.</p><h3 id="why-4-bays-usually-beat-2-bays-over-three-years">Why 4 Bays Usually Beat 2 Bays Over Three Years</h3><p>A 2-bay NAS running RAID 1 (mirroring) gives you <strong>50% storage efficiency</strong>: two 12 TB drives yield 12 TB raw (roughly 10.9 TiB usable). When you run out of space, expanding a 2-bay unit requires buying two larger drives and swapping them one by one.</p><p>A 4-bay NAS running RAID 5, RAIDZ1, or Synology SHR-1 requires only <strong>one drive for parity (75% efficiency when full)</strong>. Even better, you can start with two or three drives today and leave one or two bays empty for painless expansion later. If you store 4K video, surveillance streams, or multi-user household backups, the extra $150 upfront for a 4-bay chassis pays for itself on your first storage upgrade.</p><h3 id="cmr-vs-smr-the-non-negotiable-drive-rule">CMR vs. SMR: The Non-Negotiable Drive Rule</h3><p>Never buy Shingled Magnetic Recording (SMR) desktop drives for a RAID or ZFS array. SMR drives overlap data tracks like roof shingles to pack extra gigabytes onto cheap platters. During normal light reads they seem fine, but during a RAID rebuild—when terabytes of sustained random writes hammer every disk—SMR latency spikes by 10x, often causing controllers to drop the drive out of the array completely.</p><aside class="article-callout article-callout--warn" data-highlight-box="true"><div class="article-callout__title">Warning: Always Verify CMR Before Ordering Drives</div><p>Stick strictly to <strong>CMR (Conventional Magnetic Recording)</strong> NAS or enterprise drives such as WD Red Plus (not plain WD Red under 8 TB), Seagate IronWolf / IronWolf Pro, Toshiba N300, or manufacturer-recertified Seagate Exos / WD Ultrastar enterprise drives. Always double-check the exact model datasheet before clicking buy.</p></aside>
 <aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
 <div class="article-callout__title">Related Guides</div>
-<ul class="article-callout__list">
-  <li><a href="what-is-self-hosting-beginners-guide.html" data-interlink="true">What Is Self-Hosting? A Beginner’s Guide</a></li>
-  <li><a href="practical-self-hosting-for-non-developers.html" data-interlink="true">Practical Self-Hosting for Non-Developers: Start Safely Without Coding</a></li>
-</ul>
-</aside>
-<h2 id="separate-compute-from-storage-when-needed">Separate Compute From Storage When Needed</h2>
-<p>Many self-hosters discover a sweet spot: let a quiet, ultra-reliable 2-bay or 4-bay NAS focus purely on serving storage over NFS or SMB, while an inexpensive Intel N100 <a href="best-mini-pc-home-server-2026.html" data-interlink="true">mini PC</a> runs Docker apps like Immich, <a href="how-to-set-up-jellyfin-home-server.html" data-interlink="true">Jellyfin</a>, and <a href="how-to-install-nextcloud-safely-docker.html" data-interlink="true">Nextcloud</a>. You get Synology-level storage stability alongside cheap, easily upgradable compute.</p>
-<h2 id="networking-and-ups-checklist">Networking and UPS Checklist</h2>
-<ol><li><strong>Aim for 2.5GbE if buying new:</strong> Transferring 50 GB photo shoots or RAW video at 280 MB/s instead of 110 MB/s feels night-and-day different.</li><li><strong>Never skip an uninterruptible power supply (UPS):</strong> A $70–$120 USB-connected UPS gracefully shuts down your NAS during power outages before dirty shutdowns damage pools.</li><li><strong>Keep backups separate:</strong> Plug an external USB drive or sync encrypted backups to Backblaze B2 / Hetzner Storage Box—RAID is uptime, not a backup.</li></ol>
-<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
-<div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
   <li><a href="nextcloud-vs-synology-drive-self-host.html" data-interlink="true">Nextcloud vs Synology Drive: Which Should You Self-Host?</a></li>
   <li><a href="3-2-1-backup-strategy-home-server.html" data-interlink="true">3-2-1 Backup Strategy for a Home Server</a></li>
 </ul>
 </aside>
-<h2 id="conclusion">Conclusion</h2>
-<p>Choose a turnkey 2-bay or 4-bay Intel-based NAS if you value quiet reliability and polished backup tooling out of the box, or build a DIY TrueNAS/Unraid machine if you want maximum terabytes per dollar and ZFS flexibility. Either way, insist on CMR drives and budget for an off-site backup from day one.</p>
-<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
-<h3 id="should-i-buy-a-2-bay-or-4-bay-nas">Should I buy a 2-bay or 4-bay NAS?</h3>
-<p>If you only store documents and family photos under 8–12 TB, a 2-bay NAS in RAID 1 (mirroring) works well. If you host 4K media, surveillance video, or plan to expand without replacing all drives at once, a 4-bay NAS saves money long term.</p>
-<h3 id="does-raid-replace-backups">Does RAID replace backups?</h3>
-<p>No. RAID protects uptime if one physical drive dies; it will not save you from accidental deletion, ransomware, fire, or a corrupted filesystem. You still need external or cloud backups.</p>
-<h3 id="should-i-run-docker-containers-directly-on-my-nas-or-on-a-separate-mini-pc">Should I run Docker containers directly on my NAS or on a separate mini PC?</h3>
-<p>Both work. Appliances with weak ARM CPUs should stick to file storage while a mini PC runs apps over SMB/NFS. Intel-based 4-bay NAS units with upgraded RAM can run containers directly.</p>
+<h2 id="capacity-parity-and-power-budget-calculator">Capacity, Parity, and Power Budget Reference</h2><p>Spinning hard drives run 24/7, so drive count directly affects both usable terabytes and your annual electricity bill. Each 3.5-inch 7200 RPM NAS drive typically draws <strong>5W to 8W</strong> active (around 4W spun down), while a modern Intel N100 chassis adds 8W to 12W at idle.</p><div class="table-wrap"><table><thead><tr><th>Configuration (Using 12 TB CMR Drives)</th><th>RAID / Pool Type</th><th>Usable Space (Approx. TiB)</th><th>Fault Tolerance</th><th>Typical Idle Power &amp; Annual Energy*</th></tr></thead><tbody><tr><td>2-Bay (2 x 12 TB)</td><td>RAID 1 / Mirror</td><td>10.9 TiB (50%)</td><td>1 drive failure</td><td>18–24W (~184 kWh/yr)</td></tr><tr><td>4-Bay Start (3 x 12 TB, 1 empty)</td><td>RAID 5 / SHR / RAIDZ1</td><td>21.8 TiB (67%)</td><td>1 drive failure</td><td>24–32W (~245 kWh/yr)</td></tr><tr><td>4-Bay Full (4 x 12 TB)</td><td>RAID 5 / SHR / RAIDZ1</td><td>32.7 TiB (75%)</td><td>1 drive failure</td><td>28–38W (~289 kWh/yr)</td></tr><tr><td>6-Bay Full (6 x 12 TB)</td><td>RAID 6 / RAIDZ2</td><td>43.6 TiB (67%)</td><td>2 drive failures</td><td>40–52W (~403 kWh/yr)</td></tr></tbody></table></div><p><em>*Annual energy assumes 24/7 operation using midpoint wattage multiplied by 8,760 hours. Note that 5400 RPM drives (like WD Red Plus 4–8 TB) run slightly cooler and quieter than 7200 RPM enterprise Exos drives, which matter if the NAS sits in a living room or bedroom.</em></p><h2 id="compute-vs-storage-all-in-one-nas-or-nas-plus-mini-pc">Compute vs. Storage: All-in-One NAS or NAS Plus Mini PC?</h2><p>One of the smartest architectural decisions in <a href="what-is-self-hosting-beginners-guide.html" data-interlink="true">self-hosting</a> is deciding whether your NAS should also run your Docker containers. Low-cost ARM-based NAS boxes work reliably for Samba/NFS file sharing, yet they choke on Plex/<a href="how-to-set-up-jellyfin-home-server.html" data-interlink="true">Jellyfin</a> 4K transcoding, Immich machine learning, or heavy databases.</p><p>You have two clean options:</p><ul><li><strong>All-in-One Intel x86 NAS:</strong> Pick a 4-bay unit with an Intel Celeron/N100/Pentium CPU, upgrade RAM to 16 GB or 32 GB, and add an NVMe SSD dedicated strictly to Docker app configs and databases (keeping spinning HDDs quiet and snappy).</li><li><strong>Separated Storage + Compute (Recommended for Growth):</strong> Buy a quiet, ultra-reliable 2-bay or 4-bay NAS purely for bulk storage, and mount its shares over 2.5GbE NFS to a $180 Intel N100/N150 mini PC running Docker or Proxmox. When you need faster CPU or more RAM in three years, you swap the mini PC without touching your storage array.</li></ul><aside class="article-callout article-callout--tip" data-highlight-box="true"><div class="article-callout__title">Pro Tip: Put Docker Appdata on NVMe, Not Spinning Disks</div><p>Immich thumbnails, Jellyfin SQLite databases, and Nextcloud metadata generate thousands of tiny random I/O operations. Putting container volumes on a mirrored NVMe pool while keeping raw media and photos on HDDs makes every web UI feel instant and prevents constant disk clicking.</p></aside><figure class="article-inline-figure"><img src="https://tse1.mm.bing.net/th?q=mini%20PC%20and%20NAS%20home%20lab%20ups%20battery%20backup&amp;w=624&amp;h=352&amp;c=7" alt="Mini PC compute node paired with a NAS and uninterruptible power supply" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Separating compute (mini PC) from bulk storage (NAS) behind a USB-connected UPS maximizes both performance and uptime.</figcaption></figure><h2 id="networking-ups-protection-and-clean-nfs-mounts">Networking, UPS Protection, and Clean NFS Mounts</h2><p>Hardware longevity and daily speed depend on three unglamorous details that beginners frequently skip.</p><h3 id="upgrade-your-lan-bottleneck-to-2-5gbe">Upgrade Your LAN Bottleneck to 2.5GbE</h3><p>Standard 1GbE tops out around 112 MB/s—slower than a single modern hard drive. A <strong>2.5GbE</strong> port paired with an inexpensive $40 unmanaged 2.5GbE switch pushes sequential transfers to 260–280 MB/s over existing Cat5e or Cat6 cables. That cuts a 100 GB photo or VM backup transfer from 15 minutes down to 6 minutes.</p><h3 id="wire-a-usb-ups-for-graceful-shutdowns">Wire a USB UPS for Graceful Shutdowns</h3><p>Sudden power flickers during writes are the fastest way to corrupt filesystems and trigger multi-hour parity scrubs. A $75–$130 line-interactive UPS (such as APC Back-UPS or CyberPower) with a USB data cable lets your NAS—or Network UPS Tools (NUT)—gracefully unmount shares and power down after 3 to 5 minutes on battery.</p><h3 id="mount-nas-shares-reliably-on-a-separate-compute-node">Mount NAS Shares Reliably on a Separate Compute Node</h3><p>If you pair a mini PC with your NAS, use <code>/etc/fstab</code> with systemd automount flags or a Docker NFS volume so a NAS reboot never hangs your compute host at boot:</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">/etc/fstab + Docker Compose — Safe NFS Mount From NAS to Mini PC</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-yaml"># 1. /etc/fstab entry on mini PC (adjust NAS IP and export path)
+192.168.1.50:/volume1/media  /mnt/nas/media  nfs4  _netdev,noatime,x-systemd.automount,x-systemd.mount-timeout=15  0  0
+
+# 2. Or declare an NFS volume directly in compose.yaml
+services:
+  jellyfin:
+    image: jellyfin/jellyfin:latest
+    volumes:
+      - ./jellyfin-config:/config          # Fast local NVMe
+      - nas_media:/data/movies:ro          # Read-only NAS share
+
+volumes:
+  nas_media:
+    driver: local
+    driver_opts:
+      type: nfs
+      o: addr=192.168.1.50,nolock,soft,ro
+      device: ":/volume1/media"</code></pre></div><h2 id="the-3-2-1-rule-raid-is-uptime-not-backup">The 3-2-1 Rule: RAID Is Uptime, Not Backup</h2><p>RAID and ZFS protect your uptime when a mechanical disk fails—they do <strong>not</strong> protect you from accidental <code>rm -rf</code> commands, ransomware, user deletions synced to clients, or a power surge frying the backplane. Keep at least three copies of critical data, across two different media types, with one copy off-site (such as an encrypted Backblaze B2 bucket, Hetzner Storage Box via Restic/Borg, or a rotated USB drive stored at a relative's house).</p>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+<div class="article-callout__title">Continue Exploring</div>
+<ul class="article-callout__list">
+  <li><a href="how-to-back-up-self-hosted-server-properly.html" data-interlink="true">How to Back Up a Self-Hosted Server Properly</a></li>
+  <li><a href="home-server-security-and-remote-access.html" data-interlink="true">Home-Server Security and Remote Access: Safe Architecture Guide</a></li>
+</ul>
+</aside>
+<h2 id="conclusion">Conclusion</h2><p>Choosing the right NAS for self-hosting comes down to matching your maintenance appetite and three-year capacity needs. Pick a 4-bay Intel-based Synology or UGREEN unit if you want quiet, low-power reliability out of the box, or build a DIY TrueNAS Scale or Unraid server if you need maximum terabytes per dollar and PCIe flexibility. Whichever route you choose, insist on CMR drives, run 2.5GbE networking, plug in a USB-monitored UPS, and automate off-site backups before trusting your NAS with irreplaceable files.</p><h2 id="frequently-asked-questions">Frequently Asked Questions</h2><h3 id="should-i-buy-a-2-bay-or-4-bay-nas-for-self-hosting">Should I buy a 2-bay or 4-bay NAS for self-hosting?</h3><p>Choose a 2-bay NAS in RAID 1 only if your storage needs stay comfortably under 10 to 12 TB for documents and family photos. If you host 4K media, RAW photography, or multiple device backups, a 4-bay NAS delivers 75% usable capacity efficiency and lets you add drives later without replacing existing disks.</p><h3 id="does-raid-or-zfs-replace-an-external-backup">Does RAID or ZFS replace an external backup?</h3><p>No. RAID and ZFS keep your server online when a single physical drive dies, but they immediately mirror accidental deletions, filesystem bugs, or ransomware across every disk. You still need an independent local USB or encrypted off-site cloud backup.</p><h3 id="should-i-run-docker-containers-on-my-nas-or-on-a-separate-mini-pc">Should I run Docker containers on my NAS or on a separate mini PC?</h3><p>If your NAS uses an ARM CPU or has 4 GB of soldered RAM, keep it strictly as a file server and run Docker apps on a separate Intel N100 mini PC over NFS. An x86 4-bay NAS with 16 GB+ RAM and an NVMe app pool can comfortably run both storage and containers in one box.</p>
               <div class="article-tags"><span class="badge badge--navy">NAS</span><span class="badge badge--navy">Storage</span><span class="badge badge--navy">Self-Hosting</span></div>
             </div>
 

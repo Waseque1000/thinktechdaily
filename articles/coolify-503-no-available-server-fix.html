@@ -42,8 +42,8 @@
     "https://tse1.mm.bing.net/th?q=Coolify%20deployment%20dashboard%20server&w=948&h=548&c=7"
   ],
   "datePublished": "2026-11-29",
-  "dateModified": "2026-11-29",
-  "wordCount": 1982,
+  "dateModified": "2026-12-26",
+  "wordCount": 2058,
   "articleSection": "Web Development",
   "author": {
     "@type": "Organization",
@@ -280,6 +280,10 @@
 <ul><li><strong>Proxy:</strong> The route is stale, the domain does not match, or the proxy cannot read Docker’s current state.</li><li><strong>Container:</strong> The deployment stopped, keeps restarting, or did not pass its health check.</li><li><strong>Application port:</strong> The process uses another port or listens only on 127.0.0.1, instead of an address reachable from the container network.</li><li><strong>Host:</strong> Docker cannot keep the container running because the server is unavailable or memory or disk is exhausted.</li></ul>
 <p>A valid DNS record and certificate only show that the request reached an HTTPS endpoint. They do not show that the application container answered it. The key question is whether the container is stopped, running but unhealthy, healthy but unreachable on the configured port, or healthy while the proxy has stale or incorrect routing.</p>
 <p>Do not redeploy first. A redeploy can replace the failed container and remove useful evidence. Record the current state, then make one reversible change at a time.</p>
+<aside class="article-callout article-callout--tip" data-highlight-box="true" aria-label="Key Operational Takeaway">
+<div class="article-callout__title">Key Operational Takeaway</div>
+<p>Start with evidence, then repair only the failed layer. The 503 is fixed when the container stays healthy, uses the configured internal port, the proxy selects the intended server, and both public IP paths return the expected application response.</p>
+</aside>
 <h2 id="before-you-start-capture-evidence">Before you start: capture evidence</h2>
 <p>Start with read-only checks. They show whether the failure is in deployment, the container, the proxy, or the host. Record the time, hostname, deployment name, and exact URL that returns the 503. Save screenshots or copy the relevant output.</p>
 <p>In Coolify, inspect the affected application and server:</p>
@@ -302,7 +306,7 @@ uptime</code></pre></div>
 <div class="article-callout__title">Related Guides</div>
 <ul class="article-callout__list">
   <li><a href="coolify-server-crash-build.html" data-interlink="true">Coolify Server Crash During Build: Diagnose Safely</a></li>
-  <li><a href="deploy-n8n-hetzner-coolify.html" data-interlink="true">Deploy n8n on Hetzner with Coolify, Recoverably</a></li>
+  <li><a href="coolify-4-2-security-update-checklist.html" data-interlink="true">Coolify 4.2 Security Update: Checklist and Verification</a></li>
 </ul>
 </aside>
 <h2 id="trace-the-request-before-changing-anything">Trace the request before changing anything</h2>
@@ -351,7 +355,7 @@ curl -6 -i https://app.example.com/</code></pre></div>
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
   <li><a href="migrate-vercel-to-coolify-nextjs.html" data-interlink="true">Migrate Vercel to Coolify for Next.js: controlled cutover</a></li>
-  <li><a href="docker-troubleshooting-for-homelabs.html" data-interlink="true">Docker Troubleshooting for Homelabs: Fast Fix Playbook</a></li>
+  <li><a href="deploy-n8n-hetzner-coolify.html" data-interlink="true">Deploy n8n on Hetzner with Coolify, Recoverably</a></li>
 </ul>
 </aside>
 <h2 id="conclusion">Conclusion</h2>

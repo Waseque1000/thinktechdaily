@@ -42,8 +42,8 @@
     "https://tse1.mm.bing.net/th?q=local%20AI%20workstation%20running%20n8n&w=948&h=548&c=7"
   ],
   "datePublished": "2026-12-06",
-  "dateModified": "2026-12-06",
-  "wordCount": 2068,
+  "dateModified": "2026-12-26",
+  "wordCount": 2169,
   "articleSection": "Artificial Intelligence",
   "author": {
     "@type": "Organization",
@@ -277,6 +277,10 @@
 <p>Use this setup when a local model can handle the task and the document should stay on a workstation, server, or private network. A smaller model can suit classification when privacy, offline operation, or local cost control matter more than maximum reasoning quality. Local inference does not equal a hosted model. Test the selected model with representative documents first.</p>
 <p>Privacy ends at the edges of your deployment. n8n may store prompts and outputs in execution history. OCR, email, proxy, database, notification, backup, and other connected services may also see the data. A successful local response proves only that inference worked.</p>
 <p>Protect both services. Bind or firewall Ollama so the public internet cannot reach it. Require authentication at any proxy, restrict n8n access, and choose an execution-data retention period. Keep credentials out of prompts. Send only a trimmed excerpt when that is enough.</p>
+<aside class="article-callout article-callout--tip" data-highlight-box="true" aria-label="Key Operational Takeaway">
+<div class="article-callout__title">Key Operational Takeaway</div>
+<p>Start with a direct Ollama API check. Then make n8n reach that endpoint from its actual runtime. After a short prompt works, add schema validation and a visible review route. Do this before connecting sensitive documents or irreversible actions. This order...</p>
+</aside>
 <h2 id="prerequisites-runtime-hardware-model-and-n8n">Prerequisites: runtime, hardware, model, and n8n</h2>
 <p>Before you build, confirm that your runtime, hardware, model, document source, and n8n permissions are ready. The model must fit the task and the available memory. Your network setup also depends on whether n8n and Ollama share a host, container network, or private machine.</p>
 <p>Check these items:</p>
@@ -284,6 +288,7 @@
 <p>GPU acceleration is optional. A CPU-only machine can run a small model, but inference may be slower. Plan shorter prompts, lower concurrency, and a timeout that fits the hardware. A larger model may need more memory and more time for its first response while its weights load.</p>
 <div class="table-wrap"><table><thead><tr><th>Setup</th><th>Ollama address from n8n</th><th>Main trade-off</th></tr></thead><tbody><tr><td>n8n and Ollama on the host</td><td>http://127.0.0.1:11434</td><td>Simplest local test</td></tr><tr><td>n8n in Docker, Ollama on the host</td><td>A correctly configured host-gateway address</td><td>Requires host access configuration</td></tr><tr><td>Both in Docker Compose</td><td>The Ollama service name and port</td><td>Shared network is predictable</td></tr><tr><td>Separate machines</td><td>The Ollama machine’s private IP or protected DNS name</td><td>Firewall and authentication matter</td></tr></tbody></table></div>
 <p>A container’s localhost points to that container. Therefore, localhost inside n8n does not point to the host running Ollama. Docker Desktop may provide a host-gateway name. On Linux, Docker host-gateway configuration may be needed. The exact setting depends on the operating system and Compose setup, so check current Docker documentation.</p>
+<figure class="article-inline-figure" data-bing-enriched="true"><img src="https://tse1.mm.bing.net/th?q=n8n%20Ollama%20Local%20AI%20Verify%20Private%20workflow%20diagram%20workspace&amp;w=624&amp;h=352&amp;c=7" alt="Visual overview for n8n Ollama Local AI: Verify Private Document Triage" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Build an n8n Ollama local AI workflow for private document triage, with Docker networking, schema-checked JSON, visible failures,...</figcaption></figure>
 <aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
 <div class="article-callout__title">Related Guides</div>
 <ul class="article-callout__list">
@@ -322,7 +327,7 @@ ollama list</code></pre></div>
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
   <li><a href="automate-client-onboarding-self-hosted.html" data-interlink="true">Automate Client Onboarding Self-Hosted: Intake to Approval</a></li>
-  <li><a href="n8n-javascript-heap-out-of-memory-docker.html" data-interlink="true">n8n JavaScript Heap Out of Memory Docker: Diagnose &amp; Fix</a></li>
+  <li><a href="n8n-dataforseo-nocodb-keyword-workflow.html" data-interlink="true">n8n DataForSEO NocoDB Workflow for Rerun-Safe Keywords</a></li>
 </ul>
 </aside>
 <h2 id="conclusion">Conclusion</h2>

@@ -42,8 +42,8 @@
     "https://tse1.mm.bing.net/th?q=Docker%20containers%20on%20VPS%20server%20photo&w=948&h=548&c=7"
   ],
   "datePublished": "2026-11-28",
-  "dateModified": "2026-11-28",
-  "wordCount": 1359,
+  "dateModified": "2026-12-26",
+  "wordCount": 1436,
   "articleSection": "Gadgets & Technology",
   "author": {
     "@type": "Organization",
@@ -266,6 +266,10 @@
 <div class="table-wrap"><table><thead><tr><th>Workload</th><th>Cautious starting point</th></tr></thead><tbody><tr><td>Lightweight web services or small APIs</td><td>4–8 containers</td></tr><tr><td>Typical production apps with shared services</td><td>2–4 apps</td></tr><tr><td>Databases, search, queues, or media processing</td><td>1–2 major workloads</td></tr></tbody></table></div>
 <p>Use these figures to plan a first deployment, not to promise uptime. One published example reports running eight Docker containers on 4 GB. That is an individual workload report, not a transferable limit. Another VPS guide treats 4 GB as a starting size for multiple services with monitoring. It recommends 8 GB for more headroom. Your own peak measurements are the better decision rule.</p>
 <figure class="article-inline-figure"><img src="https://tse1.mm.bing.net/th?q=VPS%20server%20running%20Docker%20containers&amp;w=624&amp;h=352&amp;c=7" alt="A VPS server viewed on a desk with Docker containers running on it." width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>A VPS server viewed on a desk with Docker containers running on it.</figcaption></figure>
+<aside class="article-callout article-callout--tip" data-highlight-box="true" aria-label="Key Operational Takeaway">
+<div class="article-callout__title">Key Operational Takeaway</div>
+<p>Start with 4–8 lightweight containers as a cautious planning range, or less for databases, search, media processing, and other burst-heavy workloads. Then replace the estimate with measurements from your actual Compose stack, shared services, peak jobs,...</p>
+</aside>
 <h2 id="turn-4-gb-into-a-usable-capacity-budget">Turn 4 GB into a usable capacity budget</h2>
 <p>Your containers cannot use all 4 GB. Linux, system services, Docker Engine, filesystem cache, monitoring, logging, and traffic bursts also need room. As a planning heuristic, leave about 1–1.5 GiB uncommitted. Treat roughly 2.5–3 GiB as the initial container budget, including temporary peaks. The exact split depends on the image, kernel, provider, and monitoring stack.</p>
 <p>A VPS guide uses about 512 MB for the operating system on a 2 GB plan. That figure is a reference point, not a universal 4 GB allocation.</p>
@@ -310,8 +314,8 @@ docker compose logs --tail=100</code></pre></div>
 <aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
-  <li><a href="invoiceshelf-docker-compose.html" data-interlink="true">InvoiceShelf Docker Compose: Start to Verified Backups</a></li>
   <li><a href="docker-ufw-firewall-ubuntu-fix.html" data-interlink="true">Docker bypassing UFW firewall Ubuntu fix: trace ports safely</a></li>
+  <li><a href="install-dokploy-hetzner-ubuntu.html" data-interlink="true">Install Dokploy Hetzner Ubuntu: A Verified Setup Runbook</a></li>
 </ul>
 </aside>
 <h2 id="conclusion">Conclusion</h2>

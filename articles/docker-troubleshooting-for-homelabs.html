@@ -11,7 +11,7 @@
     gtag('js', new Date());
   </script>
   <title>Docker Troubleshooting for Homelabs: Fast Fix Playbook | Think Tech Daily</title>
-  <meta name="description" content="Fix common homelab Docker issues systematically: inspect logs, exit codes, volume permissions, bridge networking, and DNS without wiping containers blindly.">
+  <meta name="description" content="Docker troubleshooting for homelabs made fast: inspect exit codes, fix bind-mount permissions, debug bridge DNS and reverse proxy 502s, and clean disk safely.">
   <meta name="keywords" content="docker troubleshooting for homelabs, Docker, Homelab, Troubleshooting">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://thinktechdaily.com/articles/docker-troubleshooting-for-homelabs.html">
@@ -21,14 +21,14 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Think Tech Daily">
   <meta property="og:title" content="Docker Troubleshooting for Homelabs: Fast Fix Playbook">
-  <meta property="og:description" content="Fix common homelab Docker issues systematically: inspect logs, exit codes, volume permissions, bridge networking, and DNS without wiping containers blindly.">
+  <meta property="og:description" content="Docker troubleshooting for homelabs made fast: inspect exit codes, fix bind-mount permissions, debug bridge DNS and reverse proxy 502s, and clean disk safely.">
   <meta property="og:url" content="https://thinktechdaily.com/articles/docker-troubleshooting-for-homelabs.html">
   <meta property="og:image" content="https://tse1.mm.bing.net/th?q=Docker%20container%20logs%20terminal%20homelab&w=948&h=548&c=7">
   <meta property="article:published_time" content="2026-12-03">
   <meta property="article:section" content="Software &amp; Applications">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Docker Troubleshooting for Homelabs: Fast Fix Playbook">
-  <meta name="twitter:description" content="Fix common homelab Docker issues systematically: inspect logs, exit codes, volume permissions, bridge networking, and DNS without wiping containers blindly.">
+  <meta name="twitter:description" content="Docker troubleshooting for homelabs made fast: inspect exit codes, fix bind-mount permissions, debug bridge DNS and reverse proxy 502s, and clean disk safely.">
   <meta name="twitter:image" content="https://tse1.mm.bing.net/th?q=Docker%20container%20logs%20terminal%20homelab&w=948&h=548&c=7">
 
     <script type="application/ld+json">
@@ -36,14 +36,14 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Docker Troubleshooting for Homelabs: Fast Fix Playbook",
-  "description": "Fix common homelab Docker issues systematically: inspect logs, exit codes, volume permissions, bridge networking, and DNS without wiping containers blindly.",
+  "description": "Docker troubleshooting for homelabs made fast: inspect exit codes, fix bind-mount permissions, debug bridge DNS and reverse proxy 502s, and clean disk safely.",
   "keywords": "docker troubleshooting for homelabs, Docker, Homelab, Troubleshooting",
   "image": [
     "https://tse1.mm.bing.net/th?q=Docker%20container%20logs%20terminal%20homelab&w=948&h=548&c=7"
   ],
   "datePublished": "2026-12-03",
-  "dateModified": "2026-12-03",
-  "wordCount": 679,
+  "dateModified": "2026-12-26",
+  "wordCount": 1631,
   "articleSection": "Software & Applications",
   "author": {
     "@type": "Organization",
@@ -93,26 +93,26 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Why does my container lose its settings whenever I update it?",
+      "name": "Why does my container keep restarting with exit code 1?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Its configuration directory is not mounted to a persistent host path or named Docker volume. Check the image documentation for the exact internal data path (such as /config or /app/data) and map it in compose.yml."
+        "text": "Exit code 1 means the application inside the container stopped due to a configuration or runtime error—usually a missing environment variable, malformed config file, wrong file permission, or a database that was not ready yet. Run docker compose logs --tail=100 on the failing service to read the exact error line."
       }
     },
     {
       "@type": "Question",
-      "name": "Is it safe to run `docker system prune -a --volumes` when troubleshooting?",
+      "name": "How do I fix permission denied errors on Docker bind mounts?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Avoid --volumes during troubleshooting. Removing unused volumes can permanently delete databases or uploads belonging to any stopped container. Use docker image prune only after confirming which containers are running."
+        "text": "Match the numeric UID and GID between the host folder and the container process. Use PUID/PGID or user: 1000:1000 where supported, verify the container’s active UID with docker exec id, and run chown -R on the host path to align ownership safely."
       }
     },
     {
       "@type": "Question",
-      "name": "Why can one container not reach another by container name?",
+      "name": "What is the safest way to clean up Docker disk space without losing data?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Docker\u2019s embedded DNS only resolves service names on **user-defined bridge networks**, not the legacy default bridge network. Declare a named network in compose.yml or attach both stacks to a shared external network."
+        "text": "Inspect space with docker system df, then run docker image prune -a and docker builder prune without adding --volumes. Also configure log rotation (max-size and max-file) in /etc/docker/daemon.json so runaway crash logs cannot fill your drive."
       }
     }
   ]
@@ -201,7 +201,7 @@
 
             <a class="badge" href="../category.html?cat=software">Software &amp; Applications</a>
             <h1 class="article-header__headline">Docker Troubleshooting for Homelabs: Fast Fix Playbook</h1>
-            <p class="article-header__subtitle">Fix common homelab Docker issues systematically: inspect logs, exit codes, volume permissions, bridge networking, and DNS without wiping containers blindly.</p>
+            <p class="article-header__subtitle">Diagnose and fix homelab Docker issues in five minutes—decode exit codes, read container logs, resolve PUID/PGID volume permissions, untangle bridge DNS, and reclaim disk space safely.</p>
 
             <div class="article-byline">
               <div class="article-byline__author">
@@ -215,7 +215,7 @@
               <div class="article-byline__meta">
                 <time datetime="2026-12-03">Dec 3, 2026</time>
                 <span aria-hidden="true">•</span>
-                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>4 min read</span></span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>8 min read</span></span>
               </div>
             </div>
           </div>
@@ -235,15 +235,17 @@
             <div class="article-toc-card">
               <h2 class="article-toc__title">Table of Contents</h2>
               <ul class="toc-list" id="article-toc-list">
-                <li class="toc-item toc-item--h2"><a href="#start-with-status-exit-codes-and-logs" data-toc-link="start-with-status-exit-codes-and-logs">Start With Status, Exit Codes, and Logs</a></li>
-<li class="toc-item toc-item--h2"><a href="#fix-volume-permission-and-path-mistakes" data-toc-link="fix-volume-permission-and-path-mistakes">Fix Volume Permission and Path Mistakes</a></li>
-<li class="toc-item toc-item--h2"><a href="#debug-container-to-container-networking-and-dns" data-toc-link="debug-container-to-container-networking-and-dns">Debug Container-to-Container Networking and DNS</a></li>
-<li class="toc-item toc-item--h2"><a href="#prevent-disk-exhaustion-from-dangling-images" data-toc-link="prevent-disk-exhaustion-from-dangling-images">Prevent Disk Exhaustion From Dangling Images</a></li>
+                <li class="toc-item toc-item--h2"><a href="#the-five-minute-docker-triage-sequence" data-toc-link="the-five-minute-docker-triage-sequence">The Five-Minute Docker Triage Sequence</a></li>
+<li class="toc-item toc-item--h2"><a href="#decode-exit-codes-and-oom-kills" data-toc-link="decode-exit-codes-and-oom-kills">Decode Exit Codes and OOM Kills</a></li>
+<li class="toc-item toc-item--h2"><a href="#fix-bind-mount-permissions-and-puid-pgid" data-toc-link="fix-bind-mount-permissions-and-puid-pgid">Fix Bind-Mount Permissions and PUID/PGID Mismatches</a></li>
+<li class="toc-item toc-item--h2"><a href="#untangle-bridge-networking-dns-and-proxy-502s" data-toc-link="untangle-bridge-networking-dns-and-proxy-502s">Untangle Bridge Networking, DNS, and Reverse Proxy 502s</a></li>
+<li class="toc-item toc-item--h2"><a href="#recover-disk-space-without-wiping-data" data-toc-link="recover-disk-space-without-wiping-data">Recover Disk Space Without Wiping Persistent Data</a></li>
+<li class="toc-item toc-item--h2"><a href="#prevent-future-breakage-with-pinned-tags-and-backups" data-toc-link="prevent-future-breakage-with-pinned-tags-and-backups">Prevent Future Breakage With Pinned Tags and Backups</a></li>
 <li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
 <li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
-<li class="toc-item toc-item--h3"><a href="#why-does-my-container-lose-its-settings-whenever-i-update-it" data-toc-link="why-does-my-container-lose-its-settings-whenever-i-update-it">Why does my container lose its settings whenever I update it?</a></li>
-<li class="toc-item toc-item--h3"><a href="#is-it-safe-to-run-docker-system-prune-a-volumes-when-troubleshooting" data-toc-link="is-it-safe-to-run-docker-system-prune-a-volumes-when-troubleshooting">Is it safe to run `docker system prune -a --volumes` when troubleshooting?</a></li>
-<li class="toc-item toc-item--h3"><a href="#why-can-one-container-not-reach-another-by-container-name" data-toc-link="why-can-one-container-not-reach-another-by-container-name">Why can one container not reach another by container name?</a></li>
+<li class="toc-item toc-item--h3"><a href="#why-does-my-container-keep-restarting-with-exit-code-1" data-toc-link="why-does-my-container-keep-restarting-with-exit-code-1">Why does my container keep restarting with exit code 1?</a></li>
+<li class="toc-item toc-item--h3"><a href="#how-do-i-fix-permission-denied-errors-on-docker-bind-mounts" data-toc-link="how-do-i-fix-permission-denied-errors-on-docker-bind-mounts">How do I fix permission denied errors on Docker bind mounts?</a></li>
+<li class="toc-item toc-item--h3"><a href="#what-is-the-safest-way-to-clean-up-docker-disk-space-without-losing-data" data-toc-link="what-is-the-safest-way-to-clean-up-docker-disk-space-without-losing-data">What is the safest way to clean up Docker disk space without losing data?</a></li>
               </ul>
 
               <div class="article-share-box">
@@ -267,16 +269,33 @@
           <div>
             <div class="article-prose" id="article-prose">
               <p class="article-lead">When a self-hosted app refuses to start or disappears after an update, guessing at <code>docker compose down</code> and <code>up</code> rarely reveals why it broke. A calm, five-minute diagnostic sequence separates image bugs, permission mismatches, port conflicts, and Docker networking mistakes before you touch persistent data.</p>
-<h2 id="start-with-status-exit-codes-and-logs">Start With Status, Exit Codes, and Logs</h2>
-<p>Every container leaves clear evidence when it crashes. Before editing your <code>compose.yml</code>, inspect the container’s exit code and last 100 log lines:</p>
-<div class="code-block"><div class="code-block__header"><span class="code-block__title">Read-only Docker inspection commands</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">docker ps -a
-docker inspect --format=&#x27;{{.State.Status}} | ExitCode={{.State.ExitCode}} | OOMKilled={{.State.OOMKilled}}&#x27; &lt;container&gt;
-docker logs --tail 100 --timestamps &lt;container&gt;</code></pre></div>
-<div class="table-wrap"><table><thead><tr><th>Symptom or Exit Code</th><th>Likely Cause</th><th>First Fix to Check</th></tr></thead><tbody><tr><td><code>OOMKilled=true</code> (Exit <code>137</code>)</td><td>Container exceeded memory or host RAM</td><td>Check <code>free -h</code>, raise <code>mem_limit</code>, or add swap</td></tr><tr><td>Exit <code>1</code> right at startup</td><td>Missing <code>.env</code> variable or invalid config syntax</td><td>Compare <code>docker compose config</code> against docs</td></tr><tr><td><code>Permission denied</code> in logs</td><td>Host volume owned by root vs container <code>PUID</code>/<code>PGID</code></td><td>Match <code>chown</code> on host folder or set <code>user:</code></td></tr><tr><td><code>Bind for 0.0.0.0:8080 failed</code></td><td>Another container or host daemon uses that port</td><td>Run <code>ss -lntp</code> and remap the host port</td></tr><tr><td><code>Connection refused</code> between apps</td><td>Container tries to reach <code>localhost</code> instead of service name</td><td>Put both services on the same Docker network</td></tr></tbody></table></div>
-<h2 id="fix-volume-permission-and-path-mistakes">Fix Volume Permission and Path Mistakes</h2>
-<p>Permission errors account for nearly half of homelab container failures—especially with media apps, <a href="paperless-ngx-consumer-not-picking-up-files.html" data-interlink="true">Paperless-ngx</a>, and databases. Inside a container, an application often runs as a non-root UID (such as <code>1000:1000</code> or <code>999:999</code>), while the host directory you created with <code>sudo mkdir</code> belongs to <code>root:root</code>.</p>
-<ol><li>Check the numeric UID/GID expected by the image (<code>PUID</code>/<code>PGID</code> environment variables or <code>user:</code> directive).</li><li>Inspect the host folder ownership with <code>ls -ln /path/to/data</code>.</li><li>Align ownership cleanly instead of running <code>chmod 777</code> across sensitive data folders.</li></ol>
-<p>Also verify that you are using <strong>named volumes</strong> or <strong>explicit bind mounts</strong> for database directories. Anonymous volumes or missing mounts are the top reason configurations reset after recreating a container.</p>
+
+<h2 id="the-five-minute-docker-triage-sequence">The Five-Minute Docker Triage Sequence</h2>
+<p>Almost every homelab outage falls into one of four buckets: the container crashed immediately on startup, the process is running but blocked by volume permissions, a host port or firewall rule collided, or two containers cannot resolve each other over Docker’s internal DNS. Running four read-only inspection commands before changing any YAML file pinpoints the bucket in under a minute.</p>
+
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">60-second-triage.sh — Read-Only Homelab Diagnostic Sequence</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash"># 1. Check container status, restart loops, and bound host ports
+docker ps -a --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
+
+# 2. Read the last 100 log lines with timestamps for the failing service
+docker compose logs --tail=100 -t app_service
+
+# 3. Inspect exact exit code, OOMKilled flag, mounts, and attached networks
+docker inspect app_service --format 'Exit={{.State.ExitCode}} OOM={{.State.OOMKilled}} Error={{.State.Error}}'
+
+# 4. Check host port listeners and Docker disk usage
+ss -tulpn | grep -E ':(80|443|8080|8096)\b'
+docker system df</code></pre></div>
+
+<p>Resist the urge to delete volumes or recreate stacks before reading those outputs. Even a container that exits in 0.4 seconds leaves both an exit code and at least a few lines in <code>docker compose logs</code> explaining whether a database password failed, a config file was malformed, or the kernel killed it for memory exhaustion.</p>
+
+<figure class="article-inline-figure"><img src="https://tse1.mm.bing.net/th?q=docker%20container%20logs%20linux%20terminal%20troubleshooting&amp;w=624&amp;h=352&amp;c=7" alt="Engineer inspecting Docker container exit codes, logs, and bridge network status in Linux terminal" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Inspecting container exit codes, OOM flags, and bridge attachments pinpoints root causes without risking persistent volumes.</figcaption></figure>
+
+<h2 id="decode-exit-codes-and-oom-kills">Decode Exit Codes and OOM Kills</h2>
+<p>Docker container exit codes come directly from the Linux kernel and container entrypoint. Learning the six most common codes turns vague “Restarting (1)” symptoms into specific action items.</p>
+
+<div class="table-wrap"><table><thead><tr><th>Exit Code / State</th><th>Meaning</th><th>Typical Homelab Cause</th><th>Fast Verification &amp; Fix</th></tr></thead><tbody><tr><td><code>Exit 1</code></td><td>Application fatal error</td><td>Missing <code>.env</code> variable, bad YAML syntax, DB connection refused</td><td>Check <code>docker compose logs</code>; validate <code>docker compose config</code></td></tr><tr><td><code>Exit 126 / 127</code></td><td>Command not executable / not found</td><td>Wrong architecture (ARM64 vs AMD64), missing script <code>+x</code> bit, CRLF line endings</td><td>Run <code>uname -m</code> vs image manifest; convert CRLF to LF</td></tr><tr><td><code>Exit 137</code></td><td>Killed via <code>SIGKILL</code></td><td>Out-of-memory (<code>OOMKilled: true</code>) or hard stop timeout exceeded</td><td>Check <code>dmesg -T | grep -i oom</code>; raise mem limit or add swap</td></tr><tr><td><code>Exit 139</code></td><td>Segmentation fault (<code>SIGSEGV</code>)</td><td>Corrupted SQLite/DB binary, AVX instruction mismatch on older CPU</td><td>Test pinned prior image tag; verify CPU instruction flags</td></tr><tr><td><code>Exit 143</code></td><td>Graceful <code>SIGTERM</code></td><td>Normal stop or host reboot while container drained connections</td><td>Expected during updates; ensure <code>restart: unless-stopped</code></td></tr><tr><td><code>Restarting</code> loop</td><td>Crash immediately after boot</td><td>Entrypoint dependency not ready (PostgreSQL still initializing)</td><td>Add <code>healthcheck</code> + <code>depends_on: condition: service_healthy</code></td></tr></tbody></table></div>
+
+<p>When a service crashes with <code>Exit 137</code> and <code>OOMKilled: true</code>, check whether a photo-indexing or media-scanning worker spiked RAM during first import. Raising <code>mem_limit</code> (or throttling concurrent worker threads in the app’s environment variables) immediately stabilizes the host without buying new hardware.</p>
 <aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
 <div class="article-callout__title">Related Guides</div>
 <ul class="article-callout__list">
@@ -284,28 +303,70 @@ docker logs --tail 100 --timestamps &lt;container&gt;</code></pre></div>
   <li><a href="docker-ufw-firewall-ubuntu-fix.html" data-interlink="true">Docker bypassing UFW firewall Ubuntu fix: trace ports safely</a></li>
 </ul>
 </aside>
-<h2 id="debug-container-to-container-networking-and-dns">Debug Container-to-Container Networking and DNS</h2>
-<p>Inside <a href="docker-compose-beginners-safe-template.html" data-interlink="true">Docker Compose</a>, <code>localhost</code> inside Container A refers only to Container A itself—never to a database in Container B or a service on the host.</p>
-<ul><li><strong>Use Compose service names:</strong> If your Postgres service is named <code>db</code>, point your app’s <code>DB_HOST</code> to <code>db</code>, not <code>127.0.0.1</code>.</li><li><strong>Attach shared proxies explicitly:</strong> If Traefik, Caddy, or <a href="nginx-proxy-manager-vs-caddy-beginners.html" data-interlink="true">Nginx Proxy Manager</a> sits in a separate Compose file, both stacks must attach to a shared external Docker bridge network.</li><li><strong>Test inside the failing container:</strong> Verify DNS resolution and port reachability directly from the app container rather than from the host shell:</li></ul>
-<div class="code-block"><div class="code-block__header"><span class="code-block__title">Test internal Docker DNS and port reachability</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">docker exec -it &lt;app-container&gt; sh -c &quot;getent hosts db &amp;&amp; nc -zv db 5432&quot;</code></pre></div>
-<h2 id="prevent-disk-exhaustion-from-dangling-images">Prevent Disk Exhaustion From Dangling Images</h2>
-<p>Over months of updates, unused Docker images, stopped containers, and build caches silently fill small homelab SSDs until databases fail to write. Check <code>docker system df</code> monthly and prune unused images safely with <code>docker image prune -f</code>—<strong>never run <code>docker volume prune</code> without verifying what unattached volumes contain first</strong>.</p>
+<h2 id="fix-bind-mount-permissions-and-puid-pgid">Fix Bind-Mount Permissions and PUID/PGID Mismatches</h2>
+<p>Permission denied errors (<code>EACCES</code>, <code>PermissionError</code>, or SQLite <code>readonly database</code>) are the #1 pain point in Docker troubleshooting for homelabs. They happen because Linux tracks file ownership by numeric user ID (UID) and group ID (GID), not usernames. If your host folder belongs to user <code>1000:1000</code> (your normal Linux user) while the container runs internally as UID <code>999</code> (common for Postgres) or UID <code>1001</code>, the container cannot write to your bind mount.</p>
+<p>Avoid fixing permissions with <code>chmod -R 777</code>—it breaks SSH/security assumptions and masks real ownership bugs. Instead, match the container’s user ID to the host directory owner cleanly:</p>
+<ul>
+  <li><strong>LinuxServer.io and similar homelab images:</strong> Set <code>PUID=1000</code> and <code>PGID=1000</code> in <code>environment</code>, matching the output of <code>id -u</code> and <code>id -g</code> on your host.</li>
+  <li><strong>Official upstream images (Postgres, Redis, <a href="how-to-set-up-jellyfin-home-server.html" data-interlink="true">Jellyfin</a>, Caddy):</strong> Check what UID the container process uses with <code>docker exec &lt;name&gt; id</code>, or explicitly set <code>user: "1000:1000"</code> in Compose when the image supports non-root execution, then align host folder ownership with <code>sudo chown -R 1000:1000 ./data</code>.</li>
+  <li><strong>Read-only NAS / NFS mounts:</strong> Ensure the NFS export includes <code>no_root_squash</code> only when strictly necessary, or map the container UID to the NAS share’s owner UID.</li>
+</ul>
+
+<aside class="article-callout article-callout--tip" data-highlight-box="true"><div class="article-callout__title">Pro Tip</div><p>Run <code>docker compose config</code> before every restart after editing YAML or <code>.env</code> files. It prints the fully interpolated Compose configuration—catching missing environment variables (that silently expand to empty strings), misaligned indentation, and duplicate volume targets before Docker touches a running container.</p></aside>
+
+<h2 id="untangle-bridge-networking-dns-and-proxy-502s">Untangle Bridge Networking, DNS, and Reverse Proxy 502s</h2>
+<p>Two networking myths cause most homelab 502 Bad Gateway errors. First, inside any container, <code>127.0.0.1</code> (<code>localhost</code>) points only to <em>that single container</em>—never to the host machine and never to a sibling container (unless using <code>network_mode: host</code>). If your Caddy or <a href="nginx-proxy-manager-vs-caddy-beginners.html" data-interlink="true">Nginx Proxy Manager</a> container tries to proxy to <code>http://127.0.0.1:8096</code>, it will fail with connection refused.</p>
+<p>Second, Docker’s legacy default <code>bridge</code> network does <strong>not</strong> provide automatic container-name DNS resolution. Only <strong>user-defined bridge networks</strong> (which Compose creates automatically per stack, or which you share as an <code>external: true</code> proxy network) let <code>reverse-proxy</code> resolve <code>http://jellyfin:8096</code> by service name.</p>
+
+<div class="table-wrap"><table><thead><tr><th>Networking Symptom</th><th>Likely Root Cause</th><th>Exact Fix</th></tr></thead><tbody><tr><td>Reverse proxy returns <code>502 Bad Gateway</code></td><td>Proxy targets host port or <code>localhost</code> instead of container port on shared network</td><td>Attach both containers to one user-defined bridge; proxy to <code>http://service_name:internal_port</code></td></tr><tr><td><code>dial tcp: lookup db: no such host</code></td><td>Containers sit on separate Compose default networks or legacy <code>bridge</code></td><td>Declare shared network under top-level <code>networks:</code> and attach both services</td></tr><tr><td><code>Bind for 0.0.0.0:8080 failed: port is already allocated</code></td><td>Another container or host daemon (Apache, Nginx, Synology DSM) holds port 8080</td><td>Identify owner with <code>ss -tulpn | grep :8080</code>; remap left side (e.g., <code>8081:8080</code>)</td></tr><tr><td>Container has no outbound internet / apt fails</td><td>Host DNS stub (<code>127.0.0.53</code>) unreachable or firewall (UFW) blocks Docker bridge</td><td>Check <code>/etc/docker/daemon.json</code> DNS or allow <code>docker0</code>/<code>br-*</code> forwarding rules</td></tr></tbody></table></div>
+
+<p>When a service is already running and you suspect DNS, port binding, or file ownership inside the container namespace, jump directly inside with a short interactive probe instead of guessing from the host.</p>
+
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">network-and-perm-probe.sh — Verify Bridge DNS, Listening Sockets, and Ownership</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash"># 1. Confirm which networks the reverse proxy and target app actually share
+docker inspect -f '{{range $k, $v := .NetworkSettings.Networks}}{{$k}} {{end}}' caddy app_service
+
+# 2. Test internal DNS and HTTP reachability FROM inside the proxy container
+docker exec caddy wget -qO- --spider http://app_service:8080/health || echo "Unreachable on internal port"
+
+# 3. Inspect UID/GID inside the app container vs numeric ownership of the mounted volume
+docker exec app_service id
+docker exec app_service ls -ldn /app/data
+
+# 4. Recreate only the updated service after fixing Compose or .env
+docker compose up -d --force-recreate app_service</code></pre></div>
+
+<figure class="article-inline-figure"><img src="https://tse1.mm.bing.net/th?q=docker%20bridge%20network%20reverse%20proxy%20architecture%20diagram&amp;w=624&amp;h=352&amp;c=7" alt="Docker user-defined bridge network connecting Caddy reverse proxy to isolated app and database containers" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Placing your reverse proxy and backend services on a shared user-defined bridge enables service-name DNS without exposing internal ports to the LAN.</figcaption></figure>
+
+<h2 id="recover-disk-space-without-wiping-data">Recover Disk Space Without Wiping Persistent Data</h2>
+<p>A full root SSD (<code>100%</code> used on <code>/var/lib/docker</code>) mimics dozens of unrelated bugs: Postgres refuses writes, containers fail healthchecks, and image pulls hang midway. Before running cleanup commands, check what is consuming space with <code>docker system df -v</code>. Often, three culprits eat 90% of wasted gigabytes: unrotated JSON container logs, dangling multi-gigabyte images from months of Watchtower/Compose pulls, and orphaned build caches.</p>
+
+<aside class="article-callout article-callout--warn" data-highlight-box="true"><div class="article-callout__title">Common Pitfall</div><p>Never run <code>docker compose down -v</code> or <code>docker system prune -a --volumes</code> when troubleshooting a broken app unless you have verified backups and intend to erase databases. The <code>-v</code> and <code>--volumes</code> flags permanently delete unattached named volumes—including PostgreSQL, Redis, and app state.</p></aside>
+
+<p>To reclaim disk space safely while leaving all volumes and running stacks untouched:</p>
+<ul>
+  <li><strong>Prune only unused images and build cache:</strong> Run <code>docker image prune -af --filter "until=168h"</code> and <code>docker builder prune -af</code> to remove old images older than seven days without touching active containers or any named volumes.</li>
+  <li><strong>Cap container log growth globally:</strong> Docker’s default <code>json-file</code> logger has no size limit, allowing a chatty container in a crash loop to fill a 128 GB SSD overnight. Set <code>max-size: "10m"</code> and <code>max-file: "3"</code> inside <code>/etc/docker/daemon.json</code> so logs rotate automatically.</li>
+</ul>
+
+<h2 id="prevent-future-breakage-with-pinned-tags-and-backups">Prevent Future Breakage With Pinned Tags and Backups</h2>
+<p>Most sudden homelab breakages happen right after an automatic pull of <code>:latest</code> introduces a major database version jump (such as Postgres 15 to 16) or a breaking environment variable rename. Pin major versions (for example, <code>postgres:16-alpine</code> or <code>ghcr.io/immich-app/immich-server:v1.120</code>), read release notes before bumping major tags, and back up your <code>compose.yaml</code> alongside persistent volumes before upgrading.</p>
 <aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
   <li><a href="invoiceshelf-docker-compose.html" data-interlink="true">InvoiceShelf Docker Compose: Start to Verified Backups</a></li>
-  <li><a href="coolify-503-no-available-server-fix.html" data-interlink="true">Coolify 503 No Available Server Fix: Find the Fault</a></li>
+  <li><a href="how-many-docker-apps-4gb-ram-vps.html" data-interlink="true">How Many Docker Apps on a 4GB RAM VPS?</a></li>
 </ul>
 </aside>
 <h2 id="conclusion">Conclusion</h2>
-<p>Reliable Docker troubleshooting for homelabs comes down to reading exit codes and logs first, matching host volume permissions cleanly, connecting services over shared Docker networks by name, and keeping host disk space healthy.</p>
+<p>Effective <strong>Docker troubleshooting for homelabs</strong> replaces frantic restarts with a repeatable five-minute routine. Start with <code>docker ps -a</code>, logs, and <code>docker inspect</code> to separate exit codes from OOM kills; align numeric UID/GID ownership on bind mounts; place proxies and apps on user-defined bridge networks; and prune old images without ever touching <code>--volumes</code> blindly.</p>
+
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
-<h3 id="why-does-my-container-lose-its-settings-whenever-i-update-it">Why does my container lose its settings whenever I update it?</h3>
-<p>Its configuration directory is not mounted to a persistent host path or named Docker volume. Check the image documentation for the exact internal data path (such as <code>/config</code> or <code>/app/data</code>) and map it in <code>compose.yml</code>.</p>
-<h3 id="is-it-safe-to-run-docker-system-prune-a-volumes-when-troubleshooting">Is it safe to run <code>docker system prune -a --volumes</code> when troubleshooting?</h3>
-<p>Avoid <code>--volumes</code> during troubleshooting. Removing unused volumes can permanently delete databases or uploads belonging to any stopped container. Use <code>docker image prune</code> only after confirming which containers are running.</p>
-<h3 id="why-can-one-container-not-reach-another-by-container-name">Why can one container not reach another by container name?</h3>
-<p>Docker’s embedded DNS only resolves service names on <strong>user-defined bridge networks</strong>, not the legacy default <code>bridge</code> network. Declare a named network in <code>compose.yml</code> or attach both stacks to a shared external network.</p>
+<h3 id="why-does-my-container-keep-restarting-with-exit-code-1">Why does my container keep restarting with exit code 1?</h3>
+<p>Exit code 1 means the application inside the container stopped due to a configuration or runtime error—usually a missing environment variable, malformed config file, wrong file permission, or a database that was not ready yet. Run <a href="docker-compose-beginners-safe-template.html" data-interlink="true">docker compose</a> logs --tail=100 on the failing service to read the exact error line.</p>
+<h3 id="how-do-i-fix-permission-denied-errors-on-docker-bind-mounts">How do I fix permission denied errors on Docker bind mounts?</h3>
+<p>Match the numeric UID and GID between the host folder and the container process. Use PUID/PGID or user: 1000:1000 where supported, verify the container’s active UID with docker exec id, and run chown -R on the host path to align ownership safely.</p>
+<h3 id="what-is-the-safest-way-to-clean-up-docker-disk-space-without-losing-data">What is the safest way to clean up Docker disk space without losing data?</h3>
+<p>Inspect space with docker system df, then run docker image prune -a and docker builder prune without adding --volumes. Also configure log rotation (max-size and max-file) in /etc/docker/daemon.json so runaway crash logs cannot fill your drive.</p>
               <div class="article-tags"><span class="badge badge--navy">Docker</span><span class="badge badge--navy">Homelab</span><span class="badge badge--navy">Troubleshooting</span></div>
             </div>
 

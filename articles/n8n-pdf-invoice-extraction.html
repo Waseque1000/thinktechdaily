@@ -42,8 +42,8 @@
     "https://tse1.mm.bing.net/th?q=scanned%20invoice%20beside%20laptop&w=948&h=548&c=7"
   ],
   "datePublished": "2026-12-05",
-  "dateModified": "2026-12-05",
-  "wordCount": 1962,
+  "dateModified": "2026-12-26",
+  "wordCount": 2038,
   "articleSection": "Artificial Intelligence",
   "author": {
     "@type": "Organization",
@@ -274,6 +274,10 @@
 <p>Prepare access to the intake source, an OCR or document-AI provider if needed, and the destination system. Decide where to retain original PDFs and raw extraction results. Also decide who reviews exceptions and which fields accounting requires.</p>
 <p>A workflow can receive files from an Email Trigger, Webhook, Google Drive Trigger, Microsoft 365, or an S3-compatible storage event. Some n8n examples use Google Drive, Extract from File (PDF), Information Extractor, a Google Gemini chat model, batch processing, and <a href="how-to-automate-lead-collection-website-forms-google-sheets.html" data-interlink="true">Google Sheets</a>. Another processes PDF attachments from incoming email and saves structured results to Google Sheets. Treat these as patterns. Before production, check each current node&#x27;s input format, binary behavior, limits, credentials, and privacy terms in its official documentation.</p>
 <p>Use n8n credentials instead of hard-coded tokens. Check the current retention, region, training-use, deletion, pricing, and API-limit terms for each external OCR or AI service. For self-hosted n8n, include the database and encryption key in your backup and recovery plan.</p>
+<aside class="article-callout article-callout--tip" data-highlight-box="true" aria-label="Key Operational Takeaway">
+<div class="article-callout__title">Key Operational Takeaway</div>
+<p>Build the first version around deterministic controls. Preserve the PDF, detect empty extraction, select the right extraction path, normalize one schema, validate before delivery, and make writes idempotent. Use human review for uncertainty instead of...</p>
+</aside>
 <h2 id="what-the-workflow-should-trust-and-what-it-should-not">What the workflow should trust—and what it should not</h2>
 <p>Separate invoice reading from invoice approval. The PDF is the source document. Extracted text is evidence. Normalized JSON is a working record. Validation decides whether the record can continue.</p>
 <p>The simplest end-to-end flow is:</p>
@@ -283,7 +287,7 @@
 <div class="article-callout__title">Related Guides</div>
 <ul class="article-callout__list">
   <li><a href="self-hosted-n8n-backup-s3.html" data-interlink="true">Back Up Self-Hosted n8n to S3 Without Losing Your Instance</a></li>
-  <li><a href="small-business-automation-without-code.html" data-interlink="true">Small-Business Automation Without Code: Practical Workflows</a></li>
+  <li><a href="n8n-ollama-local-ai-workflow.html" data-interlink="true">n8n Ollama Local AI: Verify Private Document Triage</a></li>
 </ul>
 </aside>
 <h2 id="choose-the-right-extraction-path">Choose the right extraction path</h2>
@@ -355,8 +359,8 @@
 <aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
+  <li><a href="n8n-vs-zapier-vs-make-best-automation-tool.html" data-interlink="true">n8n vs Zapier vs Make: Which Automation Tool Is Best for Your Business?</a></li>
   <li><a href="n8n-google-oauth-token-expired-7-days.html" data-interlink="true">n8n Google OAuth token expired after 7 days: fix it</a></li>
-  <li><a href="automate-client-onboarding-self-hosted.html" data-interlink="true">Automate Client Onboarding Self-Hosted: Intake to Approval</a></li>
 </ul>
 </aside>
 <h2 id="conclusion">Conclusion</h2>

@@ -42,8 +42,8 @@
     "https://tse1.mm.bing.net/th?q=engineers%20process%20mapping%20business%20workflow%20whiteboard&w=948&h=548&c=7"
   ],
   "datePublished": "2026-12-07",
-  "dateModified": "2026-12-07",
-  "wordCount": 1890,
+  "dateModified": "2026-12-26",
+  "wordCount": 1971,
   "articleSection": "Software & Applications",
   "author": {
     "@type": "Organization",
@@ -275,6 +275,10 @@
 <p>Two weeks later, the demo works—yet nothing changes on the floor. Operators still copy numbers into spreadsheets because the dashboard omitted an edge-case approval rule, or support agents ignore the chatbot because the underlying billing status lives in a separate, unlinked system.</p>
 <p><a href="fde-minded-full-stack-engineer.html" data-interlink="true">FDE-minded</a> engineers resist jumping straight from a stakeholder wish to an implementation ticket. Instead, they separate four distinct layers of truth: the visible <strong>symptom</strong>, the proposed <strong>request</strong>, the underlying <strong>operational root cause</strong>, and the smallest <strong>targeted intervention</strong>.</p>
 <div class="table-wrap"><table><thead><tr><th>What You Hear</th><th>Category</th><th>Risk of Coding Immediately</th><th>FDE-Minded Next Move</th></tr></thead><tbody><tr><td>"Onboarding takes four days per account."</td><td>Operational symptom</td><td>Optimizing the wrong step in the chain</td><td>Time each stage from contract signature to go-live</td></tr><tr><td>"Build an AI assistant to summarize intake forms."</td><td>Feature request</td><td>Shipping a slick tool nobody needs</td><td>Check whether summaries actually cause the 4-day delay</td></tr><tr><td>"Tax IDs mismatch between CRM and billing ERP."</td><td>Root cause candidate</td><td>Ignoring upstream validation rules</td><td>Verify mismatch frequency in real sample records</td></tr><tr><td>"Block incomplete CRM deals and auto-sync verified tax IDs."</td><td>Targeted solution</td><td>Minimal risk once verified</td><td>Build, validate in live workflow, and measure cycle time</td></tr></tbody></table></div>
+<aside class="article-callout article-callout--tip" data-highlight-box="true" aria-label="Key Operational Takeaway">
+<div class="article-callout__title">Key Operational Takeaway</div>
+<p>Great code in service of the wrong problem is still wasted engineering effort. FDE-minded engineers create outsized business value because they treat customer understanding, workflow mapping, the 5 Whys, and Fault Tree Analysis as indispensable parts of...</p>
+</aside>
 <h2 id="understanding-customer-problems">Understanding customer problems before proposing software</h2>
 <p>Understanding a customer problem starts with leaving the abstract problem description behind and anchoring on three concrete questions:</p>
 <ol><li><strong>Who feels the friction, and who owns the outcome?</strong> Separate the executive sponsor requesting a tool from the frontline operator clicking through five screens every hour, the compliance approver blocking releases, and the IT owner who will inherit maintenance.</li><li><strong>What is the measurable cost of the status quo?</strong> Translate vague complaints (<em>"it's slow"</em> or <em>"data is messy"</em>) into concrete operational signals: hours spent on manual reconciliation, SLA breach rates, error rework percentages, or delayed invoice collections.</li><li><strong>What do actual records show compared to stakeholder memory?</strong> People describe how a process is <em>supposed</em> to work on policy slides. Inspecting twenty real tickets, failed webhook logs, or live customer orders almost always reveals undocumented exceptions that nobody mentioned in kickoff meetings.</li></ol>
@@ -323,7 +327,7 @@
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
   <li><a href="separating-symptoms-requests-root-problems.html" data-interlink="true">Separating symptoms, requests, and root problems</a></li>
-  <li><a href="fde-readiness-assessment.html" data-interlink="true">Assessing FDE readiness with an evidence-based checklist</a></li>
+  <li><a href="hypothesis-driven-client-investigation.html" data-interlink="true">Hypothesis-driven investigation: complaint to solution</a></li>
 </ul>
 </aside>
 <h2 id="conclusion">Conclusion</h2>

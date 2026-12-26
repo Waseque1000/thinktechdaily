@@ -42,8 +42,8 @@
     "https://tse1.mm.bing.net/th?q=Ubuntu%20Docker%20server%20terminal%20photo&w=948&h=548&c=7"
   ],
   "datePublished": "2026-11-30",
-  "dateModified": "2026-11-30",
-  "wordCount": 1878,
+  "dateModified": "2026-12-26",
+  "wordCount": 1958,
   "articleSection": "Cybersecurity",
   "author": {
     "@type": "Organization",
@@ -277,6 +277,10 @@
 curl --connect-timeout 5 http://SERVER_IP:PORT</code></pre></div>
 <p>Use the command appropriate for the service. Testing from the host can mislead you because loopback traffic and local routing do not represent an Internet client. A port published on 0.0.0.0 is exposed by declaration, before UFW’s intended access policy is considered.</p>
 <p>Keep the layers separate: the application may be listening inside the container; Docker may publish it; Ubuntu may forward it; or AWS, Azure, Hetzner, a router, load balancer, or another upstream firewall may allow or block traffic before Ubuntu sees it.</p>
+<aside class="article-callout article-callout--tip" data-highlight-box="true" aria-label="Key Operational Takeaway">
+<div class="article-callout__title">Key Operational Takeaway</div>
+<p>Start with the published bind address and the client’s packet path. If the service should be local or private, change the deployment declaration to bind it to 127.0.0.1 or a specific private address; otherwise apply a narrowly scoped forwarding policy....</p>
+</aside>
 <h2 id="before-changing-anything-protect-ssh-and-capture-the-current-state">Before changing anything, protect SSH and capture the current state</h2>
 <p>Keep the current SSH session open and establish a second session before changing firewall or networking policy. Do not casually restart networking over remote SSH. Have a provider console, serial console, or another tested recovery route available if possible.</p>
 <p>Record the SSH port and current client address, and preserve the existing SSH allow rule. Then capture the relevant host, UFW, Docker, socket, interface, and route state:</p>
@@ -347,7 +351,7 @@ curl --connect-timeout 5 http://SERVER_IP:8080</code></pre></div>
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
   <li><a href="install-dokploy-hetzner-ubuntu.html" data-interlink="true">Install Dokploy Hetzner Ubuntu: A Verified Setup Runbook</a></li>
-  <li><a href="how-many-docker-apps-4gb-ram-vps.html" data-interlink="true">How Many Docker Apps on a 4GB RAM VPS?</a></li>
+  <li><a href="invoiceshelf-docker-compose.html" data-interlink="true">InvoiceShelf Docker Compose: Start to Verified Backups</a></li>
 </ul>
 </aside>
 <h2 id="conclusion">Conclusion</h2>

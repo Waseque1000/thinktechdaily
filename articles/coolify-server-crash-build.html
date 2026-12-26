@@ -42,8 +42,8 @@
     "https://tse1.mm.bing.net/th?q=Coolify%20server%20terminal%20beside%20rack&w=948&h=548&c=7"
   ],
   "datePublished": "2026-11-18",
-  "dateModified": "2026-11-18",
-  "wordCount": 1999,
+  "dateModified": "2026-12-26",
+  "wordCount": 2097,
   "articleSection": "Software & Applications",
   "author": {
     "@type": "Organization",
@@ -296,6 +296,10 @@
 <p>Coolify can deploy a pre-built Docker image or build one from source. For a source deployment, Docker Engine builds the image on the server. That work can affect CPU and memory on the host. A pre-built image avoids this workload on the Coolify server.</p>
 <div class="table-wrap"><table><thead><tr><th>What you observe</th><th>Likely fault area</th><th>First safe check</th></tr></thead><tbody><tr><td>Build fails but SSH and Coolify remain available</td><td>Application, dependency, or build-stage error</td><td>Read the complete build log</td></tr><tr><td>Build container stops while the host stays up</td><td>Resource limit or process failure</td><td>Check container and Docker events</td></tr><tr><td>Coolify UI fails but SSH works</td><td>Coolify service, reverse proxy, or network path</td><td>Check local service access</td></tr><tr><td>SSH and UI are lost, then return</td><td>VPS reboot, kernel failure, or provider event</td><td>Compare uptime with provider timestamps</td></tr><tr><td>VPS remains unreachable</td><td>Provider outage, network rule, or host failure</td><td>Use the provider console</td></tr><tr><td>Docker commands fail while Linux responds</td><td>Docker daemon or storage problem</td><td>Check Docker status and journal logs</td></tr></tbody></table></div>
 <p>A Docker exit code does not by itself show an out-of-memory kill. Kernel evidence, a reboot record, or a matching provider event is stronger.</p>
+<aside class="article-callout article-callout--tip" data-highlight-box="true" aria-label="Key Operational Takeaway">
+<div class="article-callout__title">Key Operational Takeaway</div>
+<p>Save the timeline first. Then make one reversible change that matches the evidence. If the VPS keeps rebooting, stays unreachable through the provider console, or shows storage or hardware errors, stop rebuilding and escalate with the collected logs and...</p>
+</aside>
 <h2 id="before-you-start-preserve-evidence">Before you start: preserve evidence</h2>
 <p>Save the build ID, deployment time, visible error, and last useful log lines before restarting Docker, Coolify, or the VPS. A restart can remove runtime context. Cleanup can also erase the image, layer, cache, or stopped container that explains the failure.</p>
 <p>If SSH still works, record the current state. These checks do not change the system. Paths and service names vary by Linux distribution and installation.</p>
@@ -319,6 +323,7 @@ sudo journalctl -u docker --since &quot;2 hours ago&quot; --no-pager</code></pre
 <ol start="5"><li>Copy the Coolify build log, deployment ID, build method, and timestamps. Also save the Dockerfile, build arguments, and recent source or dependency changes.</li></ol>
 <p>Match the build-log timestamp with the kernel, Docker, and system journals. Look for out-of-memory messages, Killed, filesystem write errors, inability to create temporary files, failed image pulls, registry authentication errors, and Docker daemon restarts. Exact wording varies across kernels, Docker Engine versions, and logging setups.</p>
 <p>If SSH is unavailable, use the provider’s web console or serial console when available. Save screenshots and event timestamps before choosing a reboot or recovery action. Check the provider’s current status page and event history. Console features differ by provider, so confirm them in its current documentation.</p>
+<figure class="article-inline-figure" data-bing-enriched="true"><img src="https://tse1.mm.bing.net/th?q=Coolify%20Server%20Crash%20During%20Build%20Diagnose%20workflow%20diagram%20workspace&amp;w=624&amp;h=352&amp;c=7" alt="Visual overview for Coolify Server Crash During Build: Diagnose Safely" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Diagnose a Coolify server crash during build, separate OOM, Docker, VPS, and provider failures, then recover safely and verify the...</figcaption></figure>
 <aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
 <div class="article-callout__title">Related Guides</div>
 <ul class="article-callout__list">
@@ -371,7 +376,7 @@ sudo journalctl -u docker --since &quot;2 hours ago&quot; --no-pager</code></pre
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
   <li><a href="migrate-vercel-to-coolify-nextjs.html" data-interlink="true">Migrate Vercel to Coolify for Next.js: controlled cutover</a></li>
-  <li><a href="deploy-n8n-hetzner-coolify.html" data-interlink="true">Deploy n8n on Hetzner with Coolify, Recoverably</a></li>
+  <li><a href="how-many-docker-apps-4gb-ram-vps.html" data-interlink="true">How Many Docker Apps on a 4GB RAM VPS?</a></li>
 </ul>
 </aside>
 <h2 id="conclusion">Conclusion</h2>

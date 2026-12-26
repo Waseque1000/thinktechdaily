@@ -42,8 +42,8 @@
     "https://tse1.mm.bing.net/th?q=engineering%20project%20scope%20planning%20meeting&w=948&h=548&c=7"
   ],
   "datePublished": "2026-12-07",
-  "dateModified": "2026-12-07",
-  "wordCount": 1711,
+  "dateModified": "2026-12-26",
+  "wordCount": 1799,
   "articleSection": "Software & Applications",
   "author": {
     "@type": "Organization",
@@ -275,12 +275,17 @@
 <p>Classify the request before changing the plan:</p>
 <ul><li><strong>Clarification:</strong> The intended outcome was already covered, but the wording or example was unclear. Update the ticket or <a href="how-to-write-user-acceptance-criteria-examples.html" data-interlink="true">acceptance criteria</a>. Do not treat it as new scope.</li><li><strong>Defect:</strong> The delivered behavior fails the agreed outcome or acceptance criteria. Fix it under the existing plan unless the fix reveals a separate requirement.</li><li><strong>Technical constraint:</strong> The outcome is still wanted, but the current design, data, permissions, integration, or platform cannot support it as assumed. Explain the constraint and propose alternatives.</li><li><strong>Scope change:</strong> The desired outcome, user group, workflow, data, or success condition has changed. Reassess the plan before accepting the work.</li></ul>
 <p>“Just add one field” could clarify an existing requirement. It could also change validation, mappings, permissions, reports, and acceptance tests. Treating every question as new scope creates friction. Treating every detail as harmless creates invisible work. Classification is the first ownership decision.</p>
+<aside class="article-callout article-callout--tip" data-highlight-box="true" aria-label="Key Operational Takeaway">
+<div class="article-callout__title">Key Operational Takeaway</div>
+<p>Good FDE ownership is visible from the changed request to the verified outcome. Classify the request, expose its impact, give the decision owner real choices, and keep the chosen path synchronized across the ticket, code, tests, release, and production...</p>
+</aside>
 <h2 id="run-the-change-through-a-five-part-impact-scan">Run the change through a five-part impact scan</h2>
 <p>Before promising a response, scan the revised user outcome, scope, risk, timeline, and ownership. Then check dependencies and release order. This short review usually exposes the decisions that need attention without turning a small change into a planning ceremony.</p>
 <p>Suppose you are midway through an intake workflow. The client first needed an optional department field. After seeing the working flow, they need it required for some users, restricted by role, and sent to a reporting system. The request sounds small, but the outcome has changed.</p>
 <div class="table-wrap"><table><thead><tr><th>Area</th><th>Question to answer</th><th>Example finding</th></tr></thead><tbody><tr><td>User outcome</td><td>What must the user accomplish now?</td><td>Supervisors need reliable department-level reporting</td></tr><tr><td>Scope</td><td>Which screens, services, data, and integrations change?</td><td>Form, validation, permissions, mapping, report query</td></tr><tr><td>Risk</td><td>What could become wrong or unsafe?</td><td>Existing records may lack the value</td></tr><tr><td>Timeline</td><td>What work and sequencing change?</td><td>Migration and integration checks are now needed</td></tr><tr><td>Ownership</td><td>Who decides, builds, approves, and watches it?</td><td>Client product owner decides; engineering updates the flow</td></tr></tbody></table></div>
 <p>Keep facts, assumptions, decisions, and open questions separate. The fact may be that existing records have no department value. The assumption may be that supervisors can supply it. The open question may be whether old records need backfilling.</p>
 <p>Do not reduce the scan to an estimate. A change can be technically easy but blocked by access, test data, client approval, another team’s mapping, or a production-support agreement. End with a short impact summary. State what outcome changed, what must be touched, what risk was found, what timing is affected, and who must decide. Put anything unknown in open questions, not in an invented assumption.</p>
+<figure class="article-inline-figure" data-bing-enriched="true"><img src="https://tse1.mm.bing.net/th?q=Managing%20responsibility%20across%20changing%20requirements%20workflow%20diagram%20workspace&amp;w=624&amp;h=352&amp;c=7" alt="Visual overview for Managing responsibility across changing requirements" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Learn how FDEs classify changing requirements, assess impact, record decisions, communicate trade-offs, and carry ownership from...</figcaption></figure>
 <aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
 <div class="article-callout__title">Related Guides</div>
 <ul class="article-callout__list">
@@ -321,7 +326,7 @@
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
   <li><a href="balancing-technical-quality-client-value.html" data-interlink="true">Balancing Technical Quality and Client Value</a></li>
-  <li><a href="hypothesis-driven-client-investigation.html" data-interlink="true">Hypothesis-driven investigation: complaint to solution</a></li>
+  <li><a href="t-shaped-fde-capability-plan.html" data-interlink="true">Building breadth without losing depth: T-shaped FDE plan</a></li>
 </ul>
 </aside>
 <h2 id="conclusion">Conclusion</h2>

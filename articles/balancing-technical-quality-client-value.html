@@ -42,8 +42,8 @@
     "https://tse1.mm.bing.net/th?q=software%20engineer%20discussing%20workflow%20with%20client&w=948&h=548&c=7"
   ],
   "datePublished": "2026-12-07",
-  "dateModified": "2026-12-07",
-  "wordCount": 1562,
+  "dateModified": "2026-12-26",
+  "wordCount": 1646,
   "articleSection": "Web Development",
   "author": {
     "@type": "Organization",
@@ -257,6 +257,10 @@
 <p>Proportionate quality does not mean careless engineering. Rank quality attributes by consequence. Ask what happens if the system exposes data, makes a wrong decision, becomes unavailable, slows down, or cannot be repaired. Security, privacy, reliability, performance, maintainability, and recovery can all matter. They rarely deserve equal investment in every use case.</p>
 <p>A simple internal tool with non-sensitive data may reasonably use manual review and support limited scale. A customer-facing workflow handling sensitive information may need stronger access control, audit records, monitoring, tested recovery, and clear ownership from its first production release. The right level also depends on whether the client can operate the solution, respond to failures, and recover important records after handoff.</p>
 <p>Stop at the boundary where failure could cause unacceptable harm or nobody can operate the result safely. An MVP can limit features. It cannot quietly remove safeguards that the use case requires.</p>
+<aside class="article-callout article-callout--tip" data-highlight-box="true" aria-label="Key Operational Takeaway">
+<div class="article-callout__title">Key Operational Takeaway</div>
+<p>A defensible FDE decision is neither the most elaborate design nor the fastest possible build. It links the client’s outcome to a proportionate level of technical quality. It also makes risks, limits, ownership, and recovery visible. That reasoning lets us...</p>
+</aside>
 <h2 id="turn-a-vague-request-into-a-decision-you-can-evaluate">Turn a vague request into a decision you can evaluate</h2>
 <p>Turn a vague request into a decision by defining the outcome, <a href="how-to-write-user-acceptance-criteria-examples.html" data-interlink="true">acceptance criteria</a>, constraints, and quality needs first. Then compare options by their consequences. This keeps the discussion focused on client value and risk rather than on a technology debate.</p>
 <p>Translate the request into those four areas before choosing an implementation. Ask:</p>
@@ -271,7 +275,7 @@
 <div class="article-callout__title">Related Guides</div>
 <ul class="article-callout__list">
   <li><a href="adapting-delivery-client-context.html" data-interlink="true">Adapting Delivery to Client Context: Discovery to Production</a></li>
-  <li><a href="decisions-incomplete-information.html" data-interlink="true">Decisions with incomplete information: an FDE decision loop</a></li>
+  <li><a href="fde-minded-vs-conventional-full-stack.html" data-interlink="true">FDE-Minded vs Conventional Full-Stack: One Client Problem</a></li>
 </ul>
 </aside>
 <h2 id="worked-example-the-same-implementation-can-be-right-or-reckless">Worked example: the same implementation can be right or reckless</h2>
@@ -298,8 +302,8 @@
 <aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
+  <li><a href="separating-symptoms-requests-root-problems.html" data-interlink="true">Separating symptoms, requests, and root problems</a></li>
   <li><a href="mvp-to-production-software-real-world.html" data-interlink="true">From MVP to Production: How to Build Software That Actually Works in the Real World</a></li>
-  <li><a href="changing-requirements-responsibility.html" data-interlink="true">Managing responsibility across changing requirements</a></li>
 </ul>
 </aside>
 <h2 id="conclusion">Conclusion</h2>

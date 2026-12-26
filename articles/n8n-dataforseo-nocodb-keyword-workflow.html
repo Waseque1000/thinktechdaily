@@ -42,8 +42,8 @@
     "https://tse1.mm.bing.net/th?q=NocoDB%20spreadsheet%20workflow%20automation%20laptop&w=948&h=548&c=7"
   ],
   "datePublished": "2026-11-19",
-  "dateModified": "2026-11-19",
-  "wordCount": 1933,
+  "dateModified": "2026-12-26",
+  "wordCount": 2036,
   "articleSection": "Web Development",
   "author": {
     "@type": "Organization",
@@ -276,6 +276,10 @@
 <ul><li>Seeds: id, seed, normalized_seed, location_code, language_code, search_engine, device, status, and run_id.</li><li>Runs: started_at, finished_at, requested seed count, task count, result count, status, and error summary.</li><li>Tasks: DataForSEO task_id, the selected task type, seed relation, request payload, submitted time, last poll time, poll count, task status, and raw error text.</li><li>Keywords: keyword, normalized_keyword, natural_key, location, language, search engine, device, source, source task, metrics, intent, SERP data, timestamps, and run relation.</li></ul>
 <p>Add relations from Keywords to Seeds, Tasks, and Runs where they matter. Use this natural key for idempotent writes: source|location_code|language_code|search_engine|device|normalized_keyword. If NocoDB cannot enforce a composite unique index, store this value in one natural_key column and look it up before updating.</p>
 <p>Keep keyword metrics separate. Store search_volume, the endpoint&#x27;s supplied competition or difficulty field, competition_index when returned separately, and cpc in separate columns. Do not treat every field named competition as keyword difficulty. DataForSEO products can expose different metrics by endpoint and data source. Map only fields present in the selected response, and retain raw response data during development.</p>
+<aside class="article-callout article-callout--tip" data-highlight-box="true" aria-label="Key Operational Takeaway">
+<div class="article-callout__title">Key Operational Takeaway</div>
+<p>The workflow is working when one seed creates a stored task, a completed or explicitly failed polling record, normalized keyword rows, and one NocoDB row per natural key. A second run updates those rows instead of duplicating them. Invalid inputs, delayed...</p>
+</aside>
 <h2 id="build-the-seed-intake-and-task-creation-steps">Build the seed intake and task-creation steps</h2>
 <p>The complete path is seed intake, validation, task creation, task checkpoint, delayed polling, response validation, normalization, NocoDB upsert, and run monitoring. Build and test one seed through that path before adding batching.</p>
 <ol><li>Read one pending record from Seeds. Copy its context into stable n8n fields. Require seed, location_code, language_code, and the selected search-engine setting. Stop before the API call when a required value is missing.</li><li>Configure an n8n HTTP Request node for the selected DataForSEO keyword endpoint. Configure authentication according to the current DataForSEO instructions. Check the task type, asynchronous support, location and language format, accepted search engines and devices, and body structure. The body may require one task object or an array of objects.</li></ol>
@@ -290,6 +294,7 @@
 <p>Check the current official API reference before copying this body. The selected DataForSEO product documentation determines the endpoint, field names, authentication format, location and language identifiers, and synchronous or asynchronous behavior.</p>
 <ol start="3"><li>Inspect the creation response in an IF or Code node. Confirm transport success, the expected task collection, and an identifier for every accepted task. An HTTP success can still contain task-level errors. Save the response and mark the task failed when an identifier is absent.</li><li>Insert the task identifier, seed relation, secret-free payload, selected task type, and submission time into Tasks. This checkpoint helps you diagnose or resume work after a later n8n execution fails.</li></ol>
 <p>The n8n template material describes a workflow that combines NocoDB input and storage with DataForSEO analytics and AI-generated keyword research. Use it as an architectural reference, not as proof that its endpoint or field settings match your request.</p>
+<figure class="article-inline-figure" data-bing-enriched="true"><img src="https://tse1.mm.bing.net/th?q=n8n%20DataForSEO%20NocoDB%20Workflow%20Rerun%20Safe%20workflow%20diagram%20workspace&amp;w=624&amp;h=352&amp;c=7" alt="Visual overview for n8n DataForSEO NocoDB Workflow for Rerun-Safe Keywords" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Build an n8n DataForSEO NocoDB keyword research workflow with task polling, normalized metrics, deduplicated upserts, and safer...</figcaption></figure>
 <aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
 <div class="article-callout__title">Related Guides</div>
 <ul class="article-callout__list">
@@ -317,8 +322,8 @@
 <aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
-  <li><a href="n8n-credentials-lost-after-restart.html" data-interlink="true">n8n credentials lost after restart: diagnose, recover safely</a></li>
   <li><a href="how-to-build-ai-content-automation-workflow-n8n.html" data-interlink="true">How to Build an AI Content Automation Workflow Using n8n</a></li>
+  <li><a href="n8n-credentials-lost-after-restart.html" data-interlink="true">n8n credentials lost after restart: diagnose, recover safely</a></li>
 </ul>
 </aside>
 <h2 id="conclusion">Conclusion</h2>

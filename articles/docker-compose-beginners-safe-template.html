@@ -10,7 +10,7 @@
     gtag('js', new Date());
   </script>
   <title>Docker Compose for Beginners: A Safe Starting Template | Think Tech Daily</title>
-  <meta name="description" content="Docker Compose for beginners: a safe starting template with loopback port binding, pinned tags, log rotation, named volumes, and restart policies.">
+  <meta name="description" content="A safe Docker Compose starting template for beginners with pinned tags, localhost port binding, non-root users, .env secrets, healthchecks, and log rotation.">
   <meta name="keywords" content="docker compose for beginners safe starting template, Docker Compose, Self-Hosting, Containers">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://thinktechdaily.com/articles/docker-compose-beginners-safe-template.html">
@@ -20,14 +20,14 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Think Tech Daily">
   <meta property="og:title" content="Docker Compose for Beginners: A Safe Starting Template">
-  <meta property="og:description" content="Docker Compose for beginners: a safe starting template with loopback port binding, pinned tags, log rotation, named volumes, and restart policies.">
+  <meta property="og:description" content="A safe Docker Compose starting template for beginners with pinned tags, localhost port binding, non-root users, .env secrets, healthchecks, and log rotation.">
   <meta property="og:url" content="https://thinktechdaily.com/articles/docker-compose-beginners-safe-template.html">
   <meta property="og:image" content="https://www.bing.com/th?id=OIP.On2FPm4u1R-8Q-uENAvuHwHaE8&amp;w=1200&amp;h=675&amp;c=7&amp;rs=1">
   <meta property="article:published_time" content="2026-12-06">
   <meta property="article:section" content="Software &amp; Applications">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Docker Compose for Beginners: A Safe Starting Template">
-  <meta name="twitter:description" content="Docker Compose for beginners: a safe starting template with loopback port binding, pinned tags, log rotation, named volumes, and restart policies.">
+  <meta name="twitter:description" content="A safe Docker Compose starting template for beginners with pinned tags, localhost port binding, non-root users, .env secrets, healthchecks, and log rotation.">
   <meta name="twitter:image" content="https://www.bing.com/th?id=OIP.On2FPm4u1R-8Q-uENAvuHwHaE8&amp;w=1200&amp;h=675&amp;c=7&amp;rs=1">
 
   <script type="application/ld+json">
@@ -35,14 +35,14 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Docker Compose for Beginners: A Safe Starting Template",
-  "description": "Docker Compose for beginners: a safe starting template with loopback port binding, pinned tags, log rotation, named volumes, and restart policies.",
+  "description": "A safe Docker Compose starting template for beginners with pinned tags, localhost port binding, non-root users, .env secrets, healthchecks, and log rotation.",
   "keywords": "docker compose for beginners safe starting template, Docker Compose, Self-Hosting, Containers",
   "image": [
     "https://www.bing.com/th?id=OIP.On2FPm4u1R-8Q-uENAvuHwHaE8&w=1200&h=675&c=7&rs=1"
   ],
   "datePublished": "2026-12-06",
-  "dateModified": "2026-12-06",
-  "wordCount": 477,
+  "dateModified": "2026-12-26",
+  "wordCount": 1555,
   "articleSection": "Software & Applications",
   "author": {
     "@type": "Organization",
@@ -58,7 +58,7 @@
     "@id": "https://thinktechdaily.com/articles/docker-compose-beginners-safe-template.html"
   }
 }
-  </script>
+</script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -95,7 +95,7 @@
       "name": "Why is Docker Compose better than docker run commands?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Compose saves every port, volume, environment variable, and network flag in a readable compose.yaml file so you can inspect, back up, edit, and recreate containers identically months later."
+        "text": "Docker Compose turns fragile, easily forgotten terminal flags into a single versioned compose.yaml file. Instead of reconstructing complex volume mounts, port bindings, and environment variables from bash history months later, you can inspect, back up, recreate, or roll back an entire multi-container stack with one command."
       }
     },
     {
@@ -103,7 +103,7 @@
       "name": "Should I use :latest image tags in production?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Pinning a major or minor version tag (like :1 or :v2.4) prevents surprise breaking changes during automatic pulls while still letting you apply deliberate upgrades."
+        "text": "No. The :latest tag silently pulls breaking major-version upgrades whenever you update, which can corrupt database schemas or change config syntax without warning. Always pin at least a major or minor tag—such as postgres:16-alpine or jellyfin/jellyfin:10.10—so upgrades remain deliberate and reversible."
       }
     },
     {
@@ -111,12 +111,12 @@
       "name": "Where should I store Compose files and app data on Linux?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A clean convention is one folder per stack under /opt/stacks/<app>/ or ~/stacks/<app>/, with compose.yaml, .env, and a local ./data subfolder so backing up the entire folder backs up the app."
+        "text": "Keep each application self-contained under a predictable root like /srv/docker/<app-name>/, placing compose.yaml, a chmod 600 .env file, and ./data bind mounts together in one directory. This layout makes permissions transparent and lets a single backup script capture both configuration and persistent state."
       }
     }
   ]
 }
-  </script>
+</script>
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -200,7 +200,7 @@
 
             <a class="badge" href="../category.html?cat=software">Software &amp; Applications</a>
             <h1 class="article-header__headline">Docker Compose for Beginners: A Safe Starting Template</h1>
-            <p class="article-header__subtitle">Stop pasting risky docker run one-liners. Use this clean, documented compose.yaml baseline with loopback port binding, healthchecks, log limits, and explicit volumes.</p>
+            <p class="article-header__subtitle">Copy this annotated compose.yaml template with pinned tags, localhost port binding, .env secrets, healthchecks, and log rotation.</p>
 
             <div class="article-byline">
               <div class="article-byline__author">
@@ -214,7 +214,7 @@
               <div class="article-byline__meta">
                 <time datetime="2026-12-06">Dec 6, 2026</time>
                 <span aria-hidden="true">•</span>
-                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>3 min read</span></span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>8 min read</span></span>
               </div>
             </div>
           </div>
@@ -234,10 +234,12 @@
             <div class="article-toc-card">
               <h2 class="article-toc__title">Table of Contents</h2>
               <ul class="toc-list" id="article-toc-list">
-                <li class="toc-item toc-item--h2"><a href="#a-safe-annotated-compose-yaml-template" data-toc-link="a-safe-annotated-compose-yaml-template">A Safe, Annotated compose.yaml Template</a></li>
-<li class="toc-item toc-item--h2"><a href="#why-each-guardrail-matters" data-toc-link="why-each-guardrail-matters">Why Each Guardrail Matters</a></li>
-<li class="toc-item toc-item--h2"><a href="#keep-secrets-in-env-never-inline" data-toc-link="keep-secrets-in-env-never-inline">Keep Secrets in .env , Never Inline</a></li>
-<li class="toc-item toc-item--h2"><a href="#essential-day-to-day-compose-commands" data-toc-link="essential-day-to-day-compose-commands">Essential Day-to-Day Compose Commands</a></li>
+                <li class="toc-item toc-item--h2"><a href="#clean-host-directory-layout" data-toc-link="clean-host-directory-layout">One Predictable Host Directory Layout</a></li>
+<li class="toc-item toc-item--h2"><a href="#annotated-safe-starting-template" data-toc-link="annotated-safe-starting-template">The Safe, Annotated Starting Template</a></li>
+<li class="toc-item toc-item--h2"><a href="#why-each-guardrail-matters" data-toc-link="why-each-guardrail-matters">Why Each Guardrail Matters in Practice</a></li>
+<li class="toc-item toc-item--h2"><a href="#managing-secrets-in-dotenv-files" data-toc-link="managing-secrets-in-dotenv-files">Keeping Secrets in .env Without Interpolation Bugs</a></li>
+<li class="toc-item toc-item--h2"><a href="#connecting-to-a-shared-reverse-proxy-network" data-toc-link="connecting-to-a-shared-reverse-proxy-network">Connecting Apps to a Shared Reverse Proxy Network</a></li>
+<li class="toc-item toc-item--h2"><a href="#resource-caps-and-safe-day-to-day-commands" data-toc-link="resource-caps-and-safe-day-to-day-commands">Resource Caps and Safe Day-to-Day Lifecycle Commands</a></li>
 <li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
 <li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
 <li class="toc-item toc-item--h3"><a href="#why-is-docker-compose-better-than-docker-run-commands" data-toc-link="why-is-docker-compose-better-than-docker-run-commands">Why is Docker Compose better than docker run commands?</a></li>
@@ -265,72 +267,171 @@
 
           <div>
             <div class="article-prose" id="article-prose">
-              <p class="article-lead">Most beginner <a href="what-is-self-hosting-beginners-guide.html" data-interlink="true">self-hosting</a> guides hand you a wall of <code>docker run</code> flags—or a <code>compose.yaml</code> snippet that exposes ports to every network interface and lets logs grow without limit. A clean starting template prevents those mistakes before you deploy your second app.</p>
-<h2 id="a-safe-annotated-compose-yaml-template">A Safe, Annotated <code>compose.yaml</code> Template</h2>
-<p>Copy this structure as the starting skeleton for any new self-hosted service:</p>
-<div class="code-block"><div class="code-block__header"><span class="code-block__title">compose.yaml</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-yaml">services:
+              <p class="article-lead">Most beginner <a href="what-is-self-hosting-beginners-guide.html" data-interlink="true">self-hosting</a> headaches—accidental port leaks around UFW, lost configs after a container rebuild, breaking database updates, or runaway log files filling your SSD—stem from copy-pasted <code>docker run</code> one-liners. Starting every new service from one disciplined <code>compose.yaml</code> template eliminates almost all of those traps before your first container boots.</p>
+
+<h2 id="clean-host-directory-layout">One Predictable Host Directory Layout</h2>
+<p>Before touching YAML, pick one standard root directory on your Linux host—<code>/srv/docker/</code> or <code>~/stacks/</code>—and put every application inside its own subfolder. Keep the stack's <code>compose.yaml</code>, secret <code>.env</code> file, and persistent bind-mounted data folders together so backing up or migrating a service to a new <a href="best-mini-pc-home-server-2026.html" data-interlink="true">mini PC</a> is a single folder copy.</p>
+
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">Recommended Host Layout Under /srv/docker</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-text">/srv/docker/
+├── caddy/
+│   ├── compose.yaml
+│   ├── Caddyfile
+│   └── data/
+├── uptime-kuma/
+│   ├── compose.yaml
+│   ├── .env            # chmod 600 (secrets never inside compose.yaml)
+│   └── data/           # bind mount for persistent SQLite/uploads
+└── vaultwarden/
+    ├── compose.yaml
+    ├── .env
+    └── data/</code></pre></div>
+
+<p>Bind mounts (<code>./data:/app/data</code>) are usually easier for beginners to inspect, permissions-fix, and back up with Restic than hidden Docker named volumes buried inside <code>/var/lib/docker/volumes/</code>. Only reserve named volumes for performance-sensitive database engines on macOS/Windows or when explicitly required by a stack.</p>
+
+<figure class="article-inline-figure"><img src="https://tse1.mm.bing.net/th?q=docker%20compose%20yaml%20configuration%20clean%20linux%20server%20directory%20structure&amp;w=624&amp;h=352&amp;c=7" alt="Clean Linux server directory structure with Docker Compose YAML files and bind-mounted data folders" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Keeping each service's compose.yaml, .env secrets, and ./data folder in one directory simplifies troubleshooting and backups.</figcaption></figure>
+
+<h2 id="annotated-safe-starting-template">The Safe, Annotated Starting Template</h2>
+<p>Copy this template whenever you evaluate a new self-hosted tool. Every single stanza solves a real operational failure mode, from stopping Docker from punching holes through your firewall to capping container log growth.</p>
+
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">/srv/docker/my-app/compose.yaml</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-yaml">networks:
+  app_net:
+    driver: bridge
+
+services:
   app:
-    image: ghcr.io/example/app:1.4
-    container_name: example-app
+    # 1. Pin an explicit version tag (never :latest)
+    image: ghcr.io/example/my-app:1.8.2
+    container_name: my-app
     restart: unless-stopped
+
+    # 2. Drop root privileges where supported by the image
+    user: "1000:1000"
     security_opt:
       - no-new-privileges:true
-    env_file:
-      - .env
+    cap_drop:
+      - ALL
+
+    # 3. Bind to localhost only so a reverse proxy or VPN handles external traffic
     ports:
       - "127.0.0.1:8080:8080"
+
+    # 4. Pull sensitive values from .env rather than hardcoding
+    env_file:
+      - .env
+    environment:
+      TZ: America/New_York
+
+    # 5. Persist data to a predictable local bind mount
     volumes:
       - ./data:/app/data
+
     networks:
-      - internal
+      - app_net
+
+    # 6. Verify app health, not just whether the PID is alive
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8080/health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+    # 7. Prevent runaway JSON logs from filling your root disk
     logging:
       driver: json-file
       options:
         max-size: "10m"
-        max-file: "3"
-
-networks:
-  internal:
-    driver: bridge</code></pre></div>
-<h2 id="why-each-guardrail-matters">Why Each Guardrail Matters</h2>
-<div class="table-wrap"><table><thead><tr><th>Setting</th><th>What Default Tutorials Do</th><th>Why This Template Is Safer</th></tr></thead><tbody><tr><td><code>127.0.0.1:8080:8080</code></td><td><code>8080:8080</code> (binds to <code>0.0.0.0</code>, bypassing UFW)</td><td>Only localhost / reverse proxy can connect; no accidental LAN or WAN exposure</td></tr><tr><td>Pinned tag (<code>:1.4</code>)</td><td><code>:latest</code></td><td>Prevents surprise major-version breaking migrations</td></tr><tr><td><code>no-new-privileges:true</code></td><td>Omitted</td><td>Stops processes inside the container from escalating privileges via setuid binaries</td></tr><tr><td><code>./data:/app/data</code></td><td>Anonymous Docker volumes</td><td>Predictable folder you can inspect and back up in one command</td></tr><tr><td><code>logging.max-size</code></td><td>Unlimited JSON logs</td><td>Stops chatty containers from silently filling your root SSD</td></tr></tbody></table></div>
+        max-file: "3"</code></pre></div>
 <aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
 <div class="article-callout__title">Related Guides</div>
 <ul class="article-callout__list">
-  <li><a href="how-to-secure-docker-ports-home-server.html" data-interlink="true">How to Secure Docker Ports on a Home Server</a></li>
   <li><a href="invoiceshelf-docker-compose.html" data-interlink="true">InvoiceShelf Docker Compose: Start to Verified Backups</a></li>
+  <li><a href="docker-troubleshooting-for-homelabs.html" data-interlink="true">Docker Troubleshooting for Homelabs: Fast Fix Playbook</a></li>
 </ul>
 </aside>
-<h2 id="keep-secrets-in-env-never-inline">Keep Secrets in <code>.env</code>, Never Inline</h2>
-<p>Store database passwords, API keys, and encryption secrets in a companion <code>.env</code> file locked down with <code>chmod 600 .env</code> rather than hardcoding them into <code>compose.yaml</code>. Reference them cleanly inside your YAML with <code>${DB_PASSWORD:?Set DB_PASSWORD in .env}</code> so Compose refuses to start if a secret is missing.</p>
-<h2 id="essential-day-to-day-compose-commands">Essential Day-to-Day Compose Commands</h2>
-<div class="code-block"><div class="code-block__header"><span class="code-block__title">Docker Compose Lifecycle</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash"># Validate syntax and merged .env values first
+<h2 id="why-each-guardrail-matters">Why Each Guardrail Matters in Practice</h2>
+<p>Treat these seven rules as defaults you only relax when an image specifically documents a reason (for instance, an image that drops privileges internally via s6-overlay may need to start as root before switching to <code>PUID</code>/<code>PGID</code>):</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Guardrail</th><th>Failure It Prevents</th><th>When to Adjust</th></tr></thead>
+<tbody>
+<tr><td>Pinned tag (<code>:1.8.2</code>)</td><td>Silent breaking upgrades or database format mismatches</td><td>Bump deliberately after reading release notes &amp; backing up</td></tr>
+<tr><td><code>127.0.0.1:8080:8080</code></td><td>Exposing admin UIs publicly past Ubuntu's UFW firewall</td><td>Bind your LAN IP (<code>192.168.1.50</code>) only for LAN-only Smart TV apps</td></tr>
+<tr><td><code>user: "1000:1000"</code> + <code>cap_drop: ALL</code></td><td>Container writing root-owned files or escalating privileges</td><td>LinuxServer.io images use <code>PUID=1000</code> / <code>PGID=1000</code> env vars instead</td></tr>
+<tr><td><code>no-new-privileges:true</code></td><td>Setuid binaries gaining elevated capabilities inside container</td><td>Almost never needs removal; safe default for 95% of apps</td></tr>
+<tr><td><code>env_file: .env</code></td><td>Leaking API keys or DB passwords in Git repos or docs</td><td>Always pair with <code>chmod 600 .env</code> and <code>.gitignore</code></td></tr>
+<tr><td><code>healthcheck</code></td><td><code>docker compose ps</code> claiming "Up" while app is crashed</td><td>Replace <code>curl</code> with <code>wget</code> or image-native binary if curl is absent</td></tr>
+<tr><td><code>logging</code> rotation</td><td>Verbose container logs silently eating 30+ GB of NVMe space</td><td>Keep <code>10m</code> x <code>3</code> files (30 MB max per container) everywhere</td></tr>
+</tbody>
+</table></div>
+
+<aside class="article-callout article-callout--warn" data-highlight-box="true"><div class="article-callout__title">Warning: Docker Bypasses UFW by Default</div><p>Writing <code>ports: ["8080:8080"]</code> binds <code>0.0.0.0:8080</code> and inserts iptables NAT rules ahead of UFW's standard input chain—meaning your app can be reachable from the internet even if UFW claims port 8080 is closed. Always bind <code>127.0.0.1</code> behind a reverse proxy or review our Docker UFW firewall fix guide and port hardening checklist.</p></aside>
+
+<h2 id="managing-secrets-in-dotenv-files">Keeping Secrets in .env Without Interpolation Bugs</h2>
+<p>Create a matching <code>.env</code> file alongside <code>compose.yaml</code> and restrict its permissions with <code>chmod 600 .env</code> so non-root accounts on the host cannot read database passwords. Generate real random passwords with <code>openssl rand -hex 32</code> instead of reusing memorable strings.</p>
+
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">/srv/docker/my-app/.env (chmod 600)</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash"># Generate strong random values with: openssl rand -hex 32
+APP_SECRET=8f2a9c4e71b3d056a4e2c19f8d3b7a05e6c41289f0a3b7d1c5e90428a6b3d17e
+DB_PASSWORD=3b91e7c4a0d5826f1c49a7e3b05d821f6a4c9e70b3d1852f4a6c0e9d3b715a82</code></pre></div>
+
+<p>One classic gotcha when referencing variables inside <code>compose.yaml</code>: Docker Compose tries to expand any single <code>$VAR</code> inside <code>compose.yaml</code> using the host <code>.env</code> file. If an application config string or password hash (like a bcrypt hash) contains a literal dollar sign, either keep it inside <code>.env</code> via <code>env_file:</code> or escape it as <code>$$</code> inside <code>compose.yaml</code>. For multi-service stacks that also talk to a reverse proxy like Caddy or <a href="nginx-proxy-manager-vs-caddy-beginners.html" data-interlink="true">Nginx Proxy Manager</a>, attach an explicit external <code>proxy</code> bridge network rather than exposing extra host ports.</p>
+
+<figure class="article-inline-figure"><img src="https://tse1.mm.bing.net/th?q=docker%20compose%20up%20ps%20healthy%20containers%20linux%20terminal&amp;w=624&amp;h=352&amp;c=7" alt="Linux terminal running docker compose ps showing healthy container status and port bindings" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Running docker compose ps confirms both your healthcheck status and that ports are bound safely to 127.0.0.1 rather than 0.0.0.0.</figcaption></figure>
+
+<h2 id="connecting-to-a-shared-reverse-proxy-network">Connecting Apps to a Shared Reverse Proxy Network</h2>
+<p>Once you run more than one container, resist the urge to expose twenty different ports on your LAN IP. Instead, create a single shared external Docker bridge network once—<code>docker network create proxy</code>—and attach both your reverse proxy (Caddy or Nginx Proxy Manager) and each backend app to it.</p>
+<p>Inside Docker Compose, containers on the same user-defined bridge network resolve each other automatically by <strong>service name</strong>, not <code>localhost</code>. Inside Container A, <code>localhost</code> always points to Container A itself—never to a database container or another web app. So in Caddy, you proxy to <code>http://my-app:8080</code> while removing the host <code>ports:</code> block entirely (or keeping it bound strictly to <code>127.0.0.1</code> for emergency SSH port-forwarding).</p>
+<p>If a backend container fails to reach its database or proxy over that shared network, test DNS resolution directly inside the container using <code>docker compose exec app getent hosts db</code> or verify both stacks list the identical external network name under <code>networks:</code>. Combining <code>127.0.0.1</code> port bindings with an internal-only database network keeps PostgreSQL and Redis unreachable even from other containers outside that stack.</p>
+
+<h2 id="resource-caps-and-safe-day-to-day-commands">Resource Caps and Safe Day-to-Day Lifecycle Commands</h2>
+<p>On modest 8 GB or 16 GB home servers, one runaway container with a memory leak can trigger the Linux Out-Of-Memory (OOM) killer and knock healthy services offline. Add conservative memory limits (<code>mem_limit: 512m</code> or <code>1g</code>) to heavy Java, Node.js, or indexing workers once you observe their normal steady-state RAM usage in <code>docker stats --no-stream</code>.</p>
+<p>Always run Compose commands from inside the stack directory (modern Docker uses the space-separated <code>docker compose</code> v2 plugin, not the deprecated <code>docker-compose</code> binary). Learn these safe commands and avoid destructive cleanup flags:</p>
+
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">Essential Safe Docker Compose Workflow</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash"># Validate merged YAML and .env expansion before starting
 docker compose config
 
 # Start or recreate changed containers in the background
 docker compose up -d
 
-# Inspect live logs for one service
-docker compose logs -f --tail 100 app
+# Check running status, healthcheck state, and port bindings
+docker compose ps
 
-# Update safely after checking release notes
-docker compose pull && docker compose up -d</code></pre></div>
+# Follow recent logs without dumping gigabytes of history
+docker compose logs -f --tail=100
+
+# Safely update after editing pinned image tag in compose.yaml
+docker compose pull &amp;&amp; docker compose up -d
+
+# Reclaim space from unused old images ONLY (leaves volumes untouched)
+docker image prune -f</code></pre></div>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Command Pattern</th><th>Safe?</th><th>Why It Matters</th></tr></thead>
+<tbody>
+<tr><td><code>docker compose down</code></td><td>Safe for data</td><td>Stops and removes containers/networks while preserving bind mounts &amp; named volumes</td></tr>
+<tr><td><code>docker compose down -v</code></td><td><strong>Dangerous</strong></td><td>Deletes declared named volumes—never run casually on database stacks</td></tr>
+<tr><td><code>docker image prune -f</code></td><td>Safe</td><td>Cleans dangling untagged layers after an upgrade without touching containers or data</td></tr>
+<tr><td><code>docker system prune -a --volumes</code></td><td><strong>Dangerous</strong></td><td>Wipes stopped stacks and unattached volumes in one shot; avoid in production</td></tr>
+</tbody>
+</table></div>
+
+<aside class="article-callout article-callout--tip" data-highlight-box="true"><div class="article-callout__title">Pro Tip: Check Volumes Before Upgrading Databases</div><p>Before bumping a major database tag (such as <code>postgres:15</code> to <code>postgres:16</code>), always generate a logical <code>pg_dumpall</code> backup first. Major database releases frequently change on-disk binary storage formats, meaning simply changing the image tag without a dump/restore step will prevent the container from starting. If something does fail to boot, see our Docker troubleshooting guide for homelabs.</p></aside>
 <aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
   <li><a href="how-many-docker-apps-4gb-ram-vps.html" data-interlink="true">How Many Docker Apps on a 4GB RAM VPS?</a></li>
-  <li><a href="cloudflare-tunnel-self-hosted-apps-setup-limits.html" data-interlink="true">Cloudflare Tunnel for Self-Hosted Apps: Setup and Limits</a></li>
+  <li><a href="dokploy-0-31-build-secrets-leak-fix.html" data-interlink="true">Dokploy 0.31 build secrets leak: fix, verify clean rebuild</a></li>
 </ul>
 </aside>
 <h2 id="conclusion">Conclusion</h2>
-<p>Using one consistent <code>compose.yaml</code> template—loopback-bound ports, bounded logs, pinned versions, and local <code>./data</code> folders—turns chaotic container experimentation into predictable, easily backed-up infrastructure.</p>
+<p>A safe Docker Compose template is the single highest-leverage habit in self-hosting. By storing every stack cleanly under <code>/srv/docker/</code>, pinning image tags, binding ports to <code>127.0.0.1</code>, dropping root privileges, isolating secrets in <code>.env</code>, and rotating logs, you prevent 90% of beginner outages before they happen—and every new app you deploy becomes predictable, auditable, and trivial to back up.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
 <h3 id="why-is-docker-compose-better-than-docker-run-commands">Why is Docker Compose better than docker run commands?</h3>
-<p>Compose saves every port, volume, environment variable, and network flag in a readable compose.yaml file so you can inspect, back up, edit, and recreate containers identically months later.</p>
+<p>Docker Compose turns fragile, easily forgotten terminal flags into a single versioned compose.yaml file. Instead of reconstructing complex volume mounts, port bindings, and environment variables from bash history months later, you can inspect, back up, recreate, or roll back an entire multi-container stack with one command.</p>
 <h3 id="should-i-use-latest-image-tags-in-production">Should I use :latest image tags in production?</h3>
-<p>Pinning a major or minor version tag (like :1 or :v2.4) prevents surprise breaking changes during automatic pulls while still letting you apply deliberate upgrades.</p>
+<p>No. The :latest tag silently pulls breaking major-version upgrades whenever you update, which can corrupt database schemas or change config syntax without warning. Always pin at least a major or minor tag—such as postgres:16-alpine or jellyfin/jellyfin:10.10—so upgrades remain deliberate and reversible.</p>
 <h3 id="where-should-i-store-compose-files-and-app-data-on-linux">Where should I store Compose files and app data on Linux?</h3>
-<p>A clean convention is one folder per stack under /opt/stacks/&lt;app&gt;/ or ~/stacks/&lt;app&gt;/, with compose.yaml, .env, and a local ./data subfolder so backing up the entire folder backs up the app.</p>
+<p>Keep each application self-contained under a predictable root like /srv/docker/<app-name>/, placing compose.yaml, a chmod 600 .env file, and ./data bind mounts together in one directory. This layout makes permissions transparent and lets a single backup script capture both configuration and persistent state.</p>
               <div class="article-tags"><span class="badge badge--navy">Docker Compose</span><span class="badge badge--navy">Self-Hosting</span><span class="badge badge--navy">Containers</span></div>
             </div>
 

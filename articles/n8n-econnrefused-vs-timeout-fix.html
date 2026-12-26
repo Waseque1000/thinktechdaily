@@ -42,8 +42,8 @@
     "https://tse1.mm.bing.net/th?q=n8n%20HTTP%20Request%20node%20editor&w=948&h=548&c=7"
   ],
   "datePublished": "2026-11-22",
-  "dateModified": "2026-11-22",
-  "wordCount": 1689,
+  "dateModified": "2026-12-26",
+  "wordCount": 1800,
   "articleSection": "Web Development",
   "author": {
     "@type": "Organization",
@@ -274,6 +274,10 @@
 <div class="table-wrap"><table><thead><tr><th>Symptom</th><th>Likely layer</th><th>First safe test</th></tr></thead><tbody><tr><td>ECONNREFUSED</td><td>TCP reached an address, but no process accepted the port</td><td>Test the exact host and port with nc</td></tr><tr><td>Connection timeout</td><td>Packets or replies are delayed, filtered, or lost</td><td>Test DNS, then TCP with a bounded timeout</td></tr><tr><td>ENOTFOUND or a DNS error</td><td>The hostname cannot be resolved</td><td>Run a DNS lookup in the n8n runtime</td></tr><tr><td>TLS or certificate error</td><td>TCP and usually HTTP reached the target, but TLS validation failed</td><td>Check the protocol, certificate name, and trust chain</td></tr><tr><td>HTTP 401, 403, or 404</td><td>The network path works; the application rejected the request</td><td>Check credentials, path, method, and proxy routing</td></tr></tbody></table></div>
 <p>Before changing the node, save the complete original error, timestamp, workflow and execution IDs, node name, exact URL, hostname, port, protocol, and HTTP method. Record whether the execution used the main n8n process, a Docker container, a Kubernetes pod, or a queue-mode worker. Keep tokens and authorization headers out of screenshots and command output.</p>
 <p>A refusal suggests that the route may have reached the destination, but nothing is listening on that port. A timeout has several possible causes. Don&#x27;t mask either symptom with retries, a much longer timeout, or disabled TLS verification before you understand the failure.</p>
+<aside class="article-callout article-callout--tip" data-highlight-box="true" aria-label="Key Operational Takeaway">
+<div class="article-callout__title">Key Operational Takeaway</div>
+<p>Run the checks from the runtime that failed. Change only the layer supported by the evidence, then rerun the actual n8n node. If the bounded test still fails, roll back the targeted change and escalate with the recorded execution details instead of masking...</p>
+</aside>
 <h2 id="before-you-start-confirm-the-destination-and-execution-environment">Before you start: confirm the destination and execution environment</h2>
 <p>First confirm the destination n8n actually uses. Don&#x27;t rely on the URL you remember configuring. Inspect the HTTP Request node, URL-building expressions, credentials, and proxy settings. These details determine where the request runs and which path it takes.</p>
 <p>Write down:</p>
@@ -281,6 +285,7 @@
 <p>localhost means the current network namespace. It doesn&#x27;t automatically mean the machine running n8n. In Docker, localhost inside the n8n container normally points back to that container. In <a href="docker-compose-beginners-safe-template.html" data-interlink="true">Docker Compose</a>, another service is usually reached by its Compose service name on the shared Docker network. In Kubernetes, use the appropriate Kubernetes Service DNS name and port. Don&#x27;t assume the node or pod address.</p>
 <p>If n8n uses queue mode, inspect the worker that ran the failed job. The main process and worker can have different DNS, routes, environment variables, proxy settings, or network attachments. Run the checks from the worker, not only from the n8n editor or host.</p>
 <p>Stop if the final URL, execution runtime, or original error is unclear. Those details decide whether to test DNS, TCP, HTTP, a proxy, or the application.</p>
+<figure class="article-inline-figure" data-bing-enriched="true"><img src="https://tse1.mm.bing.net/th?q=n8n%20ECONNREFUSED%20timeout%20fix%20connections%20safely%20workflow%20diagram%20workspace&amp;w=624&amp;h=352&amp;c=7" alt="Visual overview for n8n ECONNREFUSED vs timeout: fix connections safely" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Learn to distinguish n8n ECONNREFUSED from a timeout, test DNS, TCP, and HTTP from the failing runtime, and fix the right layer safely.</figcaption></figure>
 <aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
 <div class="article-callout__title">Related Guides</div>
 <ul class="article-callout__list">
@@ -318,8 +323,8 @@
 <aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
+  <li><a href="n8n-webhook-413-payload-too-large.html" data-interlink="true">n8n webhook 413 Payload Too Large: find limit, fix safely</a></li>
   <li><a href="n8n-javascript-heap-out-of-memory-docker.html" data-interlink="true">n8n JavaScript Heap Out of Memory Docker: Diagnose &amp; Fix</a></li>
-  <li><a href="n8n-credentials-lost-after-restart.html" data-interlink="true">n8n credentials lost after restart: diagnose, recover safely</a></li>
 </ul>
 </aside>
 <h2 id="conclusion">Conclusion</h2>

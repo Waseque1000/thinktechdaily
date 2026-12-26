@@ -36,14 +36,14 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "FDE Skill Development: Prove End-to-End Delivery",
-  "description": "Build FDE skill development across discovery, full-stack delivery, integrations, debugging, and production\u2014using staged practice and proof of competence.",
+  "description": "Build FDE skill development across discovery, full-stack delivery, integrations, debugging, and production—using staged practice and proof of competence.",
   "keywords": "FDE skill development end-to-end delivery, Client Discovery, Webhooks, Root Cause Analysis",
   "image": [
     "https://tse1.mm.bing.net/th?q=software%20engineer%20working%20on%20web%20application%20FDE%20Skill%20Development%3A%20Prove&w=948&h=548&c=7"
   ],
   "datePublished": "2026-12-07",
-  "dateModified": "2026-12-07",
-  "wordCount": 2058,
+  "dateModified": "2026-12-26",
+  "wordCount": 2139,
   "articleSection": "Web Development",
   "author": {
     "@type": "Organization",
@@ -280,11 +280,16 @@
 <p>Before building, record the users, problem, assumptions, constraints, <a href="how-to-write-user-acceptance-criteria-examples.html" data-interlink="true">acceptance criteria</a>, and smallest useful release. Use short demos and decision records during delivery. They expose misunderstandings early. When a prototype changes your understanding, explain the scope change instead of quietly expanding the project.</p>
 <p>The work continues after the demo. Confirm assumptions with users, monitor the deployed workflow, record unresolved decisions, and use failures or feedback to choose the next iteration. An FDE isn’t simply a full-stack developer handling customer tickets. The role combines application delivery, customer proximity, and integration work.</p>
 <p>Move on when you can explain the customer outcome and show the request path through the system. You must also describe known risks, name what you deliberately left out, and hand the application to someone else without relying on memory.</p>
+<aside class="article-callout article-callout--tip" data-highlight-box="true" aria-label="Key Operational Takeaway">
+<div class="article-callout__title">Key Operational Takeaway</div>
+<p>Start with one customer-shaped workflow. Make every stage visible: assumptions, code, integration behavior, deployment, diagnosis, and handoff. Use the gap worksheet to choose the next weak capability. Stop expanding your toolset while the current project...</p>
+</aside>
 <h2 id="build-the-minimum-technical-foundation-before-adding-more-tools">Build the minimum technical foundation before adding more tools</h2>
 <p>Start with skills that appear in every stack. You need to build and test a small feature, use Git safely, trace an HTTP request, query relational data, debug failures, and explain the boundary between browser and server.</p>
 <p>Work through this foundation in order:</p>
 <ol><li>Build a small vertical slice. The browser submits data, the backend validates it, a relational database stores it, and the UI displays the result. Keep the slice thin instead of building every screen first.</li><li>Use Git deliberately. Create focused commits, review a diff, resolve a conflict, and recover a file from history. Customer-facing engineers need a safe way to change direction.</li><li>Trace HTTP. Learn methods, status codes, headers, cookies, JSON, timeouts, and error responses. Use browser developer tools and server logs to follow one request from click to response.</li><li>Explain the data model. Know why each table exists, how records relate, which fields need constraints, and what happens when data is missing or duplicated.</li><li>Test behavior at more than one level. Add unit tests for logic, an API test for a meaningful route, and a browser or integration test for the main user path. Tests should protect the customer outcome, not inflate coverage.</li><li>Debug from evidence. Reproduce the issue, narrow the failing boundary, inspect inputs and outputs, make one change, and verify the result. Don’t change several layers at once.</li></ol>
 <p>Your evidence should include a tested feature, a traced request, readable commits, and a short explanation of the data model and failure path. If you can’t explain where a request failed, more framework study won’t fix the gap. Leave this stage after you can perform the full path independently and explain what happens when each boundary rejects, delays, or corrupts the request.</p>
+<figure class="article-inline-figure" data-bing-enriched="true"><img src="https://tse1.mm.bing.net/th?q=FDE%20Skill%20Development%20Prove%20End%20End%20workflow%20diagram%20workspace&amp;w=624&amp;h=352&amp;c=7" alt="Visual overview for FDE Skill Development: Prove End-to-End Delivery" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Build FDE skill development across discovery, full-stack delivery, integrations, debugging, and production—using staged practice...</figcaption></figure>
 <aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
 <div class="article-callout__title">Related Guides</div>
 <ul class="article-callout__list">
@@ -326,8 +331,8 @@
 <aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
+  <li><a href="separating-symptoms-requests-root-problems.html" data-interlink="true">Separating symptoms, requests, and root problems</a></li>
   <li><a href="changing-requirements-responsibility.html" data-interlink="true">Managing responsibility across changing requirements</a></li>
-  <li><a href="hypothesis-driven-client-investigation.html" data-interlink="true">Hypothesis-driven investigation: complaint to solution</a></li>
 </ul>
 </aside>
 <h2 id="conclusion">Conclusion</h2>

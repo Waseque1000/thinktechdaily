@@ -42,8 +42,8 @@
     "https://tse1.mm.bing.net/th?q=Ubuntu%20server%20Dokploy%20deployment%20dashboard&w=948&h=548&c=7"
   ],
   "datePublished": "2026-11-25",
-  "dateModified": "2026-11-25",
-  "wordCount": 1990,
+  "dateModified": "2026-12-26",
+  "wordCount": 2092,
   "articleSection": "Software & Applications",
   "author": {
     "@type": "Organization",
@@ -274,6 +274,10 @@
 <div class="table-wrap"><table><thead><tr><th>Gate</th><th>What must be true</th><th>Evidence</th></tr></thead><tbody><tr><td>Host</td><td>Fresh Hetzner x86 VPS, Ubuntu 24.04 LTS, enough RAM and storage</td><td>Hetzner Console and lsb_release -a</td></tr><tr><td>Access</td><td>SSH key works in a second terminal</td><td>A new SSH session opens</td></tr><tr><td>Firewall</td><td>SSH remains reachable and required web ports are allowed</td><td>Remote connection and port test succeed</td></tr><tr><td>Install</td><td>The supported Dokploy installer finishes without an error</td><td>Installer completion output</td></tr><tr><td>Services</td><td>Docker and Dokploy services are running or healthy</td><td>docker ps and service inspection</td></tr><tr><td>DNS</td><td>Your hostname resolves to the VPS public IP</td><td>dig +short or getent ahostsv4</td></tr><tr><td>Proxy</td><td>The dashboard responds through its HTTP or HTTPS entry point</td><td>Browser or curl response</td></tr><tr><td>Completion</td><td>First login works and recovery details are recorded</td><td>Dashboard opens and credentials are stored safely</td></tr></tbody></table></div>
 <p>A domain may not be needed for every local check. That depends on whether the installed Dokploy release exposes a dashboard by IP and port. A domain remains the practical route to a usable, secured dashboard.</p>
 <p>Port numbers, service names, and proxy behavior can change between releases. Use the installer output and supported Dokploy documentation instead of copying an old port list.</p>
+<aside class="article-callout article-callout--tip" data-highlight-box="true" aria-label="Key Operational Takeaway">
+<div class="article-callout__title">Key Operational Takeaway</div>
+<p>The installation is ready for a first application only after every access layer passes. SSH must still work, and Docker and Dokploy services must be healthy. Required ports must be reachable, the hostname must resolve to the VPS, the proxy must respond,...</p>
+</aside>
 <h2 id="prepare-the-hetzner-server-and-fresh-ubuntu-host">Prepare the Hetzner server and fresh Ubuntu host</h2>
 <p>Start with a genuinely fresh server. Existing Docker packages, reverse proxies, or old firewall rules can interfere with installation. They can also make diagnosis harder. The retrieved Hetzner guidance lists an x86 server, 2 GB RAM, 30 GB storage, Ubuntu 24.04 LTS, root access, a ready domain, and SSH access with key authentication strongly recommended. It gives CX23 and CPX22 as example instance types. Check current availability and specifications in the Hetzner Console.</p>
 <p>Before connecting, have these details ready:</p>
@@ -302,6 +306,7 @@ ufw allow 443/tcp
 ufw status numbered
 ufw enable</code></pre></div>
 <p>If SSH uses another port, allow that port instead of OpenSSH. Also inspect any Hetzner Cloud firewall attached to the server. Either firewall layer can block traffic. Reconnect from the second terminal after enabling UFW. If it fails, use the original session to correct the rule.</p>
+<figure class="article-inline-figure" data-bing-enriched="true"><img src="https://tse1.mm.bing.net/th?q=Install%20Dokploy%20Hetzner%20Ubuntu%20Verified%20Setup%20workflow%20diagram%20workspace&amp;w=624&amp;h=352&amp;c=7" alt="Visual overview for Install Dokploy Hetzner Ubuntu: A Verified Setup Runbook" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Install Dokploy on a Hetzner Ubuntu VPS with ordered preflight checks, secure access, DNS, verification steps, and recovery advice...</figcaption></figure>
 <aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
 <div class="article-callout__title">Related Guides</div>
 <ul class="article-callout__list">
@@ -361,7 +366,7 @@ docker service logs SERVICE_NAME --tail 100</code></pre></div>
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
   <li><a href="docker-ufw-firewall-ubuntu-fix.html" data-interlink="true">Docker bypassing UFW firewall Ubuntu fix: trace ports safely</a></li>
-  <li><a href="deploy-n8n-hetzner-coolify.html" data-interlink="true">Deploy n8n on Hetzner with Coolify, Recoverably</a></li>
+  <li><a href="cloudflare-tunnel-self-hosted-apps-setup-limits.html" data-interlink="true">Cloudflare Tunnel for Self-Hosted Apps: Setup and Limits</a></li>
 </ul>
 </aside>
 <h2 id="conclusion">Conclusion</h2>

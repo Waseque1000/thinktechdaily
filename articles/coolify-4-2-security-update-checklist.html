@@ -42,8 +42,8 @@
     "https://tse1.mm.bing.net/th?q=Coolify%20server%20security%20update%20dashboard&w=948&h=548&c=7"
   ],
   "datePublished": "2026-12-02",
-  "dateModified": "2026-12-02",
-  "wordCount": 2075,
+  "dateModified": "2026-12-26",
+  "wordCount": 2171,
   "articleSection": "Cybersecurity",
   "author": {
     "@type": "Organization",
@@ -276,15 +276,20 @@
 <p>Record these details in the change ticket:</p>
 <ul><li>Current and approved target Coolify versions.</li><li>Installation method, host operating system, Docker version, storage location, proxy, DNS provider, and external backup store.</li><li>Applications, databases, queues, scheduled jobs, webhooks, and certificates affected by the window.</li><li>Change owner, rollback approver, and the person who can access the hosting-provider console.</li><li>Start time, maintenance message, expected service impact, and stop time.</li></ul>
 <p>Set stop conditions before you begin. Stop for an unverified target or installation path. Also stop for an untested backup, no working SSH or console path, low disk space, unexpected Docker state, or a failed post-update health check. Keep one SSH session open. Confirm an out-of-band provider-console path.</p>
+<aside class="article-callout article-callout--tip" data-highlight-box="true" aria-label="Key Operational Takeaway">
+<div class="article-callout__title">Key Operational Takeaway</div>
+<p>The update is complete when the approved Coolify target is recorded and the recovery set can be restored. The control plane must be healthy, real application traffic must work, and certificates and automation must remain intact. Backups must succeed, and...</p>
+</aside>
 <h2 id="prepare-access-backups-and-recovery-materials">Prepare access, backups, and recovery materials</h2>
 <p>Prepare access and recovery materials before changing Coolify. Back up every input needed for restoration, not just the application data. A successful backup message is insufficient if it omits the encryption key, database, volumes, credentials, or object-store access. Test the recovery set before the change.</p>
 <ol><li>Confirm administrative access to the Coolify dashboard, host over SSH, hosting-provider console, DNS provider, proxy or load balancer, and backup destination. At least one tested administrator must authenticate without a token you plan to rotate. Stop if an essential path depends on an unverified credential.</li><li>Check the host with read-only commands suited to its operating system and provider. Review free disk space, memory pressure, CPU load, Docker daemon health, running containers, recent host errors, and provider-snapshot status. Save the output in the evidence bundle.</li><li>Record the installed Coolify version, container status, recent Coolify logs, Docker version, host kernel or operating-system version, exposed ports, firewall rules, reverse-proxy configuration, DNS records, and certificate expiry information. Review UFW only when UFW is the firewall in use. Do not disable the firewall or TLS to make the update pass.</li><li>In Coolify, review Settings, Servers, Teams, Users, API tokens, SSH keys, webhooks, environment variables, and deployment credentials. Remove unused access. Investigate any unexpected account, key, token, server, webhook, or destination. Confirm each managed server uses the intended SSH port, key, user, and host.</li><li>Create and label a recovery set. Include the Coolify database, encryption key, environment variables, deployment credentials, SSH keys or other connection material, persistent application data, proxy configuration, and backup-store credentials. Add the exact Coolify version and host details needed to interpret the files.</li><li>Restore the recovery set in an isolated or otherwise approved recovery environment. Confirm that the database opens, encrypted values can be decrypted with the saved key, persistent volumes are readable, and the object store is accessible. A provider snapshot helps, but it does not replace an application-aware backup and restoration check.</li><li>Test a representative application through its real public hostname. Record its HTTP response, a safe health check, logs, dependent database or queue check, webhook test, and expected next scheduled-job run. Stop before the update if the workload is already unhealthy or the recovery set cannot be restored.</li></ol>
 <p>The result should be a dated evidence bundle, a known-good application response, and a recovery point another operator can find. Do not rotate credentials or keys needed for rollback until the replacement access path has been tested.</p>
+<figure class="article-inline-figure" data-bing-enriched="true"><img src="https://tse1.mm.bing.net/th?q=Coolify%204%202%20Security%20Update%20Checklist%20workflow%20diagram%20workspace&amp;w=624&amp;h=352&amp;c=7" alt="Visual overview for Coolify 4.2 Security Update: Checklist and Verification" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Use this Coolify 4.2 security update checklist to confirm the release, protect backups and secrets, verify services, and preserve a...</figcaption></figure>
 <aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
 <div class="article-callout__title">Related Guides</div>
 <ul class="article-callout__list">
   <li><a href="coolify-server-crash-build.html" data-interlink="true">Coolify Server Crash During Build: Diagnose Safely</a></li>
-  <li><a href="deploy-n8n-hetzner-coolify.html" data-interlink="true">Deploy n8n on Hetzner with Coolify, Recoverably</a></li>
+  <li><a href="migrate-vercel-to-coolify-nextjs.html" data-interlink="true">Migrate Vercel to Coolify for Next.js: controlled cutover</a></li>
 </ul>
 </aside>
 <h2 id="apply-the-update-using-the-documented-path">Apply the update using the documented path</h2>
@@ -302,7 +307,7 @@
 <aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
-  <li><a href="migrate-vercel-to-coolify-nextjs.html" data-interlink="true">Migrate Vercel to Coolify for Next.js: controlled cutover</a></li>
+  <li><a href="deploy-n8n-hetzner-coolify.html" data-interlink="true">Deploy n8n on Hetzner with Coolify, Recoverably</a></li>
   <li><a href="invoiceshelf-docker-compose.html" data-interlink="true">InvoiceShelf Docker Compose: Start to Verified Backups</a></li>
 </ul>
 </aside>

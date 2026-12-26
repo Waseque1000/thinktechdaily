@@ -42,8 +42,8 @@
     "https://tse1.mm.bing.net/th?q=Paperless-ngx%20document%20scanner%20workflow&w=948&h=548&c=7"
   ],
   "datePublished": "2026-11-20",
-  "dateModified": "2026-11-20",
-  "wordCount": 1651,
+  "dateModified": "2026-12-26",
+  "wordCount": 1750,
   "articleSection": "Software & Applications",
   "author": {
     "@type": "Organization",
@@ -274,6 +274,10 @@
 <p>Use one small PDF created locally on the same host as Docker. Name it something simple, such as paperless-test.pdf. Keep the original outside the consume directory until the result is clear. Do not use a scanner or network share for this first test. Do not use a file that is still being written.</p>
 <p>Follow the evidence in order:</p>
 <ul><li>The file is absent on the host: check the transfer or source application.</li><li>The file exists on the host but not inside the container: check the active path and volume mount.</li><li>The container can see it but the consumer does nothing: check consumer settings, polling, permissions, and logs.</li><li>The file disappears but no document appears: check consumer, worker, OCR, parser, Redis, and <a href="postgresql-vs-mongodb-which-database-choose.html" data-interlink="true">PostgreSQL</a> logs before retrying it.</li><li>The test document appears and is searchable: ingestion works. Compare the original source, filename, timing, and share with the known-good test.</li></ul>
+<aside class="article-callout article-callout--tip" data-highlight-box="true" aria-label="Key Operational Takeaway">
+<div class="article-callout__title">Key Operational Takeaway</div>
+<p>Keep the verified host path, container path, mount, container identity, permissions, polling choice, and relevant logs with your deployment notes. If ingestion stops again, start with one new local test file. Prove each boundary before changing configuration.</p>
+</aside>
 <h2 id="before-you-start-prove-the-active-consume-path-and-mount">Before you start: prove the active consume path and mount</h2>
 <p>This workflow assumes a self-hosted installation that you can inspect, commonly <a href="docker-compose-beginners-safe-template.html" data-interlink="true">Docker Compose</a>. Deployment details vary, so use the running configuration instead of an old Compose file or a browser directory name. If you do not use Compose, use your platform&#x27;s equivalent commands.</p>
 <ol><li>From the directory containing the active Compose file, render the resolved configuration. This includes substitutions from environment files.</li></ol>
@@ -288,6 +292,7 @@ docker ps --format &#x27;table {{.Names}}\t{{.Image}}\t{{.Status}}&#x27;</code><
 <ol start="4"><li>Check for the same file inside the running consumer container. Substitute the actual container name and container path.</li></ol>
 <div class="code-block"><div class="code-block__header"><span class="code-block__title">Linux shell</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">docker exec -it CONTAINER_NAME sh -lc &#x27;ls -l /container/path/to/consume/paperless-test.pdf&#x27;</code></pre></div>
 <p>If the host listing succeeds but the container listing fails, stop. Correct the bind mount or the path used by the file-producing process. Then repeat the visibility test. Restarting Paperless without fixing that boundary only repeats the failure. If the file is visible inside the container, continue to the consumer and permission checks.</p>
+<figure class="article-inline-figure" data-bing-enriched="true"><img src="https://tse1.mm.bing.net/th?q=Paperless%20ngx%20consumer%20not%20picking%20up%20workflow%20diagram%20workspace&amp;w=624&amp;h=352&amp;c=7" alt="Visual overview for Paperless-ngx consumer not picking up files: trace and fix" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Paperless-ngx consumer not picking up files? Trace one file from the consume directory to Docker, logs, and import, then fix...</figcaption></figure>
 <aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
 <div class="article-callout__title">Related Guides</div>
 <ul class="article-callout__list">
@@ -323,8 +328,8 @@ docker ps --format &#x27;table {{.Names}}\t{{.Image}}\t{{.Status}}&#x27;</code><
 <aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
+  <li><a href="automate-client-onboarding-self-hosted.html" data-interlink="true">Automate Client Onboarding Self-Hosted: Intake to Approval</a></li>
   <li><a href="n8n-javascript-heap-out-of-memory-docker.html" data-interlink="true">n8n JavaScript Heap Out of Memory Docker: Diagnose &amp; Fix</a></li>
-  <li><a href="n8n-ollama-local-ai-workflow.html" data-interlink="true">n8n Ollama Local AI: Verify Private Document Triage</a></li>
 </ul>
 </aside>
 <h2 id="conclusion">Conclusion</h2>

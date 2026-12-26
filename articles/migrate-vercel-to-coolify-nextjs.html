@@ -42,8 +42,8 @@
     "https://tse1.mm.bing.net/th?q=Developer%20viewing%20Coolify%20Next.js%20deployment&w=948&h=548&c=7"
   ],
   "datePublished": "2026-11-21",
-  "dateModified": "2026-11-21",
-  "wordCount": 2123,
+  "dateModified": "2026-12-26",
+  "wordCount": 2218,
   "articleSection": "Web Development",
   "author": {
     "@type": "Organization",
@@ -277,6 +277,10 @@
 <p>Before deployment, list the repository, package manager, lockfile, Node.js version, and all build-time and runtime variables. Also list the database, object storage, uploads, webhooks, email provider, queues, scheduled jobs, OAuth callbacks, DNS records, and third-party allowlists. Vercel variables and integrations may not appear fully in Git. Export or document them before the first target build. Keep separate development, preview, and production records.</p>
 <p>Never commit exported secrets. Don’t place them in a repository or Docker image. Build-time variables must exist during compilation. Server-only values should enter when the container runs. Browser-visible variables must follow the framework’s public-variable convention and contain no credentials.</p>
 <p>Don’t start production migration until you have a verified database backup, separate staging configuration, and documented rollback path.</p>
+<aside class="article-callout article-callout--tip" data-highlight-box="true" aria-label="Key Operational Takeaway">
+<div class="article-callout__title">Key Operational Takeaway</div>
+<p>Treat the move as an infrastructure change, not just a new deployment target. Inventory what Vercel supplied, reproduce the build in staging, test persistence and background work, and change DNS only after rollback is real. Check current Coolify, Next.js,...</p>
+</aside>
 <h2 id="2-build-and-deploy-a-staging-application-in-coolify">2. Build and deploy a staging application in Coolify</h2>
 <p>Build staging before production. Use the same repository and production commit, but a separate Coolify application, hostname, and database or schema where possible. This lets you verify the build, runtime, environment variables, health checks, and external services without production traffic or credentials.</p>
 <ol><li>Connect the staging application to the repository.</li></ol>
@@ -294,11 +298,12 @@
 <ol start="7"><li>Add a health endpoint and deploy staging.</li></ol>
 <p>Use a small endpoint such as /api/health. It should confirm that the process answers requests without destructive work. If a Docker health check uses curl, include curl in the image. Coolify’s UI health check can override the Dockerfile check, so verify which one is active.</p>
 <p>The staging gate is simple: the container starts, the health endpoint responds, static assets load, and logs show no missing environment variables.</p>
+<figure class="article-inline-figure" data-bing-enriched="true"><img src="https://tse1.mm.bing.net/th?q=Migrate%20Vercel%20Coolify%20Next%20js%20controlled%20workflow%20diagram%20workspace&amp;w=624&amp;h=352&amp;c=7" alt="Visual overview for Migrate Vercel to Coolify for Next.js: controlled cutover" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Plan a controlled Vercel to Coolify migration for Next.js, with deployment settings, secrets, DNS cutover, feature gaps,...</figcaption></figure>
 <aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
 <div class="article-callout__title">Related Guides</div>
 <ul class="article-callout__list">
   <li><a href="coolify-server-crash-build.html" data-interlink="true">Coolify Server Crash During Build: Diagnose Safely</a></li>
-  <li><a href="deploy-n8n-hetzner-coolify.html" data-interlink="true">Deploy n8n on Hetzner with Coolify, Recoverably</a></li>
+  <li><a href="coolify-4-2-security-update-checklist.html" data-interlink="true">Coolify 4.2 Security Update: Checklist and Verification</a></li>
 </ul>
 </aside>
 <h2 id="3-test-runtime-behavior-and-external-services">3. Test runtime behavior and external services</h2>
@@ -345,7 +350,7 @@
 <aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
-  <li><a href="coolify-4-2-security-update-checklist.html" data-interlink="true">Coolify 4.2 Security Update: Checklist and Verification</a></li>
+  <li><a href="deploy-n8n-hetzner-coolify.html" data-interlink="true">Deploy n8n on Hetzner with Coolify, Recoverably</a></li>
   <li><a href="coolify-503-no-available-server-fix.html" data-interlink="true">Coolify 503 No Available Server Fix: Find the Fault</a></li>
 </ul>
 </aside>

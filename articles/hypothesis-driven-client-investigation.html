@@ -42,8 +42,8 @@
     "https://tse1.mm.bing.net/th?q=software%20engineer%20debugging%20production%20logs%20laptop&w=948&h=548&c=7"
   ],
   "datePublished": "2026-12-07",
-  "dateModified": "2026-12-07",
-  "wordCount": 2147,
+  "dateModified": "2026-12-26",
+  "wordCount": 2240,
   "articleSection": "Web Development",
   "author": {
     "@type": "Organization",
@@ -275,6 +275,10 @@
 <p>Before you begin, gather only what the investigation needs. Confirm who owns the process, what evidence is available, and which tests are safe.</p>
 <ul><li>A named process owner and the stakeholders who experience, operate, or approve changes.</li><li>The relevant workflow, systems, records, logs, and existing runbooks.</li><li>The client’s access, privacy, data-retention, rate-limit, monitoring, and change-control requirements.</li><li>A safe investigation boundary: read-only access, a sandbox, synthetic or approved data, or a feature flag where appropriate.</li><li>An agreed business outcome and a way to recognize useful improvement.</li></ul>
 <p>Read-only access is usually better than broad administrative access. Minimize, mask, or sample production data under the client’s policies. Before any test that could alter behavior, confirm rollback and stop conditions with the system owner.</p>
+<aside class="article-callout article-callout--tip" data-highlight-box="true" aria-label="Key Operational Takeaway">
+<div class="article-callout__title">Key Operational Takeaway</div>
+<p>The practical sequence is frame, predict, inspect, test, and decide. Keep three things separate: what the client observed, what the system proves, and what you still assume. Then your recommendation is easier to trust and easier to revise when new evidence...</p>
+</aside>
 <h2 id="start-with-the-outcome-before-you-discuss-a-feature">Start with the outcome before you discuss a feature</h2>
 <p>Start by asking what must improve for the client. Also ask how the client will recognize that improvement. A request for a dashboard, chatbot, integration, or automation is a proposed means. It isn’t yet a technical requirement. The request may not address the delay, handoff, ownership gap, or trust problem underneath it.</p>
 <p>In practice, write a bounded problem statement before discussing architecture:</p>
@@ -282,11 +286,12 @@
 <p>Suppose a client says, “The workflow is too slow. We need a dashboard.” That request doesn’t explain the problem. A better starting statement is: “Operations staff cannot determine the status of incoming cases during the review workflow, so they escalate cases manually.” This investigation covers the intake-to-review path for the operations team. A useful solution must preserve the existing system of record and avoid changes to production writes.</p>
 <p>The desired outcome might be faster status decisions, fewer manual escalations, or clearer ownership. Don’t choose among these for the client. Ask which outcome matters, who feels the cost, and what decision the client wants to make after the investigation.</p>
 <p>Discovery is part of building. It isn’t paperwork that comes first. Clarify the customer’s workflow, data, systems, constraints, users, and success criteria. Also identify the smallest meaningful unit of value. Define value evidence before creating a proof of concept. Otherwise, you may produce an impressive artifact that doesn’t affect the client’s decision.</p>
+<figure class="article-inline-figure" data-bing-enriched="true"><img src="https://tse1.mm.bing.net/th?q=Hypothesis%20driven%20investigation%20complaint%20solution%20workflow%20diagram%20workspace&amp;w=624&amp;h=352&amp;c=7" alt="Visual overview for Hypothesis-driven investigation: complaint to solution" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Learn hypothesis-driven investigation through an FDE walkthrough: turn a vague client complaint into testable hypotheses, safe...</figcaption></figure>
 <aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
 <div class="article-callout__title">Related Guides</div>
 <ul class="article-callout__list">
-  <li><a href="fde-problem-solving-ambiguous-requests.html" data-interlink="true">FDE Problem-Solving: Turn Ambiguous Requests Into Solutions</a></li>
   <li><a href="adapting-delivery-client-context.html" data-interlink="true">Adapting Delivery to Client Context: Discovery to Production</a></li>
+  <li><a href="fde-problem-solving-ambiguous-requests.html" data-interlink="true">FDE Problem-Solving: Turn Ambiguous Requests Into Solutions</a></li>
 </ul>
 </aside>
 <h2 id="turn-the-complaint-into-testable-hypotheses-and-an-evidence-plan">Turn the complaint into testable hypotheses and an evidence plan</h2>
@@ -363,8 +368,8 @@ Owner and next step:</code></pre></div>
 <aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
-  <li><a href="separating-symptoms-requests-root-problems.html" data-interlink="true">Separating symptoms, requests, and root problems</a></li>
   <li><a href="balancing-technical-quality-client-value.html" data-interlink="true">Balancing Technical Quality and Client Value</a></li>
+  <li><a href="beyond-coding-fde-solve-business-problems.html" data-interlink="true">Beyond Coding: How FDE-Minded Engineers Solve Real Business Problems</a></li>
 </ul>
 </aside>
 <h2 id="conclusion">Conclusion</h2>

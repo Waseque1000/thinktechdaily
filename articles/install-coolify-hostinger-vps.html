@@ -35,15 +35,15 @@
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "Install Coolify on a Hostinger VPS: Verify It\u2019s Ready",
+  "headline": "Install Coolify on a Hostinger VPS: Verify It’s Ready",
   "description": "Install Coolify on a Hostinger VPS, then verify Docker, ports, DNS, HTTPS, storage, and recovery checks before deploying, with clear troubleshooting steps.",
   "keywords": "install coolify hostinger vps, Coolify, Docker",
   "image": [
     "https://tse1.mm.bing.net/th?q=Coolify%20dashboard%20on%20Hostinger%20VPS&w=948&h=548&c=7"
   ],
   "datePublished": "2026-11-27",
-  "dateModified": "2026-11-27",
-  "wordCount": 1885,
+  "dateModified": "2026-12-26",
+  "wordCount": 1963,
   "articleSection": "Software & Applications",
   "author": {
     "@type": "Organization",
@@ -275,6 +275,10 @@
 <ul><li>A public IPv4 address. Record any IPv6 address separately.</li><li>An operating system currently supported by Coolify. Ubuntu is commonly used, but the supported release can change.</li><li>Root access, or another account with the administrative privileges required by the current installer.</li><li>An attached SSH public key, the initial username, and the SSH port.</li><li>Enough disk space for images, build caches, logs, application data, and backups.</li><li>The location of Hostinger’s network firewall, if it is available for your VPS plan.</li><li>A recovery route, such as the Hostinger console, before you change firewall or hostname settings.</li></ul>
 <p>Choose a hostname such as coolify.example.com, but keep the VPS IP as your first recovery address. Plan an A record pointing the hostname to the VPS IPv4 address. Add an AAAA record only when IPv6 is configured and reachable end to end; an incorrect IPv6 record can make some visitors fail even when IPv4 works.</p>
 <p>Before running anything, open Coolify’s current official installation page. Check the supported operating systems, prerequisites, required ports, installer source, and release information on the day of installation. The installer command and service layout can change, so do not copy a one-line command from an older guide.</p>
+<aside class="article-callout article-callout--tip" data-highlight-box="true" aria-label="Key Operational Takeaway">
+<div class="article-callout__title">Key Operational Takeaway</div>
+<p>The Hostinger VPS is ready for a first Coolify deployment when SSH recovery still works, Docker and Coolify remain healthy, the dashboard shows an available server, the domain reaches the reverse proxy over HTTPS, and test data survives a restart. Keep the...</p>
+</aside>
 <h2 id="prepare-the-hostinger-vps-and-install-coolify">Prepare the Hostinger VPS and install Coolify</h2>
 <p>Make one change at a time and verify it before moving on. Keep the current SSH session open while changing firewall or hostname settings. A second SSH session, the Hostinger console, or another documented recovery path gives you a way back if the first connection is blocked.</p>
 <ol><li>Open the VPS details in Hostinger and confirm the public IP, operating-system image, root access, attached SSH key, SSH port, and firewall settings. Allow SSH from your own source address if Hostinger supports source restrictions. Leave the provider console or recovery option available.</li><li>Connect over SSH using the original IP or hostname. Confirm that the account has the administrative access required for the installation.</li></ol>
@@ -312,8 +316,8 @@ ss -lntup</code></pre></div>
 <aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
-  <li><a href="install-dokploy-hetzner-ubuntu.html" data-interlink="true">Install Dokploy Hetzner Ubuntu: A Verified Setup Runbook</a></li>
   <li><a href="deploy-n8n-hetzner-coolify.html" data-interlink="true">Deploy n8n on Hetzner with Coolify, Recoverably</a></li>
+  <li><a href="migrate-vercel-to-coolify-nextjs.html" data-interlink="true">Migrate Vercel to Coolify for Next.js: controlled cutover</a></li>
 </ul>
 </aside>
 <h2 id="conclusion">Conclusion</h2>

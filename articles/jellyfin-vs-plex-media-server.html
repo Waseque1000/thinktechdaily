@@ -10,7 +10,7 @@
     gtag('js', new Date());
   </script>
   <title>Jellyfin vs Plex: Which Media Server Should You Choose? | Think Tech Daily</title>
-  <meta name="description" content="Jellyfin vs Plex comparison: Plex Pass cost vs free Jellyfin transcoding, TV client support, offline privacy, and remote streaming.">
+  <meta name="description" content="Compare Jellyfin vs Plex in detail: free Quick Sync hardware transcoding, local auth vs Plex Pass, Smart TV clients, music apps, and clean Docker setup.">
   <meta name="keywords" content="jellyfin vs plex, Jellyfin, Plex, Media Server">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://thinktechdaily.com/articles/jellyfin-vs-plex-media-server.html">
@@ -20,14 +20,14 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Think Tech Daily">
   <meta property="og:title" content="Jellyfin vs Plex: Which Media Server Should You Choose?">
-  <meta property="og:description" content="Jellyfin vs Plex comparison: Plex Pass cost vs free Jellyfin transcoding, TV client support, offline privacy, and remote streaming.">
+  <meta property="og:description" content="Compare Jellyfin vs Plex in detail: free Quick Sync hardware transcoding, local auth vs Plex Pass, Smart TV clients, music apps, and clean Docker setup.">
   <meta property="og:url" content="https://thinktechdaily.com/articles/jellyfin-vs-plex-media-server.html">
   <meta property="og:image" content="https://www.bing.com/th?id=OIP.YXQQbYLQRdrcYsKYvEm45QHaE8&amp;w=1200&amp;h=675&amp;c=7&amp;rs=1">
   <meta property="article:published_time" content="2026-12-06">
   <meta property="article:section" content="Software &amp; Applications">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Jellyfin vs Plex: Which Media Server Should You Choose?">
-  <meta name="twitter:description" content="Jellyfin vs Plex comparison: Plex Pass cost vs free Jellyfin transcoding, TV client support, offline privacy, and remote streaming.">
+  <meta name="twitter:description" content="Compare Jellyfin vs Plex in detail: free Quick Sync hardware transcoding, local auth vs Plex Pass, Smart TV clients, music apps, and clean Docker setup.">
   <meta name="twitter:image" content="https://www.bing.com/th?id=OIP.YXQQbYLQRdrcYsKYvEm45QHaE8&amp;w=1200&amp;h=675&amp;c=7&amp;rs=1">
 
   <script type="application/ld+json">
@@ -35,14 +35,14 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Jellyfin vs Plex: Which Media Server Should You Choose?",
-  "description": "Jellyfin vs Plex comparison: Plex Pass cost vs free Jellyfin transcoding, TV client support, offline privacy, and remote streaming.",
+  "description": "Compare Jellyfin vs Plex in detail: free Quick Sync hardware transcoding, local auth vs Plex Pass, Smart TV clients, music apps, and clean Docker setup.",
   "keywords": "jellyfin vs plex, Jellyfin, Plex, Media Server",
   "image": [
     "https://www.bing.com/th?id=OIP.YXQQbYLQRdrcYsKYvEm45QHaE8&w=1200&h=675&c=7&rs=1"
   ],
   "datePublished": "2026-12-06",
-  "dateModified": "2026-12-06",
-  "wordCount": 403,
+  "dateModified": "2026-12-26",
+  "wordCount": 1624,
   "articleSection": "Software & Applications",
   "author": {
     "@type": "Organization",
@@ -58,7 +58,7 @@
     "@id": "https://thinktechdaily.com/articles/jellyfin-vs-plex-media-server.html"
   }
 }
-  </script>
+</script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -92,31 +92,31 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Is Jellyfin completely free with no paid pass?",
+      "name": "Does Jellyfin really give hardware transcoding for free while Plex charges?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Hardware-accelerated transcoding, mobile apps, Live TV/DVR, and multi-user profiles are all 100% free and open source in Jellyfin."
+        "text": "Yes. Jellyfin includes full hardware-accelerated transcoding (Intel Quick Sync, VA-API, and NVIDIA NVENC) plus HDR-to-SDR tone mapping completely free with no subscription. Plex restricts hardware transcoding behind a paid Plex Pass."
       }
     },
     {
       "@type": "Question",
-      "name": "Why do some people still pay for Plex?",
+      "name": "Which is easier for non-technical parents or relatives to use on a Smart TV?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Plex has broader native app availability on older smart TVs and game consoles, smoother relay/remote access for non-technical friends, and polished Plexamp music features."
+        "text": "Plex still holds an edge on older Smart TVs and consoles because its official client app is pre-installed or one search away on nearly every Samsung, LG, Roku, PlayStation, and Apple TV device, with single-click PIN sign-in. Jellyfin's clients work great on Android TV, Fire TV, Apple TV (Infuse/Swiftfin), and modern LG/Samsung TVs, though setup takes slightly more guidance."
       }
     },
     {
       "@type": "Question",
-      "name": "Can I run both Jellyfin and Plex on the same media folder?",
+      "name": "Can I run Jellyfin and Plex side by side pointing at the same media folders?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Both can mount the exact same read-only Movies and TV Shows directories simultaneously so you can test them side by side."
+        "text": "Yes. As long as you follow standard Movie (Year) and Show/Season folder naming and mount your media directories read-only (:ro) inside both containers, Jellyfin and Plex can index the exact same library simultaneously so you can test both before committing."
       }
     }
   ]
 }
-  </script>
+</script>
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -200,7 +200,7 @@
 
             <a class="badge" href="../category.html?cat=software">Software &amp; Applications</a>
             <h1 class="article-header__headline">Jellyfin vs Plex: Which Media Server Should You Choose?</h1>
-            <p class="article-header__subtitle">Compare privacy, hardware transcoding fees, smart TV app support, offline downloads, and local authentication between Jellyfin and Plex.</p>
+            <p class="article-header__subtitle">Compare Jellyfin and Plex on privacy, Plex Pass vs free hardware transcoding, Smart TV apps, music streaming, and Docker setup so you pick the right home media server.</p>
 
             <div class="article-byline">
               <div class="article-byline__author">
@@ -214,7 +214,7 @@
               <div class="article-byline__meta">
                 <time datetime="2026-12-06">Dec 6, 2026</time>
                 <span aria-hidden="true">•</span>
-                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>3 min read</span></span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>8 min read</span></span>
               </div>
             </div>
           </div>
@@ -234,14 +234,19 @@
             <div class="article-toc-card">
               <h2 class="article-toc__title">Table of Contents</h2>
               <ul class="toc-list" id="article-toc-list">
-                <li class="toc-item toc-item--h2"><a href="#feature-and-philosophy-comparison" data-toc-link="feature-and-philosophy-comparison">Feature and Philosophy Comparison</a></li>
-<li class="toc-item toc-item--h2"><a href="#choose-jellyfin-if" data-toc-link="choose-jellyfin-if">Choose Jellyfin If</a></li>
-<li class="toc-item toc-item--h2"><a href="#choose-plex-if" data-toc-link="choose-plex-if">Choose Plex If</a></li>
+                <li class="toc-item toc-item--h2"><a href="#core-philosophy-open-local-vs-commercial-ecosystem" data-toc-link="core-philosophy-open-local-vs-commercial-ecosystem">Core Philosophy: Local Open Source vs. Commercial Ecosystem</a></li>
+<li class="toc-item toc-item--h2"><a href="#jellyfin-vs-plex-head-to-head-comparison" data-toc-link="jellyfin-vs-plex-head-to-head-comparison">Jellyfin vs. Plex: Side-by-Side Comparison</a></li>
+<li class="toc-item toc-item--h2"><a href="#hardware-transcoding-and-intel-quick-sync" data-toc-link="hardware-transcoding-and-intel-quick-sync">Hardware Transcoding and Intel Quick Sync Reality</a></li>
+<li class="toc-item toc-item--h2"><a href="#clean-jellyfin-docker-compose-deployment" data-toc-link="clean-jellyfin-docker-compose-deployment">Clean Jellyfin Docker Compose Deployment (With Quick Sync)</a></li>
+<li class="toc-item toc-item--h2"><a href="#subtitles-bitrate-caps-and-verifying-transcoding" data-toc-link="subtitles-bitrate-caps-and-verifying-transcoding">Subtitles, Remote Bitrate Caps, and Verifying GPU Acceleration</a></li>
+<li class="toc-item toc-item--h2"><a href="#audio-codecs-live-tv-and-plugins" data-toc-link="audio-codecs-live-tv-and-plugins">Audio Codecs, Live TV DVR, and Plugin Differences</a></li>
+<li class="toc-item toc-item--h2"><a href="#clients-music-and-polish-where-plex-still-wins" data-toc-link="clients-music-and-polish-where-plex-still-wins">Client Apps, Music, and Offline Sync: Where Plex Still Wins</a></li>
+<li class="toc-item toc-item--h2"><a href="#which-media-server-should-you-choose" data-toc-link="which-media-server-should-you-choose">Decision Guide: Jellyfin vs. Plex by Household</a></li>
 <li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
 <li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
-<li class="toc-item toc-item--h3"><a href="#is-jellyfin-completely-free-with-no-paid-pass" data-toc-link="is-jellyfin-completely-free-with-no-paid-pass">Is Jellyfin completely free with no paid pass?</a></li>
-<li class="toc-item toc-item--h3"><a href="#why-do-some-people-still-pay-for-plex" data-toc-link="why-do-some-people-still-pay-for-plex">Why do some people still pay for Plex?</a></li>
-<li class="toc-item toc-item--h3"><a href="#can-i-run-both-jellyfin-and-plex-on-the-same-media-folder" data-toc-link="can-i-run-both-jellyfin-and-plex-on-the-same-media-folder">Can I run both Jellyfin and Plex on the same media folder?</a></li>
+<li class="toc-item toc-item--h3"><a href="#does-jellyfin-really-give-hardware-transcoding-for-free-while-plex-charges" data-toc-link="does-jellyfin-really-give-hardware-transcoding-for-free-while-plex-charges">Does Jellyfin really give hardware transcoding for free while Plex charges?</a></li>
+<li class="toc-item toc-item--h3"><a href="#which-is-easier-for-non-technical-parents-or-relatives-to-use-on-a-smart-tv" data-toc-link="which-is-easier-for-non-technical-parents-or-relatives-to-use-on-a-smart-tv">Which is easier for non-technical parents or relatives to use on a Smart TV?</a></li>
+<li class="toc-item toc-item--h3"><a href="#can-i-run-jellyfin-and-plex-side-by-side-pointing-at-the-same-media-folders" data-toc-link="can-i-run-jellyfin-and-plex-side-by-side-pointing-at-the-same-media-folders">Can I run Jellyfin and Plex side by side pointing at the same media folders?</a></li>
               </ul>
 
               <div class="article-share-box">
@@ -264,36 +269,83 @@
 
           <div>
             <div class="article-prose" id="article-prose">
-              <p class="article-lead">Choosing between <strong><a href="how-to-set-up-jellyfin-home-server.html" data-interlink="true">Jellyfin</a></strong> and <strong>Plex</strong> is one of the easiest forks in the <a href="what-is-self-hosting-beginners-guide.html" data-interlink="true">self-hosting</a> road—and you can even test both against the exact same media library before committing. Each excels in a different household scenario.</p>
-<h2 id="feature-and-philosophy-comparison">Feature and Philosophy Comparison</h2>
-<div class="table-wrap"><table><thead><tr><th>Category</th><th>Jellyfin</th><th>Plex</th></tr></thead><tbody><tr><td>License &amp; Cost</td><td>100% open-source &amp; free (all features unlocked)</td><td>Freemium; hardware transcoding &amp; some remote features require Plex Pass</td></tr><tr><td>Authentication</td><td>100% local on your server (works completely offline)</td><td>Relies on central Plex.tv accounts by default</td></tr><tr><td>Privacy &amp; Bloat</td><td>Zero ads, zero FAST channels, zero telemetry</td><td>Includes ad-supported streaming tabs unless manually hidden</td></tr><tr><td>Client App Ecosystem</td><td>Strong on Android TV, Apple TV (Swiftfin/Infuse), Roku, Web, iOS/Android</td><td>Available on virtually every Smart TV, PlayStation, Xbox, and streaming stick</td></tr><tr><td>Remote Streaming</td><td>Reverse proxy + domain or Tailscale VPN</td><td>Built-in NAT traversal &amp; friend invites via Plex account</td></tr></tbody></table></div>
-<h2 id="choose-jellyfin-if">Choose Jellyfin If</h2>
-<ul><li><strong>You want true self-hosting:</strong> No central cloud dependency—if your internet goes down, your living room TV still plays movies without asking a remote auth server.</li><li><strong>You refuse to pay for hardware transcoding:</strong> Intel Quick Sync, VA-API, and NVIDIA NVENC work out of the box for free.</li><li><strong>You use modern streaming boxes:</strong> Google TV / Android TV, Apple TV, Fire TV, and web browsers all have smooth Jellyfin clients.</li></ul>
+              <p class="article-lead">Both <strong><a href="how-to-set-up-jellyfin-home-server.html" data-interlink="true">Jellyfin</a></strong> and <strong>Plex</strong> turn a folder of movies, TV shows, concerts, and home videos into a polished Netflix-style streaming interface across TVs, phones, and laptops. Yet once you look past poster art and playback controls, the two platforms represent fundamentally different philosophies: 100% local open-source ownership versus a polished commercial ecosystem with centralized accounts and paid tiers.</p>
+<h2 id="core-philosophy-open-local-vs-commercial-ecosystem">Core Philosophy: Local Open Source vs. Commercial Ecosystem</h2>
+<p><strong>Jellyfin</strong> started as a community fork of Emby after Emby went closed-source. It carries zero telemetry, zero ads, zero external account servers, and zero paid feature gates. Every feature—live TV DVR, hardware transcoding, multiple user profiles, parental controls, and mobile playback—is free forever and stays entirely inside your network unless you choose to expose it.</p>
+<p><strong>Plex</strong> is a venture-backed commercial platform that pairs a rock-solid local media server with centralized cloud authentication (<code>plex.tv</code>), ad-supported FAST streaming channels, curated discovery feeds, and paid <strong>Plex Pass</strong> (or Remote Watch Pass) tiers. That centralized layer makes sharing with out-of-home relatives remarkably simple, yet it also means Plex knows what clients connect, changes pricing or UI clutter over time, and can temporarily stall remote logins if <code>plex.tv</code> experiences an outage.</p>
+<figure class="article-inline-figure"><img src="https://tse1.mm.bing.net/th?q=home%20media%20server%20streaming%20interface%20smart%20tv%20living%20room&amp;w=624&amp;h=352&amp;c=7" alt="Living room Smart TV showing a self-hosted movie and series library interface" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Both Jellyfin and Plex transform local video libraries into a fast living-room streaming experience.</figcaption></figure>
+<h2 id="jellyfin-vs-plex-head-to-head-comparison">Jellyfin vs. Plex: Side-by-Side Comparison</h2>
+<div class="table-wrap"><table><thead><tr><th>Feature</th><th>Jellyfin</th><th>Plex</th></tr></thead><tbody><tr><td>License &amp; Cost</td><td>100% Free &amp; Open Source (GPLv2)</td><td>Freemium; Plex Pass required for key features</td></tr><tr><td>Authentication</td><td>100% local server accounts; works completely offline</td><td>Requires <code>plex.tv</code> cloud auth (local bypass needs setup)</td></tr><tr><td>Hardware Transcoding</td><td>Free (Intel Quick Sync, VA-API, NVENC, HDR tone mapping)</td><td>Paid (Plex Pass required for GPU/iGPU acceleration)</td></tr><tr><td>Smart TV Client Coverage</td><td>Very good (Android/Google TV, Roku, LG webOS, Tizen sideload/store, Apple TV via Swiftfin/Infuse)</td><td>Best-in-class (nearly every TV, console, set-top box)</td></tr><tr><td>Remote Sharing Ease</td><td>Requires reverse proxy or Tailscale / VPN</td><td>Built-in NAT relay + simple email invite; remote streaming rules tightened for non-Pass users</td></tr><tr><td>Music Experience</td><td>Good via Finamp / Symfonium</td><td>Exceptional via Plexamp (Sonic Analysis, DJ mixes)</td></tr><tr><td>UI Cleanliness</td><td>Pure personal media; zero ad-supported clutter</td><td>Mixes personal library with Plex FAST channels unless unpinned</td></tr></tbody></table></div>
 <aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
 <div class="article-callout__title">Related Guides</div>
 <ul class="article-callout__list">
   <li><a href="self-hosted-photo-media-libraries.html" data-interlink="true">Self-Hosted Photo and Media Libraries: Keep Memories Private</a></li>
-  <li><a href="best-mini-pc-home-server-2026.html" data-interlink="true">Best Mini PC for a Home Server in 2026</a></li>
+  <li><a href="self-hosted-apps-worth-running-2026.html" data-interlink="true">Self-Hosted Apps Worth Running in 2026</a></li>
 </ul>
 </aside>
-<h2 id="choose-plex-if">Choose Plex If</h2>
-<ul><li><strong>You share libraries with non-technical relatives:</strong> Sending a Plex invite to someone’s Samsung or LG TV without explaining reverse proxies or VPNs is tough to beat.</li><li><strong>You rely on legacy TV or console apps:</strong> Older proprietary TV app stores often carry Plex even where Jellyfin is absent.</li></ul>
+<h2 id="hardware-transcoding-and-intel-quick-sync">Hardware Transcoding and Intel Quick Sync Reality</h2>
+<p>When your living-room Apple TV or Nvidia Shield supports the exact video and audio codecs in your file, the server simply <strong>Direct Plays</strong> the stream over the network using almost zero CPU. The moment you watch over a hotel Wi-Fi connection, play an anime file with complex ASS subtitles on a phone, or stream a 4K HEVC remux to an older browser, the server must <strong>transcode</strong> video on the fly.</p>
+<p>Software CPU transcoding on a 4K file can pin an entire desktop processor at 100%. Modern hardware transcoding via an <strong>Intel Quick Sync</strong> integrated GPU (such as an inexpensive Intel N100 or 10th–14th Gen Core <a href="best-mini-pc-home-server-2026.html" data-interlink="true">mini PC</a>) handles 3 to 5 simultaneous 4K HDR-to-1080p SDR tone-mapped streams while sipping 15 watts at the wall. Because Jellyfin includes full Quick Sync and OpenCL tone mapping for free out of the box, it saves immediate subscription cost on new builds.</p>
+<h2 id="clean-jellyfin-docker-compose-deployment">Clean Jellyfin Docker Compose Deployment (With Quick Sync)</h2>
+<p>Deploying Jellyfin cleanly with <a href="docker-compose-beginners-safe-template.html" data-interlink="true">Docker Compose</a> takes two minutes. Keep three details sharp from day one: pass <code>/dev/dri</code> (and the host <code>render</code> group ID) so hardware transcoding works inside the container, keep <code>/config</code> and <code>/cache</code> on fast NVMe SSD storage, and mount your media folders <strong>read-only (<code>:ro</code>)</strong> so a misclick in the web UI can never delete files.</p>
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">Jellyfin compose.yaml With Intel Quick Sync &amp; Read-Only Media</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-yaml">services:
+  jellyfin:
+    image: jellyfin/jellyfin:latest
+    container_name: jellyfin
+    user: "1000:1000"
+    group_add:
+      - "993" # Replace with your host 'render' GID from: getent group render
+    network_mode: bridge
+    ports:
+      - "127.0.0.1:8096:8096"
+    devices:
+      - /dev/dri:/dev/dri
+    volumes:
+      - ./config:/config
+      - ./cache:/cache
+      - /mnt/storage/movies:/media/movies:ro
+      - /mnt/storage/shows:/media/shows:ro
+    restart: unless-stopped</code></pre></div>
+<aside class="article-callout article-callout--tip" data-highlight-box="true"><div class="article-callout__title">Pro Tip</div><p>Follow strict folder naming—<code>Movies/Blade Runner 2049 (2017)/Blade Runner 2049 (2017).mkv</code> and <code>TV Shows/Severance (2022)/Season 01/Severance - S01E01.mkv</code>—before scanning your library. Clean naming gives both Jellyfin and Plex 99% metadata match accuracy automatically, and putting <code>/config</code> and <code>/cache</code> on an NVMe SSD makes browsing 2,000-title poster walls feel instant.</p></aside>
+<h2 id="subtitles-bitrate-caps-and-verifying-transcoding">Subtitles, Remote Bitrate Caps, and Verifying GPU Acceleration</h2>
+<p>Two subtle playback bottlenecks frustrate new media server owners more than raw CPU power: <strong>image-based subtitles</strong> and <strong>unbounded remote uploads</strong>. Blu-ray rips often ship with PGS or VobSub bitmap subtitles, and anime releases frequently use styled ASS/SSA tracks. On Smart TVs or web browsers that cannot render those natively, the server silently triggers heavy video transcoding solely to burn text into every frame. Storing clean external <code>.srt</code> text subtitles (automated easily via Bazarr) keeps playback in fast Direct Play mode.</p>
+<p>For streaming away from home, set a sensible per-stream remote bitrate cap (such as 8–12 Mbps at 1080p) inside your server dashboard so two family members traveling do not saturate a 25 Mbps residential cable upload link. Finally, always verify hardware acceleration is actually hitting the GPU instead of falling back to software CPU encoding:</p>
+<h2 id="audio-codecs-live-tv-and-plugins">Audio Codecs, Live TV DVR, and Plugin Differences</h2>
+<p>Audio codecs trip up home theaters almost as often as subtitles. Many TV speakers and streaming sticks cannot decode lossless <strong>Dolby TrueHD</strong> or <strong>DTS-HD Master Audio</strong> directly, forcing the server to transcode multi-channel audio on the CPU. Pairing an eARC soundbar or choosing a capable client box like an Nvidia Shield Pro or Apple TV 4K (with Infuse) avoids audio transcoding altogether.</p>
+<p>If you record over-the-air broadcasts with an HDHomeRun network tuner, both platforms support Live TV and DVR scheduling—though Plex bundles DVR guide data behind Plex Pass while Jellyfin lets you connect XMLTV guides or Schedules Direct without a platform subscription. Jellyfin also supports an active community plugin ecosystem (such as Intro Skipper and AniList metadata) directly from its admin dashboard, whereas Plex keeps skip-intro detection and credit markers native and zero-config for Pass holders.</p>
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">Verify Intel Quick Sync / VA-API Inside the Jellyfin Container</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash"># 1. Confirm host render group ID and device permissions
+getent group render
+ls -la /dev/dri
+
+# 2. Inspect supported VA-API codecs inside the running container
+docker exec -it jellyfin /usr/lib/jellyfin-ffmpeg/vainfo
+
+# 3. Watch live GPU video engine load during a test transcode stream on the host
+sudo apt install -y intel-gpu-tools
+sudo intel_gpu_top</code></pre></div>
+<figure class="article-inline-figure"><img src="https://tse1.mm.bing.net/th?q=mini%20pc%20home%20media%20server%20nas%20storage%20desk&amp;w=624&amp;h=352&amp;c=7" alt="Compact Intel mini PC home media server paired with storage drive" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>An Intel N100 mini PC with Quick Sync and an NVMe metadata SSD makes a whisper-quiet 4K transcoding server.</figcaption></figure>
+<h2 id="clients-music-and-polish-where-plex-still-wins">Client Apps, Music, and Offline Sync: Where Plex Still Wins</h2>
+<p>If Jellyfin wins on freedom, privacy, and free transcoding, why do thousands of homelabbers still run Plex? It comes down to three practical areas:</p>
+<ul><li><strong>Turnkey Smart TV &amp; console support:</strong> Plex has official, continuously updated native apps on Roku, Apple TV, LG, Samsung, Xbox, and PlayStation. For Jellyfin, Apple TV users often rely on the third-party <em>Infuse</em> app (which is gorgeous, though paid) or <em>Swiftfin</em>, while older Samsung TVs may require sideloading.</li><li><strong>Plexamp for music libraries:</strong> If your media server doubles as a personal Spotify replacement for FLAC collections, Plexamp (included with Plex Pass) offers gapless playback, loudness leveling, Sonic Analysis, and smart radio mixes that Jellyfin's Finamp is still catching up to.</li><li><strong>Frictionless sharing across households:</strong> Sending an email invite to a cousin in another city who uses a Roku TV works in two minutes on Plex. With Jellyfin, you will either manage a TLS reverse proxy with strong passwords or put family devices onto Tailscale.</li></ul>
+<aside class="article-callout article-callout--warn" data-highlight-box="true"><div class="article-callout__title">Security Note</div><p>Never forward Jellyfin's unencrypted HTTP port <code>8096</code> directly through your home router to the open internet. Without HTTPS, login tokens travel in cleartext and exposed endpoints attract credential-stuffing bots. Always place remote Jellyfin access behind a TLS reverse proxy (like Caddy with rate limiting) or keep it strictly private inside Tailscale, and disable unauthenticated DLNA if untrusted guests share your Wi-Fi.</p></aside>
+<h2 id="which-media-server-should-you-choose">Decision Guide: Jellyfin vs. Plex by Household</h2>
+<div class="table-wrap"><table><thead><tr><th>Your Situation</th><th>Winner</th><th>Why It Wins</th></tr></thead><tbody><tr><td>Privacy-first self-hoster tired of subscriptions &amp; cloud auth</td><td><strong>Jellyfin</strong></td><td>Zero telemetry, offline-capable, free 4K Quick Sync transcoding</td></tr><tr><td>Sharing media with non-technical relatives on mixed Smart TVs</td><td><strong>Plex</strong></td><td>Universal native TV apps and easy remote onboarding</td></tr><tr><td>Audiophile running a large FLAC collection on mobile</td><td><strong>Plex (+ Plexamp)</strong></td><td>Sonic Analysis, CarPlay/Android Auto polish, offline mixes</td></tr><tr><td>Low-budget Intel N100 home server build</td><td><strong>Jellyfin</strong></td><td>Free hardware tone mapping with zero Plex Pass cost</td></tr><tr><td>Unsure which UX your family prefers</td><td><strong>Run Both</strong></td><td>Mount the same <code>:ro</code> media folder into both containers for a week</td></tr></tbody></table></div>
 <aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
-  <li><a href="self-hosted-ai-on-consumer-hardware.html" data-interlink="true">Self-Hosted AI on Consumer Hardware: Practical Local Guide</a></li>
+  <li><a href="nextcloud-vs-synology-drive-self-host.html" data-interlink="true">Nextcloud vs Synology Drive: Which Should You Self-Host?</a></li>
   <li><a href="senior-friendly-technology-and-digital-safety.html" data-interlink="true">Senior-Friendly Technology and Digital Safety: Practical Checklist</a></li>
 </ul>
 </aside>
 <h2 id="conclusion">Conclusion</h2>
-<p>Start with <strong>Jellyfin</strong> if you value privacy, offline resilience, and free hardware transcoding on your own hardware. Pick <strong>Plex</strong> only when effortless sharing to diverse smart TVs and non-technical family members outweighs central-account reliance.</p>
+<p>Choosing between <strong>Jellyfin and Plex</strong> comes down to what you optimize for: <strong>Jellyfin</strong> is the clear winner if you value pure open-source privacy, offline resilience, ad-free interfaces, and free hardware transcoding, while <strong>Plex</strong> remains hard to beat for turnkey Smart TV ubiquity, Plexamp music playback, and effortless remote family invites. Better yet, mount your media read-only and test both over one weekend—the clean UI your household actually enjoys using is the right choice.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
-<h3 id="is-jellyfin-completely-free-with-no-paid-pass">Is Jellyfin completely free with no paid pass?</h3>
-<p>Yes. Hardware-accelerated transcoding, mobile apps, Live TV/DVR, and multi-user profiles are all 100% free and open source in Jellyfin.</p>
-<h3 id="why-do-some-people-still-pay-for-plex">Why do some people still pay for Plex?</h3>
-<p>Plex has broader native app availability on older smart TVs and game consoles, smoother relay/remote access for non-technical friends, and polished Plexamp music features.</p>
-<h3 id="can-i-run-both-jellyfin-and-plex-on-the-same-media-folder">Can I run both Jellyfin and Plex on the same media folder?</h3>
-<p>Yes. Both can mount the exact same read-only Movies and TV Shows directories simultaneously so you can test them side by side.</p>
+<h3 id="does-jellyfin-really-give-hardware-transcoding-for-free-while-plex-charges">Does Jellyfin really give hardware transcoding for free while Plex charges?</h3>
+<p>Yes. Jellyfin includes full hardware-accelerated transcoding (Intel Quick Sync, VA-API, and NVIDIA NVENC) plus HDR-to-SDR tone mapping completely free with no subscription. Plex restricts hardware transcoding behind a paid Plex Pass.</p>
+<h3 id="which-is-easier-for-non-technical-parents-or-relatives-to-use-on-a-smart-tv">Which is easier for non-technical parents or relatives to use on a Smart TV?</h3>
+<p>Plex still holds an edge on older Smart TVs and consoles because its official client app is pre-installed or one search away on nearly every Samsung, LG, Roku, PlayStation, and Apple TV device, with single-click PIN sign-in. Jellyfin's clients work great on Android TV, Fire TV, Apple TV (Infuse/Swiftfin), and modern LG/Samsung TVs, though setup takes slightly more guidance.</p>
+<h3 id="can-i-run-jellyfin-and-plex-side-by-side-pointing-at-the-same-media-folders">Can I run Jellyfin and Plex side by side pointing at the same media folders?</h3>
+<p>Yes. As long as you follow standard Movie (Year) and Show/Season folder naming and mount your media directories read-only (:ro) inside both containers, Jellyfin and Plex can index the exact same library simultaneously so you can test both before committing.</p>
               <div class="article-tags"><span class="badge badge--navy">Jellyfin</span><span class="badge badge--navy">Plex</span><span class="badge badge--navy">Media Server</span></div>
             </div>
 

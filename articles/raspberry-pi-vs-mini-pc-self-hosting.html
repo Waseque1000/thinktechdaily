@@ -10,7 +10,7 @@
     gtag('js', new Date());
   </script>
   <title>Raspberry Pi vs Mini PC for Self-Hosting | Think Tech Daily</title>
-  <meta name="description" content="Raspberry Pi vs Mini PC for self-hosting: compare true total cost, microSD wear, x86 vs ARM Docker images, power draw, and GPIO use cases.">
+  <meta name="description" content="Compare Raspberry Pi 5 vs Intel N100 mini PC for self-hosting: true kit cost, NVMe speed, Quick Sync transcoding, ARM64 Docker support, and idle wattage.">
   <meta name="keywords" content="raspberry pi vs mini pc for self-hosting, Raspberry Pi, Mini PC, Hardware">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://thinktechdaily.com/articles/raspberry-pi-vs-mini-pc-self-hosting.html">
@@ -20,14 +20,14 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Think Tech Daily">
   <meta property="og:title" content="Raspberry Pi vs Mini PC for Self-Hosting">
-  <meta property="og:description" content="Raspberry Pi vs Mini PC for self-hosting: compare true total cost, microSD wear, x86 vs ARM Docker images, power draw, and GPIO use cases.">
+  <meta property="og:description" content="Compare Raspberry Pi 5 vs Intel N100 mini PC for self-hosting: true kit cost, NVMe speed, Quick Sync transcoding, ARM64 Docker support, and idle wattage.">
   <meta property="og:url" content="https://thinktechdaily.com/articles/raspberry-pi-vs-mini-pc-self-hosting.html">
   <meta property="og:image" content="https://www.bing.com/th?id=OIP.nHkQaHMkNWrqZzIas11IPwAAAA&amp;w=1200&amp;h=675&amp;c=7&amp;rs=1">
   <meta property="article:published_time" content="2026-12-06">
   <meta property="article:section" content="Gadgets &amp; Technology">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Raspberry Pi vs Mini PC for Self-Hosting">
-  <meta name="twitter:description" content="Raspberry Pi vs Mini PC for self-hosting: compare true total cost, microSD wear, x86 vs ARM Docker images, power draw, and GPIO use cases.">
+  <meta name="twitter:description" content="Compare Raspberry Pi 5 vs Intel N100 mini PC for self-hosting: true kit cost, NVMe speed, Quick Sync transcoding, ARM64 Docker support, and idle wattage.">
   <meta name="twitter:image" content="https://www.bing.com/th?id=OIP.nHkQaHMkNWrqZzIas11IPwAAAA&amp;w=1200&amp;h=675&amp;c=7&amp;rs=1">
 
   <script type="application/ld+json">
@@ -35,14 +35,14 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Raspberry Pi vs Mini PC for Self-Hosting",
-  "description": "Raspberry Pi vs Mini PC for self-hosting: compare true total cost, microSD wear, x86 vs ARM Docker images, power draw, and GPIO use cases.",
+  "description": "Compare Raspberry Pi 5 vs Intel N100 mini PC for self-hosting: true kit cost, NVMe speed, Quick Sync transcoding, ARM64 Docker support, and idle wattage.",
   "keywords": "raspberry pi vs mini pc for self-hosting, Raspberry Pi, Mini PC, Hardware",
   "image": [
     "https://www.bing.com/th?id=OIP.nHkQaHMkNWrqZzIas11IPwAAAA&w=1200&h=675&c=7&rs=1"
   ],
   "datePublished": "2026-12-06",
-  "dateModified": "2026-12-06",
-  "wordCount": 506,
+  "dateModified": "2026-12-26",
+  "wordCount": 1659,
   "articleSection": "Gadgets & Technology",
   "author": {
     "@type": "Organization",
@@ -58,7 +58,7 @@
     "@id": "https://thinktechdaily.com/articles/raspberry-pi-vs-mini-pc-self-hosting.html"
   }
 }
-  </script>
+</script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -95,7 +95,7 @@
       "name": "Is a Raspberry Pi 5 cheaper than an N100 mini PC?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Usually not once you include the official power supply, case, active cooler, and NVMe HAT + SSD. A fully kitted Raspberry Pi 5 (8 GB) often costs $140–$170, nearly identical to a complete 16 GB N100 mini PC."
+        "text": "Usually not once you include mandatory extras. Adding an official 27W power supply, active cooler, case, and NVMe HAT plus 500 GB SSD brings a Raspberry Pi 5 (8 GB) kit to roughly $155–$170—almost identical to a complete 16 GB Intel N100 mini PC."
       }
     },
     {
@@ -103,7 +103,7 @@
       "name": "Why should I avoid running Docker databases on a microSD card?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Containers constantly write logs and database WAL files. Cheap microSD cards wear out quickly under random writes, leading to corruption. Always boot or store data on an NVMe SSD if using a Pi."
+        "text": "Docker containers and databases generate continuous random writes for logs and transaction journals. Standard microSD cards wear out rapidly under that workload, causing severe I/O slowdowns and sudden filesystem corruption."
       }
     },
     {
@@ -111,12 +111,12 @@
       "name": "When does a Raspberry Pi still beat a mini PC?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "When you need GPIO pins for electronics sensors, ultra-low 3–5W idle power on battery/UPS backup, or PoE-powered single-purpose nodes like Pi-hole or Home Assistant."
+        "text": "A Raspberry Pi excels when you need direct GPIO hardware pins for electronics projects, Power over Ethernet (PoE) closet mounting, 3W–5W battery/solar resilience, or a dedicated secondary node for Pi-hole DNS."
       }
     }
   ]
 }
-  </script>
+</script>
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -200,7 +200,7 @@
 
             <a class="badge" href="../category.html?cat=gadgets">Gadgets &amp; Technology</a>
             <h1 class="article-header__headline">Raspberry Pi vs Mini PC for Self-Hosting</h1>
-            <p class="article-header__subtitle">Total cost, storage reliability, ARM vs x86 software support, and power draw compared—so you pick the right starter hardware the first time.</p>
+            <p class="article-header__subtitle">Compare real all-in kit costs, Intel Quick Sync transcoding, NVMe reliability, ARM64 Docker gaps, and idle wattage before buying your home server.</p>
 
             <div class="article-byline">
               <div class="article-byline__author">
@@ -214,7 +214,7 @@
               <div class="article-byline__meta">
                 <time datetime="2026-12-06">Dec 6, 2026</time>
                 <span aria-hidden="true">•</span>
-                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>3 min read</span></span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>8 min read</span></span>
               </div>
             </div>
           </div>
@@ -234,9 +234,15 @@
             <div class="article-toc-card">
               <h2 class="article-toc__title">Table of Contents</h2>
               <ul class="toc-list" id="article-toc-list">
-                <li class="toc-item toc-item--h2"><a href="#true-out-of-the-box-cost-comparison" data-toc-link="true-out-of-the-box-cost-comparison">True Out-of-the-Box Cost Comparison</a></li>
-<li class="toc-item toc-item--h2"><a href="#where-a-mini-pc-wins-for-self-hosting" data-toc-link="where-a-mini-pc-wins-for-self-hosting">Where a Mini PC Wins for Self-Hosting</a></li>
-<li class="toc-item toc-item--h2"><a href="#where-the-raspberry-pi-still-shines" data-toc-link="where-the-raspberry-pi-still-shines">Where the Raspberry Pi Still Shines</a></li>
+                <li class="toc-item toc-item--h2"><a href="#true-all-in-cost-comparison" data-toc-link="true-all-in-cost-comparison">True All-In Cost Comparison: Board vs. Complete Box</a></li>
+<li class="toc-item toc-item--h2"><a href="#five-technical-differences-that-affect-daily-self-hosting" data-toc-link="five-technical-differences-that-affect-daily-self-hosting">Five Technical Differences That Affect Daily Self-Hosting</a></li>
+<li class="toc-item toc-item--h3"><a href="#architecture-amd64-vs-arm64-compatibility" data-toc-link="architecture-amd64-vs-arm64-compatibility">1. Docker Ecosystem: linux/amd64 vs. linux/arm64</a></li>
+<li class="toc-item toc-item--h3"><a href="#storage-throughput-and-drive-bays" data-toc-link="storage-throughput-and-drive-bays">2. Storage Reliability, PCIe Bandwidth, and Drive Bays</a></li>
+<li class="toc-item toc-item--h3"><a href="#hardware-video-transcoding-quick-sync" data-toc-link="hardware-video-transcoding-quick-sync">3. Media Streaming and Intel Quick Sync</a></li>
+<li class="toc-item toc-item--h3"><a href="#ram-headroom-and-ai-photo-indexing" data-toc-link="ram-headroom-and-ai-photo-indexing">4. RAM Headroom for Immich, Paperless-ngx, and Proxmox</a></li>
+<li class="toc-item toc-item--h3"><a href="#idle-power-draw-and-annual-electricity-math" data-toc-link="idle-power-draw-and-annual-electricity-math">5. Idle Wattage vs. Real-World Electricity Cost</a></li>
+<li class="toc-item toc-item--h2"><a href="#avoiding-common-hardware-buying-mistakes" data-toc-link="avoiding-common-hardware-buying-mistakes">Four Common Hardware Buying Mistakes to Avoid</a></li>
+<li class="toc-item toc-item--h2"><a href="#workload-decision-matrix" data-toc-link="workload-decision-matrix">Workload Decision Matrix: Which Should You Buy?</a></li>
 <li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
 <li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
 <li class="toc-item toc-item--h3"><a href="#is-a-raspberry-pi-5-cheaper-than-an-n100-mini-pc" data-toc-link="is-a-raspberry-pi-5-cheaper-than-an-n100-mini-pc">Is a Raspberry Pi 5 cheaper than an N100 mini PC?</a></li>
@@ -264,36 +270,45 @@
 
           <div>
             <div class="article-prose" id="article-prose">
-              <p class="article-lead">For years, the Raspberry Pi was the universal answer for anyone building a first home server. Today, inexpensive x86 mini PCs have flipped that math: once you add accessories to a Raspberry Pi 5, an Intel N100 <a href="best-mini-pc-home-server-2026.html" data-interlink="true">mini PC</a> often costs roughly the same while delivering faster storage, more RAM, and broader software support.</p>
-<h2 id="true-out-of-the-box-cost-comparison">True Out-of-the-Box Cost Comparison</h2>
-<div class="table-wrap"><table><thead><tr><th>Component</th><th>Raspberry Pi 5 (8 GB Setup)</th><th>Intel N100 Mini PC (16 GB Setup)</th></tr></thead><tbody><tr><td>Base Unit</td><td>~$80 (board only)</td><td>~$150–$180 (complete box)</td></tr><tr><td>Power Supply &amp; Case + Cooler</td><td>~$35–$45</td><td>Included</td></tr><tr><td>NVMe Storage (500 GB + HAT)</td><td>~$55 (PCIe HAT + SSD)</td><td>500 GB NVMe included</td></tr><tr><td>Architecture</td><td>ARM64</td><td>x86_64</td></tr><tr><td>Idle Power Draw</td><td>3W – 5W</td><td>7W – 12W</td></tr><tr><td>Hardware Video Transcoding</td><td>Very limited for 4K HDR</td><td>Full Intel Quick Sync</td></tr></tbody></table></div>
-<h2 id="where-a-mini-pc-wins-for-self-hosting">Where a Mini PC Wins for Self-Hosting</h2>
-<ul><li><strong>x86_64 Docker compatibility:</strong> Nearly every open-source project ships tested <code>linux/amd64</code> images first; obscure tools and game servers occasionally lack ARM64 builds.</li><li><strong>Real NVMe and SATA speed:</strong> Mini PCs provide full-bandwidth PCIe lanes, standard M.2 slots, and often a 2.5-inch SATA bay without fragile ribbon cables.</li><li><strong>Memory headroom:</strong> 16 GB or 32 GB of RAM lets you run Immich machine learning, <a href="how-to-install-nextcloud-safely-docker.html" data-interlink="true">Nextcloud</a>, and <a href="paperless-ngx-consumer-not-picking-up-files.html" data-interlink="true">Paperless-ngx</a> simultaneously without swapping.</li><li><strong>Jellyfin &amp; Plex transcoding:</strong> Intel Quick Sync handles multiple 1080p/4K streams effortlessly, whereas a Pi struggles to transcode high-bitrate HEVC streams in real time.</li></ul>
+              <p class="article-lead">For years, the Raspberry Pi was the universal recommendation for anyone building a first home server. Today, inexpensive x86 mini PCs have flipped that math: once you add a power supply, case, active cooler, and NVMe adapter to a Raspberry Pi 5, an Intel N100 or N150 <a href="best-mini-pc-home-server-2026.html" data-interlink="true">mini PC</a> often costs roughly the same while delivering twice the memory, native M.2 storage, and hardware video transcoding.</p><h2 id="true-all-in-cost-comparison">True All-In Cost Comparison: Board vs. Complete Box</h2><p>Headline pricing misleads first-time buyers. A bare Raspberry Pi 5 board looks cheap on a product page, yet it cannot boot or run safely under sustained Docker loads without four mandatory add-ons: an official 27W USB-C PD power supply, an active cooler, an enclosure, and an NVMe PCIe HAT plus SSD. Meanwhile, budget x86 mini PCs from Beelink, GMKtec, Minisforum, or refurbished Dell/Lenovo enterprise micro desktops ship complete in the box.</p><div class="table-wrap"><table><thead><tr><th>Hardware Factor</th><th>Raspberry Pi 5 (8 GB Complete Kit)</th><th>Intel N100 / N150 Mini PC (16 GB Box)</th><th>Refurbished Enterprise Tiny PC (i5-8500T)</th></tr></thead><tbody><tr><td>Bare Unit Price</td><td>~$80 (board only)</td><td>~$150&ndash;$185 (complete system)</td><td>~$120&ndash;$160 (used business unit)</td></tr><tr><td>Required Accessories</td><td>~$75&ndash;$90 (27W PSU, case, cooler, NVMe HAT + 500 GB SSD)</td><td>$0 (PSU, 16 GB RAM, 500 GB NVMe included)</td><td>~$20&ndash;$40 if upgrading RAM or SSD</td></tr><tr><td>Real Out-the-Door Cost</td><td><strong>~$155&ndash;$170</strong></td><td><strong>~$150&ndash;$185</strong></td><td><strong>~$140&ndash;$190</strong></td></tr><tr><td>CPU Architecture</td><td>ARM64 (4-core Cortex-A76)</td><td>x86_64 (4-core Alder Lake-N)</td><td>x86_64 (6-core Coffee Lake)</td></tr><tr><td>Max RAM Capacity</td><td>8 GB or 16 GB soldered</td><td>16 GB&ndash;32 GB DDR4/DDR5 SO-DIMM</td><td>32 GB&ndash;64 GB DDR4 SO-DIMM</td></tr><tr><td>Storage Expansion</td><td>1x PCIe Gen 2/3 M.2 (via HAT)</td><td>1x&ndash;2x M.2 NVMe + often 1x 2.5&Prime; SATA</td><td>1x M.2 NVMe + 1x 2.5&Prime; SATA</td></tr><tr><td>Hardware Transcoding</td><td>No modern 4K HEVC/AV1 Quick Sync</td><td>Intel Quick Sync (H.264, HEVC, AV1 decode)</td><td>Intel Quick Sync (H.264, 10-bit HEVC)</td></tr><tr><td>Idle Power Draw</td><td>3W&ndash;5W</td><td>7W&ndash;11W</td><td>10W&ndash;16W</td></tr></tbody></table></div><figure class="article-inline-figure"><img src="https://tse1.mm.bing.net/th?q=raspberry%20pi%205%20vs%20intel%20n100%20mini%20pc%20homelab%20comparison&amp;w=624&amp;h=352&amp;c=7" alt="Raspberry Pi 5 single-board computer compared beside a compact Intel N100 mini PC on a home lab desk" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Once you factor in a 27W power supply, active cooling, case, and NVMe HAT, a Raspberry Pi 5 kit lands within dollars of a 16 GB Intel N100 mini PC.</figcaption></figure><aside class="article-callout article-callout--warn" data-highlight-box="true"><div class="article-callout__title">Warning: Never Run Docker Databases on a microSD Card</div><p>Containerized databases like Postgres, MariaDB, and SQLite write logs and WAL checkpoints continuously. Consumer microSD cards lack proper wear-leveling for random 4K writes and routinely fail within months, corrupting Nextcloud or Home Assistant state. If you choose a Raspberry Pi, always boot from or store <code>/var/lib/docker</code> on an NVMe SSD.</p></aside><h2 id="five-technical-differences-that-affect-daily-self-hosting">Five Technical Differences That Affect Daily Self-Hosting</h2><h3 id="architecture-amd64-vs-arm64-compatibility">1. Docker Ecosystem: <code>linux/amd64</code> vs. <code>linux/arm64</code></h3><p>Major open-source projects—including <a href="how-to-set-up-jellyfin-home-server.html" data-interlink="true">Jellyfin</a>, Immich, <a href="vaultwarden-vs-bitwarden-password-manager-guide.html" data-interlink="true">Vaultwarden</a>, Pi-hole, and Home Assistant—publish multi-architecture images that run cleanly on both ARM64 and x86_64. Friction shows up at the edges: specialized observability agents, legacy PHP stacks, proprietary accounting tools, game servers (Palworld, Enshrouded, older Minecraft modpacks), and certain machine-learning containers frequently ship <code>linux/amd64</code> builds only. On an x86 mini PC, every container image works out of the box without QEMU emulation overhead.</p><h3 id="storage-throughput-and-drive-bays">2. Storage Reliability, PCIe Bandwidth, and Drive Bays</h3><p>A Raspberry Pi 5 exposes a single PCIe lane via a delicate flat flex ribbon cable to a third-party HAT. While fast enough for casual workloads, adding a second drive or large 3.5-inch backup pool quickly turns into a spaghetti tangle of powered USB enclosures—and USB-attached storage occasionally suffers controller resets under heavy ZFS or Btrfs scrubs. Most mini PCs include direct motherboard M.2 NVMe slots plus an internal 2.5-inch SATA bay, giving you reliable dual-drive redundancy or a dedicated SSD for container databases and another for media.</p><h3 id="hardware-video-transcoding-quick-sync">3. Media Streaming and Intel Quick Sync</h3><p>If your phone, smart TV, or travel hotel Wi-Fi cannot direct-play a 4K HDR movie from Jellyfin or Plex, the server must transcode that stream on the fly. A Raspberry Pi lacks modern hardware video encoding acceleration for 4K HEVC/10-bit tone mapping, causing CPU usage to peg at 100% and playback to buffer endlessly. By contrast, an Intel N100 mini PC includes Intel UHD Graphics with Quick Sync, effortlessly transcoding two to three simultaneous 4K streams (or six+ 1080p streams) while drawing under 18 watts at the wall.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">Verify Quick Sync GPU Passthrough &amp; Storage Health on a Mini PC</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash"># 1. Confirm Intel Quick Sync render device exists on the host
+ls -l /dev/dri
+# Expected: card0  renderD128
+
+# 2. Check supported hardware codecs (install intel-media-va-driver-non-free + vainfo)
+vainfo --display drm --device /dev/dri/renderD128 | grep -E "VAProfile(H264|HEVC|AV1)"
+
+# 3. Verify NVMe drive health and wear level
+sudo smartctl -A /dev/nvme0n1 | grep -E "Percentage Used|Temperature|Available Spare"</code></pre></div><p>Passing Quick Sync into a Jellyfin container in Compose takes just two lines—something a Raspberry Pi simply cannot match for multi-user streaming:</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">compose.yaml &mdash; Jellyfin Hardware Transcoding on an Intel Mini PC</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-yaml">services:
+  jellyfin:
+    image: jellyfin/jellyfin:latest
+    container_name: jellyfin
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8096:8096"
+    devices:
+      - /dev/dri/renderD128:/dev/dri/renderD128
+    group_add:
+      - "109" # Replace with your host's `getent group render` GID
+    volumes:
+      - ./config:/config
+      - ./cache:/cache
+      - /mnt/media:/media:ro</code></pre></div><h3 id="ram-headroom-and-ai-photo-indexing">4. RAM Headroom for Immich, Paperless-ngx, and Proxmox</h3><p>Modern self-hosted apps are far hungrier than basic static sites. Running Immich (with CLIP/facial-recognition machine learning), Paperless-ngx (with Tesseract OCR), Nextcloud, Vaultwarden, and a monitoring stack together easily consumes 6 GB to 10 GB of RAM before caching. An 8 GB Raspberry Pi hits swap under concurrent photo imports, whereas a 16 GB or 32 GB mini PC runs all of them smoothly—or lets you install Proxmox VE to separate production containers from experimental VMs.</p><h3 id="idle-power-draw-and-annual-electricity-math">5. Idle Wattage vs. Real-World Electricity Cost</h3><p>Power efficiency is the Raspberry Pi's famous talking point, yet the dollar difference is smaller than most people assume. A Pi 5 with an NVMe SSD idles around 4W, whereas an Intel N100 mini PC idles around 8W to 10W. That 5W gap equals roughly 44 kWh per year. At $0.16/kWh (typical US residential rate), the mini PC costs about <strong>$7 per year more</strong> in electricity—or around $14–$18 per year in higher-cost European regions. For nearly everyone, $7/year is a bargain for double the RAM, x86 compatibility, and Quick Sync.</p><figure class="article-inline-figure"><img src="https://tse1.mm.bing.net/th?q=compact%20homelab%20mini%20pc%20ethernet%20switch%20home%20server%20setup&amp;w=624&amp;h=352&amp;c=7" alt="Compact homelab setup featuring a mini PC server connected via Ethernet to a home network switch" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>An x86 mini PC delivers silent 8W idle operation, native NVMe slots, and standard Ethernet reliability in roughly the same desk footprint as a boxed Pi.</figcaption></figure>
 <aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
 <div class="article-callout__title">Related Guides</div>
 <ul class="article-callout__list">
   <li><a href="what-is-self-hosting-beginners-guide.html" data-interlink="true">What Is Self-Hosting? A Beginner’s Guide</a></li>
-  <li><a href="practical-self-hosting-for-non-developers.html" data-interlink="true">Practical Self-Hosting for Non-Developers: Start Safely Without Coding</a></li>
+  <li><a href="how-to-choose-nas-for-self-hosting.html" data-interlink="true">How to Choose a NAS for Self-Hosting</a></li>
 </ul>
 </aside>
-<h2 id="where-the-raspberry-pi-still-shines">Where the Raspberry Pi Still Shines</h2>
-<ul><li><strong>GPIO &amp; hardware hacking:</strong> Direct hardware pins for temperature probes, relays, e-ink displays, and custom IoT bridges.</li><li><strong>Power over Ethernet (PoE) &amp; battery resilience:</strong> A 4-watt Pi running Pi-hole or WireGuard stays online for hours on a tiny USB-C UPS when the power goes out.</li><li><strong>Dedicated single-purpose appliances:</strong> Keeping DNS (Pi-hole/AdGuard Home) on a separate Pi ensures your home internet stays up even when you reboot your main mini PC lab.</li></ul>
+<h2 id="avoiding-common-hardware-buying-mistakes">Four Common Hardware Buying Mistakes to Avoid</h2><p>Whether you lean toward a mini PC or a single-board computer, avoiding these four purchasing traps saves you from replacing your server six months later:</p><ul><li><strong>Buying a 4 GB board or soldered 8 GB mini PC:</strong> You cannot upgrade soldered LPDDR5 memory later. Start with at least 16 GB of RAM if you plan to run photo indexing, document OCR, or Proxmox virtualization, and verify whether the mini PC has an accessible SO-DIMM slot.</li><li><strong>Overlooking refurbished business micro desktops:</strong> A used Lenovo ThinkCentre M720q, HP EliteDesk 800 G4 Mini, or Dell OptiPlex 3070 Micro often costs $130–$160 on secondary markets, uses enterprise-grade heatsinks, supports 64 GB of RAM, and holds both an NVMe SSD and a 2.5-inch SATA drive cleanly inside the chassis.</li><li><strong>Ignoring thermal design and fan noise:</strong> Ultra-cheap plastic mini PCs with tiny blower fans sometimes whine at high pitch under sustained backups or transcodes. Check reviews for idle dBA levels and verify BIOS C-state settings (plus <code>powertop --auto-tune</code> on Linux) so the CPU drops down into deep sleep states between requests.</li><li><strong>Expecting a mini PC to replace a multi-bay NAS:</strong> Neither a Raspberry Pi nor a palm-sized mini PC can safely hold four 3.5-inch enterprise hard drives internally. If you already own 16 TB+ of bulk media drives, pair a mini PC compute node over 1GbE/2.5GbE Ethernet with a dedicated NAS—or buy a compact tower chassis with proper SATA backplanes.</li></ul><h2 id="workload-decision-matrix">Workload Decision Matrix: Which Should You Buy?</h2><p>Match your primary projects against this table before ordering hardware.</p><div class="table-wrap"><table><thead><tr><th>Primary Workload</th><th>Clear Winner</th><th>Why It Wins</th></tr></thead><tbody><tr><td>Jellyfin / Plex + Photo Library (Immich)</td><td><strong>Mini PC (N100 / i5)</strong></td><td>Intel Quick Sync transcoding + 16 GB+ RAM for ML indexing</td></tr><tr><td>All-in-One Docker Lab (10+ Containers)</td><td><strong>Mini PC</strong></td><td>Zero ARM64 image surprises, native M.2 + SATA storage, Proxmox support</td></tr><tr><td>Dedicated Pi-hole / AdGuard Home DNS</td><td><strong>Raspberry Pi</strong></td><td>Tiny footprint, runs for hours on a small UPS, keeps DNS up during lab reboots</td></tr><tr><td>Home Assistant + Physical Sensors / GPIO</td><td><strong>Raspberry Pi</strong></td><td>Direct GPIO pins, PoE HAT mounting in a utility closet, ultra-low heat</td></tr><tr><td>Off-Grid / Solar / RV Server</td><td><strong>Raspberry Pi</strong></td><td>Runs directly off 5V USB-C PD battery banks at 3W&ndash;5W idle</td></tr></tbody></table></div><aside class="article-callout article-callout--tip" data-highlight-box="true"><div class="article-callout__title">Pro Tip: The Two-Node Resilience Pattern</div><p>Many seasoned homelabbers run <strong>both</strong>: an Intel N100 or refurbished Lenovo Tiny PC handles heavy Docker apps, media, and Immich, while an older Raspberry Pi runs solely Pi-hole/AdGuard Home and a backup Tailscale exit node. That way, rebooting or upgrading your main server never takes down your household's internet DNS.</p></aside>
 <aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
-  <li><a href="how-to-choose-nas-for-self-hosting.html" data-interlink="true">How to Choose a NAS for Self-Hosting</a></li>
-  <li><a href="is-self-hosting-safe-risks-benefits.html" data-interlink="true">Is Self-Hosting Safe? Risks, Benefits, and When Not To</a></li>
+  <li><a href="proxmox-and-virtualization-for-home-labs.html" data-interlink="true">Proxmox and Virtualization for Home Labs: Clean Setup Guide</a></li>
+  <li><a href="practical-self-hosting-for-non-developers.html" data-interlink="true">Practical Self-Hosting for Non-Developers: Start Safely Without Coding</a></li>
 </ul>
 </aside>
-<h2 id="conclusion">Conclusion</h2>
-<p>If you are buying one machine to run Docker apps, photos, passwords, and media, choose an x86 mini PC—it gives you more RAM, built-in NVMe storage, and painless transcoding for roughly the same money. Pick a Raspberry Pi when you need GPIO pins, PoE mounting, or a tiny always-on DNS backup node.</p>
-<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
-<h3 id="is-a-raspberry-pi-5-cheaper-than-an-n100-mini-pc">Is a Raspberry Pi 5 cheaper than an N100 mini PC?</h3>
-<p>Usually not once you include the official power supply, case, active cooler, and NVMe HAT + SSD. A fully kitted Raspberry Pi 5 (8 GB) often costs $140–$170, nearly identical to a complete 16 GB N100 mini PC.</p>
-<h3 id="why-should-i-avoid-running-docker-databases-on-a-microsd-card">Why should I avoid running Docker databases on a microSD card?</h3>
-<p>Containers constantly write logs and database WAL files. Cheap microSD cards wear out quickly under random writes, leading to corruption. Always boot or store data on an NVMe SSD if using a Pi.</p>
-<h3 id="when-does-a-raspberry-pi-still-beat-a-mini-pc">When does a Raspberry Pi still beat a mini PC?</h3>
-<p>When you need GPIO pins for electronics sensors, ultra-low 3–5W idle power on battery/UPS backup, or PoE-powered single-purpose nodes like Pi-hole or Home Assistant.</p>
+<h2 id="conclusion">Conclusion</h2><p>If you are buying a single machine to run Docker containers, back up family photos, host documents, and stream media, buy an <strong>x86 mini PC</strong> (such as an Intel N100 with 16 GB RAM or a refurbished enterprise micro PC). It matches the total kit price of a Raspberry Pi 5 while giving you painless software compatibility, native NVMe storage, and Quick Sync transcoding for roughly $7 extra in annual electricity. Choose a <strong>Raspberry Pi</strong> when you genuinely need GPIO pins, PoE mounting, or an ultra-low-wattage appliance dedicated to DNS or sensors.</p><h2 id="frequently-asked-questions">Frequently Asked Questions</h2><h3 id="is-a-raspberry-pi-5-cheaper-than-an-n100-mini-pc">Is a Raspberry Pi 5 cheaper than an N100 mini PC?</h3><p>Usually not once you include mandatory extras. Adding an official 27W power supply, active cooler, case, and NVMe HAT plus 500 GB SSD brings a Raspberry Pi 5 (8 GB) kit to roughly $155–$170—almost identical to a complete 16 GB Intel N100 mini PC.</p><h3 id="why-should-i-avoid-running-docker-databases-on-a-microsd-card">Why should I avoid running Docker databases on a microSD card?</h3><p>Docker containers and databases generate continuous random writes for logs and transaction journals. Standard microSD cards wear out rapidly under that workload, causing severe I/O slowdowns and sudden filesystem corruption.</p><h3 id="when-does-a-raspberry-pi-still-beat-a-mini-pc">When does a Raspberry Pi still beat a mini PC?</h3><p>A Raspberry Pi excels when you need direct GPIO hardware pins for electronics projects, Power over Ethernet (PoE) closet mounting, 3W–5W battery/solar resilience, or a dedicated secondary node for Pi-hole DNS.</p>
               <div class="article-tags"><span class="badge badge--navy">Raspberry Pi</span><span class="badge badge--navy">Mini PC</span><span class="badge badge--navy">Hardware</span></div>
             </div>
 

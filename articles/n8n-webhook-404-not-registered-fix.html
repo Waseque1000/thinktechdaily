@@ -42,8 +42,8 @@
     "https://tse1.mm.bing.net/th?q=n8n%20webhook%20node%20in%20workflow%20editor&w=948&h=548&c=7"
   ],
   "datePublished": "2026-11-27",
-  "dateModified": "2026-11-27",
-  "wordCount": 1517,
+  "dateModified": "2026-12-26",
+  "wordCount": 1595,
   "articleSection": "Web Development",
   "author": {
     "@type": "Organization",
@@ -276,6 +276,10 @@
 <p>Start with a read-only comparison. Record:</p>
 <ul><li>The complete public URL, host, and path</li><li>The HTTP method and response body</li><li>Whether the URL contains /webhook/ or /webhook-test/</li><li>Any redirect shown by the client</li><li>Which n8n instance answered the request</li></ul>
 <p>Do not delete or recreate the workflow while these values are unknown.</p>
+<aside class="article-callout article-callout--tip" data-highlight-box="true" aria-label="Key Operational Takeaway">
+<div class="article-callout__title">Key Operational Takeaway</div>
+<p>First identify whether the request uses the test or production URL. Then match its method and path, and refresh registration by listening, publishing, or activating the workflow. Investigate proxy, container, or multi-instance routing only afterward. The...</p>
+</aside>
 <h2 id="before-you-change-anything-test-or-production">Before you change anything: test or production?</h2>
 <p>A test webhook exists only while the editor is waiting for a test event. A production webhook exists for the published workflow; older n8n interfaces may call that state <strong>Active</strong>. These URL families are not interchangeable.</p>
 <div class="table-wrap"><table><thead><tr><th>Request target</th><th>Registration condition</th><th>Correct action</th></tr></thead><tbody><tr><td>/webhook-test/...</td><td>A test listener is running</td><td>Click <strong>Listen for test event</strong>, then send the request immediately</td></tr><tr><td>/webhook/...</td><td>The workflow is published or active</td><td>Publish or activate the workflow, then call this URL</td></tr></tbody></table></div>
@@ -286,8 +290,8 @@
 <aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
 <div class="article-callout__title">Related Guides</div>
 <ul class="article-callout__list">
-  <li><a href="n8n-webhook-524-timeout-cloudflare.html" data-interlink="true">n8n webhook 524 timeout Cloudflare: Find and fix it</a></li>
   <li><a href="n8n-webhook-duplicate.html" data-interlink="true">n8n webhook triggering twice: prove cause, stop repeats</a></li>
+  <li><a href="n8n-webhook-524-timeout-cloudflare.html" data-interlink="true">n8n webhook 524 timeout Cloudflare: Find and fix it</a></li>
 </ul>
 </aside>
 <h2 id="match-the-method-path-query-and-slash">Match the method, path, query, and slash</h2>

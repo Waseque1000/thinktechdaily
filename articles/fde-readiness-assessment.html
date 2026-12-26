@@ -42,8 +42,8 @@
     "https://tse1.mm.bing.net/th?q=software%20engineer%20with%20client%20team%20meeting%20photo&w=948&h=548&c=7"
   ],
   "datePublished": "2026-12-07",
-  "dateModified": "2026-12-07",
-  "wordCount": 1844,
+  "dateModified": "2026-12-26",
+  "wordCount": 1936,
   "articleSection": "Software & Applications",
   "author": {
     "@type": "Organization",
@@ -275,16 +275,21 @@
 <ul><li>A discovery brief with the client goal, users, constraints, assumptions, and open questions.</li><li>A design note that explains options, trade-offs, risks, and what you chose not to build.</li><li>A working application with tests for normal and failure cases.</li><li>Integration evidence covering authentication, malformed data, timeouts, retries, duplicate events, and partial failure.</li><li>A deployment record, rollback path, configuration and secret-handling approach.</li><li>Logs, metrics, traces, alerts, and a short runbook another engineer could use.</li><li>A client update, handoff note, or incident summary written in plain language.</li></ul>
 <p>A polished demo can hide missing production basics. If nobody can explain who owns a failed workflow, how to roll back, or what the logs mean, the delivery is not ready. The gap between a convincing pilot and a trusted production system requires careful engineering.</p>
 <p>Before scoring yourself, label every claim as one of three types: observed in real work, demonstrated in a simulation, or understood in theory. Treat theory as a plan for practice, not as proof.</p>
+<aside class="article-callout article-callout--tip" data-highlight-box="true" aria-label="Key Operational Takeaway">
+<div class="article-callout__title">Key Operational Takeaway</div>
+<p>FDE readiness is demonstrated judgment across the full client-delivery loop, not familiarity with a particular technology list. If the evidence is thin, use that result to protect high-risk boundaries, practice the smallest missing behavior, and earn...</p>
+</aside>
 <h2 id="assess-each-capability-with-observable-proof">Assess each capability with observable proof</h2>
 <p>Score evidence, not confidence. For each capability, write what you did, which constraint shaped the decision, what happened afterward, and who verified the result. Use a simple rubric: green means repeated, independently verified evidence; amber means partial evidence or success with close review; red means no safe demonstration yet. The colors support a review conversation; they are not a precise measure of engineering ability.</p>
 <div class="table-wrap"><table><thead><tr><th>Capability</th><th>Prompt</th><th>Evidence to look for</th></tr></thead><tbody><tr><td>Discovery</td><td>What business outcome is needed, and what would make the work unnecessary?</td><td>Brief, questions, confirmed success criteria</td></tr><tr><td>Requirements</td><td>What changed, and how did you record its impact?</td><td>Decision log and updated acceptance criteria</td></tr><tr><td>Architecture</td><td>Which option did you reject, and why?</td><td>Diagram, constraints, risks, trade-off note</td></tr><tr><td>Implementation</td><td>Can someone review and operate the code?</td><td>Tests, readable changes, documented limits</td></tr><tr><td>Integrations</td><td>What happens with bad, late, repeated, or missing data?</td><td>Contract tests and failure-handling evidence</td></tr><tr><td>Deployment</td><td>How do you release, verify, and reverse a change?</td><td>CI/CD record, preflight checks, rollback plan</td></tr><tr><td>Observability</td><td>How would you detect and localize a failure?</td><td>Useful logs, health signals, alerts, runbook</td></tr><tr><td>Troubleshooting</td><td>How do you separate symptoms from causes?</td><td>Timeline, hypotheses, evidence, resolution</td></tr><tr><td>Communication</td><td>Can a non-technical stakeholder understand status and risk?</td><td>Concise update with decision and next action</td></tr><tr><td>Ownership</td><td>What remains after launch?</td><td>Named owner, support boundary, handoff plan</td></tr><tr><td>Escalation</td><td>What would make you stop and ask for help?</td><td>Explicit thresholds and an early escalation example</td></tr></tbody></table></div>
 <p>Use the prompts across four dimensions: technical delivery, product and client judgment, communication, and ownership. A knowledge gap means you do not know a method yet. A judgment gap means you know several methods but cannot choose safely under constraints. The second is usually the stronger blocker for unsupervised client work.</p>
 <p>Client readiness includes knowing when not to build. When a requirement changes, a ready engineer restates the new outcome, names the trade-off, records the decision, and confirms the change with the client.</p>
+<figure class="article-inline-figure" data-bing-enriched="true"><img src="https://tse1.mm.bing.net/th?q=Assessing%20FDE%20readiness%20evidence%20based%20checklist%20workflow%20diagram%20workspace&amp;w=624&amp;h=352&amp;c=7" alt="Visual overview for Assessing FDE readiness with an evidence-based checklist" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Use this FDE readiness assessment to score technical, product, communication, and ownership evidence, then turn gaps into a...</figcaption></figure>
 <aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
 <div class="article-callout__title">Related Guides</div>
 <ul class="article-callout__list">
-  <li><a href="fde-skill-development.html" data-interlink="true">FDE Skill Development: Prove End-to-End Delivery</a></li>
   <li><a href="adapting-delivery-client-context.html" data-interlink="true">Adapting Delivery to Client Context: Discovery to Production</a></li>
+  <li><a href="fde-responsibilities-delivery-lifecycle.html" data-interlink="true">FDE responsibilities across the delivery lifecycle</a></li>
 </ul>
 </aside>
 <h2 id="run-one-realistic-end-to-end-delivery-simulation">Run one realistic end-to-end delivery simulation</h2>

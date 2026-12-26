@@ -42,8 +42,8 @@
     "https://tse1.mm.bing.net/th?q=software%20engineer%20building%20web%20application&w=948&h=548&c=7"
   ],
   "datePublished": "2026-12-07",
-  "dateModified": "2026-12-07",
-  "wordCount": 1454,
+  "dateModified": "2026-12-26",
+  "wordCount": 1526,
   "articleSection": "Web Development",
   "author": {
     "@type": "Organization",
@@ -265,6 +265,10 @@
 <p>Think of breadth as a map of how a customer problem becomes a supported system. You need enough fluency in discovery, UI, APIs, data, infrastructure, security, and operations to ask useful questions, trace failures across layers, and make sensible trade-offs. You do not need equal expertise in every part of the stack.</p>
 <p>Depth is where repeated failure demands better judgment. It might be data modeling, reliability, security, distributed systems, or frontend architecture. Choose an area that helps you explain failure modes and change decisions, not just operate a preferred tool. The aim is to become the person who can handle difficult decisions in that area while still collaborating across the rest of the application.</p>
 <p>A common misconception is that breadth means collecting technologies. In practice, breadth is demonstrated by a working feature that you can explain, verify, operate, and hand over. Tool familiarity matters only when it supports that ownership.</p>
+<aside class="article-callout article-callout--tip" data-highlight-box="true" aria-label="Key Operational Takeaway">
+<div class="article-callout__title">Key Operational Takeaway</div>
+<p>The practical target is end-to-end ownership with honest boundaries: broad enough to find the next failure, deep enough to solve a meaningful class of failures well, and disciplined enough to hand off the rest safely. Plan the next project around...</p>
+</aside>
 <h2 id="what-competent-breadth-looks-like-across-one-thin-vertical-slice">What competent breadth looks like across one thin vertical slice</h2>
 <p>Competent breadth means taking one small feature from an ambiguous request to verified production support. Use this capability map as a baseline:</p>
 <div class="table-wrap"><table><thead><tr><th>Layer</th><th>Minimum useful capability</th><th>Escalate when</th></tr></thead><tbody><tr><td>Discovery</td><td>Clarify users, workflow, constraints, and success criteria</td><td>The problem needs domain or legal authority</td></tr><tr><td>Frontend</td><td>Build states, validation, accessibility, and error handling</td><td>Complex performance or design-system changes dominate</td></tr><tr><td>APIs</td><td>Define HTTP contracts, authentication, retries, and errors</td><td>Cross-service consistency or high-risk protocol work appears</td></tr><tr><td>Data</td><td>Model entities, indexes, migrations, and access patterns</td><td>Recovery, scale, or sensitive-data design is unclear</td></tr><tr><td>Infrastructure</td><td>Understand environments, Docker, CI/CD, secrets, and cloud resources</td><td>Network, identity, or platform risk exceeds your knowledge</td></tr><tr><td>Security</td><td>Protect credentials, permissions, inputs, and logs</td><td>Threat modeling or compliance requires specialist review</td></tr><tr><td>Operations</td><td>Provide logging, metrics, tracing, alerts, rollback, and a runbook</td><td>An incident needs a dedicated reliability or security owner</td></tr></tbody></table></div>
@@ -274,8 +278,8 @@
 <aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
 <div class="article-callout__title">Related Guides</div>
 <ul class="article-callout__list">
-  <li><a href="fde-responsibilities-delivery-lifecycle.html" data-interlink="true">FDE responsibilities across the delivery lifecycle</a></li>
   <li><a href="fde-capability-model.html" data-interlink="true">FDE Capability Model: Technical, Product, Communication</a></li>
+  <li><a href="fde-skill-development.html" data-interlink="true">FDE Skill Development: Prove End-to-End Delivery</a></li>
 </ul>
 </aside>
 <h2 id="choose-depth-where-failures-keep-demanding-better-judgment">Choose depth where failures keep demanding better judgment</h2>
@@ -297,8 +301,8 @@
 <aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
-  <li><a href="fde-skill-development.html" data-interlink="true">FDE Skill Development: Prove End-to-End Delivery</a></li>
-  <li><a href="fde-readiness-assessment.html" data-interlink="true">Assessing FDE readiness with an evidence-based checklist</a></li>
+  <li><a href="fde-responsibilities-delivery-lifecycle.html" data-interlink="true">FDE responsibilities across the delivery lifecycle</a></li>
+  <li><a href="adapting-delivery-client-context.html" data-interlink="true">Adapting Delivery to Client Context: Discovery to Production</a></li>
 </ul>
 </aside>
 <h2 id="conclusion">Conclusion</h2>

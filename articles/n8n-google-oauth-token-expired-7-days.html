@@ -36,14 +36,14 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "n8n Google OAuth token expired after 7 days: fix it",
-  "description": "If your n8n Google OAuth token expired after 7 days, reconnect it, check the app\u2019s Testing status, and fix the consent screen before reauthorizing.",
+  "description": "If your n8n Google OAuth token expired after 7 days, reconnect it, check the app’s Testing status, and fix the consent screen before reauthorizing.",
   "keywords": "n8n google oauth token expired 7 days, n8n",
   "image": [
     "https://tse1.mm.bing.net/th?q=Google%20Cloud%20OAuth%20consent%20screen%20setup&w=948&h=548&c=7"
   ],
   "datePublished": "2026-11-24",
-  "dateModified": "2026-11-24",
-  "wordCount": 1817,
+  "dateModified": "2026-12-26",
+  "wordCount": 1918,
   "articleSection": "Cybersecurity",
   "author": {
     "@type": "Organization",
@@ -276,10 +276,15 @@
 <p>A refresh token is different: it is the credential n8n uses to renew access tokens in the background. If Google expires or revokes it, n8n cannot repair the connection with another background refresh. You need to authorize the credential again.</p>
 <div class="table-wrap"><table><thead><tr><th>Symptom</th><th>Likely meaning</th><th>Next action</th></tr></thead><tbody><tr><td>One request returns an access-token-expired or similar 401 response</td><td>The access token or refresh exchange may have failed temporarily</td><td>Inspect the execution and retry only after checking the credential</td></tr><tr><td>invalid_grant with Token has been expired or revoked</td><td>The refresh token is no longer usable</td><td>Reauthorize the credential</td></tr><tr><td>Several workflows fail about seven days after the same consent event</td><td>Testing-status expiry is the leading explanation</td><td>Check the Google Cloud project and consent-screen status</td></tr></tbody></table></div>
 <p>The existing token does not become permanent when you change the app later. If you publish the app after the seven-day token was issued, reconnect the n8n credential so Google grants a new token under the updated configuration.</p>
+<aside class="article-callout article-callout--tip" data-highlight-box="true" aria-label="Key Operational Takeaway">
+<div class="article-callout__title">Key Operational Takeaway</div>
+<p>Check the timing and the Google error first. If the credential fails with a refresh-token error about seven days after consent, reconnect it, publish the correct consent-screen configuration, authorize again, and complete a controlled workflow test before...</p>
+</aside>
 <h2 id="before-you-start-confirm-the-diagnosis">Before you start: confirm the diagnosis</h2>
 <p>Start with timing, then check the error and the Google Cloud project used by the OAuth client. A single Google 401 does not prove that the seven-day rule is involved.</p>
 <ol><li>Record when the credential last worked and when it was last authorized. A failure that returns about seven days after consent supports the Testing-status explanation.</li><li>Open the failed n8n execution and inspect the underlying Google response. invalid_grant and Token has been expired or revoked point more strongly to an unusable refresh token than to an ordinary expired access token.</li><li>Check whether several workflows using the same credential fail together. If Gmail, Sheets, or Drive nodes sharing that credential stop at roughly the same time, the credential is the likely common point. If only one workflow fails, inspect its node, account, resource, scopes, and API settings first.</li><li>In Google Cloud Console, open the project that owns the OAuth client configured in n8n. Check the OAuth consent screen or app-audience status. Checking a different project is a common source of confusion.</li><li>Confirm whether the app is External and still in Testing. Google documents that test-user authorizations expire seven days after consent, including the related offline refresh authorization.</li><li>Confirm whether the n8n deployment is Cloud or self-hosted before reconnecting. The callback URI and client setup differ between those deployment types.</li></ol>
 <p>Stop treating the seven-day explanation as established if the failure happens immediately, only after a scope change, or only for one Google account. Those patterns fit a redirect mismatch, denied consent, revoked access, replaced client, or changed permission more closely.</p>
+<figure class="article-inline-figure" data-bing-enriched="true"><img src="https://tse1.mm.bing.net/th?q=n8n%20Google%20OAuth%20token%20expired%20after%20workflow%20diagram%20workspace&amp;w=624&amp;h=352&amp;c=7" alt="Visual overview for n8n Google OAuth token expired after 7 days: fix it" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>If your n8n Google OAuth token expired after 7 days, reconnect it, check the app’s Testing status, and fix the consent screen...</figcaption></figure>
 <aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
 <div class="article-callout__title">Related Guides</div>
 <ul class="article-callout__list">
@@ -310,8 +315,8 @@
 <aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
+  <li><a href="n8n-credentials-lost-after-restart.html" data-interlink="true">n8n credentials lost after restart: diagnose, recover safely</a></li>
   <li><a href="n8n-econnrefused-vs-timeout-fix.html" data-interlink="true">n8n ECONNREFUSED vs timeout: fix connections safely</a></li>
-  <li><a href="n8n-dataforseo-nocodb-keyword-workflow.html" data-interlink="true">n8n DataForSEO NocoDB Workflow for Rerun-Safe Keywords</a></li>
 </ul>
 </aside>
 <h2 id="conclusion">Conclusion</h2>

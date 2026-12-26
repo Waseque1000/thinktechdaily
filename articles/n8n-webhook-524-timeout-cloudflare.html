@@ -42,8 +42,8 @@
     "https://tse1.mm.bing.net/th?q=n8n%20webhook%20workflow%20on%20monitor&w=948&h=548&c=7"
   ],
   "datePublished": "2026-11-26",
-  "dateModified": "2026-11-26",
-  "wordCount": 1844,
+  "dateModified": "2026-12-26",
+  "wordCount": 1923,
   "articleSection": "Web Development",
   "author": {
     "@type": "Organization",
@@ -276,6 +276,10 @@
 <p>A Cloudflare 524 usually means the production webhook did not answer the caller in time. n8n may have accepted the request and may still be running the workflow. Check the execution record before deciding that n8n failed.</p>
 <p>A long-running n8n Cloud webhook has reportedly ended with a 524 or 504 after about 100 seconds. In that deployment, Cloudflare enforced the connection limit. Treat that duration as specific to the deployment, not as a universal Cloudflare or n8n limit. Check the current limits for your Cloudflare plan, n8n hosting arrangement, and reverse proxy in their official documentation.</p>
 <p>A 524 alone does not prove that n8n failed. Cloudflare may close the connection while n8n continues processing. The execution might finish later. The sender may then retry, which can create duplicate records, messages, payments, or notifications.</p>
+<aside class="article-callout article-callout--tip" data-highlight-box="true" aria-label="Key Operational Takeaway">
+<div class="article-callout__title">Key Operational Takeaway</div>
+<p>Start with the minimal webhook and compare timestamps across Cloudflare, the proxy, n8n, and the last workflow node. Change a timeout only for bounded synchronous work. Otherwise, acknowledge after durable job creation, process asynchronously, and make...</p>
+</aside>
 <h2 id="before-you-start">Before you start</h2>
 <p>Start with a harmless test payload or workflow. Record the exact URL, method, request body, response mode, and a correlation or request identifier when the sender supports one. These details let you compare the request across Cloudflare, the proxy, n8n, and downstream services.</p>
 <p>Do not expose an n8n origin publicly just to bypass Cloudflare. A direct-origin test can change TLS, routing, authentication, rate limits, and access controls. Use an existing safe, authenticated origin or internal route when your deployment provides one. Confirm that it reaches the same intended n8n instance.</p>

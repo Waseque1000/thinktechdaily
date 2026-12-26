@@ -10,7 +10,7 @@
     gtag('js', new Date());
   </script>
   <title>How to Install Nextcloud Safely with Docker | Think Tech Daily</title>
-  <meta name="description" content="How to install Nextcloud safely with Docker Compose: PostgreSQL/MariaDB, Redis caching, cron container, trusted proxies, and backup paths.">
+  <meta name="description" content="Install Nextcloud safely with Docker Compose using PostgreSQL 16, Redis locking, a dedicated cron sidecar, HTTPS proxy headers, and occ hardening.">
   <meta name="keywords" content="how to install nextcloud safely with docker, Nextcloud, Docker, Self-Hosting">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://thinktechdaily.com/articles/how-to-install-nextcloud-safely-docker.html">
@@ -20,14 +20,14 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Think Tech Daily">
   <meta property="og:title" content="How to Install Nextcloud Safely with Docker">
-  <meta property="og:description" content="How to install Nextcloud safely with Docker Compose: PostgreSQL/MariaDB, Redis caching, cron container, trusted proxies, and backup paths.">
+  <meta property="og:description" content="Install Nextcloud safely with Docker Compose using PostgreSQL 16, Redis locking, a dedicated cron sidecar, HTTPS proxy headers, and occ hardening.">
   <meta property="og:url" content="https://thinktechdaily.com/articles/how-to-install-nextcloud-safely-docker.html">
   <meta property="og:image" content="https://www.bing.com/th?id=OIP.UXy2RgEkSzhRINtvaPoz8gHaD_&amp;w=1200&amp;h=675&amp;c=7&amp;rs=1">
   <meta property="article:published_time" content="2026-12-06">
   <meta property="article:section" content="Software &amp; Applications">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="How to Install Nextcloud Safely with Docker">
-  <meta name="twitter:description" content="How to install Nextcloud safely with Docker Compose: PostgreSQL/MariaDB, Redis caching, cron container, trusted proxies, and backup paths.">
+  <meta name="twitter:description" content="Install Nextcloud safely with Docker Compose using PostgreSQL 16, Redis locking, a dedicated cron sidecar, HTTPS proxy headers, and occ hardening.">
   <meta name="twitter:image" content="https://www.bing.com/th?id=OIP.UXy2RgEkSzhRINtvaPoz8gHaD_&amp;w=1200&amp;h=675&amp;c=7&amp;rs=1">
 
   <script type="application/ld+json">
@@ -35,14 +35,14 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "How to Install Nextcloud Safely with Docker",
-  "description": "How to install Nextcloud safely with Docker Compose: PostgreSQL/MariaDB, Redis caching, cron container, trusted proxies, and backup paths.",
+  "description": "Install Nextcloud safely with Docker Compose using PostgreSQL 16, Redis locking, a dedicated cron sidecar, HTTPS proxy headers, and occ hardening.",
   "keywords": "how to install nextcloud safely with docker, Nextcloud, Docker, Self-Hosting",
   "image": [
     "https://www.bing.com/th?id=OIP.UXy2RgEkSzhRINtvaPoz8gHaD_&w=1200&h=675&c=7&rs=1"
   ],
   "datePublished": "2026-12-06",
-  "dateModified": "2026-12-06",
-  "wordCount": 478,
+  "dateModified": "2026-12-26",
+  "wordCount": 1611,
   "articleSection": "Software & Applications",
   "author": {
     "@type": "Organization",
@@ -58,7 +58,7 @@
     "@id": "https://thinktechdaily.com/articles/how-to-install-nextcloud-safely-docker.html"
   }
 }
-  </script>
+</script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -95,7 +95,7 @@
       "name": "Should I use Nextcloud All-in-One (AIO) or standard Nextcloud Docker Compose?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Nextcloud AIO is great if you want an official all-in-one installer with BorgBackup built in. Standard Compose is better if you already run Caddy or Nginx Proxy Manager and want full control over every container."
+        "text": "Choose Nextcloud All-in-One (AIO) if you want an official turnkey bundle with built-in Borg backups, Collabora Office, and automated container orchestration via a web wizard. Choose standard Nextcloud Docker Compose (app + PostgreSQL + Redis + cron) if you already run your own Caddy or Nginx Proxy Manager reverse proxy and want clean, transparent control over every container in one YAML file."
       }
     },
     {
@@ -103,7 +103,7 @@
       "name": "Why do I need Redis with Nextcloud?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Redis handles transactional file locking and memory caching, preventing sync conflicts and making the Nextcloud web interface noticeably faster."
+        "text": "Without Redis, Nextcloud falls back to writing file-locking metadata into PostgreSQL or SQLite on every sync request, which creates severe lock contention and slow desktop/mobile uploads. Adding a lightweight Redis container moves transactional file locking and memory caching into RAM, making WebDAV syncs dramatically faster."
       }
     },
     {
@@ -111,12 +111,12 @@
       "name": "Why should Nextcloud use a dedicated cron container?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Nextcloud's default AJAX background jobs only trigger when someone loads a web page. Running a separate cron container keeps previews, cleanup, and notifications on schedule."
+        "text": "Nextcloud relies on regular background jobs to clean up trashed files, update activity feeds, prune expired share links, and generate previews. Relying on AJAX or web-cron slows down user page loads and stops running when nobody opens the browser, whereas a dedicated cron sidecar runs php -f /var/www/html/cron.php reliably every five minutes."
       }
     }
   ]
 }
-  </script>
+</script>
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -200,7 +200,7 @@
 
             <a class="badge" href="../category.html?cat=software">Software &amp; Applications</a>
             <h1 class="article-header__headline">How to Install Nextcloud Safely with Docker</h1>
-            <p class="article-header__subtitle">Deploy Nextcloud with MariaDB/PostgreSQL, Redis caching, background cron jobs, pinned versions, and proper trusted-proxy headers—without SQLite bottlenecks.</p>
+            <p class="article-header__subtitle">Deploy a fast, hardened Nextcloud stack using PostgreSQL, Redis, a dedicated cron sidecar, and strict reverse proxy headers.</p>
 
             <div class="article-byline">
               <div class="article-byline__author">
@@ -214,7 +214,7 @@
               <div class="article-byline__meta">
                 <time datetime="2026-12-06">Dec 6, 2026</time>
                 <span aria-hidden="true">•</span>
-                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>3 min read</span></span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>8 min read</span></span>
               </div>
             </div>
           </div>
@@ -234,9 +234,12 @@
             <div class="article-toc-card">
               <h2 class="article-toc__title">Table of Contents</h2>
               <ul class="toc-list" id="article-toc-list">
-                <li class="toc-item toc-item--h2"><a href="#architecture-before-you-deploy" data-toc-link="architecture-before-you-deploy">Architecture Before You Deploy</a></li>
-<li class="toc-item toc-item--h2"><a href="#safe-docker-compose-stack" data-toc-link="safe-docker-compose-stack">Safe Docker Compose Stack</a></li>
-<li class="toc-item toc-item--h2"><a href="#post-install-hardening-checks" data-toc-link="post-install-hardening-checks">Post-Install Hardening Checks</a></li>
+                <li class="toc-item toc-item--h2"><a href="#nextcloud-aio-vs-custom-docker-compose" data-toc-link="nextcloud-aio-vs-custom-docker-compose">Nextcloud AIO vs. Standard Docker Compose</a></li>
+<li class="toc-item toc-item--h2"><a href="#safe-four-container-docker-compose-stack" data-toc-link="safe-four-container-docker-compose-stack">Safe Four-Container Docker Compose Stack</a></li>
+<li class="toc-item toc-item--h2"><a href="#reverse-proxy-tls-and-well-known-redirects" data-toc-link="reverse-proxy-tls-and-well-known-redirects">Reverse Proxy TLS and Well-Known Redirects</a></li>
+<li class="toc-item toc-item--h2"><a href="#post-install-occ-hardening-and-tuning" data-toc-link="post-install-occ-hardening-and-tuning">Post-Install OCC Hardening and Performance Tuning</a></li>
+<li class="toc-item toc-item--h2"><a href="#safe-major-upgrades-and-sync-clients" data-toc-link="safe-major-upgrades-and-sync-clients">Safe Major Upgrades and Client Configuration</a></li>
+<li class="toc-item toc-item--h2"><a href="#post-install-security-checklist" data-toc-link="post-install-security-checklist">Post-Install Security Checklist</a></li>
 <li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
 <li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
 <li class="toc-item toc-item--h3"><a href="#should-i-use-nextcloud-all-in-one-aio-or-standard-nextcloud-docker-compose" data-toc-link="should-i-use-nextcloud-all-in-one-aio-or-standard-nextcloud-docker-compose">Should I use Nextcloud All-in-One (AIO) or standard Nextcloud Docker Compose?</a></li>
@@ -264,94 +267,214 @@
 
           <div>
             <div class="article-prose" id="article-prose">
-              <p class="article-lead">Running Nextcloud in Docker is straightforward—as long as you avoid the single-container SQLite trap. A safe, responsive installation separates the web app, a real database, Redis for file locking, and a dedicated background cron container behind a reverse proxy.</p>
-<h2 id="architecture-before-you-deploy">Architecture Before You Deploy</h2>
-<ul><li><strong>Nextcloud app container (pinned version):</strong> Handles web requests and WebDAV sync, bound only to <code>127.0.0.1</code> for your reverse proxy.</li><li><strong><a href="postgresql-vs-mongodb-which-database-choose.html" data-interlink="true">PostgreSQL</a> or MariaDB:</strong> Real concurrent database with zero host ports exposed.</li><li><strong>Redis:</strong> Eliminates database lock errors during heavy mobile or desktop syncs.</li><li><strong>Cron container:</strong> Reuses the exact same image and volumes to run <code>/cron.sh</code> every 5 minutes.</li></ul>
-<h2 id="safe-docker-compose-stack">Safe Docker Compose Stack</h2>
-<p>Create a <code>.env</code> file with strong random passwords for <code>POSTGRES_PASSWORD</code> and <code>REDIS_PASSWORD</code> (<code>chmod 600 .env</code>), then use this <code>compose.yaml</code>:</p>
-<div class="code-block"><div class="code-block__header"><span class="code-block__title">compose.yaml</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-yaml">services:
+              <p class="article-lead">Nextcloud can cleanly replace Google Drive, Calendar, Contacts, and photo sync on hardware you control—but a single-container quickstart running SQLite with no Redis cache or reverse proxy headers quickly turns sluggish and insecure. Deploying Nextcloud safely with Docker requires separating <a href="postgresql-vs-mongodb-which-database-choose.html" data-interlink="true">PostgreSQL</a>, Redis, a dedicated cron sidecar, and strict trusted-proxy rules from day one.</p>
+
+<h2 id="nextcloud-aio-vs-custom-docker-compose">Nextcloud AIO vs. Standard Docker Compose</h2>
+<p>Before pulling images, decide between the two official Docker paths: <strong>Nextcloud All-in-One (AIO)</strong> or a <strong>custom multi-container Compose stack</strong>. Both are maintained by the Nextcloud team, yet they fit very different homelab setups. If you are also weighing turnkey NAS appliances against DIY Linux hosting, review our comparison of Nextcloud vs. Synology Drive before committing.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Feature</th><th>Nextcloud All-in-One (AIO)</th><th>Standard Compose (Apache + PG + Redis + Cron)</th></tr></thead>
+<tbody>
+<tr><td>Setup Experience</td><td>Web wizard spawns child containers via Docker socket</td><td>Single explicit <code>compose.yaml</code> managed by you</td></tr>
+<tr><td>Docker Socket Exposure</td><td>Requires mounting <code>/var/run/docker.sock</code></td><td>Not required (lower privilege surface)</td></tr>
+<tr><td>Reverse Proxy Flexibility</td><td>Ships built-in Caddy or reverse-proxy mode</td><td>Plugs cleanly into existing Caddy / NPM / Traefik</td></tr>
+<tr><td>Extras (Collabora, Talk, Borg)</td><td>One-click toggles inside AIO admin</td><td>Added manually as separate Compose services</td></tr>
+<tr><td>Minimum Recommended RAM</td><td>4 GB+ (more with Talk/Office)</td><td>2–4 GB (fits well on a 4 GB VPS)</td></tr>
+</tbody>
+</table></div>
+
+<p>If you want zero-touch backups and Collabora Office bundled together and do not mind granting AIO access to the Docker socket, AIO is terrific. If you already manage a Caddy or <a href="nginx-proxy-manager-vs-caddy-beginners.html" data-interlink="true">Nginx Proxy Manager</a> edge proxy and prefer immutable, auditable Compose stacks without Docker-socket mounts, the four-container Compose architecture below is cleaner and safer.</p>
+
+<figure class="article-inline-figure"><img src="https://tse1.mm.bing.net/th?q=nextcloud%20docker%20architecture%20reverse%20proxy%20postgresql%20redis%20diagram&amp;w=624&amp;h=352&amp;c=7" alt="Nextcloud Docker deployment architecture showing reverse proxy, Nextcloud app, PostgreSQL, Redis, and cron sidecar" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Separating the web app, PostgreSQL database, Redis lock cache, and cron worker into dedicated containers keeps Nextcloud fast and upgradeable.</figcaption></figure>
+
+<h2 id="safe-four-container-docker-compose-stack">Safe Four-Container Docker Compose Stack</h2>
+<p>Create a dedicated directory at <code>/srv/docker/nextcloud/</code> and keep all database and Redis credentials inside a locked-down <code>.env</code> file (<code>chmod 600 .env</code>). Notice two deliberate security guardrails in this stack: first, Nextcloud's web port binds strictly to <code>127.0.0.1:8088</code> (or joins an internal proxy network) so it never bypasses your firewall onto the public internet; second, PostgreSQL and Redis sit on an isolated <code>internal: true</code> backend network with zero external reachability.</p>
+
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">/srv/docker/nextcloud/.env (chmod 600)</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">POSTGRES_DB=nextcloud
+POSTGRES_USER=nextcloud
+POSTGRES_PASSWORD=replace_with_32_char_openssl_hex
+REDIS_HOST_PASSWORD=replace_with_32_char_redis_hex
+NEXTCLOUD_DOMAIN=cloud.example.com
+TRUSTED_PROXY_CIDR=172.18.0.0/16</code></pre></div>
+
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">/srv/docker/nextcloud/compose.yaml</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-yaml">networks:
+  proxy:
+    external: true # shared bridge with Caddy or Nginx Proxy Manager
+  nc_internal:
+    internal: true
+
+services:
   db:
     image: postgres:16-alpine
+    container_name: nextcloud-db
     restart: unless-stopped
-    environment:
-      POSTGRES_DB: nextcloud
-      POSTGRES_USER: nextcloud
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?missing}
+    env_file: .env
     volumes:
       - ./db:/var/lib/postgresql/data
     networks:
-      - nc_net
+      - nc_internal
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
   redis:
     image: redis:7-alpine
+    container_name: nextcloud-redis
     restart: unless-stopped
-    command: redis-server --requirepass ${REDIS_PASSWORD:?missing}
+    command: ["redis-server", "--requirepass", "${REDIS_HOST_PASSWORD}"]
     networks:
-      - nc_net
+      - nc_internal
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a $${REDIS_HOST_PASSWORD} ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
   app:
     image: nextcloud:30-apache
+    container_name: nextcloud-app
     restart: unless-stopped
     depends_on:
-      - db
-      - redis
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
     ports:
-      - "127.0.0.1:8080:80"
+      - "127.0.0.1:8088:80"
     environment:
       POSTGRES_HOST: db
-      POSTGRES_DB: nextcloud
-      POSTGRES_USER: nextcloud
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       REDIS_HOST: redis
-      REDIS_HOST_PASSWORD: ${REDIS_PASSWORD}
+      REDIS_HOST_PASSWORD: ${REDIS_HOST_PASSWORD}
+      NEXTCLOUD_TRUSTED_DOMAINS: ${NEXTCLOUD_DOMAIN}
+      TRUSTED_PROXIES: ${TRUSTED_PROXY_CIDR} 127.0.0.1
+      OVERWRITEHOST: ${NEXTCLOUD_DOMAIN}
       OVERWRITEPROTOCOL: https
-      TRUSTED_PROXIES: 127.0.0.1 172.16.0.0/12
+      APACHE_DISABLE_REWRITE_IP: 1
+      PHP_MEMORY_LIMIT: 512M
+      PHP_UPLOAD_LIMIT: 4G
     volumes:
       - ./html:/var/www/html
       - ./data:/var/www/html/data
     networks:
-      - nc_net
+      - nc_internal
+      - proxy
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
 
   cron:
     image: nextcloud:30-apache
+    container_name: nextcloud-cron
     restart: unless-stopped
     depends_on:
-      - db
-      - redis
+      - app
     entrypoint: /cron.sh
     volumes:
       - ./html:/var/www/html
       - ./data:/var/www/html/data
     networks:
-      - nc_net
+      - nc_internal</code></pre></div>
 
-networks:
-  nc_net:</code></pre></div>
+<aside class="article-callout article-callout--info" data-highlight-box="true"><div class="article-callout__title">Why Pin Major Versions Like nextcloud:30-apache?</div><p>Nextcloud does not allow skipping major releases during upgrades (for example, jumping straight from v29 to v31 can break database migrations). Pinning <code>nextcloud:30-apache</code> lets you pull minor security patches safely while keeping major version bumps intentional and backed up.</p></aside>
+
+<p>Before running <code>docker compose up -d</code>, make sure the external <code>proxy</code> Docker network exists (<code>docker network create proxy</code>) and confirm the actual subnet of that network with <code>docker network inspect proxy</code> so <code>TRUSTED_PROXY_CIDR</code> matches your reverse proxy container's subnet.</p>
 <aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
 <div class="article-callout__title">Related Guides</div>
 <ul class="article-callout__list">
-  <li><a href="how-to-secure-docker-ports-home-server.html" data-interlink="true">How to Secure Docker Ports on a Home Server</a></li>
   <li><a href="docker-compose-beginners-safe-template.html" data-interlink="true">Docker Compose for Beginners: A Safe Starting Template</a></li>
+  <li><a href="nextcloud-vs-synology-drive-self-host.html" data-interlink="true">Nextcloud vs Synology Drive: Which Should You Self-Host?</a></li>
 </ul>
 </aside>
-<h2 id="post-install-hardening-checks">Post-Install Hardening Checks</h2>
-<ol><li><strong>Put Nextcloud behind HTTPS:</strong> Point Caddy or <a href="nginx-proxy-manager-vs-caddy-beginners.html" data-interlink="true">Nginx Proxy Manager</a> at <code>127.0.0.1:8080</code> with a real TLS certificate before creating accounts.</li><li><strong>Switch Background Jobs to Cron:</strong> Inside Admin Settings &rarr; Basic Settings, verify <em>Cron</em> is selected rather than AJAX.</li><li><strong>Enable 2FA (TOTP) on all admin accounts:</strong> Especially important if Nextcloud is reachable outside your home VPN.</li><li><strong>Fix security warnings:</strong> Visit Admin &rarr; Overview and resolve any missing <code>default_phone_region</code> or header notices immediately.</li></ol>
+<h2 id="reverse-proxy-tls-and-well-known-redirects">Reverse Proxy TLS and Well-Known Redirects</h2>
+<p>Never expose Nextcloud directly on HTTP port 80 over the internet—your login cookies, WebDAV tokens, and files would travel unencrypted. Route HTTPS traffic through Caddy or Nginx Proxy Manager, or keep Nextcloud completely private behind <a href="tailscale-vs-wireguard-home-server-access.html" data-interlink="true">Tailscale</a> or WireGuard if only household devices need access.</p>
+<p>If you use Caddy on the same <code>proxy</code> Docker network, include explicit <code>.well-known/carddav</code> and <code>.well-known/caldav</code> redirects plus extended upload timeouts so phone backups and large ZIP downloads never drop mid-transfer:</p>
+
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">Caddyfile Snippet for Nextcloud</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-text">cloud.example.com {
+  header {
+    Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+  }
+  redir /.well-known/carddav /remote.php/dav 301
+  redir /.well-known/caldav /remote.php/dav 301
+
+  reverse_proxy nextcloud-app:80 {
+    transport http {
+      read_timeout 3600s
+      write_timeout 3600s
+    }
+  }
+}</code></pre></div>
+
+<aside class="article-callout article-callout--warn" data-highlight-box="true"><div class="article-callout__title">Warning: Missing TRUSTED_PROXIES Breaks Brute-Force Protection</div><p>If <code>TRUSTED_PROXIES</code> is unset or wrong, Nextcloud logs your reverse proxy's internal Docker IP as the client IP for every request. When one bot guesses a wrong password, Nextcloud's built-in brute-force throttle delays or blocks <em>every single user</em> behind the proxy simultaneously.</p></aside>
+
+<h2 id="post-install-occ-hardening-and-tuning">Post-Install OCC Hardening and Performance Tuning</h2>
+<p>Once you finish the web installer (creating your primary admin account, which automatically wires into PostgreSQL via the environment variables), run Nextcloud's official <code>occ</code> CLI inside the container to clear common warning banners on the Administration Overview page:</p>
+
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">Post-Install Nextcloud occ Commands</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash"># 1. Switch background jobs explicitly to system cron (matches cron container)
+docker exec -u www-data nextcloud-app php occ background:cron
+
+# 2. Set default phone region (prevents Administration Overview warning)
+docker exec -u www-data nextcloud-app php occ config:system:set default_phone_region --value="US"
+
+# 3. Set off-peak maintenance window start (UTC hour, e.g. 02:00 UTC)
+docker exec -u www-data nextcloud-app php occ config:system:set maintenance_window_start --type=integer --value=2
+
+# 4. Add any missing DB indices and run expensive column migrations
+docker exec -u www-data nextcloud-app php occ db:add-missing-indices
+docker exec -u www-data nextcloud-app php occ maintenance:repair --include-expensive
+
+# 5. Verify Redis transactional file locking is active
+docker exec -u www-data nextcloud-app php occ config:system:get memcache.locking</code></pre></div>
+
+<p>The last command should print <code>\OC\Memcache\Redis</code>. If you are syncing tens of thousands of camera photos or mobile clips, remember that Immich outperforms Nextcloud for pure photo libraries—many self-hosters pair Nextcloud for documents, CalDAV/CardDAV, and shared folders with Immich for phone photo timelines.</p>
+
+<figure class="article-inline-figure"><img src="https://tse1.mm.bing.net/th?q=nextcloud%20administration%20overview%20all%20security%20and%20setup%20checks%20passed&amp;w=624&amp;h=352&amp;c=7" alt="Nextcloud Administration Overview page showing green security and setup checks passed" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Confirm that Administration Overview reports "All checks passed" with Cron active and HTTPS headers verified before onboarding users.</figcaption></figure>
+
+<h2 id="safe-major-upgrades-and-sync-clients">Safe Major Upgrades and Client Configuration</h2>
+<p>Unlike single-binary apps, Nextcloud requires disciplined upgrades: you can apply point releases freely, yet you must step through major versions sequentially (such as 29 &rarr; 30 &rarr; 31) without skipping a release. Before bumping the image tag in <code>compose.yaml</code>, enable maintenance mode, snapshot PostgreSQL with <code>pg_dumpall</code>, and pull the new minor or next major tag cleanly:</p>
+<ul>
+<li><strong>Step 1 — Backup before pulling:</strong> Run <code>docker exec nextcloud-db pg_dumpall -U nextcloud &gt; backup-pre-upgrade.sql</code> and confirm your Restic backup succeeded.</li>
+<li><strong>Step 2 — Upgrade one major version at a time:</strong> Edit <code>nextcloud:30-apache</code> to the next major release, run <code>docker compose pull &amp;&amp; docker compose up -d</code>, and watch <code>docker compose logs -f app</code> until database migrations complete.</li>
+<li><strong>Step 3 — Pair mobile and desktop sync safely:</strong> Install the official Nextcloud Desktop, iOS, and Android clients and sign in using dedicated <strong>App Passwords</strong> (under Personal &rarr; Security) rather than your main password. If you enabled 2FA, app passwords let WebDAV, CalDAV, and DAVx5 clients sync reliably while keeping interactive browser logins protected by TOTP.</li>
+<li><strong>Step 4 — Keep photo libraries separate if huge:</strong> If your household archives 50,000+ raw smartphone photos and 4K videos, remember that Immich outperforms Nextcloud for pure photo libraries—many self-hosters keep Nextcloud focused on documents, calendars, and shared drives while running Immich alongside it for camera roll timelines.</li>
+</ul>
+
+<h2 id="post-install-security-checklist">Post-Install Security Checklist</h2>
+<p>Before storing tax PDFs or family documents on your new instance, verify these six items in order—and follow our Docker port security checklist for host-level firewall rules:</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Check</th><th>Where to Verify</th><th>Target State</th></tr></thead>
+<tbody>
+<tr><td>Setup &amp; Security Warnings</td><td>Admin &rarr; Overview</td><td>Green "All checks passed" banner</td></tr>
+<tr><td>Two-Factor Auth (2FA)</td><td>Apps &rarr; Two-Factor TOTP Provider</td><td>Enabled and enforced for all admin/user accounts</td></tr>
+<tr><td>Background Jobs Mode</td><td>Admin &rarr; Basic Settings</td><td><strong>Cron</strong> selected; green "Last job ran X minutes ago"</td></tr>
+<tr><td>Redis Locking</td><td><code>occ config:system:get memcache.locking</code></td><td>Returns <code>\OC\Memcache\Redis</code></td></tr>
+<tr><td>Host Port Exposure</td><td><code>ss -tulnp | grep 8088</code></td><td>Listening on <code>127.0.0.1:8088</code> only, never <code>0.0.0.0</code></td></tr>
+<tr><td>Consistent Backups</td><td>Nightly Restic script</td><td><code>pg_dumpall</code> + <code>./html</code> + <code>./data</code> backed up &amp; restore-tested</td></tr>
+</tbody>
+</table></div>
 <aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
-  <li><a href="cloudflare-tunnel-self-hosted-apps-setup-limits.html" data-interlink="true">Cloudflare Tunnel for Self-Hosted Apps: Setup and Limits</a></li>
-  <li><a href="how-many-docker-apps-4gb-ram-vps.html" data-interlink="true">How Many Docker Apps on a 4GB RAM VPS?</a></li>
+  <li><a href="invoiceshelf-docker-compose.html" data-interlink="true">InvoiceShelf Docker Compose: Start to Verified Backups</a></li>
+  <li><a href="docker-troubleshooting-for-homelabs.html" data-interlink="true">Docker Troubleshooting for Homelabs: Fast Fix Playbook</a></li>
 </ul>
 </aside>
 <h2 id="conclusion">Conclusion</h2>
-<p>Combining PostgreSQL, Redis, a cron sidecar, and loopback port binding keeps Nextcloud fast, resilient, and insulated from accidental public exposure—while keeping your entire installation neatly inside one backup-friendly directory.</p>
+<p>Installing Nextcloud safely with Docker comes down to avoiding shortcuts: pair the app with pinned PostgreSQL 16 and Redis 7 containers on an internal network, offload background maintenance to a dedicated cron sidecar, bind web access behind a TLS reverse proxy with accurate <code>TRUSTED_PROXIES</code> headers, and complete the <code>occ</code> post-install checks. Once those pieces are in place and backed up via automated <code>pg_dumpall</code> snapshots, you get a fast, dependable private cloud without handing your files to big tech.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
 <h3 id="should-i-use-nextcloud-all-in-one-aio-or-standard-nextcloud-docker-compose">Should I use Nextcloud All-in-One (AIO) or standard Nextcloud Docker Compose?</h3>
-<p>Nextcloud AIO is great if you want an official all-in-one installer with BorgBackup built in. Standard Compose is better if you already run Caddy or Nginx Proxy Manager and want full control over every container.</p>
+<p>Choose Nextcloud All-in-One (AIO) if you want an official turnkey bundle with built-in Borg backups, Collabora Office, and automated container orchestration via a web wizard. Choose standard Nextcloud Docker Compose (app + PostgreSQL + Redis + cron) if you already run your own Caddy or Nginx Proxy Manager reverse proxy and want clean, transparent control over every container in one YAML file.</p>
 <h3 id="why-do-i-need-redis-with-nextcloud">Why do I need Redis with Nextcloud?</h3>
-<p>Redis handles transactional file locking and memory caching, preventing sync conflicts and making the Nextcloud web interface noticeably faster.</p>
+<p>Without Redis, Nextcloud falls back to writing file-locking metadata into PostgreSQL or SQLite on every sync request, which creates severe lock contention and slow desktop/mobile uploads. Adding a lightweight Redis container moves transactional file locking and memory caching into RAM, making WebDAV syncs dramatically faster.</p>
 <h3 id="why-should-nextcloud-use-a-dedicated-cron-container">Why should Nextcloud use a dedicated cron container?</h3>
-<p>Nextcloud's default AJAX background jobs only trigger when someone loads a web page. Running a separate cron container keeps previews, cleanup, and notifications on schedule.</p>
+<p>Nextcloud relies on regular background jobs to clean up trashed files, update activity feeds, prune expired share links, and generate previews. Relying on AJAX or web-cron slows down user page loads and stops running when nobody opens the browser, whereas a dedicated cron sidecar runs php -f /var/www/html/cron.php reliably every five minutes.</p>
               <div class="article-tags"><span class="badge badge--navy">Nextcloud</span><span class="badge badge--navy">Docker</span><span class="badge badge--navy">Self-Hosting</span></div>
             </div>
 

@@ -42,8 +42,8 @@
     "https://tse1.mm.bing.net/th?q=Hetzner%20cloud%20server%20Coolify%20deployment&w=948&h=548&c=7"
   ],
   "datePublished": "2026-11-29",
-  "dateModified": "2026-11-29",
-  "wordCount": 1911,
+  "dateModified": "2026-12-26",
+  "wordCount": 2006,
   "articleSection": "Software & Applications",
   "author": {
     "@type": "Organization",
@@ -274,9 +274,14 @@
 <div class="table-wrap"><table><thead><tr><th>Setup</th><th>Use it when</th><th>You need to manage</th></tr></thead><tbody><tr><td>Single n8n container</td><td>Personal automations and low volume</td><td>Persistent n8n data, encryption key, backups</td></tr><tr><td>n8n with PostgreSQL</td><td>Business workflows or a larger database workload</td><td>PostgreSQL storage, credentials, backups, compatibility</td></tr><tr><td>Queue mode</td><td>Heavy or bursty executions or separate workers</td><td>Redis, workers, PostgreSQL, shared configuration, monitoring</td></tr></tbody></table></div>
 <p>For a first deployment, use one n8n container unless the workflows already justify PostgreSQL. SQLite can work for a small installation. However, it keeps more of the system inside the application container. Queue mode changes the architecture. It does not improve every installation automatically.</p>
 <p>Before creating credentials, generate a strong N8N_ENCRYPTION_KEY. Store it in a password manager or protected secret store. Keep the same key through restarts, redeployments, restores, and upgrades. n8n uses it to protect stored credentials. A database can survive while those credentials become unusable if the key changes.</p>
+<aside class="article-callout article-callout--tip" data-highlight-box="true" aria-label="Key Operational Takeaway">
+<div class="article-callout__title">Key Operational Takeaway</div>
+<p>The practical baseline is a pinned n8n container, a durable data volume, a documented encryption key, correct HTTPS URL settings, and backups that passed a separate restore. Add PostgreSQL or queue mode when the workload or availability requirement...</p>
+</aside>
 <h2 id="prepare-hetzner-dns-access-and-coolify">Prepare Hetzner, DNS, access, and Coolify</h2>
 <p>Before installation, prepare your Hetzner account, SSH key, domain, and hostname. Choose a current server size that can run Coolify, n8n, the selected database, and other services. Product prices, locations, resource sizes, images, and Coolify requirements can change. Check the current Hetzner product pages and Coolify documentation. Use a Linux release currently supported by Coolify.</p>
 <ol><li>Create the Hetzner server with an SSH key. Keep a separate administrative key for recovery. Record the server&#x27;s public IP.</li><li>Point a DNS A record, such as n8n.example.com, to the server&#x27;s public IPv4 address. Add an AAAA record only if IPv6 is configured and reachable through the whole path. Wait for the record to resolve before requesting HTTPS.</li><li>Restrict the host firewall to the ports you need. Allow SSH for administration and HTTP and HTTPS for certificates and web traffic. Keep PostgreSQL and Redis private. Review Hetzner&#x27;s network firewall, Docker&#x27;s published ports, and Coolify&#x27;s proxy rules together. Do not open every port by habit.</li><li>Connect over SSH and apply the operating-system updates recommended for the chosen distribution. Do not change Docker networking or disable SSH protections unless you understand the effect on Coolify and its proxy.</li><li>Install Coolify using the current procedure in its official documentation. When installation finishes, it displays the dashboard URL. Open it, create the administrator account, and attach the server. Installation commands and screen names can change, so do not reuse an old blog command. The retrieved Coolify walkthrough also tells the operator to use the displayed URL and create the admin account.</li><li>Confirm that Coolify can reach the server and that its proxy is running. A healthy Coolify deployment does not prove that the public application route works.</li></ol>
+<figure class="article-inline-figure" data-bing-enriched="true"><img src="https://tse1.mm.bing.net/th?q=Deploy%20n8n%20Hetzner%20Coolify%20Recoverably%20workflow%20diagram%20workspace&amp;w=624&amp;h=352&amp;c=7" alt="Visual overview for Deploy n8n on Hetzner with Coolify, Recoverably" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Deploy n8n on Hetzner with Coolify, then verify HTTPS, persistence, backups, upgrades, webhooks, and recovery before relying on it...</figcaption></figure>
 <aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
 <div class="article-callout__title">Related Guides</div>
 <ul class="article-callout__list">
@@ -305,8 +310,8 @@
 <aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
-  <li><a href="install-dokploy-hetzner-ubuntu.html" data-interlink="true">Install Dokploy Hetzner Ubuntu: A Verified Setup Runbook</a></li>
   <li><a href="migrate-vercel-to-coolify-nextjs.html" data-interlink="true">Migrate Vercel to Coolify for Next.js: controlled cutover</a></li>
+  <li><a href="coolify-503-no-available-server-fix.html" data-interlink="true">Coolify 503 No Available Server Fix: Find the Fault</a></li>
 </ul>
 </aside>
 <h2 id="conclusion">Conclusion</h2>

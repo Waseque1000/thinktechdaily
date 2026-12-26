@@ -42,8 +42,8 @@
     "https://tse1.mm.bing.net/th?q=field%20engineer%20with%20client%20whiteboard%20photo&w=948&h=548&c=7"
   ],
   "datePublished": "2026-12-07",
-  "dateModified": "2026-12-07",
-  "wordCount": 2051,
+  "dateModified": "2026-12-26",
+  "wordCount": 2121,
   "articleSection": "Software & Applications",
   "author": {
     "@type": "Organization",
@@ -278,6 +278,10 @@
 <p>Create a short working record:</p>
 <ul><li><strong>Known:</strong> Support agents copy shipment details between the ticketing system and an internal database.</li><li><strong>Assumed:</strong> This copying causes most slow responses.</li><li><strong>Unknown:</strong> Is the data complete? Do agents trust automated answers? Who can approve a response?</li><li><strong>Decision-changing evidence:</strong> A workflow observation, real-ticket sample, response-time data, and the client’s security requirements.</li></ul>
 <p>This record stops an assumption from quietly becoming a requirement. It also shows why a small investigation should come before an architecture commitment. The goal is not to remove all uncertainty before acting. Act while keeping the option to change direction.</p>
+<aside class="article-callout article-callout--tip" data-highlight-box="true" aria-label="Key Operational Takeaway">
+<div class="article-callout__title">Key Operational Takeaway</div>
+<p>Use this loop whenever a client request arrives: frame the problem, separate facts from assumptions, rank competing hypotheses, run the smallest useful test, choose with visible trade-offs, validate in the real workflow, and document ownership. Uncertainty...</p>
+</aside>
 <h2 id="turn-the-client-s-request-into-a-problem-you-can-test">Turn the client’s request into a problem you can test</h2>
 <p>Turn an unclear request into a testable problem before choosing a solution. Identify the people involved, observe the current process, measure its impact, gather evidence, record constraints, and define success in observable terms.</p>
 <ol><li>Identify the users and owners. Include people who trigger the workflow, approve the result, operate the system, and receive the final outcome.</li><li>Observe the current workflow from trigger to outcome. Watch a real case when permission allows. Do not rely only on a summary. Record each handoff, lookup, correction, approval, and delay.</li><li>Describe the impact. Ask what gets delayed, repeated, missed, or put at risk. Ask how the client currently recognizes the problem.</li><li>Gather available evidence. Use permitted tickets, logs, user reports, examples, access rules, and process documents. When sources disagree, treat each as evidence about one part of the workflow. Then check how the parts fit.</li><li>Record constraints. Include deadlines, systems of record, data-residency or access limits, staffing, security controls, approval requirements, and rollback needs.</li><li>Define done in observable terms. State what users and operators must do, what evidence will demonstrate it, and which safety conditions must hold.</li></ol>
@@ -287,8 +291,8 @@
 <aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
 <div class="article-callout__title">Related Guides</div>
 <ul class="article-callout__list">
-  <li><a href="hypothesis-driven-client-investigation.html" data-interlink="true">Hypothesis-driven investigation: complaint to solution</a></li>
   <li><a href="fde-skill-development.html" data-interlink="true">FDE Skill Development: Prove End-to-End Delivery</a></li>
+  <li><a href="adapting-delivery-client-context.html" data-interlink="true">Adapting Delivery to Client Context: Discovery to Production</a></li>
 </ul>
 </aside>
 <h2 id="separate-hypotheses-before-choosing-technology">Separate hypotheses before choosing technology</h2>
@@ -324,8 +328,8 @@
 <aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
-  <li><a href="decisions-incomplete-information.html" data-interlink="true">Decisions with incomplete information: an FDE decision loop</a></li>
   <li><a href="separating-symptoms-requests-root-problems.html" data-interlink="true">Separating symptoms, requests, and root problems</a></li>
+  <li><a href="hypothesis-driven-client-investigation.html" data-interlink="true">Hypothesis-driven investigation: complaint to solution</a></li>
 </ul>
 </aside>
 <h2 id="conclusion">Conclusion</h2>
