@@ -272,7 +272,7 @@
 <div class="article-callout__title">Related Guides</div>
 <ul class="article-callout__list">
   <li><a href="how-to-back-up-self-hosted-server-properly.html" data-interlink="true">How to Back Up a Self-Hosted Server Properly</a></li>
-  <li><a href="best-mini-pc-home-server-2026.html" data-interlink="true">Best Mini PC for a Home Server in 2026</a></li>
+  <li><a href="practical-self-hosting-for-non-developers.html" data-interlink="true">Practical Self-Hosting for Non-Developers: Safe Local Hosting Guide</a></li>
 </ul>
 </aside>
 <h2 id="automated-restic-backup-script-for-homelabs">Automated Restic Backup Script for Homelabs</h2><p><strong>Restic</strong> is ideal for home servers because it deduplicates blocks locally, encrypts everything client-side with AES-256 before a single byte leaves your server, and speaks natively to local disks, SFTP servers, Backblaze B2, and S3-compatible buckets. Initialize both a local repository (fast recovery) and an offsite repository once via <code>restic init</code>, then automate daily runs with the script below.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">/usr/local/sbin/homelab-backup.sh — DB Dump + Dual Restic Targets</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">#!/usr/bin/env bash

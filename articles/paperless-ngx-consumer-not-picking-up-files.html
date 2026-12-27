@@ -10,9 +10,9 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
   </script>
-  <title>Paperless-ngx consumer not picking up files: trace and fix | Think Tech Daily</title>
-  <meta name="description" content="Paperless-ngx consumer not picking up files? Trace one file from the consume directory to Docker, logs, and import, then fix ingestion safely.">
-  <meta name="keywords" content="paperless ngx consumer not picking up files, Paperless-ngx, Docker">
+  <title>Paperless-ngx Consumer Not Picking Up Files: Trace and Fix | Think Tech Daily</title>
+  <meta name="description" content="Paperless-ngx consumer not picking up files? Tune PAPERLESS_CONSUMER_POLLING and PAPERLESS_CONSUMER_STABILITY_DELAY for Docker, SMB, and NFS mounts.">
+  <meta name="keywords" content="paperless ngx consumer not picking up files, paperless_consumer_polling, paperless_consumer_stability_delay, paperless_consumer_polling_retry_count, paperless_consumer_recursive, paperless ngx nfs smb inotify, paperless consume folder docker">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://thinktechdaily.com/articles/paperless-ngx-consumer-not-picking-up-files.html">
   <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
@@ -20,30 +20,31 @@
   <!-- Open Graph & Twitter -->
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Think Tech Daily">
-  <meta property="og:title" content="Paperless-ngx consumer not picking up files: trace and fix">
-  <meta property="og:description" content="Paperless-ngx consumer not picking up files? Trace one file from the consume directory to Docker, logs, and import, then fix ingestion safely.">
+  <meta property="og:title" content="Paperless-ngx Consumer Not Picking Up Files: Trace and Fix">
+  <meta property="og:description" content="Paperless-ngx consumer not picking up files? Tune PAPERLESS_CONSUMER_POLLING and PAPERLESS_CONSUMER_STABILITY_DELAY for Docker, SMB, and NFS mounts.">
   <meta property="og:url" content="https://thinktechdaily.com/articles/paperless-ngx-consumer-not-picking-up-files.html">
-  <meta property="og:image" content="https://tse1.mm.bing.net/th?q=Paperless-ngx%20document%20scanner%20workflow&w=948&h=548&c=7">
+  <meta property="og:image" content="https://www.bing.com/th?id=OIP.HE-pZsvjXfGP-uu_-YPtowHaHa&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
   <meta property="article:published_time" content="2026-11-20">
+  <meta property="article:modified_time" content="2026-12-27">
   <meta property="article:section" content="Software &amp; Applications">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Paperless-ngx consumer not picking up files: trace and fix">
-  <meta name="twitter:description" content="Paperless-ngx consumer not picking up files? Trace one file from the consume directory to Docker, logs, and import, then fix ingestion safely.">
-  <meta name="twitter:image" content="https://tse1.mm.bing.net/th?q=Paperless-ngx%20document%20scanner%20workflow&w=948&h=548&c=7">
+  <meta name="twitter:title" content="Paperless-ngx Consumer Not Picking Up Files: Trace and Fix">
+  <meta name="twitter:description" content="Paperless-ngx consumer not picking up files? Tune PAPERLESS_CONSUMER_POLLING and PAPERLESS_CONSUMER_STABILITY_DELAY for Docker, SMB, and NFS mounts.">
+  <meta name="twitter:image" content="https://www.bing.com/th?id=OIP.HE-pZsvjXfGP-uu_-YPtowHaHa&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
 
-    <script type="application/ld+json">
+  <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "Paperless-ngx consumer not picking up files: trace and fix",
-  "description": "Paperless-ngx consumer not picking up files? Trace one file from the consume directory to Docker, logs, and import, then fix ingestion safely.",
-  "keywords": "paperless ngx consumer not picking up files, Paperless-ngx, Docker",
+  "headline": "Paperless-ngx Consumer Not Picking Up Files: Trace and Fix",
+  "description": "Paperless-ngx consumer not picking up files? Tune PAPERLESS_CONSUMER_POLLING and PAPERLESS_CONSUMER_STABILITY_DELAY for Docker, SMB, and NFS mounts.",
+  "keywords": "paperless ngx consumer not picking up files, paperless_consumer_polling, paperless_consumer_stability_delay, paperless_consumer_polling_retry_count, paperless_consumer_recursive, paperless ngx nfs smb inotify, paperless consume folder docker",
   "image": [
-    "https://tse1.mm.bing.net/th?q=Paperless-ngx%20document%20scanner%20workflow&w=948&h=548&c=7"
+    "https://www.bing.com/th?id=OIP.HE-pZsvjXfGP-uu_-YPtowHaHa&w=948&h=548&c=7&rs=1"
   ],
   "datePublished": "2026-11-20",
-  "dateModified": "2026-12-26",
-  "wordCount": 1750,
+  "dateModified": "2026-12-27",
+  "wordCount": 2380,
   "articleSection": "Software & Applications",
   "author": {
     "@type": "Organization",
@@ -80,7 +81,7 @@
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "Paperless-ngx consumer not picking up files: trace and fix",
+      "name": "Paperless-ngx Consumer Not Picking Up Files: Trace and Fix",
       "item": "https://thinktechdaily.com/articles/paperless-ngx-consumer-not-picking-up-files.html"
     }
   ]
@@ -113,6 +114,22 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "The file may have moved beyond discovery, so ingestion is not necessarily complete. Check consumer and worker logs, the Paperless document list, and OCR, parsing, Redis, and PostgreSQL errors before retrying. Re-adding it too early can create a duplicate if the original task is still finishing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What value should I set for PAPERLESS_CONSUMER_POLLING on NFS or SMB shares?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Set PAPERLESS_CONSUMER_POLLING between 10 and 30 seconds for SMB/CIFS or NFS network mounts where Linux kernel inotify events are never delivered across remote storage clients. A 10-second polling interval picks up freshly scanned documents almost immediately without keeping NAS hard drives under heavy continuous directory-listing load or preventing spin-down."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When do I need to increase PAPERLESS_CONSUMER_STABILITY_DELAY in Paperless-ngx?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Increase PAPERLESS_CONSUMER_STABILITY_DELAY to 8 through 15 seconds (and ensure PAPERLESS_CONSUMER_POLLING_RETRY_COUNT is at least 5) whenever network scanners stream multi-page duplex PDFs directly into the consume share over Wi-Fi or SMB. The delay forces the consumer to wait until file size and modification time stop changing before starting ingestion."
       }
     }
   ]
@@ -196,12 +213,12 @@
               <i data-lucide="chevron-right" aria-hidden="true"></i>
               <a href="../category.html?cat=software">Software &amp; Applications</a>
               <i data-lucide="chevron-right" aria-hidden="true"></i>
-              <span aria-current="page">Paperless-ngx consumer not picking up files: trace and fix</span>
+              <span aria-current="page">Paperless-ngx Consumer Not Picking Up Files: Trace and Fix</span>
             </nav>
 
             <a class="badge" href="../category.html?cat=software">Software &amp; Applications</a>
-            <h1 class="article-header__headline">Paperless-ngx consumer not picking up files: trace and fix</h1>
-            <p class="article-header__subtitle">Paperless-ngx consumer not picking up files? Trace one file from the consume directory to Docker, logs, and import, then fix ingestion safely.</p>
+            <h1 class="article-header__headline">Paperless-ngx Consumer Not Picking Up Files: Trace and Fix</h1>
+            <p class="article-header__subtitle">Diagnose bind-mount mismatches, UID/GID permission blocks, silent NFS/SMB inotify failures, and PAPERLESS_CONSUMER_STABILITY_DELAY scanner truncation.</p>
 
             <div class="article-byline">
               <div class="article-byline__author">
@@ -213,9 +230,9 @@
               </div>
 
               <div class="article-byline__meta">
-                <time datetime="2026-11-20">Nov 20, 2026</time>
+                <time datetime="2026-12-27">Dec 27, 2026</time>
                 <span aria-hidden="true">•</span>
-                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>8 min read</span></span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>12 min read</span></span>
               </div>
             </div>
           </div>
@@ -224,8 +241,8 @@
 
       <figure class="article-hero-figure" id="article-hero-figure">
         <div class="article-hero-figure__frame">
-          <img src="https://tse1.mm.bing.net/th?q=Paperless-ngx%20document%20scanner%20workflow&amp;w=948&amp;h=548&amp;c=7" alt="Paperless-ngx document consumer directory and scanner workflow" width="948" height="548" fetchpriority="high" referrerpolicy="no-referrer">
-          <figcaption>Paperless-ngx document consumer directory and scanner workflow</figcaption>
+          <img src="https://www.bing.com/th?id=OIP.HE-pZsvjXfGP-uu_-YPtowHaHa&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Paperless-ngx consumer troubleshooting flow from NAS consume folder polling to Celery OCR import" width="948" height="548" fetchpriority="high" referrerpolicy="no-referrer">
+          <figcaption>Tracing a document from SMB/NFS mount visibility through PAPERLESS_CONSUMER_POLLING stability checks into Celery task execution.</figcaption>
         </div>
       </figure>
 
@@ -236,25 +253,29 @@
               <h2 class="article-toc__title">Table of Contents</h2>
               <ul class="toc-list" id="article-toc-list">
                 <li class="toc-item toc-item--h2"><a href="#is-the-consumer-missing-the-file-or-failing-after-it-finds-it" data-toc-link="is-the-consumer-missing-the-file-or-failing-after-it-finds-it">Is the consumer missing the file, or failing after it finds it?</a></li>
-<li class="toc-item toc-item--h2"><a href="#before-you-start-prove-the-active-consume-path-and-mount" data-toc-link="before-you-start-prove-the-active-consume-path-and-mount">Before you start: prove the active consume path and mount</a></li>
-<li class="toc-item toc-item--h2"><a href="#check-the-container-user-permissions-polling-and-logs" data-toc-link="check-the-container-user-permissions-polling-and-logs">Check the container user, permissions, polling, and logs</a></li>
-<li class="toc-item toc-item--h2"><a href="#check-the-file-when-it-is-visible-but-no-document-appears" data-toc-link="check-the-file-when-it-is-visible-but-no-document-appears">Check the file when it is visible but no document appears</a></li>
-<li class="toc-item toc-item--h2"><a href="#apply-the-smallest-fix-and-verify-it-without-duplicates" data-toc-link="apply-the-smallest-fix-and-verify-it-without-duplicates">Apply the smallest fix and verify it without duplicates</a></li>
-<li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
-<li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
-<li class="toc-item toc-item--h3"><a href="#why-does-paperless-ngx-consume-files-at-startup-but-ignore-new-ones" data-toc-link="why-does-paperless-ngx-consume-files-at-startup-but-ignore-new-ones">Why does Paperless-ngx consume files at startup but ignore new ones?</a></li>
-<li class="toc-item toc-item--h3"><a href="#what-permissions-does-the-paperless-ngx-consumer-need" data-toc-link="what-permissions-does-the-paperless-ngx-consumer-need">What permissions does the Paperless-ngx consumer need?</a></li>
-<li class="toc-item toc-item--h3"><a href="#what-does-it-mean-if-the-file-disappears-but-no-document-appears" data-toc-link="what-does-it-mean-if-the-file-disappears-but-no-document-appears">What does it mean if the file disappears but no document appears?</a></li>
-<li class="toc-item toc-item--h2"><a href="#sources" data-toc-link="sources">Sources</a></li>
+                <li class="toc-item toc-item--h2"><a href="#before-you-start-prove-the-active-consume-path-and-mount" data-toc-link="before-you-start-prove-the-active-consume-path-and-mount">Before you start: prove the active consume path and mount</a></li>
+                <li class="toc-item toc-item--h2"><a href="#check-the-container-user-permissions-polling-and-logs" data-toc-link="check-the-container-user-permissions-polling-and-logs">Check the container user, permissions, polling, and logs</a></li>
+                <li class="toc-item toc-item--h2"><a href="#check-the-file-when-it-is-visible-but-no-document-appears" data-toc-link="check-the-file-when-it-is-visible-but-no-document-appears">Check the file when it is visible but no document appears</a></li>
+                <li class="toc-item toc-item--h2"><a href="#apply-the-smallest-fix-and-verify-it-without-duplicates" data-toc-link="apply-the-smallest-fix-and-verify-it-without-duplicates">Apply the smallest fix and verify it without duplicates</a></li>
+                <li class="toc-item toc-item--h2"><a href="#gsc-paperless-consumer-polling-stability-delay" data-toc-link="gsc-paperless-consumer-polling-stability-delay">Tuning PAPERLESS_CONSUMER_POLLING and PAPERLESS_CONSUMER_STABILITY_DELAY</a></li>
+                <li class="toc-item toc-item--h3"><a href="#gsc-filesystem-inotify-vs-polling-matrix" data-toc-link="gsc-filesystem-inotify-vs-polling-matrix">Choosing Polling Intervals by Storage Mount Type</a></li>
+                <li class="toc-item toc-item--h3"><a href="#gsc-consumer-env-reference-compose" data-toc-link="gsc-consumer-env-reference-compose">Consumer Environment Parameters and Production Docker Compose Configuration</a></li>
+                <li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
+                <li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
+                <li class="toc-item toc-item--h3"><a href="#why-does-paperless-ngx-consume-files-at-startup-but-ignore-new-ones" data-toc-link="why-does-paperless-ngx-consume-files-at-startup-but-ignore-new-ones">Why does Paperless-ngx consume files at startup but ignore new ones?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#what-permissions-does-the-paperless-ngx-consumer-need" data-toc-link="what-permissions-does-the-paperless-ngx-consumer-need">What permissions does the Paperless-ngx consumer need?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#what-does-it-mean-if-the-file-disappears-but-no-document-appears" data-toc-link="what-does-it-mean-if-the-file-disappears-but-no-document-appears">What does it mean if the file disappears but no document appears?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#what-value-should-i-set-for-paperless-consumer-polling-on-nfs-or-smb-sha" data-toc-link="what-value-should-i-set-for-paperless-consumer-polling-on-nfs-or-smb-sha">What value should I set for PAPERLESS_CONSUMER_POLLING on NFS or SMB shares?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#when-do-i-need-to-increase-paperless-consumer-stability-delay-in-paperle" data-toc-link="when-do-i-need-to-increase-paperless-consumer-stability-delay-in-paperle">When do I need to increase PAPERLESS_CONSUMER_STABILITY_DELAY in Paperless-ngx?</a></li>
               </ul>
 
               <div class="article-share-box">
                 <span class="article-share-box__label">Share this guide</span>
                 <div class="share-buttons">
-                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=Paperless-ngx consumer not picking up files: trace and fix&amp;url=https://thinktechdaily.com/articles/paperless-ngx-consumer-not-picking-up-files.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=Paperless-ngx%20Consumer%20Not%20Picking%20Up%20Files%3A%20Trace%20and%20Fix&amp;url=https%3A//thinktechdaily.com/articles/paperless-ngx-consumer-not-picking-up-files.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
                     <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X
                   </a>
-                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https://thinktechdaily.com/articles/paperless-ngx-consumer-not-picking-up-files.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//thinktechdaily.com/articles/paperless-ngx-consumer-not-picking-up-files.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
                     <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg> LinkedIn
                   </a>
                   <button class="share-btn" id="share-copy-link" type="button">
@@ -268,15 +289,15 @@
 
           <div>
             <div class="article-prose" id="article-prose">
-              <p class="article-lead">If Paperless-ngx is not picking up files, trace one completed test file through each stage. Check the host folder, Docker mount, consumer discovery, OCR, and import. Verify the active path, container visibility, user, and permissions. Then make one small, reversible fix and test again with a new file.</p>
+<p class="article-lead">Troubleshooting a <strong>Paperless-ngx consumer not picking up files</strong> comes down to separating two distinct failure modes: either the consumer process never detects new arrivals inside <code>/usr/src/paperless/consume</code>, or it grabs the file and fails silently during pre-import checks. On NAS-backed Docker setups, pairing verified bind mounts and write permissions with properly tuned <code>PAPERLESS_CONSUMER_POLLING</code> and <code>PAPERLESS_CONSUMER_STABILITY_DELAY</code> settings eliminates missed network scans and half-written PDF failures permanently.</p>
 <h2 id="is-the-consumer-missing-the-file-or-failing-after-it-finds-it">Is the consumer missing the file, or failing after it finds it?</h2>
 <p>A missing document can fail at several layers. The file may stay on the host, fail to mount, remain unseen by the consumer, or fail after discovery. A file that disappears may have entered OCR, parsing, or import without producing a searchable document.</p>
 <p>Use one small PDF created locally on the same host as Docker. Name it something simple, such as paperless-test.pdf. Keep the original outside the consume directory until the result is clear. Do not use a scanner or network share for this first test. Do not use a file that is still being written.</p>
 <p>Follow the evidence in order:</p>
 <ul><li>The file is absent on the host: check the transfer or source application.</li><li>The file exists on the host but not inside the container: check the active path and volume mount.</li><li>The container can see it but the consumer does nothing: check consumer settings, polling, permissions, and logs.</li><li>The file disappears but no document appears: check consumer, worker, OCR, parser, Redis, and <a href="postgresql-vs-mongodb-which-database-choose.html" data-interlink="true">PostgreSQL</a> logs before retrying it.</li><li>The test document appears and is searchable: ingestion works. Compare the original source, filename, timing, and share with the known-good test.</li></ul>
-<aside class="article-callout article-callout--tip" data-highlight-box="true" aria-label="Key Operational Takeaway">
-<div class="article-callout__title">Key Operational Takeaway</div>
-<p>Keep the verified host path, container path, mount, container identity, permissions, polling choice, and relevant logs with your deployment notes. If ingestion stops again, start with one new local test file. Prove each boundary before changing configuration.</p>
+<aside class="article-callout article-callout--tip" data-highlight-box="true">
+<div class="article-callout__title">Use docker compose up -d After Editing Consumer Environment Variables</div>
+<p>Running docker restart on an existing Paperless-ngx container reuses its old baked container configuration and completely ignores newly added PAPERLESS_CONSUMER_POLLING, PAPERLESS_CONSUMER_STABILITY_DELAY, or USERMAP_UID lines inside docker-compose.yml. Always recreate the service with docker compose up -d webserver and verify the active environment variable using docker exec webserver printenv.</p>
 </aside>
 <h2 id="before-you-start-prove-the-active-consume-path-and-mount">Before you start: prove the active consume path and mount</h2>
 <p>This workflow assumes a self-hosted installation that you can inspect, commonly <a href="docker-compose-beginners-safe-template.html" data-interlink="true">Docker Compose</a>. Deployment details vary, so use the running configuration instead of an old Compose file or a browser directory name. If you do not use Compose, use your platform&#x27;s equivalent commands.</p>
@@ -292,12 +313,12 @@ docker ps --format &#x27;table {{.Names}}\t{{.Image}}\t{{.Status}}&#x27;</code><
 <ol start="4"><li>Check for the same file inside the running consumer container. Substitute the actual container name and container path.</li></ol>
 <div class="code-block"><div class="code-block__header"><span class="code-block__title">Linux shell</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">docker exec -it CONTAINER_NAME sh -lc &#x27;ls -l /container/path/to/consume/paperless-test.pdf&#x27;</code></pre></div>
 <p>If the host listing succeeds but the container listing fails, stop. Correct the bind mount or the path used by the file-producing process. Then repeat the visibility test. Restarting Paperless without fixing that boundary only repeats the failure. If the file is visible inside the container, continue to the consumer and permission checks.</p>
-<figure class="article-inline-figure" data-bing-enriched="true"><img src="https://tse1.mm.bing.net/th?q=Paperless%20ngx%20consumer%20not%20picking%20up%20workflow%20diagram%20workspace&amp;w=624&amp;h=352&amp;c=7" alt="Visual overview for Paperless-ngx consumer not picking up files: trace and fix" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Paperless-ngx consumer not picking up files? Trace one file from the consume directory to Docker, logs, and import, then fix...</figcaption></figure>
+<figure class="article-inline-figure"><img src="https://www.bing.com/th?id=OIP.dVCwD90JizW7xTquke8OCgAAAA&amp;w=624&amp;h=352&amp;c=7&amp;rs=1" alt="Timeline showing PAPERLESS_CONSUMER_POLLING and PAPERLESS_CONSUMER_STABILITY_DELAY waiting for scanner EOF" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Stability delay checks ensure multi-page network scanners finish flushing bytes over SMB before Paperless-ngx opens the PDF.</figcaption></figure>
 <aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
 <div class="article-callout__title">Related Guides</div>
 <ul class="article-callout__list">
-  <li><a href="n8n-pdf-invoice-extraction.html" data-interlink="true">n8n PDF Invoice Extraction: Build Validated JSON Automation</a></li>
-  <li><a href="n8n-javascript-heap-out-of-memory-docker.html" data-interlink="true">n8n JavaScript Heap Out of Memory Docker: Diagnose &amp; Fix</a></li>
+  <li><a href="n8n-pdf-invoice-extraction.html" data-interlink="true">n8n PDF Invoice Extraction: Validated OCR, JSON &amp; ERP Sync</a></li>
+  <li><a href="n8n-credentials-lost-after-restart.html" data-interlink="true">n8n Credentials Lost After Restart: Diagnose &amp; Recover Safely</a></li>
 </ul>
 </aside>
 <h2 id="check-the-container-user-permissions-polling-and-logs">Check the container user, permissions, polling, and logs</h2>
@@ -325,10 +346,40 @@ docker ps --format &#x27;table {{.Names}}\t{{.Image}}\t{{.Status}}&#x27;</code><
 <div class="code-block"><div class="code-block__header"><span class="code-block__title">Linux shell</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">docker compose logs -f SERVICE_NAME</code></pre></div>
 <ol start="5"><li>Confirm that the file was handled according to the configured workflow. Confirm that exactly one document appears in the Paperless web interface with the expected filename or content.</li></ol>
 <p>If the test still fails, roll back the last change. Return to the first boundary that remains unproven. A working local test with a failing network-share upload points to the share or transfer timing. A file visible in the container but failing in the worker points to processing or service health. This evidence is safer than repeatedly re-importing files.</p>
+<aside class="article-callout article-callout--warn" data-highlight-box="true">
+<div class="article-callout__title">Require Write and Delete Permissions on the Consume Directory</div>
+<p>Read-only (:ro) bind mounts or restrictive NAS ACLs prevent the Paperless-ngx consumer from moving or unlinking ingested files after OCR completes. To avoid infinite duplicate ingestion loops, the consumer refuses or errors out unless the mapped container UID/GID holds read, write, and delete permissions on the consume folder.</p>
+</aside>
+<h2 id="gsc-paperless-consumer-polling-stability-delay">Tuning PAPERLESS_CONSUMER_POLLING and PAPERLESS_CONSUMER_STABILITY_DELAY</h2>
+<p>Two configuration variables resolve the vast majority of remote-storage ingestion stalls where files appear visible inside the container yet never trigger an import task: <code>PAPERLESS_CONSUMER_POLLING</code> and <code>PAPERLESS_CONSUMER_STABILITY_DELAY</code>. By default, Paperless-ngx sets <code>PAPERLESS_CONSUMER_POLLING=0</code> and relies on the Linux kernel's <code>inotify</code> subsystem. Kernel <code>inotify</code> watches work only when the exact Linux kernel running the container mediates the write syscall—meaning a flatbed or ADF network scanner saving a PDF directly onto a Synology SMB share or TrueNAS NFS export never emits an <code>IN_CLOSE_WRITE</code> event to your Docker host.</p>
+<p>Enabling polling solves detection, but fast polling introduces a second hazard on slow Wi-Fi scanners: picking up a half-written 40-page PDF before the scanner closes the SMB stream, causing Ghostscript or PikePDF parse errors. That is precisely what <code>PAPERLESS_CONSUMER_STABILITY_DELAY</code> prevents by requiring a file's byte size and modification timestamp to remain completely stationary across consecutive checks before queuing Celery consumption.</p>
+<h3 id="gsc-filesystem-inotify-vs-polling-matrix">Choosing Polling Intervals by Storage Mount Type</h3>
+<p>Match your polling cadence and write-settlement window to the underlying filesystem backing <code>/usr/src/paperless/consume</code> so you avoid both missed files and unnecessary NAS disk wakeups:</p>
+<div class="table-wrap"><table><thead><tr><th>Consume Directory Backing Storage</th><th>Linux inotify Events Delivered?</th><th>PAPERLESS_CONSUMER_POLLING</th><th>PAPERLESS_CONSUMER_STABILITY_DELAY</th></tr></thead><tbody><tr><td>Local Linux ext4 / XFS bind mount</td><td>Yes (native kernel events)</td><td>0 (keep disabled; use inotify)</td><td>2 - 5 seconds for local copy bursts</td></tr><tr><td>SMB / CIFS NAS share (Synology, TrueNAS)</td><td>No (remote server writes invisible)</td><td>10 - 30 seconds</td><td>8 - 15 seconds for Wi-Fi multi-page scanners</td></tr><tr><td>NFSv3 / NFSv4 remote export</td><td>No across remote NFS clients</td><td>10 - 30 seconds</td><td>5 - 10 seconds depending on LAN throughput</td></tr><tr><td>Docker Desktop VirtioFS / WSL2 cross-OS mount</td><td>Unreliable or dropped under burst</td><td>10 - 15 seconds</td><td>5 seconds to clear host-to-VM flush lag</td></tr></tbody></table></div>
+<h3 id="gsc-consumer-env-reference-compose">Consumer Environment Parameters and Production Docker Compose Configuration</h3>
+<p>Combine polling, stability delay, subdirectory recursion, and temporary-file ignore rules cleanly in your environment specification so macOS metadata files (<code>._*</code>) and partial scanner buffers (<code>*.part</code>) never clog failed task queues:</p>
+<div class="table-wrap"><table><thead><tr><th>Environment Variable</th><th>Default</th><th>Recommended NAS Value</th><th>Operational Behavior Controlled</th></tr></thead><tbody><tr><td>PAPERLESS_CONSUMER_POLLING</td><td>0 (inotify)</td><td>10</td><td>Interval in seconds between filesystem scans when kernel inotify cannot fire</td></tr><tr><td>PAPERLESS_CONSUMER_STABILITY_DELAY</td><td>5 (polling)</td><td>8 - 15</td><td>Seconds file size and mtime must stay unchanged before consumer opens PDF</td></tr><tr><td>PAPERLESS_CONSUMER_POLLING_RETRY_COUNT</td><td>5</td><td>5 - 8</td><td>Consecutive stability checks attempted before abandoning a still-growing file</td></tr><tr><td>PAPERLESS_CONSUMER_RECURSIVE</td><td>false</td><td>true (if scanner makes subfolders)</td><td>Watches nested user or device subdirectories inside the consume root</td></tr><tr><td>PAPERLESS_CONSUMER_SUBDIRS_AS_TAGS</td><td>false</td><td>true (with recursive)</td><td>Automatically applies subdirectory names as tags during document ingestion</td></tr></tbody></table></div>
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">docker-compose.yml — Polling &amp; Stability Delay for NAS / Scanner Shares</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-yaml">services:
+  webserver:
+    image: ghcr.io/paperless-ngx/paperless-ngx:2.14.7
+    restart: unless-stopped
+    environment:
+      USERMAP_UID: "1000"
+      USERMAP_GID: "1000"
+      # Replace silent SMB/NFS inotify gaps with 10-second directory polling
+      PAPERLESS_CONSUMER_POLLING: "10"
+      # Wait until scanner finishes writing multi-page PDFs over the network
+      PAPERLESS_CONSUMER_STABILITY_DELAY: "8"
+      PAPERLESS_CONSUMER_POLLING_RETRY_COUNT: "5"
+      PAPERLESS_CONSUMER_RECURSIVE: "true"
+      PAPERLESS_CONSUMER_IGNORE_PATTERNS: '[".DS_Store", "._*", "*.tmp", "*.part"]'
+    volumes:
+      - /mnt/nas-scans/inbox:/usr/src/paperless/consume:rw</code></pre></div>
+<p>Recreate the container with <code>docker compose up -d webserver</code> (a simple <code>docker restart</code> ignores edited Compose environment blocks) and confirm active polling startup in <code>docker compose logs -f webserver</code> before dropping a multi-page test scan.</p>
 <aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
-  <li><a href="automate-client-onboarding-self-hosted.html" data-interlink="true">Automate Client Onboarding Self-Hosted: Intake to Approval</a></li>
+  <li><a href="automate-client-onboarding-self-hosted.html" data-interlink="true">Automate Client Onboarding Self-Hosted: Intake, State &amp; Approvals</a></li>
   <li><a href="how-to-send-website-form-submissions-to-crm-automatically.html" data-interlink="true">How to Send Website Form Submissions to a CRM Automatically</a></li>
 </ul>
 </aside>
@@ -336,13 +387,15 @@ docker ps --format &#x27;table {{.Names}}\t{{.Image}}\t{{.Status}}&#x27;</code><
 <p>Keep the verified host path, container path, mount, container identity, permissions, polling choice, and relevant logs with your deployment notes. If ingestion stops again, start with one new local test file. Prove each boundary before changing configuration.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
 <h3 id="why-does-paperless-ngx-consume-files-at-startup-but-ignore-new-ones">Why does Paperless-ngx consume files at startup but ignore new ones?</h3>
-<p>That pattern separates startup discovery from later filesystem events. If files process after a restart but new files do not, inspect the watched filesystem and consider <code>PAPERLESS_CONSUMER_POLLING</code>, especially for NFS or another network share. Confirm the active environment and release-specific behavior before changing it.</p>
+<p>That pattern separates startup discovery from later filesystem events. If files process after a restart but new files do not, inspect the watched filesystem and consider PAPERLESS_CONSUMER_POLLING, especially for NFS or another network share. Confirm the active environment and release-specific behavior before changing it.</p>
 <h3 id="what-permissions-does-the-paperless-ngx-consumer-need">What permissions does the Paperless-ngx consumer need?</h3>
-<p>The consumer needs to traverse the consume directory and read the document. It may also need directory write access to remove or move a handled file. Check the numeric container identity and host ownership first. If they differ, review <code>USERMAP_UID</code> and <code>USERMAP_GID</code> instead of applying broad recursive changes.</p>
+<p>The consumer needs to traverse the consume directory and read the document. It may also need directory write access to remove or move a handled file. Check the numeric container identity and host ownership first. If they differ, review USERMAP_UID and USERMAP_GID instead of applying broad recursive changes.</p>
 <h3 id="what-does-it-mean-if-the-file-disappears-but-no-document-appears">What does it mean if the file disappears but no document appears?</h3>
 <p>The file may have moved beyond discovery, so ingestion is not necessarily complete. Check consumer and worker logs, the Paperless document list, and OCR, parsing, Redis, and PostgreSQL errors before retrying. Re-adding it too early can create a duplicate if the original task is still finishing.</p>
-<h2 id="sources">Sources</h2>
-<ul><li><a href="https://eglug.org/how-to-set-up-paperless-ngx-and-fix-documents-stuck-in-the-consume-folder" target="_blank" rel="noopener noreferrer">How to Fix Paperless-ngx Consume Folder Issues 2026?</a> (eglug.org)</li><li><a href="https://git.labexposed.com/lgcosta/paperless-ngx/src/commit/c4dbd58efd09fecfc1686befc4b7f99fe395f943/docs/troubleshooting.md" target="_blank" rel="noopener noreferrer">paperless-ngx/docs/troubleshooting.md at c4dbd58efd09fecfc1686befc4b7f99fe395f943 - paperless-ngx - Gitea Labexposed</a> (git.labexposed.com)</li><li><a href="https://paperless-ngx.readthedocs.io/en/beta/troubleshooting.html" target="_blank" rel="noopener noreferrer">&lt;no title&gt; — Paperless-ngx beta documentation</a> (paperless-ngx.readthedocs.io)</li><li><a href="https://github.com/paperless-ngx/paperless-ngx/discussions/5891" target="_blank" rel="noopener noreferrer">inotify not picking up any files in consumption dir anymore · paperless-ngx/paperless-ngx · Discussion #5891 · GitHub</a> (github.com)</li></ul>
+<h3 id="what-value-should-i-set-for-paperless-consumer-polling-on-nfs-or-smb-sha">What value should I set for PAPERLESS_CONSUMER_POLLING on NFS or SMB shares?</h3>
+<p>Set PAPERLESS_CONSUMER_POLLING between 10 and 30 seconds for SMB/CIFS or NFS network mounts where Linux kernel inotify events are never delivered across remote storage clients. A 10-second polling interval picks up freshly scanned documents almost immediately without keeping NAS hard drives under heavy continuous directory-listing load or preventing spin-down.</p>
+<h3 id="when-do-i-need-to-increase-paperless-consumer-stability-delay-in-paperle">When do I need to increase PAPERLESS_CONSUMER_STABILITY_DELAY in Paperless-ngx?</h3>
+<p>Increase PAPERLESS_CONSUMER_STABILITY_DELAY to 8 through 15 seconds (and ensure PAPERLESS_CONSUMER_POLLING_RETRY_COUNT is at least 5) whenever network scanners stream multi-page duplex PDFs directly into the consume share over Wi-Fi or SMB. The delay forces the consumer to wait until file size and modification time stop changing before starting ingestion.</p>
               <div class="article-tags"><span class="badge badge--navy">Paperless-ngx</span><span class="badge badge--navy">Docker</span></div>
             </div>
 
@@ -383,9 +436,9 @@ docker ps --format &#x27;table {{.Names}}\t{{.Image}}\t{{.Status}}&#x27;</code><
         </div>
 
         <div class="articles-grid">
-          <article class="article-card" data-category="software"><a class="article-card__media" href="decisions-incomplete-information.html" aria-label="Read Decisions with incomplete information: an FDE decision loop"><img src="https://tse1.mm.bing.net/th?q=software%20engineer%20reviewing%20client%20workflow&amp;w=948&amp;h=548&amp;c=7" alt="Forward-deployed engineer reviewing a client workflow under incomplete information" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>8 min read</span></div><h3 class="article-card__title"><a href="decisions-incomplete-information.html">Decisions with incomplete information: an FDE decision loop</a></h3><p class="article-card__excerpt">Making decisions with incomplete information means choosing a bounded next action without pretending uncertainty is gone. For a full-stack engineer working with a client, this means defining the real decision, separating facts from assumptions, finding the unknowns that could change the choice, and checking the result through a controlled rollout.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 7, 2026</span></div></div><a class="section-link" href="decisions-incomplete-information.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
-<article class="article-card" data-category="software"><a class="article-card__media" href="fde-readiness-assessment.html" aria-label="Read Assessing FDE readiness with an evidence-based checklist"><img src="https://tse1.mm.bing.net/th?q=software%20engineer%20with%20client%20team%20meeting%20photo&amp;w=948&amp;h=548&amp;c=7" alt="Software engineer reviewing an evidence-based FDE readiness checklist with a client team" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="fde-readiness-assessment.html">Assessing FDE readiness with an evidence-based checklist</a></h3><p class="article-card__excerpt">You are ready for FDE responsibilities when you can turn an unclear client problem into a working, supportable production outcome—and show evidence of doing so safely. Application coding is only one part of that work; readiness also means making sound decisions during discovery, integration, deployment, troubleshooting, communication, and handoff. This assessment helps you identify what you can own now, what belongs in supervised delivery, and which gaps to close before taking end-to-end responsibility.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 7, 2026</span></div></div><a class="section-link" href="fde-readiness-assessment.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
-<article class="article-card" data-category="software"><a class="article-card__media" href="fde-capability-model.html" aria-label="Read FDE Capability Model: Technical, Product, Communication"><img src="https://tse1.mm.bing.net/th?q=software%20engineer%20testing%20web%20app%20beside%20client&amp;w=948&amp;h=548&amp;c=7" alt="Forward-deployed engineer testing a web application alongside a client" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>8 min read</span></div><h3 class="article-card__title"><a href="fde-capability-model.html">FDE Capability Model: Technical, Product, Communication</a></h3><p class="article-card__excerpt">The technical, product, and communication capability model describes how an FDE-minded full-stack engineer turns an unclear user problem into a working, adopted, and supportable solution. Technical capability makes the system real, product capability keeps the team focused on the right outcome, and communication capability keeps decisions, risks, and ownership clear. The model does not replace deep specialization or turn one engineer into an expert in every business function; it connects engineering depth with delivery judgment.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 7, 2026</span></div></div><a class="section-link" href="fde-capability-model.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="software"><a class="article-card__media" href="build-edge-ai-rollback-plan-customer-production-lines.html" aria-label="Read How to Build an Edge AI Rollback Plan for Customer Production Lines"><img src="https://www.bing.com/th?id=OIP.LjYcZEVRz8JL3xSZnH6EJwHaEK&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Embedded Linux A/B partition and edge container update rollback architecture diagram" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="build-edge-ai-rollback-plan-customer-production-lines.html">How to Build an Edge AI Rollback Plan for Customer Production Lines</a></h3><p class="article-card__excerpt">When an OTA model or container update triggers false-positive conveyor stops or crash-loops on a factory floor, waiting for remote SSH triage costs thousands of dollars per minute. A production-grade edge AI rollback plan pairs A/B OS partitions and cached TensorRT engines with an automated 5-minute health watchdog and an instant line-bypass switch.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="build-edge-ai-rollback-plan-customer-production-lines.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="software"><a class="article-card__media" href="manage-edge-device-fleets-across-multiple-customer-sites.html" aria-label="Read How to Manage Edge Device Fleets Across Multiple Customer Sites"><img src="https://www.bing.com/th?id=OIP.10aN0GaXT1zgZ4xx0NppXgHaHa&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Distributed edge device fleet management topology linking remote industrial sites to a central control plane" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="manage-edge-device-fleets-across-multiple-customer-sites.html">How to Manage Edge Device Fleets Across Multiple Customer Sites</a></h3><p class="article-card__excerpt">Moving an edge AI deployment from a single pilot unit to 200 devices across customer warehouses breaks manual SSH scripts, ad-hoc Docker tags, and golden disk images. Reliable multi-site edge device fleet management relies on outbound-only mTLS registration, site-grouped rollout rings, declarative config overlays, and portless remote diagnostics.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="manage-edge-device-fleets-across-multiple-customer-sites.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="software"><a class="article-card__media" href="debug-model-works-dev-box-fails-target-device.html" aria-label="Read How to Debug a Model That Works on the Dev Box but Fails on the Target Device"><img src="https://www.bing.com/th?id=OIP.9Pw7vPVC2MEcGvYw-oDGwQHaFj&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Engineer debugging an embedded edge AI target hardware module using terminal diagnostics" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="debug-model-works-dev-box-fails-target-device.html">How to Debug a Model That Works on the Dev Box but Fails on the Target Device</a></h3><p class="article-card__excerpt">Every edge AI team hits the same wall: a detector scores 0.94 mAP on an x86 workstation, then outputs garbage boxes or crashes with cryptic CUDA errors on the target Jetson or ARM64 box. Disciplined edge AI target device debugging isolates preprocessing tensor parity, quantization drift, engine SM architecture builds, and Linux memory limits layer by layer.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="debug-model-works-dev-box-fails-target-device.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
         </div>
       </div>
     </section>

@@ -308,7 +308,8 @@ def verify_and_seal_inspection_batch(
         sealed_records.append(str(out_path))
         src.unlink()
 
-    return sealed_records</code></pre></div><aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+    return sealed_records</code></pre></div>
+<aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
 <div class="article-callout__title">Related Guides</div>
 <ul class="article-callout__list">
   <li><a href="deploy-ai-water-treatment-plant-anomaly-detection.html" data-interlink="true">How to Deploy AI for Water Treatment Plant Anomaly Detection</a></li>
@@ -370,7 +371,8 @@ def classify_and_stage_eam_draft(candidate: GridInspectionCandidate) -&gt; dict:
             "model_digest": candidate.model_digest,
             "bbox": list(candidate.bbox_xyxy),
         },
-    }</code></pre></div><aside class="article-callout article-callout--tip" data-highlight-box="true"><div class="article-callout__title">Maintain Audit Parity Between Thermal Calibration and AI Alerts</div><p>In thermal substation inspections, absolute pixel brightness misleads models whenever ambient wind speed, solar loading, or transformer load current shifts. Store ambient weather and SCADA load-current snapshots alongside every infrared frame so human reviewers and NERC auditors can verify true delta-T severity.</p></aside><aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+    }</code></pre></div><aside class="article-callout article-callout--tip" data-highlight-box="true"><div class="article-callout__title">Maintain Audit Parity Between Thermal Calibration and AI Alerts</div><p>In thermal substation inspections, absolute pixel brightness misleads models whenever ambient wind speed, solar loading, or transformer load current shifts. Store ambient weather and SCADA load-current snapshots alongside every infrared frame so human reviewers and NERC auditors can verify true delta-T severity.</p></aside>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
   <li><a href="integrate-ai-automotive-manufacturing-line-without-halting-production.html" data-interlink="true">How to Integrate AI Into an Automotive Manufacturing Line Without Halting Production</a></li>

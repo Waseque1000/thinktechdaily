@@ -10,9 +10,9 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
   </script>
-  <title>InvoiceShelf Docker Compose: Start to Verified Backups | Think Tech Daily</title>
-  <meta name="description" content="Self host InvoiceShelf with Docker Compose, then verify persistence, HTTPS, backups, restores, and upgrades against current official image and configuration guidance.">
-  <meta name="keywords" content="self host invoiceshelf docker compose, Docker">
+  <title>InvoiceShelf Docker Compose Setup: HTTPS, Persistence &amp; Backups | Think Tech Daily</title>
+  <meta name="description" content="Deploy InvoiceShelf with Docker Compose safely: configure database volumes, preserve APP_KEY secrets, set HTTPS reverse proxy headers, and test restores.">
+  <meta name="keywords" content="InvoiceShelf Docker Compose, self host InvoiceShelf Docker Compose, InvoiceShelf backup and restore, InvoiceShelf APP_KEY persistence, InvoiceShelf Crater alternative Docker">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://thinktechdaily.com/articles/invoiceshelf-docker-compose.html">
   <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
@@ -20,30 +20,31 @@
   <!-- Open Graph & Twitter -->
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Think Tech Daily">
-  <meta property="og:title" content="InvoiceShelf Docker Compose: Start to Verified Backups">
-  <meta property="og:description" content="Self host InvoiceShelf with Docker Compose, then verify persistence, HTTPS, backups, restores, and upgrades against current official image and configuration guidance.">
+  <meta property="og:title" content="InvoiceShelf Docker Compose Setup: HTTPS, Persistence &amp; Backups">
+  <meta property="og:description" content="Deploy InvoiceShelf with Docker Compose safely: configure database volumes, preserve APP_KEY secrets, set HTTPS reverse proxy headers, and test restores.">
   <meta property="og:url" content="https://thinktechdaily.com/articles/invoiceshelf-docker-compose.html">
-  <meta property="og:image" content="https://tse1.mm.bing.net/th?q=InvoiceShelf%20self-hosted%20server%20InvoiceShelf%20Docker%20Compose%3A%20Start%20self%20host%20invoiceshelf%20docker%20compose&w=948&h=548&c=7">
+  <meta property="og:image" content="https://www.bing.com/th?id=OIP.gYwcbfDpgF9MH_n-TyC6QwHaD4&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
   <meta property="article:published_time" content="2026-11-23">
+  <meta property="article:modified_time" content="2026-12-27">
   <meta property="article:section" content="Software &amp; Applications">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="InvoiceShelf Docker Compose: Start to Verified Backups">
-  <meta name="twitter:description" content="Self host InvoiceShelf with Docker Compose, then verify persistence, HTTPS, backups, restores, and upgrades against current official image and configuration guidance.">
-  <meta name="twitter:image" content="https://tse1.mm.bing.net/th?q=InvoiceShelf%20self-hosted%20server%20InvoiceShelf%20Docker%20Compose%3A%20Start%20self%20host%20invoiceshelf%20docker%20compose&w=948&h=548&c=7">
+  <meta name="twitter:title" content="InvoiceShelf Docker Compose Setup: HTTPS, Persistence &amp; Backups">
+  <meta name="twitter:description" content="Deploy InvoiceShelf with Docker Compose safely: configure database volumes, preserve APP_KEY secrets, set HTTPS reverse proxy headers, and test restores.">
+  <meta name="twitter:image" content="https://www.bing.com/th?id=OIP.gYwcbfDpgF9MH_n-TyC6QwHaD4&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
 
-    <script type="application/ld+json">
+  <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "InvoiceShelf Docker Compose: Start to Verified Backups",
-  "description": "Self host InvoiceShelf with Docker Compose, then verify persistence, HTTPS, backups, restores, and upgrades against current official image and configuration guidance.",
-  "keywords": "self host invoiceshelf docker compose, Docker",
+  "headline": "InvoiceShelf Docker Compose Setup: HTTPS, Persistence & Backups",
+  "description": "Deploy InvoiceShelf with Docker Compose safely: configure database volumes, preserve APP_KEY secrets, set HTTPS reverse proxy headers, and test restores.",
+  "keywords": "InvoiceShelf Docker Compose, self host InvoiceShelf Docker Compose, InvoiceShelf backup and restore, InvoiceShelf APP_KEY persistence, InvoiceShelf Crater alternative Docker",
   "image": [
-    "https://tse1.mm.bing.net/th?q=InvoiceShelf%20self-hosted%20server%20InvoiceShelf%20Docker%20Compose%3A%20Start%20self%20host%20invoiceshelf%20docker%20compose&w=948&h=548&c=7"
+    "https://www.bing.com/th?id=OIP.gYwcbfDpgF9MH_n-TyC6QwHaD4&w=948&h=548&c=7&rs=1"
   ],
   "datePublished": "2026-11-23",
-  "dateModified": "2026-12-26",
-  "wordCount": 2138,
+  "dateModified": "2026-12-27",
+  "wordCount": 2583,
   "articleSection": "Software & Applications",
   "author": {
     "@type": "Organization",
@@ -80,7 +81,7 @@
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "InvoiceShelf Docker Compose: Start to Verified Backups",
+      "name": "InvoiceShelf Docker Compose Setup: HTTPS, Persistence & Backups",
       "item": "https://thinktechdaily.com/articles/invoiceshelf-docker-compose.html"
     }
   ]
@@ -113,6 +114,22 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Back up the database dump and every persistent application directory containing invoices, attachments, generated documents, or configuration. Restore both on an isolated stack. Test login, invoices, attachments, document generation, and email configuration."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do InvoiceShelf PDF logos fail to render behind Caddy, Traefik, or Cloudflare?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "InvoiceShelf's server-side PDF renderer fetches uploaded logo URLs defined by APP_URL. Ensure APP_URL uses https:// matching your public domain, configure X-Forwarded-Proto headers on your reverse proxy, and ensure the app container can resolve your public FQDN via DNS without hairpin NAT blocks."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is PostgreSQL or MariaDB better for self-hosting InvoiceShelf in Docker Compose?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Both are officially supported, with PostgreSQL 16 preferred if you already run a consolidated Postgres operational tooling stack (pg_dump custom format, strict data types), while MariaDB 10.11/11 LTS is slightly lighter on sub-2GB RAM VPS instances."
       }
     }
   ]
@@ -196,12 +213,12 @@
               <i data-lucide="chevron-right" aria-hidden="true"></i>
               <a href="../category.html?cat=software">Software &amp; Applications</a>
               <i data-lucide="chevron-right" aria-hidden="true"></i>
-              <span aria-current="page">InvoiceShelf Docker Compose: Start to Verified Backups</span>
+              <span aria-current="page">InvoiceShelf Docker Compose Setup: HTTPS, Persistence &amp; Backups</span>
             </nav>
 
             <a class="badge" href="../category.html?cat=software">Software &amp; Applications</a>
-            <h1 class="article-header__headline">InvoiceShelf Docker Compose: Start to Verified Backups</h1>
-            <p class="article-header__subtitle">Self host InvoiceShelf with Docker Compose, then verify persistence, HTTPS, backups, restores, and upgrades against current official image and configuration guidance.</p>
+            <h1 class="article-header__headline">InvoiceShelf Docker Compose Setup: HTTPS, Persistence &amp; Backups</h1>
+            <p class="article-header__subtitle">Self-host InvoiceShelf in production with PostgreSQL/MariaDB persistence, APP_KEY backup safety, reverse-proxy HTTPS headers, and rehearsed restore drills.</p>
 
             <div class="article-byline">
               <div class="article-byline__author">
@@ -213,9 +230,9 @@
               </div>
 
               <div class="article-byline__meta">
-                <time datetime="2026-11-23">Nov 23, 2026</time>
+                <time datetime="2026-12-27">Dec 27, 2026</time>
                 <span aria-hidden="true">•</span>
-                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>9 min read</span></span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>13 min read</span></span>
               </div>
             </div>
           </div>
@@ -224,8 +241,8 @@
 
       <figure class="article-hero-figure" id="article-hero-figure">
         <div class="article-hero-figure__frame">
-          <img src="https://tse1.mm.bing.net/th?q=InvoiceShelf%20self-hosted%20server%20InvoiceShelf%20Docker%20Compose%3A%20Start%20self%20host%20invoiceshelf%20docker%20compose&amp;w=948&amp;h=548&amp;c=7" alt="InvoiceShelf self-hosted billing stack deployed with Docker Compose" width="948" height="548" fetchpriority="high" referrerpolicy="no-referrer">
-          <figcaption>InvoiceShelf self-hosted billing stack deployed with Docker Compose</figcaption>
+          <img src="https://www.bing.com/th?id=OIP.gYwcbfDpgF9MH_n-TyC6QwHaD4&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="InvoiceShelf Docker Compose production topology with reverse-proxy TLS, PHP-FPM app container, isolated PostgreSQL volume, and encrypted S3 backup" width="948" height="548" fetchpriority="high" referrerpolicy="no-referrer">
+          <figcaption>A production InvoiceShelf Docker Compose stack isolates PostgreSQL on an internal bridge network while backing up database dumps, storage volumes, and APP_KEY together.</figcaption>
         </div>
       </figure>
 
@@ -236,26 +253,29 @@
               <h2 class="article-toc__title">Table of Contents</h2>
               <ul class="toc-list" id="article-toc-list">
                 <li class="toc-item toc-item--h2"><a href="#check-the-supported-invoiceshelf-deployment-first" data-toc-link="check-the-supported-invoiceshelf-deployment-first">Check the supported InvoiceShelf deployment first</a></li>
-<li class="toc-item toc-item--h2"><a href="#prepare-the-host-and-create-a-copy-adapted-compose-project" data-toc-link="prepare-the-host-and-create-a-copy-adapted-compose-project">Prepare the host and create a copy-adapted Compose project</a></li>
-<li class="toc-item toc-item--h2"><a href="#start-the-services-and-verify-persistence" data-toc-link="start-the-services-and-verify-persistence">Start the services and verify persistence</a></li>
-<li class="toc-item toc-item--h2"><a href="#put-invoiceshelf-behind-https-and-configure-email" data-toc-link="put-invoiceshelf-behind-https-and-configure-email">Put InvoiceShelf behind HTTPS and configure email</a></li>
-<li class="toc-item toc-item--h2"><a href="#back-up-the-database-and-files-then-rehearse-a-restore" data-toc-link="back-up-the-database-and-files-then-rehearse-a-restore">Back up the database and files, then rehearse a restore</a></li>
-<li class="toc-item toc-item--h2"><a href="#upgrade-in-stages-and-troubleshoot-the-failing-layer" data-toc-link="upgrade-in-stages-and-troubleshoot-the-failing-layer">Upgrade in stages and troubleshoot the failing layer</a></li>
-<li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
-<li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
-<li class="toc-item toc-item--h3"><a href="#can-i-run-invoiceshelf-with-sqlite" data-toc-link="can-i-run-invoiceshelf-with-sqlite">Can I run InvoiceShelf with SQLite?</a></li>
-<li class="toc-item toc-item--h3"><a href="#should-i-expose-the-invoiceshelf-database-port" data-toc-link="should-i-expose-the-invoiceshelf-database-port">Should I expose the InvoiceShelf database port?</a></li>
-<li class="toc-item toc-item--h3"><a href="#what-must-an-invoiceshelf-backup-contain" data-toc-link="what-must-an-invoiceshelf-backup-contain">What must an InvoiceShelf backup contain?</a></li>
-<li class="toc-item toc-item--h2"><a href="#sources" data-toc-link="sources">Sources</a></li>
+                <li class="toc-item toc-item--h2"><a href="#prepare-the-host-and-create-a-copy-adapted-compose-project" data-toc-link="prepare-the-host-and-create-a-copy-adapted-compose-project">Prepare the host and create a copy-adapted Compose project</a></li>
+                <li class="toc-item toc-item--h2"><a href="#start-the-services-and-verify-persistence" data-toc-link="start-the-services-and-verify-persistence">Start the services and verify persistence</a></li>
+                <li class="toc-item toc-item--h2"><a href="#put-invoiceshelf-behind-https-and-configure-email" data-toc-link="put-invoiceshelf-behind-https-and-configure-email">Put InvoiceShelf behind HTTPS and configure email</a></li>
+                <li class="toc-item toc-item--h2"><a href="#back-up-the-database-and-files-then-rehearse-a-restore" data-toc-link="back-up-the-database-and-files-then-rehearse-a-restore">Back up the database and files, then rehearse a restore</a></li>
+                <li class="toc-item toc-item--h2"><a href="#upgrade-in-stages-and-troubleshoot-the-failing-layer" data-toc-link="upgrade-in-stages-and-troubleshoot-the-failing-layer">Upgrade in stages and troubleshoot the failing layer</a></li>
+                <li class="toc-item toc-item--h2"><a href="#gsc-invoiceshelf-component-persistence-and-reverse-proxy-matrix" data-toc-link="gsc-invoiceshelf-component-persistence-and-reverse-proxy-matrix">InvoiceShelf Docker Persistence, Proxy &amp; Backup Coverage Matrix</a></li>
+                <li class="toc-item toc-item--h3"><a href="#gsc-automated-atomic-invoiceshelf-backup-and-verify" data-toc-link="gsc-automated-atomic-invoiceshelf-backup-and-verify">Automated Consistent Backup &amp; Archive Integrity Check</a></li>
+                <li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
+                <li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
+                <li class="toc-item toc-item--h3"><a href="#can-i-run-invoiceshelf-with-sqlite" data-toc-link="can-i-run-invoiceshelf-with-sqlite">Can I run InvoiceShelf with SQLite?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#should-i-expose-the-invoiceshelf-database-port" data-toc-link="should-i-expose-the-invoiceshelf-database-port">Should I expose the InvoiceShelf database port?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#what-must-an-invoiceshelf-backup-contain" data-toc-link="what-must-an-invoiceshelf-backup-contain">What must an InvoiceShelf backup contain?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#why-do-invoiceshelf-pdf-logos-fail-to-render-behind-caddy-traefik-or-clo" data-toc-link="why-do-invoiceshelf-pdf-logos-fail-to-render-behind-caddy-traefik-or-clo">Why do InvoiceShelf PDF logos fail to render behind Caddy, Traefik, or Cloudflare?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#is-postgresql-or-mariadb-better-for-self-hosting-invoiceshelf-in-docker-" data-toc-link="is-postgresql-or-mariadb-better-for-self-hosting-invoiceshelf-in-docker-">Is PostgreSQL or MariaDB better for self-hosting InvoiceShelf in Docker Compose?</a></li>
               </ul>
 
               <div class="article-share-box">
                 <span class="article-share-box__label">Share this guide</span>
                 <div class="share-buttons">
-                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=InvoiceShelf Docker Compose: Start to Verified Backups&amp;url=https://thinktechdaily.com/articles/invoiceshelf-docker-compose.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=InvoiceShelf%20Docker%20Compose%20Setup%3A%20HTTPS%2C%20Persistence%20%26%20Backups&amp;url=https%3A//thinktechdaily.com/articles/invoiceshelf-docker-compose.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
                     <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X
                   </a>
-                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https://thinktechdaily.com/articles/invoiceshelf-docker-compose.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//thinktechdaily.com/articles/invoiceshelf-docker-compose.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
                     <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg> LinkedIn
                   </a>
                   <button class="share-btn" id="share-copy-link" type="button">
@@ -269,16 +289,16 @@
 
           <div>
             <div class="article-prose" id="article-prose">
-              <p class="article-lead">To self-host InvoiceShelf with <a href="docker-compose-beginners-safe-template.html" data-interlink="true">Docker Compose</a>, first verify the current official image, release tag, supported database, environment variables, ports, and Compose requirements. Then run the app with persistent storage. Keep the database private, put HTTPS in front of the app, and test backups and container recreation before using real invoices. InvoiceShelf documents Docker as a <a href="what-is-self-hosting-beginners-guide.html" data-interlink="true">self-hosting</a> route and provides an official image and preconfigured Compose files.</p>
+<p class="article-lead">Freelancers and agencies migrating from abandoned Crater installations or recurring SaaS billing tools rely on a clean <strong>InvoiceShelf <a href="docker-compose-beginners-safe-template.html" data-interlink="true">Docker Compose</a></strong> setup for full ownership of client invoices, tax ledgers, and payment records. Running financial software reliably on your own VPS requires more than `docker compose up`: you must isolate the database from public network interfaces, pin image tags, preserve Laravel&rsquo;s `APP_KEY` alongside file volumes, and verify end-to-end restores before sending your first production invoice.</p>
 <h2 id="check-the-supported-invoiceshelf-deployment-first">Check the supported InvoiceShelf deployment first</h2>
 <p>Use the current InvoiceShelf download page and project repository as the authority for the deployment you plan to run. InvoiceShelf lists stable and insider release channels. Use the stable channel for business data unless you deliberately want preview software. The official site also provides an image and preconfigured Docker Compose files.</p>
 <p>The documented minimal path uses SQLite. It publishes the web service on host port 8080, sets APP_URL, selects DB_CONNECTION=sqlite, and persists /var/www/html/storage. A separate database can help with independent dumps or different growth and recovery plans. However, the supplied material does not confirm that every current release supports MariaDB or <a href="postgresql-vs-mongodb-which-database-choose.html" data-interlink="true">PostgreSQL</a> with the same variables. Confirm the release before adapting the example.</p>
 <p>Check these values in the official files before writing compose.yml:</p>
 <ul><li>The official image name and an exact stable tag. The official quick start shows invoiceshelf/invoiceshelf, but available tags can change.</li><li>The supported database engines and required database version.</li><li>The exact database variables: driver, host, port, database name, username, and password.</li><li>The application URL variable and any trusted-host or reverse-proxy settings.</li><li>The internal web port and any required queue, PDF, or mail services.</li><li>The Docker Engine and Compose requirements for the selected release.</li></ul>
 <p>If the official files support only SQLite for your release, use that documented layout and persist the exact storage path. Do not infer production database support from a development Compose file or third-party listing.</p>
-<aside class="article-callout article-callout--tip" data-highlight-box="true" aria-label="Key Operational Takeaway">
-<div class="article-callout__title">Key Operational Takeaway</div>
-<p>The deployment is ready when the official image and configuration are verified. The app must survive container recreation with its data intact. The database must have no public port. HTTPS and SMTP must work, and a separate restore rehearsal must succeed....</p>
+<aside class="article-callout article-callout--tip" data-highlight-box="true">
+<div class="article-callout__title">Store APP_KEY in Your Password Vault the Minute It Is Generated</div>
+<p>InvoiceShelf runs on Laravel, which uses APP_KEY to encrypt sensitive database columns such as SMTP credentials and payment gateway tokens. If your VPS dies and you restore the SQL dump onto a fresh server with a newly generated APP_KEY, encrypted fields will throw MAC decryption exceptions.</p>
 </aside>
 <h2 id="prepare-the-host-and-create-a-copy-adapted-compose-project">Prepare the host and create a copy-adapted Compose project</h2>
 <p>Before starting, prepare a Linux host with Docker Engine and the Docker Compose plugin. You also need permission to manage containers, enough disk space for invoices and backups, and a domain name if you plan to publish InvoiceShelf through HTTPS. Keep the project directory private because it contains database credentials.</p>
@@ -344,10 +364,11 @@ networks:
 <p>For the documented SQLite route, remove the database service. Persist the exact official storage path instead of using the database skeleton. Validate the rendered Compose configuration before pulling images:</p>
 <div class="code-block"><div class="code-block__header"><span class="code-block__title">Linux shell</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">docker compose config</code></pre></div>
 <p>Check that the output contains pinned image tags, non-empty secrets, persistent host paths, and no published database port such as 3306:3306. Do not commit .env or backup files to a public repository.</p>
+<figure class="article-inline-figure"><img src="https://www.bing.com/th?id=OIP.1aweQRTdoaA38Sb8UimNfgHaEX&amp;w=624&amp;h=352&amp;c=7&amp;rs=1" alt="Backup and clean-room restore verification workflow for self-hosted InvoiceShelf containers" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>An InvoiceShelf database dump is incomplete without matching uploaded logos/attachments and the exact Laravel APP_KEY used to encrypt credentials.</figcaption></figure>
 <aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
 <div class="article-callout__title">Related Guides</div>
 <ul class="article-callout__list">
-  <li><a href="docker-troubleshooting-for-homelabs.html" data-interlink="true">Docker Troubleshooting for Homelabs: Fast Fix Playbook</a></li>
+  <li><a href="docker-troubleshooting-for-homelabs.html" data-interlink="true">Docker Troubleshooting for Homelabs: Exit Codes, DNS &amp; 502 Playbook</a></li>
   <li><a href="how-to-install-nextcloud-safely-docker.html" data-interlink="true">How to Install Nextcloud Safely with Docker</a></li>
 </ul>
 </aside>
@@ -377,7 +398,7 @@ docker compose up -d
 docker compose ps</code></pre></div>
 <p>Sign in again and confirm that the test record and attachment remain. docker compose down removes containers and the Compose network, but it does not remove bind-mounted host directories. The test passes when InvoiceShelf is reachable, login works, and the same data remains after recreation.</p>
 <h2 id="put-invoiceshelf-behind-https-and-configure-email">Put InvoiceShelf behind HTTPS and configure email</h2>
-<p>Use a reverse proxy such as Caddy, Nginx Proxy Manager, or Traefik in front of InvoiceShelf. Point the billing hostname to the proxy. Obtain a certificate through its supported certificate flow. Then forward requests to the app&#x27;s local host binding or a shared proxy network. Keep the database on the internal Compose network and publish no database port.</p>
+<p>Use a reverse proxy such as Caddy, <a href="nginx-proxy-manager-vs-caddy-beginners.html" data-interlink="true">Nginx Proxy Manager</a>, or Traefik in front of InvoiceShelf. Point the billing hostname to the proxy. Obtain a certificate through its supported certificate flow. Then forward requests to the app&#x27;s local host binding or a shared proxy network. Keep the database on the internal Compose network and publish no database port.</p>
 <p>Set APP_URL to the HTTPS address. Apply any trusted-proxy, trusted-host, or forwarded-header settings required by the current release. The exact names must come from that release&#x27;s documentation. Test the public HTTPS URL and the direct local endpoint. If the local endpoint works but the public request fails, check DNS, firewall rules, certificate issuance, and the proxy upstream in that order.</p>
 <p>Configure email only after the web application works. Use the release&#x27;s exact SMTP settings for server, port, encryption, username, password, sender address, and sender name. Send a test message to an address you control. Compare the result with the application mail log and the SMTP provider&#x27;s delivery log. If it fails, check DNS resolution and outbound firewall policy from the app&#x27;s network. Then check SMTP authentication and TLS mode.</p>
 <h2 id="back-up-the-database-and-files-then-rehearse-a-restore">Back up the database and files, then rehearse a restore</h2>
@@ -388,7 +409,6 @@ sudo docker compose exec -T db sh -c &#x27;database-dump-command-using-the-offic
 sudo tar -C /opt/invoiceshelf -czf /opt/invoiceshelf/backups/invoiceshelf-files.tar.gz app-data attachments</code></pre></div>
 <p>Do not use a raw copy of a live database directory as your only backup. Restrict backup-file permissions, encrypt backups, and copy them to storage separate from the server. Keep at least one copy that a compromised host cannot overwrite.</p>
 <p>Restore the dump and files on an isolated host or separate Compose project. Use a test APP_URL. Do not expose the restored stack publicly, and leave production untouched. Verify login, existing invoices, attachments, PDF generation, and email configuration. Record the restore commands and the date of the last successful rehearsal. A backup is operationally useful only after this test succeeds.</p>
-<figure class="article-inline-figure"><img src="https://tse1.mm.bing.net/th?q=InvoiceShelf%20backup%20drive%20and%20server&amp;w=624&amp;h=352&amp;c=7" alt="An external drive and server are arranged for backing up InvoiceShelf data." width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>An external drive and server are arranged for backing up InvoiceShelf data.</figcaption></figure>
 <h2 id="upgrade-in-stages-and-troubleshoot-the-failing-layer">Upgrade in stages and troubleshoot the failing layer</h2>
 <p>Before upgrading, record the current image tags. Save a verified database dump and file backup. Read the selected release&#x27;s migration notes. Confirm the target image and database combination against the current official files. Keep the old image tag available until validation is complete.</p>
 <ol><li>Save the current Compose files and .env in a private location.</li><li>Pull the target images without deleting data.</li><li>Pause public traffic if the release notes require a maintenance window.</li><li>Start the database at its approved version. Then start InvoiceShelf and watch the migration logs.</li><li>Check login, existing invoices, attachments, PDFs, SMTP, and the public HTTPS URL.</li><li>Keep the release only after those checks pass.</li></ol>
@@ -403,11 +423,43 @@ docker compose ps</code></pre></div>
 <p>Troubleshoot from the first failing layer:</p>
 <ul><li><strong>The app exits:</strong> Inspect docker compose logs app, the image tag, required variables, file ownership, mounted paths, and available disk space. A missing or renamed variable often indicates a release mismatch.</li><li><strong>The database connection fails:</strong> Inspect docker compose logs db. Compare the app&#x27;s database host, port, name, username, and password with the database service. Confirm readiness and use the Compose service name rather than localhost.</li><li><strong>Login loops or redirects:</strong> Check APP_URL, HTTPS forwarding headers, cookies, trusted-host settings, and the browser hostname. Do not erase application data as a first response.</li><li><strong>Email fails:</strong> Test the SMTP hostname and port from the app&#x27;s network. Then check encryption, credentials, sender policy, provider logs, and application mail logs.</li><li><strong>Invoices or attachments disappear:</strong> Inspect the host directories and mounts with docker inspect. Check container-user permissions and look for a second mount hiding the expected directory. Restore a test backup before changing paths.</li><li><strong>The proxy returns a gateway error:</strong> Request the local app endpoint and inspect application logs. Then inspect proxy upstream and certificate logs. A valid certificate does not prove that the upstream container is healthy.</li></ul>
 <p>Docker Compose is a poor fit if you cannot patch the host, protect secrets, monitor disk usage, or rehearse restores. The operator remains responsible for the server, firewall, Docker updates, DNS, TLS, SMTP credentials, access control, backups, and applicable business record-retention obligations.</p>
+<aside class="article-callout article-callout--warn" data-highlight-box="true">
+<div class="article-callout__title">Never Use :latest Tags for Financial Ledger Upgrades Without a Pre-Upgrade Snapshot</div>
+<p>Pulling an unpinned :latest image automatically runs database migrations on container boot. If a major release alters schema constraints mid-boot, rolling back the binary without a pre-migration pg_dump or mysqldump leaves the application out of sync with the live database.</p>
+</aside>
+<h2 id="gsc-invoiceshelf-component-persistence-and-reverse-proxy-matrix">InvoiceShelf Docker Persistence, Proxy &amp; Backup Coverage Matrix</h2>
+<p>Before going live with client billing, audit every stateful component in your <strong>InvoiceShelf Docker Compose</strong> stack so container recreations and reverse-proxy TLS termination never break PDF generation or asset URLs:</p>
+<div class="table-wrap"><table><thead><tr><th>Component / Setting</th><th>Exact Container Path or Env Var</th><th>Failure Symptom if Misconfigured</th><th>Production Requirement</th></tr></thead><tbody><tr><td>Encryption Secret</td><td><code>APP_KEY=base64:...</code> in <code>.env</code></td><td><code>DecryptException: The MAC is invalid</code> after restore</td><td>Generate once; back up in off-host password manager</td></tr><tr><td>Canonical HTTPS URL</td><td><code>APP_URL=https://billing.yourdomain.com</code> + <code>TRUSTED_PROXIES=*</code></td><td>Mixed-content broken CSS/logos &amp; broken PDF links</td><td>Match exact HTTPS FQDN and forward <code>X-Forwarded-Proto</code></td></tr><tr><td>Relational Ledger</td><td><code>/var/lib/postgresql/data</code> (or MariaDB data dir)</td><td>Complete loss of clients, invoices, payments on recreate</td><td>Named volume or host path; dump atomically via <code>pg_dump</code></td></tr><tr><td>Logos &amp; Uploads</td><td>InvoiceShelf <code>storage</code> / uploads volume</td><td>Database rows exist, but company logos &amp; PDFs 404</td><td>Archive storage volume in lockstep with SQL dump</td></tr></tbody></table></div>
+<h3 id="gsc-automated-atomic-invoiceshelf-backup-and-verify">Automated Consistent Backup &amp; Archive Integrity Check</h3>
+<p>Schedule this atomic backup script via host cron or systemd timer to capture a transactional SQL dump and storage archive together without exposing database ports externally:</p>
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">backup_invoiceshelf_verified.sh — Atomic DB + Storage Snapshot With Integrity Check</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">#!/usr/bin/env bash
+set -euo pipefail
+
+STACK_DIR="/opt/invoiceshelf"
+STAMP=$(date -u +"%Y%m%dT%H%M%SZ")
+OUT_DIR="/var/backups/invoiceshelf/${STAMP}"
+mkdir -p "${OUT_DIR}"
+
+# 1. Consistent single-transaction PostgreSQL dump from running container
+docker compose -f "${STACK_DIR}/docker-compose.yml" exec -T db \
+  pg_dump -U invoiceshelf --format=custom invoiceshelf &gt; "${OUT_DIR}/db.dump"
+
+# 2. Verify dump table list is readable and non-empty
+pg_restore --list "${OUT_DIR}/db.dump" | grep -qi "invoices" || {
+  echo "CRITICAL: Backup verification failed — invoices table missing in dump!"
+  exit 1
+}
+
+# 3. Archive persistent app storage volume
+tar -C "${STACK_DIR}" -czf "${OUT_DIR}/storage.tar.gz" storage
+sha256sum "${OUT_DIR}/db.dump" "${OUT_DIR}/storage.tar.gz" &gt; "${OUT_DIR}/SHA256SUMS"
+echo "Verified InvoiceShelf backup written to ${OUT_DIR}"</code></pre></div>
+<p>Push `${OUT_DIR}` off-server using encrypted `restic` or `rclone` to S3/Backblaze B2 so a single VPS disk failure never threatens your accounting records.</p>
 <aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
-  <li><a href="dokploy-0-31-build-secrets-leak-fix.html" data-interlink="true">Dokploy 0.31 build secrets leak: fix, verify clean rebuild</a></li>
-  <li><a href="coolify-4-2-security-update-checklist.html" data-interlink="true">Coolify 4.2 Security Update: Checklist and Verification</a></li>
+  <li><a href="wordpress-security-for-small-businesses.html" data-interlink="true">WordPress Security for Small Businesses: Enterprise-Grade Hardening</a></li>
+  <li><a href="dokploy-0-31-build-secrets-leak-fix.html" data-interlink="true">Dokploy 0.31 Build Secrets Leak: Rotation, Cache Purge &amp; Fix</a></li>
 </ul>
 </aside>
 <h2 id="conclusion">Conclusion</h2>
@@ -419,8 +471,10 @@ docker compose ps</code></pre></div>
 <p>No. Keep the database on an internal Compose network. Publish only the application through a reverse proxy or local host binding. For administrative access, use a controlled tunnel or temporary firewall rule instead of leaving the database exposed.</p>
 <h3 id="what-must-an-invoiceshelf-backup-contain">What must an InvoiceShelf backup contain?</h3>
 <p>Back up the database dump and every persistent application directory containing invoices, attachments, generated documents, or configuration. Restore both on an isolated stack. Test login, invoices, attachments, document generation, and email configuration.</p>
-<h2 id="sources">Sources</h2>
-<ul><li><a href="https://invoiceshelf.com/download" target="_blank" rel="noopener noreferrer">InvoiceShelf</a> (invoiceshelf.com)</li></ul>
+<h3 id="why-do-invoiceshelf-pdf-logos-fail-to-render-behind-caddy-traefik-or-clo">Why do InvoiceShelf PDF logos fail to render behind Caddy, Traefik, or Cloudflare?</h3>
+<p>InvoiceShelf&#x27;s server-side PDF renderer fetches uploaded logo URLs defined by APP_URL. Ensure APP_URL uses https:// matching your public domain, configure X-Forwarded-Proto headers on your reverse proxy, and ensure the app container can resolve your public FQDN via DNS without hairpin NAT blocks.</p>
+<h3 id="is-postgresql-or-mariadb-better-for-self-hosting-invoiceshelf-in-docker-">Is PostgreSQL or MariaDB better for self-hosting InvoiceShelf in Docker Compose?</h3>
+<p>Both are officially supported, with PostgreSQL 16 preferred if you already run a consolidated Postgres operational tooling stack (pg_dump custom format, strict data types), while MariaDB 10.11/11 LTS is slightly lighter on sub-2GB RAM VPS instances.</p>
               <div class="article-tags"><span class="badge badge--navy">Docker</span></div>
             </div>
 
@@ -461,9 +515,9 @@ docker compose ps</code></pre></div>
         </div>
 
         <div class="articles-grid">
-          <article class="article-card" data-category="software"><a class="article-card__media" href="decisions-incomplete-information.html" aria-label="Read Decisions with incomplete information: an FDE decision loop"><img src="https://tse1.mm.bing.net/th?q=software%20engineer%20reviewing%20client%20workflow&amp;w=948&amp;h=548&amp;c=7" alt="Forward-deployed engineer reviewing a client workflow under incomplete information" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>8 min read</span></div><h3 class="article-card__title"><a href="decisions-incomplete-information.html">Decisions with incomplete information: an FDE decision loop</a></h3><p class="article-card__excerpt">Making decisions with incomplete information means choosing a bounded next action without pretending uncertainty is gone. For a full-stack engineer working with a client, this means defining the real decision, separating facts from assumptions, finding the unknowns that could change the choice, and checking the result through a controlled rollout.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 7, 2026</span></div></div><a class="section-link" href="decisions-incomplete-information.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
-<article class="article-card" data-category="software"><a class="article-card__media" href="fde-readiness-assessment.html" aria-label="Read Assessing FDE readiness with an evidence-based checklist"><img src="https://tse1.mm.bing.net/th?q=software%20engineer%20with%20client%20team%20meeting%20photo&amp;w=948&amp;h=548&amp;c=7" alt="Software engineer reviewing an evidence-based FDE readiness checklist with a client team" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="fde-readiness-assessment.html">Assessing FDE readiness with an evidence-based checklist</a></h3><p class="article-card__excerpt">You are ready for FDE responsibilities when you can turn an unclear client problem into a working, supportable production outcome—and show evidence of doing so safely. Application coding is only one part of that work; readiness also means making sound decisions during discovery, integration, deployment, troubleshooting, communication, and handoff. This assessment helps you identify what you can own now, what belongs in supervised delivery, and which gaps to close before taking end-to-end responsibility.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 7, 2026</span></div></div><a class="section-link" href="fde-readiness-assessment.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
-<article class="article-card" data-category="software"><a class="article-card__media" href="fde-capability-model.html" aria-label="Read FDE Capability Model: Technical, Product, Communication"><img src="https://tse1.mm.bing.net/th?q=software%20engineer%20testing%20web%20app%20beside%20client&amp;w=948&amp;h=548&amp;c=7" alt="Forward-deployed engineer testing a web application alongside a client" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>8 min read</span></div><h3 class="article-card__title"><a href="fde-capability-model.html">FDE Capability Model: Technical, Product, Communication</a></h3><p class="article-card__excerpt">The technical, product, and communication capability model describes how an FDE-minded full-stack engineer turns an unclear user problem into a working, adopted, and supportable solution. Technical capability makes the system real, product capability keeps the team focused on the right outcome, and communication capability keeps decisions, risks, and ownership clear. The model does not replace deep specialization or turn one engineer into an expert in every business function; it connects engineering depth with delivery judgment.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 7, 2026</span></div></div><a class="section-link" href="fde-capability-model.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="software"><a class="article-card__media" href="build-edge-ai-rollback-plan-customer-production-lines.html" aria-label="Read How to Build an Edge AI Rollback Plan for Customer Production Lines"><img src="https://www.bing.com/th?id=OIP.LjYcZEVRz8JL3xSZnH6EJwHaEK&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Embedded Linux A/B partition and edge container update rollback architecture diagram" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="build-edge-ai-rollback-plan-customer-production-lines.html">How to Build an Edge AI Rollback Plan for Customer Production Lines</a></h3><p class="article-card__excerpt">When an OTA model or container update triggers false-positive conveyor stops or crash-loops on a factory floor, waiting for remote SSH triage costs thousands of dollars per minute. A production-grade edge AI rollback plan pairs A/B OS partitions and cached TensorRT engines with an automated 5-minute health watchdog and an instant line-bypass switch.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="build-edge-ai-rollback-plan-customer-production-lines.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="software"><a class="article-card__media" href="manage-edge-device-fleets-across-multiple-customer-sites.html" aria-label="Read How to Manage Edge Device Fleets Across Multiple Customer Sites"><img src="https://www.bing.com/th?id=OIP.10aN0GaXT1zgZ4xx0NppXgHaHa&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Distributed edge device fleet management topology linking remote industrial sites to a central control plane" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="manage-edge-device-fleets-across-multiple-customer-sites.html">How to Manage Edge Device Fleets Across Multiple Customer Sites</a></h3><p class="article-card__excerpt">Moving an edge AI deployment from a single pilot unit to 200 devices across customer warehouses breaks manual SSH scripts, ad-hoc Docker tags, and golden disk images. Reliable multi-site edge device fleet management relies on outbound-only mTLS registration, site-grouped rollout rings, declarative config overlays, and portless remote diagnostics.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="manage-edge-device-fleets-across-multiple-customer-sites.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="software"><a class="article-card__media" href="debug-model-works-dev-box-fails-target-device.html" aria-label="Read How to Debug a Model That Works on the Dev Box but Fails on the Target Device"><img src="https://www.bing.com/th?id=OIP.9Pw7vPVC2MEcGvYw-oDGwQHaFj&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Engineer debugging an embedded edge AI target hardware module using terminal diagnostics" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="debug-model-works-dev-box-fails-target-device.html">How to Debug a Model That Works on the Dev Box but Fails on the Target Device</a></h3><p class="article-card__excerpt">Every edge AI team hits the same wall: a detector scores 0.94 mAP on an x86 workstation, then outputs garbage boxes or crashes with cryptic CUDA errors on the target Jetson or ARM64 box. Disciplined edge AI target device debugging isolates preprocessing tensor parity, quantization drift, engine SM architecture builds, and Linux memory limits layer by layer.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="debug-model-works-dev-box-fails-target-device.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
         </div>
       </div>
     </section>

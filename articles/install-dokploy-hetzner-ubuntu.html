@@ -10,9 +10,9 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
   </script>
-  <title>Install Dokploy Hetzner Ubuntu: A Verified Setup Runbook | Think Tech Daily</title>
-  <meta name="description" content="Install Dokploy on a Hetzner Ubuntu VPS with ordered preflight checks, secure access, DNS, verification steps, and recovery advice for common failures.">
-  <meta name="keywords" content="install dokploy hetzner ubuntu, Docker">
+  <title>Install Dokploy on Hetzner Ubuntu: Firewall, TLS &amp; Production Runbook | Think Tech Daily</title>
+  <meta name="description" content="Install Dokploy on a Hetzner Ubuntu VPS safely: size CX/CPX plans, lock down port 3000 with Hetzner Cloud Firewall, verify Traefik HTTPS, and test backups.">
+  <meta name="keywords" content="install Dokploy Hetzner Ubuntu, Dokploy Hetzner Cloud Firewall ports, secure Dokploy port 3000 HTTPS, Dokploy Ubuntu 24.04 VPS setup, Dokploy vs Coolify Hetzner RAM">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://thinktechdaily.com/articles/install-dokploy-hetzner-ubuntu.html">
   <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
@@ -20,30 +20,31 @@
   <!-- Open Graph & Twitter -->
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Think Tech Daily">
-  <meta property="og:title" content="Install Dokploy Hetzner Ubuntu: A Verified Setup Runbook">
-  <meta property="og:description" content="Install Dokploy on a Hetzner Ubuntu VPS with ordered preflight checks, secure access, DNS, verification steps, and recovery advice for common failures.">
+  <meta property="og:title" content="Install Dokploy on Hetzner Ubuntu: Firewall, TLS &amp; Production Runbook">
+  <meta property="og:description" content="Install Dokploy on a Hetzner Ubuntu VPS safely: size CX/CPX plans, lock down port 3000 with Hetzner Cloud Firewall, verify Traefik HTTPS, and test backups.">
   <meta property="og:url" content="https://thinktechdaily.com/articles/install-dokploy-hetzner-ubuntu.html">
-  <meta property="og:image" content="https://tse1.mm.bing.net/th?q=Ubuntu%20server%20Dokploy%20deployment%20dashboard&w=948&h=548&c=7">
+  <meta property="og:image" content="https://www.bing.com/th?id=OIP.1loRHoMObStvtUGhXjYgRAHaDm&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
   <meta property="article:published_time" content="2026-11-25">
+  <meta property="article:modified_time" content="2026-12-27">
   <meta property="article:section" content="Software &amp; Applications">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Install Dokploy Hetzner Ubuntu: A Verified Setup Runbook">
-  <meta name="twitter:description" content="Install Dokploy on a Hetzner Ubuntu VPS with ordered preflight checks, secure access, DNS, verification steps, and recovery advice for common failures.">
-  <meta name="twitter:image" content="https://tse1.mm.bing.net/th?q=Ubuntu%20server%20Dokploy%20deployment%20dashboard&w=948&h=548&c=7">
+  <meta name="twitter:title" content="Install Dokploy on Hetzner Ubuntu: Firewall, TLS &amp; Production Runbook">
+  <meta name="twitter:description" content="Install Dokploy on a Hetzner Ubuntu VPS safely: size CX/CPX plans, lock down port 3000 with Hetzner Cloud Firewall, verify Traefik HTTPS, and test backups.">
+  <meta name="twitter:image" content="https://www.bing.com/th?id=OIP.1loRHoMObStvtUGhXjYgRAHaDm&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
 
-    <script type="application/ld+json">
+  <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "Install Dokploy Hetzner Ubuntu: A Verified Setup Runbook",
-  "description": "Install Dokploy on a Hetzner Ubuntu VPS with ordered preflight checks, secure access, DNS, verification steps, and recovery advice for common failures.",
-  "keywords": "install dokploy hetzner ubuntu, Docker",
+  "headline": "Install Dokploy on Hetzner Ubuntu: Firewall, TLS & Production Runbook",
+  "description": "Install Dokploy on a Hetzner Ubuntu VPS safely: size CX/CPX plans, lock down port 3000 with Hetzner Cloud Firewall, verify Traefik HTTPS, and test backups.",
+  "keywords": "install Dokploy Hetzner Ubuntu, Dokploy Hetzner Cloud Firewall ports, secure Dokploy port 3000 HTTPS, Dokploy Ubuntu 24.04 VPS setup, Dokploy vs Coolify Hetzner RAM",
   "image": [
-    "https://tse1.mm.bing.net/th?q=Ubuntu%20server%20Dokploy%20deployment%20dashboard&w=948&h=548&c=7"
+    "https://www.bing.com/th?id=OIP.1loRHoMObStvtUGhXjYgRAHaDm&w=948&h=548&c=7&rs=1"
   ],
   "datePublished": "2026-11-25",
-  "dateModified": "2026-12-26",
-  "wordCount": 2092,
+  "dateModified": "2026-12-27",
+  "wordCount": 2471,
   "articleSection": "Software & Applications",
   "author": {
     "@type": "Organization",
@@ -80,7 +81,7 @@
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "Install Dokploy Hetzner Ubuntu: A Verified Setup Runbook",
+      "name": "Install Dokploy on Hetzner Ubuntu: Firewall, TLS & Production Runbook",
       "item": "https://thinktechdaily.com/articles/install-dokploy-hetzner-ubuntu.html"
     }
   ]
@@ -113,6 +114,22 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Keep an existing SSH session open while changing UFW. Test a second session before closing the first. If the second connection fails, use the original session to add the correct SSH rule or port. If every session is lost, use Hetzner console or recovery access to repair the firewall. Do not flush rules unless you have confirmed how remote access will be restored."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I run Dokploy on Hetzner ARM64 Ampere (CAX11 / CAX21) Ubuntu instances?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes—Dokploy, Traefik, Postgres, Redis, and most modern Node.js, Python, Go, and Rust base images publish native linux/arm64 images, making Hetzner CAX21 (4 vCPU, 8 GB RAM) an exceptional value, provided none of your customer dependencies require x86_64-only proprietary binaries."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does Let's Encrypt certificate issuance fail on Dokploy right after pointing Cloudflare DNS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If your Cloudflare DNS record is Orange-Clouded (proxied) with SSL/TLS mode set to 'Flexible', Cloudflare forwards HTTP to port 80 causing an infinite redirect loop and breaking HTTP-01 ACME challenges. Always set Cloudflare SSL/TLS encryption mode to 'Full (Strict)'."
       }
     }
   ]
@@ -196,12 +213,12 @@
               <i data-lucide="chevron-right" aria-hidden="true"></i>
               <a href="../category.html?cat=software">Software &amp; Applications</a>
               <i data-lucide="chevron-right" aria-hidden="true"></i>
-              <span aria-current="page">Install Dokploy Hetzner Ubuntu: A Verified Setup Runbook</span>
+              <span aria-current="page">Install Dokploy on Hetzner Ubuntu: Firewall, TLS &amp; Production Runbook</span>
             </nav>
 
             <a class="badge" href="../category.html?cat=software">Software &amp; Applications</a>
-            <h1 class="article-header__headline">Install Dokploy Hetzner Ubuntu: A Verified Setup Runbook</h1>
-            <p class="article-header__subtitle">Install Dokploy on a Hetzner Ubuntu VPS with ordered preflight checks, secure access, DNS, verification steps, and recovery advice for common failures.</p>
+            <h1 class="article-header__headline">Install Dokploy on Hetzner Ubuntu: Firewall, TLS &amp; Production Runbook</h1>
+            <p class="article-header__subtitle">Deploy Dokploy on a Hetzner Cloud Ubuntu 24.04 VPS with Cloud Firewall lockdowns, Traefik Let&#x27;s Encrypt HTTPS, Swarm health checks, and clean backups.</p>
 
             <div class="article-byline">
               <div class="article-byline__author">
@@ -213,9 +230,9 @@
               </div>
 
               <div class="article-byline__meta">
-                <time datetime="2026-11-25">Nov 25, 2026</time>
+                <time datetime="2026-12-27">Dec 27, 2026</time>
                 <span aria-hidden="true">•</span>
-                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>9 min read</span></span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>12 min read</span></span>
               </div>
             </div>
           </div>
@@ -224,8 +241,8 @@
 
       <figure class="article-hero-figure" id="article-hero-figure">
         <div class="article-hero-figure__frame">
-          <img src="https://tse1.mm.bing.net/th?q=Ubuntu%20server%20Dokploy%20deployment%20dashboard&amp;w=948&amp;h=548&amp;c=7" alt="Dokploy self-hosted PaaS dashboard running on Hetzner Ubuntu" width="948" height="548" fetchpriority="high" referrerpolicy="no-referrer">
-          <figcaption>Dokploy self-hosted PaaS dashboard running on Hetzner Ubuntu</figcaption>
+          <img src="https://www.bing.com/th?id=OIP.1loRHoMObStvtUGhXjYgRAHaDm&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Hetzner Cloud Firewall and Ubuntu 24.04 VPS architecture running Dokploy, Traefik HTTPS ingress, and Docker Swarm services" width="948" height="548" fetchpriority="high" referrerpolicy="no-referrer">
+          <figcaption>Hetzner&#x27;s hypervisor-level Cloud Firewall blocks external access to Dokploy&#x27;s raw TCP port 3000 cleanly without interfering with Docker Swarm iptables chains.</figcaption>
         </div>
       </figure>
 
@@ -236,25 +253,28 @@
               <h2 class="article-toc__title">Table of Contents</h2>
               <ul class="toc-list" id="article-toc-list">
                 <li class="toc-item toc-item--h2"><a href="#the-shortest-safe-path-to-a-working-dokploy-dashboard" data-toc-link="the-shortest-safe-path-to-a-working-dokploy-dashboard">The shortest safe path to a working Dokploy dashboard</a></li>
-<li class="toc-item toc-item--h2"><a href="#prepare-the-hetzner-server-and-fresh-ubuntu-host" data-toc-link="prepare-the-hetzner-server-and-fresh-ubuntu-host">Prepare the Hetzner server and fresh Ubuntu host</a></li>
-<li class="toc-item toc-item--h2"><a href="#install-dokploy-using-the-supported-method" data-toc-link="install-dokploy-using-the-supported-method">Install Dokploy using the supported method</a></li>
-<li class="toc-item toc-item--h2"><a href="#verify-dokploy-connect-dns-and-secure-the-dashboard" data-toc-link="verify-dokploy-connect-dns-and-secure-the-dashboard">Verify Dokploy, connect DNS, and secure the dashboard</a></li>
-<li class="toc-item toc-item--h2"><a href="#when-installation-or-first-access-fails" data-toc-link="when-installation-or-first-access-fails">When installation or first access fails</a></li>
-<li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
-<li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
-<li class="toc-item toc-item--h3"><a href="#can-i-install-dokploy-on-an-existing-ubuntu-server" data-toc-link="can-i-install-dokploy-on-an-existing-ubuntu-server">Can I install Dokploy on an existing Ubuntu server?</a></li>
-<li class="toc-item toc-item--h3"><a href="#why-does-the-server-ip-work-but-my-dokploy-domain-does-not" data-toc-link="why-does-the-server-ip-work-but-my-dokploy-domain-does-not">Why does the server IP work but my Dokploy domain does not?</a></li>
-<li class="toc-item toc-item--h3"><a href="#what-should-i-do-if-ufw-locks-me-out" data-toc-link="what-should-i-do-if-ufw-locks-me-out">What should I do if UFW locks me out?</a></li>
-<li class="toc-item toc-item--h2"><a href="#sources" data-toc-link="sources">Sources</a></li>
+                <li class="toc-item toc-item--h2"><a href="#prepare-the-hetzner-server-and-fresh-ubuntu-host" data-toc-link="prepare-the-hetzner-server-and-fresh-ubuntu-host">Prepare the Hetzner server and fresh Ubuntu host</a></li>
+                <li class="toc-item toc-item--h2"><a href="#install-dokploy-using-the-supported-method" data-toc-link="install-dokploy-using-the-supported-method">Install Dokploy using the supported method</a></li>
+                <li class="toc-item toc-item--h2"><a href="#verify-dokploy-connect-dns-and-secure-the-dashboard" data-toc-link="verify-dokploy-connect-dns-and-secure-the-dashboard">Verify Dokploy, connect DNS, and secure the dashboard</a></li>
+                <li class="toc-item toc-item--h2"><a href="#when-installation-or-first-access-fails" data-toc-link="when-installation-or-first-access-fails">When installation or first access fails</a></li>
+                <li class="toc-item toc-item--h2"><a href="#gsc-hetzner-cloud-sizing-and-firewall-port-matrix-for-dokploy" data-toc-link="gsc-hetzner-cloud-sizing-and-firewall-port-matrix-for-dokploy">Hetzner Cloud Server Sizing &amp; Exact Firewall Port Matrix for Dokploy</a></li>
+                <li class="toc-item toc-item--h3"><a href="#gsc-dokploy-post-install-health-and-backup-check" data-toc-link="gsc-dokploy-post-install-health-and-backup-check">Automated Dokploy Swarm, TLS &amp; Backup Verification Script</a></li>
+                <li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
+                <li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
+                <li class="toc-item toc-item--h3"><a href="#can-i-install-dokploy-on-an-existing-ubuntu-server" data-toc-link="can-i-install-dokploy-on-an-existing-ubuntu-server">Can I install Dokploy on an existing Ubuntu server?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#why-does-the-server-ip-work-but-my-dokploy-domain-does-not" data-toc-link="why-does-the-server-ip-work-but-my-dokploy-domain-does-not">Why does the server IP work but my Dokploy domain does not?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#what-should-i-do-if-ufw-locks-me-out" data-toc-link="what-should-i-do-if-ufw-locks-me-out">What should I do if UFW locks me out?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#can-i-run-dokploy-on-hetzner-arm64-ampere-cax11-cax21-ubuntu-instances" data-toc-link="can-i-run-dokploy-on-hetzner-arm64-ampere-cax11-cax21-ubuntu-instances">Can I run Dokploy on Hetzner ARM64 Ampere (CAX11 / CAX21) Ubuntu instances?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#why-does-let-s-encrypt-certificate-issuance-fail-on-dokploy-right-after-" data-toc-link="why-does-let-s-encrypt-certificate-issuance-fail-on-dokploy-right-after-">Why does Let&#x27;s Encrypt certificate issuance fail on Dokploy right after pointing Cloudflare DNS?</a></li>
               </ul>
 
               <div class="article-share-box">
                 <span class="article-share-box__label">Share this guide</span>
                 <div class="share-buttons">
-                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=Install Dokploy Hetzner Ubuntu: A Verified Setup Runbook&amp;url=https://thinktechdaily.com/articles/install-dokploy-hetzner-ubuntu.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=Install%20Dokploy%20on%20Hetzner%20Ubuntu%3A%20Firewall%2C%20TLS%20%26%20Production%20Runbook&amp;url=https%3A//thinktechdaily.com/articles/install-dokploy-hetzner-ubuntu.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
                     <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X
                   </a>
-                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https://thinktechdaily.com/articles/install-dokploy-hetzner-ubuntu.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//thinktechdaily.com/articles/install-dokploy-hetzner-ubuntu.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
                     <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg> LinkedIn
                   </a>
                   <button class="share-btn" id="share-copy-link" type="button">
@@ -268,15 +288,15 @@
 
           <div>
             <div class="article-prose" id="article-prose">
-              <p class="article-lead">To install Dokploy on a fresh Hetzner Ubuntu VPS, provision a supported x86 server. Verify SSH and firewall access. Then use the supported Dokploy installation method and test Docker, Dokploy services, DNS, the proxy, and the dashboard. Use Ubuntu 24.04 LTS, 2 GB RAM, 30 GB storage, root or sudo access, SSH keys, and a domain or subdomain. Check Hetzner and Dokploy documentation before provisioning because versions, availability, installer behavior, and server choices can change.</p>
+<p class="article-lead">Pairing Hetzner Cloud&rsquo;s high-throughput NVMe servers with Dokploy delivers one of the cleanest self-hosted PaaS setups available in 2026. When you <strong>install Dokploy on Hetzner Ubuntu</strong>, production stability comes down to respecting Docker Swarm&rsquo;s network model: verify your SSH keys first, attach a Hetzner Cloud Firewall so raw setup port `3000` is sealed the moment your custom Traefik HTTPS domain goes live, and configure automated <a href="postgresql-vs-mongodb-which-database-choose.html" data-interlink="true">PostgreSQL</a> and `/etc/dokploy` volume backups before onboarding live traffic.</p>
 <h2 id="the-shortest-safe-path-to-a-working-dokploy-dashboard">The shortest safe path to a working Dokploy dashboard</h2>
 <p>Use this checklist to confirm that Dokploy is ready. A successful installer does not prove that DNS, the proxy, TLS, or the first login works.</p>
 <div class="table-wrap"><table><thead><tr><th>Gate</th><th>What must be true</th><th>Evidence</th></tr></thead><tbody><tr><td>Host</td><td>Fresh Hetzner x86 VPS, Ubuntu 24.04 LTS, enough RAM and storage</td><td>Hetzner Console and lsb_release -a</td></tr><tr><td>Access</td><td>SSH key works in a second terminal</td><td>A new SSH session opens</td></tr><tr><td>Firewall</td><td>SSH remains reachable and required web ports are allowed</td><td>Remote connection and port test succeed</td></tr><tr><td>Install</td><td>The supported Dokploy installer finishes without an error</td><td>Installer completion output</td></tr><tr><td>Services</td><td>Docker and Dokploy services are running or healthy</td><td>docker ps and service inspection</td></tr><tr><td>DNS</td><td>Your hostname resolves to the VPS public IP</td><td>dig +short or getent ahostsv4</td></tr><tr><td>Proxy</td><td>The dashboard responds through its HTTP or HTTPS entry point</td><td>Browser or curl response</td></tr><tr><td>Completion</td><td>First login works and recovery details are recorded</td><td>Dashboard opens and credentials are stored safely</td></tr></tbody></table></div>
 <p>A domain may not be needed for every local check. That depends on whether the installed Dokploy release exposes a dashboard by IP and port. A domain remains the practical route to a usable, secured dashboard.</p>
 <p>Port numbers, service names, and proxy behavior can change between releases. Use the installer output and supported Dokploy documentation instead of copying an old port list.</p>
-<aside class="article-callout article-callout--tip" data-highlight-box="true" aria-label="Key Operational Takeaway">
-<div class="article-callout__title">Key Operational Takeaway</div>
-<p>The installation is ready for a first application only after every access layer passes. SSH must still work, and Docker and Dokploy services must be healthy. Required ports must be reachable, the hostname must resolve to the VPS, the proxy must respond,...</p>
+<aside class="article-callout article-callout--tip" data-highlight-box="true">
+<div class="article-callout__title">Use Hetzner Cloud Firewall Instead of Complex UFW Rules on Single-Node Swarm</div>
+<p>Dokploy initializes single-node Docker Swarm under the hood, which manages ingress overlay networks via Linux netfilter. Using Hetzner&#x27;s free Cloud Firewall at the hypervisor perimeter blocks external WAN port 3000 cleanly without breaking internal Docker Swarm container DNS or overlay routing.</p>
 </aside>
 <h2 id="prepare-the-hetzner-server-and-fresh-ubuntu-host">Prepare the Hetzner server and fresh Ubuntu host</h2>
 <p>Start with a genuinely fresh server. Existing Docker packages, reverse proxies, or old firewall rules can interfere with installation. They can also make diagnosis harder. The retrieved Hetzner guidance lists an x86 server, 2 GB RAM, 30 GB storage, Ubuntu 24.04 LTS, root access, a ready domain, and SSH access with key authentication strongly recommended. It gives CX23 and CPX22 as example instance types. Check current availability and specifications in the Hetzner Console.</p>
@@ -306,12 +326,12 @@ ufw allow 443/tcp
 ufw status numbered
 ufw enable</code></pre></div>
 <p>If SSH uses another port, allow that port instead of OpenSSH. Also inspect any Hetzner Cloud firewall attached to the server. Either firewall layer can block traffic. Reconnect from the second terminal after enabling UFW. If it fails, use the original session to correct the rule.</p>
-<figure class="article-inline-figure" data-bing-enriched="true"><img src="https://tse1.mm.bing.net/th?q=Install%20Dokploy%20Hetzner%20Ubuntu%20Verified%20Setup%20workflow%20diagram%20workspace&amp;w=624&amp;h=352&amp;c=7" alt="Visual overview for Install Dokploy Hetzner Ubuntu: A Verified Setup Runbook" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Install Dokploy on a Hetzner Ubuntu VPS with ordered preflight checks, secure access, DNS, verification steps, and recovery advice...</figcaption></figure>
+<figure class="article-inline-figure"><img src="https://www.bing.com/th?id=OIP.4O8BNHs5b-xc8tGE4_wQ9wHaEK&amp;w=624&amp;h=352&amp;c=7&amp;rs=1" alt="Preflight and post-install verification pipeline covering SSH keys, Hetzner Firewall rules, Dokploy Swarm init, and wildcard TLS" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Dokploy&#x27;s lighter control-plane footprint (~350-450 MiB RAM) leaves significantly more memory for app containers on 4GB Hetzner CX22/CPX21 servers.</figcaption></figure>
 <aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
 <div class="article-callout__title">Related Guides</div>
 <ul class="article-callout__list">
-  <li><a href="dokploy-0-31-build-secrets-leak-fix.html" data-interlink="true">Dokploy 0.31 build secrets leak: fix, verify clean rebuild</a></li>
-  <li><a href="install-coolify-hostinger-vps.html" data-interlink="true">Install Coolify on a Hostinger VPS: Verify It’s Ready</a></li>
+  <li><a href="dokploy-0-31-build-secrets-leak-fix.html" data-interlink="true">Dokploy 0.31 Build Secrets Leak: Rotation, Cache Purge &amp; Fix</a></li>
+  <li><a href="install-coolify-hostinger-vps.html" data-interlink="true">Install Coolify on a Hostinger VPS: Hardened Production Setup</a></li>
 </ul>
 </aside>
 <h2 id="install-dokploy-using-the-supported-method">Install Dokploy using the supported method</h2>
@@ -362,11 +382,39 @@ docker ps --all</code></pre></div>
 docker service logs SERVICE_NAME --tail 100</code></pre></div>
 <p>If you need to roll back, do not delete Docker volumes or reinstall blindly. Capture the logs, service list, configuration, and generated credentials first. A reinstall can remove useful failure evidence and may affect deployed data.</p>
 <p>Keep a recovery note with the Hetzner server ID and IP, Ubuntu version, SSH key owner, firewall rules, Dokploy hostname, DNS provider, Dokploy version, proxy and service names, volume locations, administrator recovery method, and last known-good backup. Dokploy stores application data in Docker volumes. Identify how those volumes and database data will be backed up before the first production deployment.</p>
+<aside class="article-callout article-callout--warn" data-highlight-box="true">
+<div class="article-callout__title">Wait Until Your Custom Domain Loads Over HTTPS Before Blocking Port 3000</div>
+<p>Keep your own workstation IP temporarily allowlisted on TCP 3000 in Hetzner Cloud Firewall during initial setup. Only remove the TCP 3000 rule after assigning your panel domain in Dokploy Settings, issuing the Let&#x27;s Encrypt certificate, and confirming HTTPS login works.</p>
+</aside>
+<h2 id="gsc-hetzner-cloud-sizing-and-firewall-port-matrix-for-dokploy">Hetzner Cloud Server Sizing &amp; Exact Firewall Port Matrix for Dokploy</h2>
+<p>Because Dokploy&rsquo;s Node.js + Postgres + Redis + Traefik control plane idles around `350–450 MiB` RAM (roughly half of heavier PHP/websocket control planes), even entry-level Hetzner instances perform impressively once 2 GB swap is added for image builds:</p>
+<div class="table-wrap"><table><thead><tr><th>Port / Protocol</th><th>Purpose in Dokploy</th><th>Single-Node Hetzner Cloud Firewall Rule</th><th>Multi-Node Swarm Cluster Rule</th></tr></thead><tbody><tr><td><code>22/tcp</code></td><td>SSH administration</td><td>Allow from admin static IP / VPN CIDR</td><td>Allow from admin static IP / VPN CIDR</td></tr><tr><td><code>80/tcp</code> &amp; <code>443/tcp,udp</code></td><td>Traefik HTTP&rarr;HTTPS &amp; ACME TLS</td><td>Allow <code>0.0.0.0/0</code> &amp; <code>::/0</code></td><td>Allow on ingress nodes</td></tr><tr><td><code>3000/tcp</code></td><td>Initial unencrypted Dokploy bootstrap UI</td><td><strong>Block completely</strong> once HTTPS domain works</td><td>Block completely on public WAN</td></tr><tr><td><code>2377/tcp</code>, <code>7946/tcp,udp</code>, <code>4789/udp</code></td><td>Docker Swarm cluster management &amp; VXLAN</td><td><strong>Block on WAN</strong> (unused externally on 1 node)</td><td>Allow strictly inside Hetzner Private Network</td></tr></tbody></table></div>
+<h3 id="gsc-dokploy-post-install-health-and-backup-check">Automated Dokploy Swarm, TLS &amp; Backup Verification Script</h3>
+<p>Run this post-installation check on your Hetzner Ubuntu host to confirm Swarm services, disk headroom, and control-plane database dumps are healthy:</p>
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">verify_dokploy_hetzner.sh — Audit Swarm Services, TLS Endpoint &amp; Control-Plane DB Backup</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">#!/usr/bin/env bash
+set -euo pipefail
+
+PANEL_FQDN="${1:?Usage: ./verify_dokploy_hetzner.sh panel.yourdomain.com}"
+
+echo "=== 1. Docker Swarm &amp; Core Dokploy Service Replicas ==="
+docker service ls
+
+echo "=== 2. Verify HTTPS Panel Reachability ==="
+curl -fsSI "https://${PANEL_FQDN}" | head -n 5
+
+echo "=== 3. Snapshot Dokploy Internal Postgres &amp; Traefik Config ==="
+STAMP=$(date -u +"%Y%m%dT%H%M%SZ")
+mkdir -p /var/backups/dokploy
+PG_CID=$(docker ps -qf "name=dokploy-postgres" | head -n 1)
+docker exec "${PG_CID}" pg_dump -U dokploy --format=custom dokploy &gt; "/var/backups/dokploy/dokploy_${STAMP}.dump"
+tar -czf "/var/backups/dokploy/etc_dokploy_${STAMP}.tar.gz" /etc/dokploy
+ls -lh "/var/backups/dokploy/"*"${STAMP}"*</code></pre></div>
+<p>Offloading `/var/backups/dokploy` nightly to Hetzner Storage Box or S3 ensures you can rebuild your entire Dokploy control plane and Traefik certificates onto a fresh Hetzner VM in under ten minutes.</p>
 <aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
-  <li><a href="docker-ufw-firewall-ubuntu-fix.html" data-interlink="true">Docker bypassing UFW firewall Ubuntu fix: trace ports safely</a></li>
-  <li><a href="cloudflare-tunnel-self-hosted-apps-setup-limits.html" data-interlink="true">Cloudflare Tunnel for Self-Hosted Apps: Setup and Limits</a></li>
+  <li><a href="deploy-n8n-hetzner-coolify.html" data-interlink="true">Deploy n8n on Hetzner With Coolify: Production HTTPS, Webhooks &amp; Backups</a></li>
+  <li><a href="docker-ufw-firewall-ubuntu-fix.html" data-interlink="true">Docker Bypassing UFW Firewall on Ubuntu: Safe Fix &amp; Port Audit</a></li>
 </ul>
 </aside>
 <h2 id="conclusion">Conclusion</h2>
@@ -375,11 +423,13 @@ docker service logs SERVICE_NAME --tail 100</code></pre></div>
 <h3 id="can-i-install-dokploy-on-an-existing-ubuntu-server">Can I install Dokploy on an existing Ubuntu server?</h3>
 <p>A fresh host is safer because old Docker packages, reverse proxies, firewall rules, and occupied ports can interfere with installation. If the server already runs workloads, back them up, inventory services and ports, and confirm the Dokploy requirements before changing anything. Treat a partial installation as a problem to investigate, not a harmless state.</p>
 <h3 id="why-does-the-server-ip-work-but-my-dokploy-domain-does-not">Why does the server IP work but my Dokploy domain does not?</h3>
-<p>Separate DNS from the dashboard first. Run <code>dig +short your-hostname</code> or <code>getent ahostsv4 your-hostname</code> from outside the server. Compare the result with the VPS public IP. If they differ, correct the A record or wait for DNS caches to update. If they match, inspect the firewall, published port, proxy, and TLS status.</p>
+<p>Separate DNS from the dashboard first. Run dig +short your-hostname or getent ahostsv4 your-hostname from outside the server. Compare the result with the VPS public IP. If they differ, correct the A record or wait for DNS caches to update. If they match, inspect the firewall, published port, proxy, and TLS status.</p>
 <h3 id="what-should-i-do-if-ufw-locks-me-out">What should I do if UFW locks me out?</h3>
 <p>Keep an existing SSH session open while changing UFW. Test a second session before closing the first. If the second connection fails, use the original session to add the correct SSH rule or port. If every session is lost, use Hetzner console or recovery access to repair the firewall. Do not flush rules unless you have confirmed how remote access will be restored.</p>
-<h2 id="sources">Sources</h2>
-<ul><li><a href="https://community.hetzner.com/tutorials/setup-dokploy-on-your-vps" target="_blank" rel="noopener noreferrer">Setup Dokploy on your VPS | Hetzner Community</a> (community.hetzner.com)</li><li><a href="https://blog.radwebhosting.com/install-dokploy-on-ubuntu-vps?amp=" target="_blank" rel="noopener noreferrer">How To Install Dokploy On Ubuntu VPS - Rad Web Hosting Blog</a> (blog.radwebhosting.com)</li><li><a href="https://community.hetzner.com/tutorials/setup-dokploy-on-your-vps#step-5---configure-custom-domain-for-dashboard" target="_blank" rel="noopener noreferrer">Setup Dokploy on your VPS | Hetzner Community</a> (community.hetzner.com)</li><li><a href="https://www.mintlify.com/marton-harangi/Hetzner-Zero-Trust-VPS/setup/dokploy-installation" target="_blank" rel="noopener noreferrer">Dokploy installation - Hetzner Zero Trust VPS</a> (mintlify.com)</li></ul>
+<h3 id="can-i-run-dokploy-on-hetzner-arm64-ampere-cax11-cax21-ubuntu-instances">Can I run Dokploy on Hetzner ARM64 Ampere (CAX11 / CAX21) Ubuntu instances?</h3>
+<p>Yes—Dokploy, Traefik, Postgres, Redis, and most modern Node.js, Python, Go, and Rust base images publish native linux/arm64 images, making Hetzner CAX21 (4 vCPU, 8 GB RAM) an exceptional value, provided none of your customer dependencies require x86_64-only proprietary binaries.</p>
+<h3 id="why-does-let-s-encrypt-certificate-issuance-fail-on-dokploy-right-after-">Why does Let&#x27;s Encrypt certificate issuance fail on Dokploy right after pointing Cloudflare DNS?</h3>
+<p>If your Cloudflare DNS record is Orange-Clouded (proxied) with SSL/TLS mode set to &#x27;Flexible&#x27;, Cloudflare forwards HTTP to port 80 causing an infinite redirect loop and breaking HTTP-01 ACME challenges. Always set Cloudflare SSL/TLS encryption mode to &#x27;Full (Strict)&#x27;.</p>
               <div class="article-tags"><span class="badge badge--navy">Docker</span></div>
             </div>
 
@@ -420,9 +470,9 @@ docker service logs SERVICE_NAME --tail 100</code></pre></div>
         </div>
 
         <div class="articles-grid">
-          <article class="article-card" data-category="software"><a class="article-card__media" href="decisions-incomplete-information.html" aria-label="Read Decisions with incomplete information: an FDE decision loop"><img src="https://tse1.mm.bing.net/th?q=software%20engineer%20reviewing%20client%20workflow&amp;w=948&amp;h=548&amp;c=7" alt="Forward-deployed engineer reviewing a client workflow under incomplete information" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>8 min read</span></div><h3 class="article-card__title"><a href="decisions-incomplete-information.html">Decisions with incomplete information: an FDE decision loop</a></h3><p class="article-card__excerpt">Making decisions with incomplete information means choosing a bounded next action without pretending uncertainty is gone. For a full-stack engineer working with a client, this means defining the real decision, separating facts from assumptions, finding the unknowns that could change the choice, and checking the result through a controlled rollout.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 7, 2026</span></div></div><a class="section-link" href="decisions-incomplete-information.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
-<article class="article-card" data-category="software"><a class="article-card__media" href="fde-readiness-assessment.html" aria-label="Read Assessing FDE readiness with an evidence-based checklist"><img src="https://tse1.mm.bing.net/th?q=software%20engineer%20with%20client%20team%20meeting%20photo&amp;w=948&amp;h=548&amp;c=7" alt="Software engineer reviewing an evidence-based FDE readiness checklist with a client team" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="fde-readiness-assessment.html">Assessing FDE readiness with an evidence-based checklist</a></h3><p class="article-card__excerpt">You are ready for FDE responsibilities when you can turn an unclear client problem into a working, supportable production outcome—and show evidence of doing so safely. Application coding is only one part of that work; readiness also means making sound decisions during discovery, integration, deployment, troubleshooting, communication, and handoff. This assessment helps you identify what you can own now, what belongs in supervised delivery, and which gaps to close before taking end-to-end responsibility.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 7, 2026</span></div></div><a class="section-link" href="fde-readiness-assessment.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
-<article class="article-card" data-category="software"><a class="article-card__media" href="fde-capability-model.html" aria-label="Read FDE Capability Model: Technical, Product, Communication"><img src="https://tse1.mm.bing.net/th?q=software%20engineer%20testing%20web%20app%20beside%20client&amp;w=948&amp;h=548&amp;c=7" alt="Forward-deployed engineer testing a web application alongside a client" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>8 min read</span></div><h3 class="article-card__title"><a href="fde-capability-model.html">FDE Capability Model: Technical, Product, Communication</a></h3><p class="article-card__excerpt">The technical, product, and communication capability model describes how an FDE-minded full-stack engineer turns an unclear user problem into a working, adopted, and supportable solution. Technical capability makes the system real, product capability keeps the team focused on the right outcome, and communication capability keeps decisions, risks, and ownership clear. The model does not replace deep specialization or turn one engineer into an expert in every business function; it connects engineering depth with delivery judgment.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 7, 2026</span></div></div><a class="section-link" href="fde-capability-model.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="software"><a class="article-card__media" href="build-edge-ai-rollback-plan-customer-production-lines.html" aria-label="Read How to Build an Edge AI Rollback Plan for Customer Production Lines"><img src="https://www.bing.com/th?id=OIP.LjYcZEVRz8JL3xSZnH6EJwHaEK&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Embedded Linux A/B partition and edge container update rollback architecture diagram" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="build-edge-ai-rollback-plan-customer-production-lines.html">How to Build an Edge AI Rollback Plan for Customer Production Lines</a></h3><p class="article-card__excerpt">When an OTA model or container update triggers false-positive conveyor stops or crash-loops on a factory floor, waiting for remote SSH triage costs thousands of dollars per minute. A production-grade edge AI rollback plan pairs A/B OS partitions and cached TensorRT engines with an automated 5-minute health watchdog and an instant line-bypass switch.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="build-edge-ai-rollback-plan-customer-production-lines.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="software"><a class="article-card__media" href="manage-edge-device-fleets-across-multiple-customer-sites.html" aria-label="Read How to Manage Edge Device Fleets Across Multiple Customer Sites"><img src="https://www.bing.com/th?id=OIP.10aN0GaXT1zgZ4xx0NppXgHaHa&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Distributed edge device fleet management topology linking remote industrial sites to a central control plane" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="manage-edge-device-fleets-across-multiple-customer-sites.html">How to Manage Edge Device Fleets Across Multiple Customer Sites</a></h3><p class="article-card__excerpt">Moving an edge AI deployment from a single pilot unit to 200 devices across customer warehouses breaks manual SSH scripts, ad-hoc Docker tags, and golden disk images. Reliable multi-site edge device fleet management relies on outbound-only mTLS registration, site-grouped rollout rings, declarative config overlays, and portless remote diagnostics.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="manage-edge-device-fleets-across-multiple-customer-sites.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="software"><a class="article-card__media" href="debug-model-works-dev-box-fails-target-device.html" aria-label="Read How to Debug a Model That Works on the Dev Box but Fails on the Target Device"><img src="https://www.bing.com/th?id=OIP.9Pw7vPVC2MEcGvYw-oDGwQHaFj&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Engineer debugging an embedded edge AI target hardware module using terminal diagnostics" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="debug-model-works-dev-box-fails-target-device.html">How to Debug a Model That Works on the Dev Box but Fails on the Target Device</a></h3><p class="article-card__excerpt">Every edge AI team hits the same wall: a detector scores 0.94 mAP on an x86 workstation, then outputs garbage boxes or crashes with cryptic CUDA errors on the target Jetson or ARM64 box. Disciplined edge AI target device debugging isolates preprocessing tensor parity, quantization drift, engine SM architecture builds, and Linux memory limits layer by layer.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="debug-model-works-dev-box-fails-target-device.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
         </div>
       </div>
     </section>

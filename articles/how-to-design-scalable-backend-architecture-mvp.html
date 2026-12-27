@@ -302,7 +302,7 @@
 <div class="article-callout__title">Related Guides</div>
 <ul class="article-callout__list">
   <li><a href="how-to-build-rest-apis-saas-nodejs.html" data-interlink="true">How to Build REST APIs for a SaaS Application Using Node.js</a></li>
-  <li><a href="how-to-choose-tech-stack-saas-startup.html" data-interlink="true">How to Choose the Right Tech Stack for a SaaS Startup</a></li>
+  <li><a href="mvp-to-production-software-real-world.html" data-interlink="true">From MVP to Production Software: Scaling Web Apps to Enterprise Grade</a></li>
 </ul>
 </aside>
 <h2 id="multi-tenant-isolation-strategies">Multi-Tenant Isolation Strategies</h2><p>In a SaaS MVP, choosing the right tenant isolation pattern early saves painful schema refactoring later. Three models dominate production systems:</p><ul><li><strong>Shared Database, Shared Schema (Recommended MVP Default):</strong> Every tenant-owned table carries a non-null <code>tenant_id</code> column indexed as the leading key on composite indexes (<code>(tenant_id, created_at)</code>). Pair this with <a href="postgresql-vs-mongodb-which-database-choose.html" data-interlink="true">PostgreSQL</a> <a href="implement-deny-by-default-authorization-data-layer-ai.html" data-interlink="true">Row-Level Security</a> (RLS) configured per request inside a transaction wrapper so even a forgotten application filter cannot expose another customer&rsquo;s rows.</li><li><strong>Shared Database, Schema-per-Tenant:</strong> Each organization receives its own Postgres schema (<code>tenant_acme.orders</code>). While clean conceptually, running migrations across 5,000 schemas stalls deployments and bloats connection catalogs.</li><li><strong>Database-per-Tenant:</strong> Reserved for regulated enterprise tiers (healthcare, finance) paying enough to justify isolated backup schedules, custom encryption keys, and regional residency. You can always offer single-tenant pods later as a high-ACV enterprise upsell without complicating your core shared cluster.</li></ul><div class="code-block"><div class="code-block__header"><span class="code-block__title">tenant_rls.sql — Enforcing Row-Level Security Inside PostgreSQL</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-sql">ALTER TABLE projects ENABLE ROW LEVEL SECURITY;
@@ -320,7 +320,7 @@ COMMIT;</code></pre></div><h2 id="enforcing-module-boundaries-and-the-outbox-pat
 <aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
-  <li><a href="mvp-to-production-software-real-world.html" data-interlink="true">From MVP to Production: How to Build Software That Actually Works in the Real World</a></li>
+  <li><a href="how-to-choose-tech-stack-saas-startup.html" data-interlink="true">How to Choose the Right Tech Stack for a SaaS Startup</a></li>
   <li><a href="jwt-vs-oauth-authentication-modern-web-apps.html" data-interlink="true">JWT vs OAuth: Understanding Authentication for Modern Web Applications</a></li>
 </ul>
 </aside>

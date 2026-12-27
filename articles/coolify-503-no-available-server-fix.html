@@ -10,9 +10,9 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
   </script>
-  <title>Coolify 503 No Available Server Fix: Find the Fault | Think Tech Daily</title>
-  <meta name="description" content="Fix the Coolify 503 no available server error safely by tracing Traefik, containers, ports, logs, and host resources, then verify real recovery.">
-  <meta name="keywords" content="coolify 503 no available server fix, Coolify">
+  <title>Coolify 503 No Available Server Fix: Find and Repair the Fault | Think Tech Daily</title>
+  <meta name="description" content="Resolve the Coolify 503 no available server error fast: diagnose Traefik backend registration, Docker networks, port bindings, and failing healthchecks.">
+  <meta name="keywords" content="no available server, coolify 503 no available server fix, traefik 503 no available server, coolify proxy 503 service unavailable, docker network mismatch traefik, coolify healthcheck failing 503">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://thinktechdaily.com/articles/coolify-503-no-available-server-fix.html">
   <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
@@ -20,30 +20,31 @@
   <!-- Open Graph & Twitter -->
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Think Tech Daily">
-  <meta property="og:title" content="Coolify 503 No Available Server Fix: Find the Fault">
-  <meta property="og:description" content="Fix the Coolify 503 no available server error safely by tracing Traefik, containers, ports, logs, and host resources, then verify real recovery.">
+  <meta property="og:title" content="Coolify 503 No Available Server Fix: Find and Repair the Fault">
+  <meta property="og:description" content="Resolve the Coolify 503 no available server error fast: diagnose Traefik backend registration, Docker networks, port bindings, and failing healthchecks.">
   <meta property="og:url" content="https://thinktechdaily.com/articles/coolify-503-no-available-server-fix.html">
-  <meta property="og:image" content="https://tse1.mm.bing.net/th?q=Coolify%20deployment%20dashboard%20server&w=948&h=548&c=7">
+  <meta property="og:image" content="https://www.bing.com/th?id=OIP.uQQ5uS5XMfkJY6TVimCMjgHaDi&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
   <meta property="article:published_time" content="2026-11-29">
+  <meta property="article:modified_time" content="2026-12-27">
   <meta property="article:section" content="Web Development">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Coolify 503 No Available Server Fix: Find the Fault">
-  <meta name="twitter:description" content="Fix the Coolify 503 no available server error safely by tracing Traefik, containers, ports, logs, and host resources, then verify real recovery.">
-  <meta name="twitter:image" content="https://tse1.mm.bing.net/th?q=Coolify%20deployment%20dashboard%20server&w=948&h=548&c=7">
+  <meta name="twitter:title" content="Coolify 503 No Available Server Fix: Find and Repair the Fault">
+  <meta name="twitter:description" content="Resolve the Coolify 503 no available server error fast: diagnose Traefik backend registration, Docker networks, port bindings, and failing healthchecks.">
+  <meta name="twitter:image" content="https://www.bing.com/th?id=OIP.uQQ5uS5XMfkJY6TVimCMjgHaDi&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
 
-    <script type="application/ld+json">
+  <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "Coolify 503 No Available Server Fix: Find the Fault",
-  "description": "Fix the Coolify 503 no available server error safely by tracing Traefik, containers, ports, logs, and host resources, then verify real recovery.",
-  "keywords": "coolify 503 no available server fix, Coolify",
+  "headline": "Coolify 503 No Available Server Fix: Find and Repair the Fault",
+  "description": "Resolve the Coolify 503 no available server error fast: diagnose Traefik backend registration, Docker networks, port bindings, and failing healthchecks.",
+  "keywords": "no available server, coolify 503 no available server fix, traefik 503 no available server, coolify proxy 503 service unavailable, docker network mismatch traefik, coolify healthcheck failing 503",
   "image": [
-    "https://tse1.mm.bing.net/th?q=Coolify%20deployment%20dashboard%20server&w=948&h=548&c=7"
+    "https://www.bing.com/th?id=OIP.uQQ5uS5XMfkJY6TVimCMjgHaDi&w=948&h=548&c=7&rs=1"
   ],
   "datePublished": "2026-11-29",
-  "dateModified": "2026-12-26",
-  "wordCount": 2058,
+  "dateModified": "2026-12-27",
+  "wordCount": 2742,
   "articleSection": "Web Development",
   "author": {
     "@type": "Organization",
@@ -80,7 +81,7 @@
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "Coolify 503 No Available Server Fix: Find the Fault",
+      "name": "Coolify 503 No Available Server Fix: Find and Repair the Fault",
       "item": "https://thinktechdaily.com/articles/coolify-503-no-available-server-fix.html"
     }
   ]
@@ -113,6 +114,22 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Use that only as a temporary diagnostic. If disabling it makes the route work, correct the health-check path, port, expected response, or missing tool, then restore a meaningful check. Leaving it disabled can send traffic to an application that runs but cannot serve requests."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does 'no available server' mean in Traefik and Coolify logs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In Traefik, 'no available server' means a configured HTTP router matched the incoming Host and Path rule, but zero backend server URLs are registered under its target service. This occurs when the target container exited, failed its Docker healthcheck, sits on an unshared Docker network, or lacks matching Traefik service port labels."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does a Next.js or Node container trigger 'no available server' when bound to localhost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Inside a Docker container, 127.0.0.1 refers strictly to that container's private loopback namespace, making the socket completely unreachable from coolify-proxy over the shared Docker bridge IP (such as 10.0.1.x). Set HOSTNAME=0.0.0.0 for Next.js standalone builds or pass --host 0.0.0.0 explicitly to Vite, Fastify, Express, and Uvicorn server processes."
       }
     }
   ]
@@ -196,12 +213,12 @@
               <i data-lucide="chevron-right" aria-hidden="true"></i>
               <a href="../category.html?cat=web-development">Web Development</a>
               <i data-lucide="chevron-right" aria-hidden="true"></i>
-              <span aria-current="page">Coolify 503 No Available Server Fix: Find the Fault</span>
+              <span aria-current="page">Coolify 503 No Available Server Fix: Find and Repair the Fault</span>
             </nav>
 
             <a class="badge" href="../category.html?cat=web-development">Web Development</a>
-            <h1 class="article-header__headline">Coolify 503 No Available Server Fix: Find the Fault</h1>
-            <p class="article-header__subtitle">Fix the Coolify 503 no available server error safely by tracing Traefik, containers, ports, logs, and host resources, then verify real recovery.</p>
+            <h1 class="article-header__headline">Coolify 503 No Available Server Fix: Find and Repair the Fault</h1>
+            <p class="article-header__subtitle">Trace why Traefik reports an empty upstream server pool in Coolify across container healthchecks, Docker networks, bind addresses, and port labels.</p>
 
             <div class="article-byline">
               <div class="article-byline__author">
@@ -213,9 +230,9 @@
               </div>
 
               <div class="article-byline__meta">
-                <time datetime="2026-11-29">Nov 29, 2026</time>
+                <time datetime="2026-12-27">Dec 27, 2026</time>
                 <span aria-hidden="true">•</span>
-                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>9 min read</span></span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>14 min read</span></span>
               </div>
             </div>
           </div>
@@ -224,8 +241,8 @@
 
       <figure class="article-hero-figure" id="article-hero-figure">
         <div class="article-hero-figure__frame">
-          <img src="https://tse1.mm.bing.net/th?q=Coolify%20deployment%20dashboard%20server&amp;w=948&amp;h=548&amp;c=7" alt="Coolify deployment dashboard and server routing overview" width="948" height="548" fetchpriority="high" referrerpolicy="no-referrer">
-          <figcaption>Coolify deployment dashboard and server routing overview</figcaption>
+          <img src="https://www.bing.com/th?id=OIP.uQQ5uS5XMfkJY6TVimCMjgHaDi&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Coolify 503 no available server diagnostic trace from Traefik router to Docker container socket" width="948" height="548" fetchpriority="high" referrerpolicy="no-referrer">
+          <figcaption>Tracing an HTTP 503 across Traefik router matching, Docker health filtering, shared bridge networking, and container socket bindings.</figcaption>
         </div>
       </figure>
 
@@ -236,30 +253,33 @@
               <h2 class="article-toc__title">Table of Contents</h2>
               <ul class="toc-list" id="article-toc-list">
                 <li class="toc-item toc-item--h2"><a href="#what-the-503-means" data-toc-link="what-the-503-means">What the 503 means</a></li>
-<li class="toc-item toc-item--h2"><a href="#before-you-start-capture-evidence" data-toc-link="before-you-start-capture-evidence">Before you start: capture evidence</a></li>
-<li class="toc-item toc-item--h2"><a href="#trace-the-request-before-changing-anything" data-toc-link="trace-the-request-before-changing-anything">Trace the request before changing anything</a></li>
-<li class="toc-item toc-item--h2"><a href="#apply-the-smallest-reversible-repair" data-toc-link="apply-the-smallest-reversible-repair">Apply the smallest reversible repair</a></li>
-<li class="toc-item toc-item--h3"><a href="#wrong-internal-port-or-bind-address" data-toc-link="wrong-internal-port-or-bind-address">Wrong internal port or bind address</a></li>
-<li class="toc-item toc-item--h3"><a href="#failed-health-check" data-toc-link="failed-health-check">Failed health check</a></li>
-<li class="toc-item toc-item--h3"><a href="#stopped-or-crash-looping-container" data-toc-link="stopped-or-crash-looping-container">Stopped or crash-looping container</a></li>
-<li class="toc-item toc-item--h3"><a href="#stale-proxy-configuration-or-docker-communication" data-toc-link="stale-proxy-configuration-or-docker-communication">Stale proxy configuration or Docker communication</a></li>
-<li class="toc-item toc-item--h3"><a href="#resource-exhaustion-or-an-unavailable-host" data-toc-link="resource-exhaustion-or-an-unavailable-host">Resource exhaustion or an unavailable host</a></li>
-<li class="toc-item toc-item--h2"><a href="#verify-recovery-from-inside-and-outside" data-toc-link="verify-recovery-from-inside-and-outside">Verify recovery from inside and outside</a></li>
-<li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
-<li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
-<li class="toc-item toc-item--h3"><a href="#can-i-fix-this-coolify-503-by-restarting-the-proxy" data-toc-link="can-i-fix-this-coolify-503-by-restarting-the-proxy">Can I fix this Coolify 503 by restarting the proxy?</a></li>
-<li class="toc-item toc-item--h3"><a href="#why-is-my-container-running-but-coolify-still-shows-no-available-server" data-toc-link="why-is-my-container-running-but-coolify-still-shows-no-available-server">Why is my container running but Coolify still shows no available server?</a></li>
-<li class="toc-item toc-item--h3"><a href="#should-i-disable-the-health-check-to-remove-the-503" data-toc-link="should-i-disable-the-health-check-to-remove-the-503">Should I disable the health check to remove the 503?</a></li>
-<li class="toc-item toc-item--h2"><a href="#sources" data-toc-link="sources">Sources</a></li>
+                <li class="toc-item toc-item--h2"><a href="#before-you-start-capture-evidence" data-toc-link="before-you-start-capture-evidence">Before you start: capture evidence</a></li>
+                <li class="toc-item toc-item--h2"><a href="#trace-the-request-before-changing-anything" data-toc-link="trace-the-request-before-changing-anything">Trace the request before changing anything</a></li>
+                <li class="toc-item toc-item--h2"><a href="#apply-the-smallest-reversible-repair" data-toc-link="apply-the-smallest-reversible-repair">Apply the smallest reversible repair</a></li>
+                <li class="toc-item toc-item--h3"><a href="#wrong-internal-port-or-bind-address" data-toc-link="wrong-internal-port-or-bind-address">Wrong internal port or bind address</a></li>
+                <li class="toc-item toc-item--h3"><a href="#failed-health-check" data-toc-link="failed-health-check">Failed health check</a></li>
+                <li class="toc-item toc-item--h3"><a href="#stopped-or-crash-looping-container" data-toc-link="stopped-or-crash-looping-container">Stopped or crash-looping container</a></li>
+                <li class="toc-item toc-item--h3"><a href="#stale-proxy-configuration-or-docker-communication" data-toc-link="stale-proxy-configuration-or-docker-communication">Stale proxy configuration or Docker communication</a></li>
+                <li class="toc-item toc-item--h3"><a href="#resource-exhaustion-or-an-unavailable-host" data-toc-link="resource-exhaustion-or-an-unavailable-host">Resource exhaustion or an unavailable host</a></li>
+                <li class="toc-item toc-item--h2"><a href="#verify-recovery-from-inside-and-outside" data-toc-link="verify-recovery-from-inside-and-outside">Verify recovery from inside and outside</a></li>
+                <li class="toc-item toc-item--h2"><a href="#gsc-traefik-no-available-server-diagnostics" data-toc-link="gsc-traefik-no-available-server-diagnostics">Diagnosing Why Traefik Returns &quot;No Available Server&quot; Behind Coolify</a></li>
+                <li class="toc-item toc-item--h3"><a href="#gsc-automated-coolify-503-triage-script" data-toc-link="gsc-automated-coolify-503-triage-script">One-Shot Read-Only Triage Script for Empty Traefik Backend Pools</a></li>
+                <li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
+                <li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
+                <li class="toc-item toc-item--h3"><a href="#can-i-fix-this-coolify-503-by-restarting-the-proxy" data-toc-link="can-i-fix-this-coolify-503-by-restarting-the-proxy">Can I fix this Coolify 503 by restarting the proxy?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#why-is-my-container-running-but-coolify-still-shows-no-available-server" data-toc-link="why-is-my-container-running-but-coolify-still-shows-no-available-server">Why is my container running but Coolify still shows no available server?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#should-i-disable-the-health-check-to-remove-the-503" data-toc-link="should-i-disable-the-health-check-to-remove-the-503">Should I disable the health check to remove the 503?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#what-does-no-available-server-mean-in-traefik-and-coolify-logs" data-toc-link="what-does-no-available-server-mean-in-traefik-and-coolify-logs">What does &#x27;no available server&#x27; mean in Traefik and Coolify logs?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#why-does-a-next-js-or-node-container-trigger-no-available-server-when-bo" data-toc-link="why-does-a-next-js-or-node-container-trigger-no-available-server-when-bo">Why does a Next.js or Node container trigger &#x27;no available server&#x27; when bound to localhost?</a></li>
               </ul>
 
               <div class="article-share-box">
                 <span class="article-share-box__label">Share this guide</span>
                 <div class="share-buttons">
-                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=Coolify 503 No Available Server Fix: Find the Fault&amp;url=https://thinktechdaily.com/articles/coolify-503-no-available-server-fix.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=Coolify%20503%20No%20Available%20Server%20Fix%3A%20Find%20and%20Repair%20the%20Fault&amp;url=https%3A//thinktechdaily.com/articles/coolify-503-no-available-server-fix.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
                     <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X
                   </a>
-                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https://thinktechdaily.com/articles/coolify-503-no-available-server-fix.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//thinktechdaily.com/articles/coolify-503-no-available-server-fix.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
                     <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg> LinkedIn
                   </a>
                   <button class="share-btn" id="share-copy-link" type="button">
@@ -273,16 +293,16 @@
 
           <div>
             <div class="article-prose" id="article-prose">
-              <p class="article-lead"><a href="install-coolify-hostinger-vps.html" data-interlink="true">Coolify</a>’s “503 no available server” usually means the reverse proxy received the HTTPS request but found no healthy application container to handle it. First, capture deployment, container, proxy, and host evidence. Then fix the cause, such as a stopped container, failed health check, wrong internal port, stale proxy state, or exhausted host resources. Avoid blindly restarting or redeploying.</p>
+<p class="article-lead">Seeing an HTTP 503 <strong>no available server</strong> response after deploying on <a href="install-coolify-hostinger-vps.html" data-interlink="true">Coolify</a> points to a specific architectural state: Traefik received your request and matched the hostname router, yet its upstream load-balancer pool contains zero eligible container targets. Rather than restarting <code>coolify-proxy</code> blindly and dropping traffic for every hosted app, applying a structured <strong>Coolify 503 no available server fix</strong> traces container healthchecks, shared Docker networks, and <code>0.0.0.0</code> socket bindings in minutes.</p>
 <h2 id="what-the-503-means">What the 503 means</h2>
 <p>A 503 usually means the request reached the proxy, commonly Traefik, but no healthy backend was available for the requested domain. The error does not prove that the application code is broken.</p>
 <p>The problem can be in several places:</p>
 <ul><li><strong>Proxy:</strong> The route is stale, the domain does not match, or the proxy cannot read Docker’s current state.</li><li><strong>Container:</strong> The deployment stopped, keeps restarting, or did not pass its health check.</li><li><strong>Application port:</strong> The process uses another port or listens only on 127.0.0.1, instead of an address reachable from the container network.</li><li><strong>Host:</strong> Docker cannot keep the container running because the server is unavailable or memory or disk is exhausted.</li></ul>
 <p>A valid DNS record and certificate only show that the request reached an HTTPS endpoint. They do not show that the application container answered it. The key question is whether the container is stopped, running but unhealthy, healthy but unreachable on the configured port, or healthy while the proxy has stale or incorrect routing.</p>
 <p>Do not redeploy first. A redeploy can replace the failed container and remove useful evidence. Record the current state, then make one reversible change at a time.</p>
-<aside class="article-callout article-callout--tip" data-highlight-box="true" aria-label="Key Operational Takeaway">
-<div class="article-callout__title">Key Operational Takeaway</div>
-<p>Start with evidence, then repair only the failed layer. The 503 is fixed when the container stays healthy, uses the configured internal port, the proxy selects the intended server, and both public IP paths return the expected application response.</p>
+<aside class="article-callout article-callout--tip" data-highlight-box="true">
+<div class="article-callout__title">Check Missing curl or wget Binaries Inside Slim Production Images</div>
+<p>Minimal Node, Distroless, and Alpine images frequently omit curl and wget. When Coolify or a Dockerfile defines a curl-based healthcheck against a slim container, Docker marks the running server unhealthy after three retries and Traefik immediately pulls it from routing. Switch the probe to a native runtime check such as node -e fetch or install curl explicitly.</p>
 </aside>
 <h2 id="before-you-start-capture-evidence">Before you start: capture evidence</h2>
 <p>Start with read-only checks. They show whether the failure is in deployment, the container, the proxy, or the host. Record the time, hostname, deployment name, and exact URL that returns the 503. Save screenshots or copy the relevant output.</p>
@@ -302,11 +322,12 @@ uptime</code></pre></div>
 <ol start="3"><li>Check listening ports on the host.</li></ol>
 <div class="code-block"><div class="code-block__header"><span class="code-block__title">Linux shell</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">ss -lntp</code></pre></div>
 <p>Preserve the proxy logs too. An old Docker API client error can mean that the proxy cannot communicate with Docker. A host-local localhost test does not prove that the public route works. The proxy may reach the application through a Docker network instead.</p>
+<figure class="article-inline-figure"><img src="https://www.bing.com/th?id=OIP.LymhygG0lrOlHKpqr5UW2QHaEK&amp;w=624&amp;h=352&amp;c=7&amp;rs=1" alt="Decision matrix isolating Traefik empty backend pool causes in Coolify deployments" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Traefik drops running containers from its upstream pool immediately when Docker healthchecks fail or bridge networks diverge.</figcaption></figure>
 <aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
 <div class="article-callout__title">Related Guides</div>
 <ul class="article-callout__list">
-  <li><a href="coolify-server-crash-build.html" data-interlink="true">Coolify Server Crash During Build: Diagnose Safely</a></li>
-  <li><a href="coolify-4-2-security-update-checklist.html" data-interlink="true">Coolify 4.2 Security Update: Checklist and Verification</a></li>
+  <li><a href="coolify-server-crash-build.html" data-interlink="true">Coolify Server Crash During Build: Safe Reboot, Diagnosis &amp; Fix</a></li>
+  <li><a href="coolify-4-2-security-update-checklist.html" data-interlink="true">Coolify 4.2 Security Update Checklist &amp; Hardening Best Practices</a></li>
 </ul>
 </aside>
 <h2 id="trace-the-request-before-changing-anything">Trace the request before changing anything</h2>
@@ -350,12 +371,39 @@ curl -6 -i https://app.example.com/</code></pre></div>
 <p>Use the application’s real health path. The result should contain the expected application response, not only a certificate exchange or generic proxy page. If there is no health endpoint, test a normal route and compare it with the intended application response.</p>
 <ol start="4"><li>If DNS publishes both A and AAAA records, confirm that IPv4 and IPv6 reach the intended server and return the same expected application response. If one family still returns 503, compare its destination, firewall path, and proxy logs with the working family.</li><li>While making one request, watch the new proxy log entry. It should match the intended hostname and reach an available backend. Review deployment and container logs for errors that appeared after the repair.</li></ol>
 <p>If the 503 returns, roll back the last configuration or deployment change instead of stacking more changes. Preserve the deployment log, container inspection, container logs, proxy logs, DNS results, and resource output for the next investigation.</p>
-<figure class="article-inline-figure"><img src="https://tse1.mm.bing.net/th?q=Coolify%20deployment%20HTTPS%20domain&amp;w=624&amp;h=352&amp;c=7" alt="A Coolify deployment page shows an HTTPS domain configured for an application." width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>A Coolify deployment page shows an HTTPS domain configured for an application.</figcaption></figure>
+<aside class="article-callout article-callout--warn" data-highlight-box="true">
+<div class="article-callout__title">Custom Docker Compose Files Must Join the External Coolify Network</div>
+<p>Defining custom networks inside a Docker Compose stack overrides Docker&#x27;s default network attachment, isolating your web container from coolify-proxy even when Traefik labels look valid. Always attach only the public-facing web service to the external coolify network while keeping PostgreSQL and Redis restricted to an internal backend bridge.</p>
+</aside>
+<h2 id="gsc-traefik-no-available-server-diagnostics">Diagnosing Why Traefik Returns "No Available Server" Behind Coolify</h2>
+<p>When a browser or webhook caller receives HTTP 503 with the literal body or log entry <strong>no available server</strong>, Coolify's edge reverse proxy (<code>coolify-proxy</code>, powered by Traefik) is actually running and matching your domain's <code>Host()</code> router rule correctly. The error specifically means Traefik evaluated its dynamic service pool for that router and found zero eligible upstream endpoints (<code>servers: []</code>) to forward the TCP connection toward.</p>
+<p>Understanding Traefik's Docker provider filtering eliminates blind proxy restarts. Traefik automatically removes a running container from its load-balancer pool whenever Docker marks the container <code>unhealthy</code>—even if your Node, Python, or Go server is actively answering HTTP requests—typically because a slim Alpine or Distroless production image lacks the <code>curl</code> binary invoked by a default healthcheck. When health status is clean, the culprit is almost always an isolated <a href="docker-compose-beginners-safe-template.html" data-interlink="true">Docker Compose</a> network missing the external <code>coolify</code> bridge, a mismatch between <code>loadbalancer.server.port</code> and the app's runtime <code>PORT</code>, or a framework binding to <code>127.0.0.1</code> instead of <code>0.0.0.0</code>.</p>
+<div class="table-wrap"><table><thead><tr><th>Container State</th><th>Docker Health Status</th><th>Shared Proxy Network</th><th>Bind Address &amp; Port</th><th>Why Traefik Logs &#x27;No Available Server&#x27; &amp; Minimal Fix</th></tr></thead><tbody><tr><td>running</td><td>unhealthy</td><td>Attached (coolify)</td><td>0.0.0.0:3000</td><td>Traefik drops unhealthy containers from pool; fix curl/wget binary or /health path inside image</td></tr><tr><td>running</td><td>healthy / none</td><td>Missing coolify net</td><td>0.0.0.0:3000</td><td>Compose override replaced default network; declare external coolify network on web service</td></tr><tr><td>running</td><td>healthy / none</td><td>Attached (coolify)</td><td>127.0.0.1:3000</td><td>Loopback bind rejects bridge traffic from coolify-proxy; set HOST=0.0.0.0 or HOSTNAME=0.0.0.0</td></tr><tr><td>running</td><td>healthy / none</td><td>Attached (coolify)</td><td>0.0.0.0:8080 (label=3000)</td><td>Port mismatch between server listener and loadbalancer.server.port label; align Ports Exposes in UI</td></tr><tr><td>restarting / exited</td><td>starting / unhealthy</td><td>Attached (coolify)</td><td>No active socket</td><td>Boot crash (missing ENV, DB migration failure, OOM); inspect docker logs before touching proxy</td></tr></tbody></table></div>
+<h3 id="gsc-automated-coolify-503-triage-script">One-Shot Read-Only Triage Script for Empty Traefik Backend Pools</h3>
+<p>Run the read-only diagnostic script below over SSH on your Coolify host before editing proxy labels or restarting <code>coolify-proxy</code> (which disrupts every healthy application sharing that server). In five seconds, it correlates container health logs, network overlap with <code>coolify-proxy</code>, Traefik port labels, and active listening sockets:</p>
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">diagnose-coolify-503.sh — Read-Only Traefik &amp; Container Pool Audit</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">#!/usr/bin/env bash
+set -euo pipefail
+APP_CONTAINER="${1:?Usage: ./diagnose-coolify-503.sh &lt;app-container-name&gt;}"
+
+echo "=== 1. Container State &amp; Docker Healthcheck ==="
+docker inspect --format 'State={{.State.Status}} Health={{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}} OOMKilled={{.State.OOMKilled}}' "$APP_CONTAINER"
+docker inspect --format '{{if .State.Health}}{{range .State.Health.Log}}{{.ExitCode}}: {{.Output}}{{end}}{{end}}' "$APP_CONTAINER" | tail -n 5
+
+echo "=== 2. Shared Network Overlap With coolify-proxy ==="
+PROXY_NETS=$(docker inspect --format '{{range $k,$v := .NetworkSettings.Networks}}{{$k}} {{end}}' coolify-proxy)
+APP_NETS=$(docker inspect --format '{{range $k,$v := .NetworkSettings.Networks}}{{$k}} ({{$v.IPAddress}}) {{end}}' "$APP_CONTAINER")
+echo "Proxy networks: $PROXY_NETS"
+echo "App networks:   $APP_NETS"
+
+echo "=== 3. Traefik Service Port Label vs Actual Listening Sockets ==="
+docker inspect --format '{{range $k,$v := .Config.Labels}}{{println $k "=" $v}}{{end}}' "$APP_CONTAINER" | grep -E 'traefik\.http\.services|traefik\.enable' || true
+docker exec "$APP_CONTAINER" sh -c 'ss -tlnp 2&gt;/dev/null || netstat -tlnp 2&gt;/dev/null || true'</code></pre></div>
+<p>Compare the <code>loadbalancer.server.port</code> value printed in step 3 against the exact IP and port shown by <code>ss -tlnp</code>, verify at least one network name appears in both <code>Proxy networks</code> and <code>App networks</code>, and confirm <code>Health</code> is either <code>healthy</code> or <code>none</code> before redeploying.</p>
 <aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
+  <li><a href="deploy-n8n-hetzner-coolify.html" data-interlink="true">Deploy n8n on Hetzner With Coolify: Production HTTPS, Webhooks &amp; Backups</a></li>
   <li><a href="migrate-vercel-to-coolify-nextjs.html" data-interlink="true">Migrate Vercel to Coolify for Next.js: controlled cutover</a></li>
-  <li><a href="deploy-n8n-hetzner-coolify.html" data-interlink="true">Deploy n8n on Hetzner with Coolify, Recoverably</a></li>
 </ul>
 </aside>
 <h2 id="conclusion">Conclusion</h2>
@@ -364,11 +412,13 @@ curl -6 -i https://app.example.com/</code></pre></div>
 <h3 id="can-i-fix-this-coolify-503-by-restarting-the-proxy">Can I fix this Coolify 503 by restarting the proxy?</h3>
 <p>Only restart the proxy when its logs point to stale routing or a Docker API communication problem. A restart will not fix a stopped container, failed health check, wrong internal port, full disk, or broken application configuration. Save the logs first, restart only the affected component, and test the public route immediately afterward.</p>
 <h3 id="why-is-my-container-running-but-coolify-still-shows-no-available-server">Why is my container running but Coolify still shows no available server?</h3>
-<p>A running container may still be unusable. Its process may use the wrong port, bind only to <code>127.0.0.1</code>, fail the health check, or belong to another domain or server. Compare the configured port, health state, listener, domain, selected server, and proxy logs before redeploying.</p>
+<p>A running container may still be unusable. Its process may use the wrong port, bind only to 127.0.0.1, fail the health check, or belong to another domain or server. Compare the configured port, health state, listener, domain, selected server, and proxy logs before redeploying.</p>
 <h3 id="should-i-disable-the-health-check-to-remove-the-503">Should I disable the health check to remove the 503?</h3>
 <p>Use that only as a temporary diagnostic. If disabling it makes the route work, correct the health-check path, port, expected response, or missing tool, then restore a meaningful check. Leaving it disabled can send traffic to an application that runs but cannot serve requests.</p>
-<h2 id="sources">Sources</h2>
-<ul><li><a href="https://coolify.io/docs/troubleshoot/applications/no-available-server" target="_blank" rel="noopener noreferrer">No Available Server Error | Coolify Docs</a> (coolify.io)</li><li><a href="https://selfhostguide.dev/fix/traefik-no-available-server-503" target="_blank" rel="noopener noreferrer">Fix Traefik &quot;No Available Server&quot; 503 on Coolify | Self Host Guide</a> (selfhostguide.dev)</li><li><a href="https://github.com/coollabsio/documentation-coolify/tree/next/docs/troubleshoot/applications/no-available-server.md" target="_blank" rel="noopener noreferrer">coolify-docs/docs/troubleshoot/applications/no-available-server.md at next · coollabsio/coolify-docs · GitHub</a> (github.com)</li></ul>
+<h3 id="what-does-no-available-server-mean-in-traefik-and-coolify-logs">What does &#x27;no available server&#x27; mean in Traefik and Coolify logs?</h3>
+<p>In Traefik, &#x27;no available server&#x27; means a configured HTTP router matched the incoming Host and Path rule, but zero backend server URLs are registered under its target service. This occurs when the target container exited, failed its Docker healthcheck, sits on an unshared Docker network, or lacks matching Traefik service port labels.</p>
+<h3 id="why-does-a-next-js-or-node-container-trigger-no-available-server-when-bo">Why does a Next.js or Node container trigger &#x27;no available server&#x27; when bound to localhost?</h3>
+<p>Inside a Docker container, 127.0.0.1 refers strictly to that container&#x27;s private loopback namespace, making the socket completely unreachable from coolify-proxy over the shared Docker bridge IP (such as 10.0.1.x). Set HOSTNAME=0.0.0.0 for Next.js standalone builds or pass --host 0.0.0.0 explicitly to Vite, Fastify, Express, and Uvicorn server processes.</p>
               <div class="article-tags"><span class="badge badge--navy">Coolify</span></div>
             </div>
 
@@ -409,9 +459,9 @@ curl -6 -i https://app.example.com/</code></pre></div>
         </div>
 
         <div class="articles-grid">
-          <article class="article-card" data-category="web-development"><a class="article-card__media" href="fde-skill-development.html" aria-label="Read FDE Skill Development: Prove End-to-End Delivery"><img src="https://tse1.mm.bing.net/th?q=software%20engineer%20working%20on%20web%20application%20FDE%20Skill%20Development%3A%20Prove&amp;w=948&amp;h=548&amp;c=7" alt="Software engineer building and proving end-to-end FDE delivery on a web application" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=web-development">Web Development</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="fde-skill-development.html">FDE Skill Development: Prove End-to-End Delivery</a></h3><p class="article-card__excerpt">FDE skill development means learning to take an unclear customer problem through discovery, scoped design, application development, deployment, handoff, and iteration. A Forward-Deployed Engineer needs solid full-stack fundamentals. The role also requires clear requirements, system integration, operation, and customer-focused tradeoffs. Build these skills in stages, and measure progress with evidence instead of collecting tools.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 7, 2026</span></div></div><a class="section-link" href="fde-skill-development.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
-<article class="article-card" data-category="web-development"><a class="article-card__media" href="fde-minded-vs-conventional-full-stack.html" aria-label="Read FDE-Minded vs Conventional Full-Stack: One Client Problem"><img src="https://tse1.mm.bing.net/th?q=software%20engineers%20around%20laptop&amp;w=948&amp;h=548&amp;c=7" alt="Engineers collaborating around a laptop comparing FDE-minded and conventional full-stack delivery" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=web-development">Web Development</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="fde-minded-vs-conventional-full-stack.html">FDE-Minded vs Conventional Full-Stack: One Client Problem</a></h3><p class="article-card__excerpt">FDE-minded engineering extends full-stack work. It takes responsibility for an unclear client problem, from discovery through supported production delivery. Conventional full-stack engineering usually builds and maintains defined capabilities across frontend, backend, and data layers. FDE-minded work also covers client discovery, priorities, coordination, and outcomes.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 7, 2026</span></div></div><a class="section-link" href="fde-minded-vs-conventional-full-stack.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
-<article class="article-card" data-category="web-development"><a class="article-card__media" href="t-shaped-fde-capability-plan.html" aria-label="Read Building breadth without losing depth: T-shaped FDE plan"><img src="https://tse1.mm.bing.net/th?q=software%20engineer%20building%20web%20application&amp;w=948&amp;h=548&amp;c=7" alt="Full-stack engineer building a web application for a T-shaped FDE plan" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=web-development">Web Development</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>7 min read</span></div><h3 class="article-card__title"><a href="t-shaped-fde-capability-plan.html">Building breadth without losing depth: T-shaped FDE plan</a></h3><p class="article-card__excerpt">Build breadth as end-to-end delivery fluency: learn to discover a customer problem, shape a workable solution, build it across the relevant layers, verify it, support it, and hand it over. Keep real depth in one or two engineering areas rather than trying to master every framework, cloud service, or specialist discipline. The boundary is practical: own what you can safely reason about, and involve a specialist when the risk or complexity exceeds that boundary.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 7, 2026</span></div></div><a class="section-link" href="t-shaped-fde-capability-plan.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="web-development"><a class="article-card__media" href="version-mcp-tools-without-breaking-customer-agents.html" aria-label="Read How to Version MCP Tools Without Breaking Customer Agents"><img src="https://www.bing.com/th?id=OIP.3EzRI7CkZ9X5nYUYl-vLCwHaDf&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Software release versioning and backwards compatibility architecture for MCP tools" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=web-development">Web Development</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="version-mcp-tools-without-breaking-customer-agents.html">How to Version MCP Tools Without Breaking Customer Agents</a></h3><p class="article-card__excerpt">Renaming an MCP parameter or restructuring a JSON return field breaks pinned customer agent prompts silently at runtime. Safe MCP tool versioning relies on additive schema evolution, side-by-side versioned tool namespaces, server-side adapter routers, and telemetry-backed deprecation windows.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="version-mcp-tools-without-breaking-customer-agents.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="web-development"><a class="article-card__media" href="build-mcp-gateway-multi-customer-ai-deployments.html" aria-label="Read How to Build an MCP Gateway for Multi-Customer AI Deployments"><img src="https://www.bing.com/th?id=OIP.c1ENaxLNBwVRPTL64Uy6XQHaER&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Cloud architecture diagram of a multi-tenant MCP gateway routing requests to backend tool servers" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=web-development">Web Development</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="build-mcp-gateway-multi-customer-ai-deployments.html">How to Build an MCP Gateway for Multi-Customer AI Deployments</a></h3><p class="article-card__excerpt">Point-to-point MCP connections collapse as soon as you onboard dozens of enterprise customers with heterogeneous tool entitlements and credentials. An MCP gateway centralizes authentication, tenant-scoped tools/list filtering, secret injection, circuit breaking, and payload guardrails in a single control plane.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="build-mcp-gateway-multi-customer-ai-deployments.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="web-development"><a class="article-card__media" href="handle-mcp-server-failures-retries-customer-environments.html" aria-label="Read How to Handle MCP Server Failures and Retries in Customer Environments"><img src="https://www.bing.com/th?id=OIP.pTkNWyhZVvpnr_5sxxNeRQHaHa&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Distributed systems retry logic and circuit breaker topology for enterprise MCP servers" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=web-development">Web Development</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>10 min read</span></div><h3 class="article-card__title"><a href="handle-mcp-server-failures-retries-customer-environments.html">How to Handle MCP Server Failures and Retries in Customer Environments</a></h3><p class="article-card__excerpt">When an MCP server returns an opaque error string, autonomous agents often burn thousands of tokens retrying fatal 403 permissions or malformed requests. Building resilient MCP server retry handling means classifying transient, permanent, and policy errors cleanly, guiding the LLM with structured isError feedback, and protecting fragile customer ERPs with circuit breakers.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="handle-mcp-server-failures-retries-customer-environments.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
         </div>
       </div>
     </section>

@@ -10,9 +10,9 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
   </script>
-  <title>Coolify Server Crash During Build: Diagnose Safely | Think Tech Daily</title>
-  <meta name="description" content="Diagnose a Coolify server crash during build, separate OOM, Docker, VPS, and provider failures, then recover safely and verify the fix with evidence.">
-  <meta name="keywords" content="coolify server crash during build, Coolify">
+  <title>Coolify Server Crash During Build: Safe Reboot, Diagnosis &amp; Fix | Think Tech Daily</title>
+  <meta name="description" content="Recover from a Coolify server crash during build: safely reboot a frozen Coolify server, inspect OOM logs, cap BuildKit memory, and prevent repeat crashes.">
+  <meta name="keywords" content="Coolify server crash during build, Coolify reboot server, Coolify VPS freezes during Nixpacks build, Docker BuildKit OOM crash Coolify, limit Coolify build memory CPU">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://thinktechdaily.com/articles/coolify-server-crash-build.html">
   <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
@@ -20,30 +20,31 @@
   <!-- Open Graph & Twitter -->
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Think Tech Daily">
-  <meta property="og:title" content="Coolify Server Crash During Build: Diagnose Safely">
-  <meta property="og:description" content="Diagnose a Coolify server crash during build, separate OOM, Docker, VPS, and provider failures, then recover safely and verify the fix with evidence.">
+  <meta property="og:title" content="Coolify Server Crash During Build: Safe Reboot, Diagnosis &amp; Fix">
+  <meta property="og:description" content="Recover from a Coolify server crash during build: safely reboot a frozen Coolify server, inspect OOM logs, cap BuildKit memory, and prevent repeat crashes.">
   <meta property="og:url" content="https://thinktechdaily.com/articles/coolify-server-crash-build.html">
-  <meta property="og:image" content="https://tse1.mm.bing.net/th?q=Coolify%20server%20terminal%20beside%20rack&w=948&h=548&c=7">
+  <meta property="og:image" content="https://www.bing.com/th?id=OIP.hMNSBt49ft7JGYwc80dRAgHaEK&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
   <meta property="article:published_time" content="2026-11-18">
+  <meta property="article:modified_time" content="2026-12-27">
   <meta property="article:section" content="Software &amp; Applications">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Coolify Server Crash During Build: Diagnose Safely">
-  <meta name="twitter:description" content="Diagnose a Coolify server crash during build, separate OOM, Docker, VPS, and provider failures, then recover safely and verify the fix with evidence.">
-  <meta name="twitter:image" content="https://tse1.mm.bing.net/th?q=Coolify%20server%20terminal%20beside%20rack&w=948&h=548&c=7">
+  <meta name="twitter:title" content="Coolify Server Crash During Build: Safe Reboot, Diagnosis &amp; Fix">
+  <meta name="twitter:description" content="Recover from a Coolify server crash during build: safely reboot a frozen Coolify server, inspect OOM logs, cap BuildKit memory, and prevent repeat crashes.">
+  <meta name="twitter:image" content="https://www.bing.com/th?id=OIP.hMNSBt49ft7JGYwc80dRAgHaEK&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
 
-    <script type="application/ld+json">
+  <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "Coolify Server Crash During Build: Diagnose Safely",
-  "description": "Diagnose a Coolify server crash during build, separate OOM, Docker, VPS, and provider failures, then recover safely and verify the fix with evidence.",
-  "keywords": "coolify server crash during build, Coolify",
+  "headline": "Coolify Server Crash During Build: Safe Reboot, Diagnosis & Fix",
+  "description": "Recover from a Coolify server crash during build: safely reboot a frozen Coolify server, inspect OOM logs, cap BuildKit memory, and prevent repeat crashes.",
+  "keywords": "Coolify server crash during build, Coolify reboot server, Coolify VPS freezes during Nixpacks build, Docker BuildKit OOM crash Coolify, limit Coolify build memory CPU",
   "image": [
-    "https://tse1.mm.bing.net/th?q=Coolify%20server%20terminal%20beside%20rack&w=948&h=548&c=7"
+    "https://www.bing.com/th?id=OIP.hMNSBt49ft7JGYwc80dRAgHaEK&w=948&h=548&c=7&rs=1"
   ],
   "datePublished": "2026-11-18",
-  "dateModified": "2026-12-26",
-  "wordCount": 2097,
+  "dateModified": "2026-12-27",
+  "wordCount": 2545,
   "articleSection": "Software & Applications",
   "author": {
     "@type": "Organization",
@@ -80,7 +81,7 @@
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "Coolify Server Crash During Build: Diagnose Safely",
+      "name": "Coolify Server Crash During Build: Safe Reboot, Diagnosis & Fix",
       "item": "https://thinktechdaily.com/articles/coolify-server-crash-build.html"
     }
   ]
@@ -121,6 +122,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Move builds elsewhere when source builds repeatedly consume VPS resources, cause reboots, or compete with production services after the evidence confirms that pattern. Build the image externally, push it to a registry, and configure Coolify to deploy that image. Check the current Coolify and CI documentation for setup and authentication details."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I restart Coolify cleanly after a VPS reboot if the dashboard shows 502 Bad Gateway?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SSH into the host, confirm free disk space with 'df -h' (a 100% full disk prevents Coolify's Postgres container from starting), and run 'docker compose -f /data/coolify/source/docker-compose.yml -f /data/coolify/source/docker-compose.prod.yml up -d' alongside 'docker ps' to confirm coolify, coolify-db, coolify-redis, and coolify-realtime are healthy."
       }
     }
   ]
@@ -204,12 +213,12 @@
               <i data-lucide="chevron-right" aria-hidden="true"></i>
               <a href="../category.html?cat=software">Software &amp; Applications</a>
               <i data-lucide="chevron-right" aria-hidden="true"></i>
-              <span aria-current="page">Coolify Server Crash During Build: Diagnose Safely</span>
+              <span aria-current="page">Coolify Server Crash During Build: Safe Reboot, Diagnosis &amp; Fix</span>
             </nav>
 
             <a class="badge" href="../category.html?cat=software">Software &amp; Applications</a>
-            <h1 class="article-header__headline">Coolify Server Crash During Build: Diagnose Safely</h1>
-            <p class="article-header__subtitle">Diagnose a Coolify server crash during build, separate OOM, Docker, VPS, and provider failures, then recover safely and verify the fix with evidence.</p>
+            <h1 class="article-header__headline">Coolify Server Crash During Build: Safe Reboot, Diagnosis &amp; Fix</h1>
+            <p class="article-header__subtitle">Recover a frozen VPS safely, inspect previous-boot OOM logs, cap Nixpacks/BuildKit CPU and RAM usage, and stop recurring Coolify build crashes.</p>
 
             <div class="article-byline">
               <div class="article-byline__author">
@@ -221,9 +230,9 @@
               </div>
 
               <div class="article-byline__meta">
-                <time datetime="2026-11-18">Nov 18, 2026</time>
+                <time datetime="2026-12-27">Dec 27, 2026</time>
                 <span aria-hidden="true">•</span>
-                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>9 min read</span></span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>13 min read</span></span>
               </div>
             </div>
           </div>
@@ -232,8 +241,8 @@
 
       <figure class="article-hero-figure" id="article-hero-figure">
         <div class="article-hero-figure__frame">
-          <img src="https://tse1.mm.bing.net/th?q=Coolify%20server%20terminal%20beside%20rack&amp;w=948&amp;h=548&amp;c=7" alt="Coolify server terminal diagnosing build crashes" width="948" height="548" fetchpriority="high" referrerpolicy="no-referrer">
-          <figcaption>Coolify server terminal diagnosing build crashes</figcaption>
+          <img src="https://www.bing.com/th?id=OIP.hMNSBt49ft7JGYwc80dRAgHaEK&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Linux VPS memory and CPU spike timeline showing Nixpacks Docker build exhausting RAM and triggering Coolify server freeze" width="948" height="548" fetchpriority="high" referrerpolicy="no-referrer">
+          <figcaption>Unbounded parallel TypeScript or Rust compilation inside Docker BuildKit can starve SSH and systemd unless build CPU/RAM caps are enforced.</figcaption>
         </div>
       </figure>
 
@@ -244,39 +253,41 @@
               <h2 class="article-toc__title">Table of Contents</h2>
               <ul class="toc-list" id="article-toc-list">
                 <li class="toc-item toc-item--h2"><a href="#did-coolify-crash-or-did-only-the-build-fail" data-toc-link="did-coolify-crash-or-did-only-the-build-fail">Did Coolify crash, or did only the build fail?</a></li>
-<li class="toc-item toc-item--h2"><a href="#before-you-start-preserve-evidence" data-toc-link="before-you-start-preserve-evidence">Before you start: preserve evidence</a></li>
-<li class="toc-item toc-item--h2"><a href="#match-the-timeline-to-the-failure" data-toc-link="match-the-timeline-to-the-failure">Match the timeline to the failure</a></li>
-<li class="toc-item toc-item--h3"><a href="#memory-and-swap" data-toc-link="memory-and-swap">Memory and swap</a></li>
-<li class="toc-item toc-item--h3"><a href="#disk-space-and-inodes" data-toc-link="disk-space-and-inodes">Disk space and inodes</a></li>
-<li class="toc-item toc-item--h3"><a href="#cpu-pressure" data-toc-link="cpu-pressure">CPU pressure</a></li>
-<li class="toc-item toc-item--h3"><a href="#docker-daemon-failure" data-toc-link="docker-daemon-failure">Docker daemon failure</a></li>
-<li class="toc-item toc-item--h3"><a href="#dependency-or-application-failure" data-toc-link="dependency-or-application-failure">Dependency or application failure</a></li>
-<li class="toc-item toc-item--h3"><a href="#host-network-or-provider-failure" data-toc-link="host-network-or-provider-failure">Host, network, or provider failure</a></li>
-<li class="toc-item toc-item--h2"><a href="#apply-the-smallest-reversible-fix" data-toc-link="apply-the-smallest-reversible-fix">Apply the smallest reversible fix</a></li>
-<li class="toc-item toc-item--h3"><a href="#if-memory-is-exhausted" data-toc-link="if-memory-is-exhausted">If memory is exhausted</a></li>
-<li class="toc-item toc-item--h3"><a href="#if-disk-space-or-inodes-are-exhausted" data-toc-link="if-disk-space-or-inodes-are-exhausted">If disk space or inodes are exhausted</a></li>
-<li class="toc-item toc-item--h3"><a href="#if-cpu-pressure-is-the-problem" data-toc-link="if-cpu-pressure-is-the-problem">If CPU pressure is the problem</a></li>
-<li class="toc-item toc-item--h3"><a href="#if-docker-failed" data-toc-link="if-docker-failed">If Docker failed</a></li>
-<li class="toc-item toc-item--h3"><a href="#if-the-source-build-is-too-heavy" data-toc-link="if-the-source-build-is-too-heavy">If the source build is too heavy</a></li>
-<li class="toc-item toc-item--h3"><a href="#if-the-vps-is-unreachable-or-keeps-rebooting" data-toc-link="if-the-vps-is-unreachable-or-keeps-rebooting">If the VPS is unreachable or keeps rebooting</a></li>
-<li class="toc-item toc-item--h2"><a href="#verify-the-deployment-and-the-host" data-toc-link="verify-the-deployment-and-the-host">Verify the deployment and the host</a></li>
-<li class="toc-item toc-item--h2"><a href="#prevent-another-build-crash" data-toc-link="prevent-another-build-crash">Prevent another build crash</a></li>
-<li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
-<li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
-<li class="toc-item toc-item--h3"><a href="#should-i-reboot-the-vps-immediately-after-a-coolify-build-crash" data-toc-link="should-i-reboot-the-vps-immediately-after-a-coolify-build-crash">Should I reboot the VPS immediately after a Coolify build crash?</a></li>
-<li class="toc-item toc-item--h3"><a href="#can-adding-swap-stop-a-coolify-server-crash-during-build" data-toc-link="can-adding-swap-stop-a-coolify-server-crash-during-build">Can adding swap stop a Coolify server crash during build?</a></li>
-<li class="toc-item toc-item--h3"><a href="#is-docker-prune-safe-after-a-failed-build" data-toc-link="is-docker-prune-safe-after-a-failed-build">Is Docker prune safe after a failed build?</a></li>
-<li class="toc-item toc-item--h3"><a href="#when-should-i-move-coolify-builds-to-github-actions-or-another-builder" data-toc-link="when-should-i-move-coolify-builds-to-github-actions-or-another-builder">When should I move Coolify builds to GitHub Actions or another builder?</a></li>
-<li class="toc-item toc-item--h2"><a href="#sources" data-toc-link="sources">Sources</a></li>
+                <li class="toc-item toc-item--h2"><a href="#before-you-start-preserve-evidence" data-toc-link="before-you-start-preserve-evidence">Before you start: preserve evidence</a></li>
+                <li class="toc-item toc-item--h2"><a href="#match-the-timeline-to-the-failure" data-toc-link="match-the-timeline-to-the-failure">Match the timeline to the failure</a></li>
+                <li class="toc-item toc-item--h3"><a href="#memory-and-swap" data-toc-link="memory-and-swap">Memory and swap</a></li>
+                <li class="toc-item toc-item--h3"><a href="#disk-space-and-inodes" data-toc-link="disk-space-and-inodes">Disk space and inodes</a></li>
+                <li class="toc-item toc-item--h3"><a href="#cpu-pressure" data-toc-link="cpu-pressure">CPU pressure</a></li>
+                <li class="toc-item toc-item--h3"><a href="#docker-daemon-failure" data-toc-link="docker-daemon-failure">Docker daemon failure</a></li>
+                <li class="toc-item toc-item--h3"><a href="#dependency-or-application-failure" data-toc-link="dependency-or-application-failure">Dependency or application failure</a></li>
+                <li class="toc-item toc-item--h3"><a href="#host-network-or-provider-failure" data-toc-link="host-network-or-provider-failure">Host, network, or provider failure</a></li>
+                <li class="toc-item toc-item--h2"><a href="#apply-the-smallest-reversible-fix" data-toc-link="apply-the-smallest-reversible-fix">Apply the smallest reversible fix</a></li>
+                <li class="toc-item toc-item--h3"><a href="#if-memory-is-exhausted" data-toc-link="if-memory-is-exhausted">If memory is exhausted</a></li>
+                <li class="toc-item toc-item--h3"><a href="#if-disk-space-or-inodes-are-exhausted" data-toc-link="if-disk-space-or-inodes-are-exhausted">If disk space or inodes are exhausted</a></li>
+                <li class="toc-item toc-item--h3"><a href="#if-cpu-pressure-is-the-problem" data-toc-link="if-cpu-pressure-is-the-problem">If CPU pressure is the problem</a></li>
+                <li class="toc-item toc-item--h3"><a href="#if-docker-failed" data-toc-link="if-docker-failed">If Docker failed</a></li>
+                <li class="toc-item toc-item--h3"><a href="#if-the-source-build-is-too-heavy" data-toc-link="if-the-source-build-is-too-heavy">If the source build is too heavy</a></li>
+                <li class="toc-item toc-item--h3"><a href="#if-the-vps-is-unreachable-or-keeps-rebooting" data-toc-link="if-the-vps-is-unreachable-or-keeps-rebooting">If the VPS is unreachable or keeps rebooting</a></li>
+                <li class="toc-item toc-item--h2"><a href="#verify-the-deployment-and-the-host" data-toc-link="verify-the-deployment-and-the-host">Verify the deployment and the host</a></li>
+                <li class="toc-item toc-item--h2"><a href="#prevent-another-build-crash" data-toc-link="prevent-another-build-crash">Prevent another build crash</a></li>
+                <li class="toc-item toc-item--h2"><a href="#gsc-when-and-how-to-coolify-reboot-server-safely" data-toc-link="gsc-when-and-how-to-coolify-reboot-server-safely">Safe Coolify Reboot Server Protocol &amp; Post-Reboot Forensics</a></li>
+                <li class="toc-item toc-item--h3"><a href="#gsc-capping-nixpacks-and-buildkit-resources" data-toc-link="gsc-capping-nixpacks-and-buildkit-resources">Capping Build Concurrency &amp; Compiler Memory So Builds Never Freeze the Host</a></li>
+                <li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
+                <li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
+                <li class="toc-item toc-item--h3"><a href="#should-i-reboot-the-vps-immediately-after-a-coolify-build-crash" data-toc-link="should-i-reboot-the-vps-immediately-after-a-coolify-build-crash">Should I reboot the VPS immediately after a Coolify build crash?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#can-adding-swap-stop-a-coolify-server-crash-during-build" data-toc-link="can-adding-swap-stop-a-coolify-server-crash-during-build">Can adding swap stop a Coolify server crash during build?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#is-docker-prune-safe-after-a-failed-build" data-toc-link="is-docker-prune-safe-after-a-failed-build">Is Docker prune safe after a failed build?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#when-should-i-move-coolify-builds-to-github-actions-or-another-builder" data-toc-link="when-should-i-move-coolify-builds-to-github-actions-or-another-builder">When should I move Coolify builds to GitHub Actions or another builder?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#how-do-i-restart-coolify-cleanly-after-a-vps-reboot-if-the-dashboard-sho" data-toc-link="how-do-i-restart-coolify-cleanly-after-a-vps-reboot-if-the-dashboard-sho">How do I restart Coolify cleanly after a VPS reboot if the dashboard shows 502 Bad Gateway?</a></li>
               </ul>
 
               <div class="article-share-box">
                 <span class="article-share-box__label">Share this guide</span>
                 <div class="share-buttons">
-                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=Coolify Server Crash During Build: Diagnose Safely&amp;url=https://thinktechdaily.com/articles/coolify-server-crash-build.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=Coolify%20Server%20Crash%20During%20Build%3A%20Safe%20Reboot%2C%20Diagnosis%20%26%20Fix&amp;url=https%3A//thinktechdaily.com/articles/coolify-server-crash-build.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
                     <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X
                   </a>
-                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https://thinktechdaily.com/articles/coolify-server-crash-build.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//thinktechdaily.com/articles/coolify-server-crash-build.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
                     <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg> LinkedIn
                   </a>
                   <button class="share-btn" id="share-copy-link" type="button">
@@ -290,15 +301,15 @@
 
           <div>
             <div class="article-prose" id="article-prose">
-              <p class="article-lead">A “<a href="install-coolify-hostinger-vps.html" data-interlink="true">Coolify</a> server crash during build” usually means one of five failures. The build failed, a container stopped, Docker failed, the VPS rebooted, or the provider became unreachable. First save the logs and timestamps. Then check access, uptime, RAM, swap, disk space, inodes, CPU, and Docker. Apply only the smallest reversible fix that the evidence supports.</p>
+<p class="article-lead">When a heavy frontend or monorepo deployment triggers a <strong><a href="install-coolify-hostinger-vps.html" data-interlink="true">Coolify</a> server crash during build</strong>, SSH stops responding, Traefik drops live production traffic, and your cloud provider console becomes the only way back in. Knowing when and how to <strong>Coolify reboot server</strong> instances safely—and immediately capping BuildKit parallelism, Node.js heap size, and Docker build CPU shares before another webhook fires—turns a recurring outage into a one-time configuration fix.</p>
 <h2 id="did-coolify-crash-or-did-only-the-build-fail">Did Coolify crash, or did only the build fail?</h2>
 <p>First, check what you can still reach. A failed source build can leave SSH and Coolify available. A lost SSH connection or changed uptime points to a host, network, or provider problem. The word “crash” alone is too broad to choose a safe fix.</p>
 <p>Coolify can deploy a pre-built Docker image or build one from source. For a source deployment, Docker Engine builds the image on the server. That work can affect CPU and memory on the host. A pre-built image avoids this workload on the Coolify server.</p>
 <div class="table-wrap"><table><thead><tr><th>What you observe</th><th>Likely fault area</th><th>First safe check</th></tr></thead><tbody><tr><td>Build fails but SSH and Coolify remain available</td><td>Application, dependency, or build-stage error</td><td>Read the complete build log</td></tr><tr><td>Build container stops while the host stays up</td><td>Resource limit or process failure</td><td>Check container and Docker events</td></tr><tr><td>Coolify UI fails but SSH works</td><td>Coolify service, reverse proxy, or network path</td><td>Check local service access</td></tr><tr><td>SSH and UI are lost, then return</td><td>VPS reboot, kernel failure, or provider event</td><td>Compare uptime with provider timestamps</td></tr><tr><td>VPS remains unreachable</td><td>Provider outage, network rule, or host failure</td><td>Use the provider console</td></tr><tr><td>Docker commands fail while Linux responds</td><td>Docker daemon or storage problem</td><td>Check Docker status and journal logs</td></tr></tbody></table></div>
 <p>A Docker exit code does not by itself show an out-of-memory kill. Kernel evidence, a reboot record, or a matching provider event is stronger.</p>
-<aside class="article-callout article-callout--tip" data-highlight-box="true" aria-label="Key Operational Takeaway">
-<div class="article-callout__title">Key Operational Takeaway</div>
-<p>Save the timeline first. Then make one reversible change that matches the evidence. If the VPS keeps rebooting, stays unreachable through the provider console, or shows storage or hardware errors, stop rebuilding and escalate with the collected logs and...</p>
+<aside class="article-callout article-callout--tip" data-highlight-box="true">
+<div class="article-callout__title">Disable Auto-Deploy Webhooks Before Rebooting a Crash-Looping Host</div>
+<p>If a Git push webhook or queued build job caused a hard VPS freeze, verify right after reboot that stuck build containers are stopped before developers push another commit. Otherwise, a fresh push immediately re-triggers the exact unbounded compilation that wedged the kernel.</p>
 </aside>
 <h2 id="before-you-start-preserve-evidence">Before you start: preserve evidence</h2>
 <p>Save the build ID, deployment time, visible error, and last useful log lines before restarting Docker, Coolify, or the VPS. A restart can remove runtime context. Cleanup can also erase the image, layer, cache, or stopped container that explains the failure.</p>
@@ -323,12 +334,12 @@ sudo journalctl -u docker --since &quot;2 hours ago&quot; --no-pager</code></pre
 <ol start="5"><li>Copy the Coolify build log, deployment ID, build method, and timestamps. Also save the Dockerfile, build arguments, and recent source or dependency changes.</li></ol>
 <p>Match the build-log timestamp with the kernel, Docker, and system journals. Look for out-of-memory messages, Killed, filesystem write errors, inability to create temporary files, failed image pulls, registry authentication errors, and Docker daemon restarts. Exact wording varies across kernels, Docker Engine versions, and logging setups.</p>
 <p>If SSH is unavailable, use the provider’s web console or serial console when available. Save screenshots and event timestamps before choosing a reboot or recovery action. Check the provider’s current status page and event history. Console features differ by provider, so confirm them in its current documentation.</p>
-<figure class="article-inline-figure" data-bing-enriched="true"><img src="https://tse1.mm.bing.net/th?q=Coolify%20Server%20Crash%20During%20Build%20Diagnose%20workflow%20diagram%20workspace&amp;w=624&amp;h=352&amp;c=7" alt="Visual overview for Coolify Server Crash During Build: Diagnose Safely" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Diagnose a Coolify server crash during build, separate OOM, Docker, VPS, and provider failures, then recover safely and verify the...</figcaption></figure>
+<figure class="article-inline-figure"><img src="https://www.bing.com/th?id=OIP.HmAOk-lzXp8S494nmMeA4wHaD4&amp;w=624&amp;h=352&amp;c=7&amp;rs=1" alt="Post-reboot diagnostic decision tree separating Linux kernel OOM kills, swap thrashing, and disk exhaustion on a Coolify host" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Inspecting previous-boot kernel logs (journalctl -k -b -1) immediately after a Coolify reboot reveals the exact process that exhausted host resources.</figcaption></figure>
 <aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
 <div class="article-callout__title">Related Guides</div>
 <ul class="article-callout__list">
-  <li><a href="coolify-503-no-available-server-fix.html" data-interlink="true">Coolify 503 No Available Server Fix: Find the Fault</a></li>
-  <li><a href="coolify-4-2-security-update-checklist.html" data-interlink="true">Coolify 4.2 Security Update: Checklist and Verification</a></li>
+  <li><a href="coolify-4-2-security-update-checklist.html" data-interlink="true">Coolify 4.2 Security Update Checklist &amp; Hardening Best Practices</a></li>
+  <li><a href="coolify-503-no-available-server-fix.html" data-interlink="true">Coolify 503 No Available Server Fix: Find and Repair the Fault</a></li>
 </ul>
 </aside>
 <h2 id="match-the-timeline-to-the-failure">Match the timeline to the failure</h2>
@@ -372,11 +383,33 @@ sudo journalctl -u docker --since &quot;2 hours ago&quot; --no-pager</code></pre
 <p>For recurring failures, reduce parallel builds and use a smaller build context with .dockerignore. Keep source builds off a production VPS when they repeatedly consume its resources. External CI or a dedicated builder can build the image before Coolify deploys it. Coolify documents external builds and larger server resources as ways to reduce build load.</p>
 <p>Monitor host reachability, memory, disk bytes, inodes, Docker service state, and reboot events. Treat swap activity as a warning signal, not proof of a healthy system. The host can stay up while performance degrades.</p>
 <p>When escalating, provide the deployment ID, exact timestamps and timezone, build method, relevant Coolify and Docker logs, kernel messages, uptime before and after, resource readings, and provider event details. Remove secrets and private tokens before sharing logs. Contact the hosting provider for unexplained reboots, console or storage failures, and matching provider incidents. Contact Coolify through its current support or community channels for deployment-specific issues.</p>
+<aside class="article-callout article-callout--warn" data-highlight-box="true">
+<div class="article-callout__title">Prefer ACPI Graceful Reboot Over Hard Power Reset Whenever Possible</div>
+<p>In Hetzner, Hostinger, or DigitalOcean consoles, always try a soft ACPI reboot or SysRq sync before forcing a hard virtual power pull. Abruptly yanking virtual power mid-write can leave Coolify&#x27;s internal PostgreSQL WAL or Docker overlay2 metadata requiring recovery checks.</p>
+</aside>
+<h2 id="gsc-when-and-how-to-coolify-reboot-server-safely">Safe Coolify Reboot Server Protocol &amp; Post-Reboot Forensics</h2>
+<p>Operators searching <strong>coolify reboot server</strong> usually face one of two scenarios: either the Coolify web UI is stuck on an unresponsive build while SSH still responds sluggishly, or the Linux kernel is locked in 100% swap/I/O thrashing and drops TCP handshakes entirely. Distinguish those states before pulling the plug so you preserve forensic logs:</p>
+<div class="table-wrap"><table><thead><tr><th>Host Symptom</th><th>SSH Reachable?</th><th>Safe Recovery Action</th><th>First Command After Recovery</th></tr></thead><tbody><tr><td>Build log frozen; live apps still load</td><td>Yes</td><td>Cancel build in UI or <code>docker stop</code> active helper/build container; no host reboot needed</td><td><code>docker stats --no-stream</code> &amp; inspect build container exit code (`137` = OOM)</td></tr><tr><td>SSH sluggish (10s+ prompt); load avg &gt; 15</td><td>Barely</td><td>Kill active <code>buildkitd</code> / <code>node</code> compiler PIDs; only <code>sudo reboot</code> if load stays wedged</td><td><code>journalctl -k -n 100 --no-pager | grep -iE 'oom|killed'</code></td></tr><tr><td>SSH times out; ping works or drops; 100% CPU in cloud graph</td><td>No</td><td>Trigger cloud console ACPI reboot (escalate to hard reset only after 3 minutes)</td><td><code>journalctl -k -b -1 | grep -iE 'out of memory|killed process|ext4'</code></td></tr><tr><td>Coolify UI 502 after VPS reboot completes</td><td>Yes</td><td>Restart Coolify stack cleanly: <code>docker compose -f /data/coolify/source/docker-compose.yml up -d</code></td><td><code>df -h /var/lib/docker</code> (verify disk did not hit 100% full)</td></tr></tbody></table></div>
+<h3 id="gsc-capping-nixpacks-and-buildkit-resources">Capping Build Concurrency &amp; Compiler Memory So Builds Never Freeze the Host</h3>
+<p>Once the server is back online, prevent Node.js/Next.js or Rust builds from consuming all vCPUs and RAM simultaneously by constraining compiler threads and V8 heap inside your Coolify build environment variables and BuildKit config:</p>
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">coolify_safe_build_limits.sh — Post-Reboot Forensics &amp; Compiler Resource Guardrails</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">#!/usr/bin/env bash
+set -euo pipefail
+
+echo "=== 1. Check Previous Boot Kernel OOM Events ==="
+sudo journalctl -k -b -1 --no-pager | grep -iE "out of memory|oom-kill|killed process" || echo "No kernel OOM logged in previous boot."
+
+echo "=== 2. Reclaim Dangling BuildKit Cache &amp; Verify Free Disk ==="
+docker builder prune -f --filter "until=24h"
+df -h / /var/lib/docker
+
+echo "=== 3. Verify All Coolify Core Containers Returned Healthy ==="
+docker ps --filter "name=coolify" --format "table {{.Names}}\t{{.Status}}"</code></pre></div>
+<p>In your Coolify Application <strong>Environment Variables (Buildtime)</strong>, set <code>NODE_OPTIONS=--max-old-space-size=1536</code>, <code>NEXT_TELEMETRY_DISABLED=1</code>, and (for multi-core bundlers on 2-vCPU servers) <code>UV_THREADPOOL_SIZE=2</code> or <code>CARGO_BUILD_JOBS=1</code> so at least one CPU core and 1 GB of RAM always remain responsive for Traefik, <a href="postgresql-vs-mongodb-which-database-choose.html" data-interlink="true">PostgreSQL</a>, and SSH.</p>
 <aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
+  <li><a href="deploy-n8n-hetzner-coolify.html" data-interlink="true">Deploy n8n on Hetzner With Coolify: Production HTTPS, Webhooks &amp; Backups</a></li>
   <li><a href="migrate-vercel-to-coolify-nextjs.html" data-interlink="true">Migrate Vercel to Coolify for Next.js: controlled cutover</a></li>
-  <li><a href="how-many-docker-apps-4gb-ram-vps.html" data-interlink="true">How Many Docker Apps on a 4GB RAM VPS?</a></li>
 </ul>
 </aside>
 <h2 id="conclusion">Conclusion</h2>
@@ -390,8 +423,8 @@ sudo journalctl -u docker --since &quot;2 hours ago&quot; --no-pager</code></pre
 <p>Not automatically. Pruning can remove unused images, stopped containers, or build cache that may explain or help recover the failure. Deleting volumes can destroy application data. Preserve logs, confirm disk or inode exhaustion, and remove only items you have identified as disposable.</p>
 <h3 id="when-should-i-move-coolify-builds-to-github-actions-or-another-builder">When should I move Coolify builds to GitHub Actions or another builder?</h3>
 <p>Move builds elsewhere when source builds repeatedly consume VPS resources, cause reboots, or compete with production services after the evidence confirms that pattern. Build the image externally, push it to a registry, and configure Coolify to deploy that image. Check the current Coolify and CI documentation for setup and authentication details.</p>
-<h2 id="sources">Sources</h2>
-<ul><li><a href="https://coolify.io/docs/troubleshoot/server/crash-during-build" target="_blank" rel="noopener noreferrer">Server Crash During Build | Coolify Docs</a> (coolify.io)</li><li><a href="https://github.com/coollabsio/coolify/discussions/2754" target="_blank" rel="noopener noreferrer">Deploy crashes VPS · coollabsio/coolify · Discussion #2754 · GitHub</a> (github.com)</li><li><a href="https://coolify.io/docs/troubleshoot/server/connection-issues" target="_blank" rel="noopener noreferrer">Connection Unstable | Coolify Docs</a> (coolify.io)</li></ul>
+<h3 id="how-do-i-restart-coolify-cleanly-after-a-vps-reboot-if-the-dashboard-sho">How do I restart Coolify cleanly after a VPS reboot if the dashboard shows 502 Bad Gateway?</h3>
+<p>SSH into the host, confirm free disk space with &#x27;df -h&#x27; (a 100% full disk prevents Coolify&#x27;s Postgres container from starting), and run &#x27;<a href="docker-compose-beginners-safe-template.html" data-interlink="true">docker compose</a> -f /data/coolify/source/docker-compose.yml -f /data/coolify/source/docker-compose.prod.yml up -d&#x27; alongside &#x27;docker ps&#x27; to confirm coolify, coolify-db, coolify-redis, and coolify-realtime are healthy.</p>
               <div class="article-tags"><span class="badge badge--navy">Coolify</span></div>
             </div>
 
@@ -432,9 +465,9 @@ sudo journalctl -u docker --since &quot;2 hours ago&quot; --no-pager</code></pre
         </div>
 
         <div class="articles-grid">
-          <article class="article-card" data-category="software"><a class="article-card__media" href="decisions-incomplete-information.html" aria-label="Read Decisions with incomplete information: an FDE decision loop"><img src="https://tse1.mm.bing.net/th?q=software%20engineer%20reviewing%20client%20workflow&amp;w=948&amp;h=548&amp;c=7" alt="Forward-deployed engineer reviewing a client workflow under incomplete information" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>8 min read</span></div><h3 class="article-card__title"><a href="decisions-incomplete-information.html">Decisions with incomplete information: an FDE decision loop</a></h3><p class="article-card__excerpt">Making decisions with incomplete information means choosing a bounded next action without pretending uncertainty is gone. For a full-stack engineer working with a client, this means defining the real decision, separating facts from assumptions, finding the unknowns that could change the choice, and checking the result through a controlled rollout.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 7, 2026</span></div></div><a class="section-link" href="decisions-incomplete-information.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
-<article class="article-card" data-category="software"><a class="article-card__media" href="fde-readiness-assessment.html" aria-label="Read Assessing FDE readiness with an evidence-based checklist"><img src="https://tse1.mm.bing.net/th?q=software%20engineer%20with%20client%20team%20meeting%20photo&amp;w=948&amp;h=548&amp;c=7" alt="Software engineer reviewing an evidence-based FDE readiness checklist with a client team" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="fde-readiness-assessment.html">Assessing FDE readiness with an evidence-based checklist</a></h3><p class="article-card__excerpt">You are ready for FDE responsibilities when you can turn an unclear client problem into a working, supportable production outcome—and show evidence of doing so safely. Application coding is only one part of that work; readiness also means making sound decisions during discovery, integration, deployment, troubleshooting, communication, and handoff. This assessment helps you identify what you can own now, what belongs in supervised delivery, and which gaps to close before taking end-to-end responsibility.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 7, 2026</span></div></div><a class="section-link" href="fde-readiness-assessment.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
-<article class="article-card" data-category="software"><a class="article-card__media" href="fde-capability-model.html" aria-label="Read FDE Capability Model: Technical, Product, Communication"><img src="https://tse1.mm.bing.net/th?q=software%20engineer%20testing%20web%20app%20beside%20client&amp;w=948&amp;h=548&amp;c=7" alt="Forward-deployed engineer testing a web application alongside a client" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>8 min read</span></div><h3 class="article-card__title"><a href="fde-capability-model.html">FDE Capability Model: Technical, Product, Communication</a></h3><p class="article-card__excerpt">The technical, product, and communication capability model describes how an FDE-minded full-stack engineer turns an unclear user problem into a working, adopted, and supportable solution. Technical capability makes the system real, product capability keeps the team focused on the right outcome, and communication capability keeps decisions, risks, and ownership clear. The model does not replace deep specialization or turn one engineer into an expert in every business function; it connects engineering depth with delivery judgment.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 7, 2026</span></div></div><a class="section-link" href="fde-capability-model.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="software"><a class="article-card__media" href="build-edge-ai-rollback-plan-customer-production-lines.html" aria-label="Read How to Build an Edge AI Rollback Plan for Customer Production Lines"><img src="https://www.bing.com/th?id=OIP.LjYcZEVRz8JL3xSZnH6EJwHaEK&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Embedded Linux A/B partition and edge container update rollback architecture diagram" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="build-edge-ai-rollback-plan-customer-production-lines.html">How to Build an Edge AI Rollback Plan for Customer Production Lines</a></h3><p class="article-card__excerpt">When an OTA model or container update triggers false-positive conveyor stops or crash-loops on a factory floor, waiting for remote SSH triage costs thousands of dollars per minute. A production-grade edge AI rollback plan pairs A/B OS partitions and cached TensorRT engines with an automated 5-minute health watchdog and an instant line-bypass switch.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="build-edge-ai-rollback-plan-customer-production-lines.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="software"><a class="article-card__media" href="manage-edge-device-fleets-across-multiple-customer-sites.html" aria-label="Read How to Manage Edge Device Fleets Across Multiple Customer Sites"><img src="https://www.bing.com/th?id=OIP.10aN0GaXT1zgZ4xx0NppXgHaHa&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Distributed edge device fleet management topology linking remote industrial sites to a central control plane" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="manage-edge-device-fleets-across-multiple-customer-sites.html">How to Manage Edge Device Fleets Across Multiple Customer Sites</a></h3><p class="article-card__excerpt">Moving an edge AI deployment from a single pilot unit to 200 devices across customer warehouses breaks manual SSH scripts, ad-hoc Docker tags, and golden disk images. Reliable multi-site edge device fleet management relies on outbound-only mTLS registration, site-grouped rollout rings, declarative config overlays, and portless remote diagnostics.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="manage-edge-device-fleets-across-multiple-customer-sites.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="software"><a class="article-card__media" href="debug-model-works-dev-box-fails-target-device.html" aria-label="Read How to Debug a Model That Works on the Dev Box but Fails on the Target Device"><img src="https://www.bing.com/th?id=OIP.9Pw7vPVC2MEcGvYw-oDGwQHaFj&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Engineer debugging an embedded edge AI target hardware module using terminal diagnostics" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="debug-model-works-dev-box-fails-target-device.html">How to Debug a Model That Works on the Dev Box but Fails on the Target Device</a></h3><p class="article-card__excerpt">Every edge AI team hits the same wall: a detector scores 0.94 mAP on an x86 workstation, then outputs garbage boxes or crashes with cryptic CUDA errors on the target Jetson or ARM64 box. Disciplined edge AI target device debugging isolates preprocessing tensor parity, quantization drift, engine SM architecture builds, and Linux memory limits layer by layer.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="debug-model-works-dev-box-fails-target-device.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
         </div>
       </div>
     </section>

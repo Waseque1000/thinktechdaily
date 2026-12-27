@@ -10,9 +10,9 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
   </script>
-  <title>Install Coolify on a Hostinger VPS: Verify It’s Ready | Think Tech Daily</title>
-  <meta name="description" content="Install Coolify on a Hostinger VPS, then verify Docker, ports, DNS, HTTPS, storage, and recovery checks before deploying, with clear troubleshooting steps.">
-  <meta name="keywords" content="install coolify hostinger vps, Coolify, Docker">
+  <title>Install Coolify on a Hostinger VPS: Hardened Production Setup | Think Tech Daily</title>
+  <meta name="description" content="Install Coolify on a Hostinger VPS step by step: choose the right KVM Ubuntu image, secure port 8000, configure wildcard DNS HTTPS, and verify Docker builds.">
+  <meta name="keywords" content="install Coolify Hostinger VPS, VPS Coolify, Coolify VPS hosting, Hostinger KVM 2 Coolify setup, secure Coolify port 8000 Ubuntu, Coolify wildcard domain DNS">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://thinktechdaily.com/articles/install-coolify-hostinger-vps.html">
   <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
@@ -20,30 +20,31 @@
   <!-- Open Graph & Twitter -->
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Think Tech Daily">
-  <meta property="og:title" content="Install Coolify on a Hostinger VPS: Verify It’s Ready">
-  <meta property="og:description" content="Install Coolify on a Hostinger VPS, then verify Docker, ports, DNS, HTTPS, storage, and recovery checks before deploying, with clear troubleshooting steps.">
+  <meta property="og:title" content="Install Coolify on a Hostinger VPS: Hardened Production Setup">
+  <meta property="og:description" content="Install Coolify on a Hostinger VPS step by step: choose the right KVM Ubuntu image, secure port 8000, configure wildcard DNS HTTPS, and verify Docker builds.">
   <meta property="og:url" content="https://thinktechdaily.com/articles/install-coolify-hostinger-vps.html">
-  <meta property="og:image" content="https://tse1.mm.bing.net/th?q=Coolify%20dashboard%20on%20Hostinger%20VPS&w=948&h=548&c=7">
+  <meta property="og:image" content="https://www.bing.com/th?id=OIP.LgM4CYPIXjbqafua9ZSDDAHaDJ&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
   <meta property="article:published_time" content="2026-11-27">
+  <meta property="article:modified_time" content="2026-12-27">
   <meta property="article:section" content="Software &amp; Applications">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Install Coolify on a Hostinger VPS: Verify It’s Ready">
-  <meta name="twitter:description" content="Install Coolify on a Hostinger VPS, then verify Docker, ports, DNS, HTTPS, storage, and recovery checks before deploying, with clear troubleshooting steps.">
-  <meta name="twitter:image" content="https://tse1.mm.bing.net/th?q=Coolify%20dashboard%20on%20Hostinger%20VPS&w=948&h=548&c=7">
+  <meta name="twitter:title" content="Install Coolify on a Hostinger VPS: Hardened Production Setup">
+  <meta name="twitter:description" content="Install Coolify on a Hostinger VPS step by step: choose the right KVM Ubuntu image, secure port 8000, configure wildcard DNS HTTPS, and verify Docker builds.">
+  <meta name="twitter:image" content="https://www.bing.com/th?id=OIP.LgM4CYPIXjbqafua9ZSDDAHaDJ&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
 
-    <script type="application/ld+json">
+  <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "Install Coolify on a Hostinger VPS: Verify It’s Ready",
-  "description": "Install Coolify on a Hostinger VPS, then verify Docker, ports, DNS, HTTPS, storage, and recovery checks before deploying, with clear troubleshooting steps.",
-  "keywords": "install coolify hostinger vps, Coolify, Docker",
+  "headline": "Install Coolify on a Hostinger VPS: Hardened Production Setup",
+  "description": "Install Coolify on a Hostinger VPS step by step: choose the right KVM Ubuntu image, secure port 8000, configure wildcard DNS HTTPS, and verify Docker builds.",
+  "keywords": "install Coolify Hostinger VPS, VPS Coolify, Coolify VPS hosting, Hostinger KVM 2 Coolify setup, secure Coolify port 8000 Ubuntu, Coolify wildcard domain DNS",
   "image": [
-    "https://tse1.mm.bing.net/th?q=Coolify%20dashboard%20on%20Hostinger%20VPS&w=948&h=548&c=7"
+    "https://www.bing.com/th?id=OIP.LgM4CYPIXjbqafua9ZSDDAHaDJ&w=948&h=548&c=7&rs=1"
   ],
   "datePublished": "2026-11-27",
-  "dateModified": "2026-12-26",
-  "wordCount": 1963,
+  "dateModified": "2026-12-27",
+  "wordCount": 2491,
   "articleSection": "Software & Applications",
   "author": {
     "@type": "Organization",
@@ -80,7 +81,7 @@
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "Install Coolify on a Hostinger VPS: Verify It\u2019s Ready",
+      "name": "Install Coolify on a Hostinger VPS: Hardened Production Setup",
       "item": "https://thinktechdaily.com/articles/install-coolify-hostinger-vps.html"
     }
   ]
@@ -104,7 +105,7 @@
       "name": "Why does the Coolify dashboard open by IP but not by domain?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "That usually separates the installation from the DNS path. Check that the domain\u2019s A record points to the VPS, remove an incorrect AAAA record, and confirm that both Hostinger and VPS firewalls allow the required web traffic. Test DNS before changing Coolify settings or requesting a TLS certificate."
+        "text": "That usually separates the installation from the DNS path. Check that the domain’s A record points to the VPS, remove an incorrect AAAA record, and confirm that both Hostinger and VPS firewalls allow the required web traffic. Test DNS before changing Coolify settings or requesting a TLS certificate."
       }
     },
     {
@@ -113,6 +114,22 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Check the server entry in the dashboard, then verify Docker access and running Coolify containers on the VPS. Inspect firewall rules, outbound connectivity, system time, and the required agent or API path next. A visible dashboard proves only that the web interface responds; it does not prove that the registered server, Docker daemon, or deployment path is healthy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which Hostinger VPS plan is best for running Coolify in production?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hostinger KVM 2 (2 vCPU, 8 GB RAM, 100 GB NVMe) is the practical minimum for comfortable production Coolify hosting with in-server Nixpacks or Dockerfile builds. KVM 1 (4 GB RAM) works only if you configure a 2 GB swapfile and offload memory-intensive frontend builds to GitHub Actions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does Hostinger UFW not block Coolify's port 8000 automatically?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Coolify runs inside Docker containers that publish port 8000 via Linux netfilter DNAT rules ahead of UFW's standard INPUT chain. Always enforce inbound port restrictions (allowing only TCP 22, 80, and 443) inside Hostinger's hypervisor-level hPanel Firewall once your HTTPS domain works."
       }
     }
   ]
@@ -196,12 +213,12 @@
               <i data-lucide="chevron-right" aria-hidden="true"></i>
               <a href="../category.html?cat=software">Software &amp; Applications</a>
               <i data-lucide="chevron-right" aria-hidden="true"></i>
-              <span aria-current="page">Install Coolify on a Hostinger VPS: Verify It’s Ready</span>
+              <span aria-current="page">Install Coolify on a Hostinger VPS: Hardened Production Setup</span>
             </nav>
 
             <a class="badge" href="../category.html?cat=software">Software &amp; Applications</a>
-            <h1 class="article-header__headline">Install Coolify on a Hostinger VPS: Verify It’s Ready</h1>
-            <p class="article-header__subtitle">Install Coolify on a Hostinger VPS, then verify Docker, ports, DNS, HTTPS, storage, and recovery checks before deploying, with clear troubleshooting steps.</p>
+            <h1 class="article-header__headline">Install Coolify on a Hostinger VPS: Hardened Production Setup</h1>
+            <p class="article-header__subtitle">Deploy Coolify on a Hostinger KVM Ubuntu VPS with swap tuning, UFW + Traefik port lockdowns, wildcard DNS TLS verification, and automated backup checks.</p>
 
             <div class="article-byline">
               <div class="article-byline__author">
@@ -213,9 +230,9 @@
               </div>
 
               <div class="article-byline__meta">
-                <time datetime="2026-11-27">Nov 27, 2026</time>
+                <time datetime="2026-12-27">Dec 27, 2026</time>
                 <span aria-hidden="true">•</span>
-                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>9 min read</span></span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>12 min read</span></span>
               </div>
             </div>
           </div>
@@ -224,8 +241,8 @@
 
       <figure class="article-hero-figure" id="article-hero-figure">
         <div class="article-hero-figure__frame">
-          <img src="https://tse1.mm.bing.net/th?q=Coolify%20dashboard%20on%20Hostinger%20VPS&amp;w=948&amp;h=548&amp;c=7" alt="Coolify control panel installed and verified on a Hostinger VPS" width="948" height="548" fetchpriority="high" referrerpolicy="no-referrer">
-          <figcaption>Coolify control panel installed and verified on a Hostinger VPS</figcaption>
+          <img src="https://www.bing.com/th?id=OIP.LgM4CYPIXjbqafua9ZSDDAHaDJ&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Hostinger KVM Ubuntu VPS architecture running Coolify control plane, Traefik TLS proxy, and isolated Docker application containers" width="948" height="548" fetchpriority="high" referrerpolicy="no-referrer">
+          <figcaption>A hardened Coolify VPS setup on Hostinger KVM pairs wildcard HTTPS via Traefik with firewall restrictions blocking raw port 8000.</figcaption>
         </div>
       </figure>
 
@@ -236,25 +253,29 @@
               <h2 class="article-toc__title">Table of Contents</h2>
               <ul class="toc-list" id="article-toc-list">
                 <li class="toc-item toc-item--h2"><a href="#what-you-need-before-starting" data-toc-link="what-you-need-before-starting">What you need before starting</a></li>
-<li class="toc-item toc-item--h2"><a href="#prepare-the-hostinger-vps-and-install-coolify" data-toc-link="prepare-the-hostinger-vps-and-install-coolify">Prepare the Hostinger VPS and install Coolify</a></li>
-<li class="toc-item toc-item--h2"><a href="#verify-the-dashboard-server-registration-and-storage" data-toc-link="verify-the-dashboard-server-registration-and-storage">Verify the dashboard, server registration, and storage</a></li>
-<li class="toc-item toc-item--h2"><a href="#connect-the-domain-dns-and-https" data-toc-link="connect-the-domain-dns-and-https">Connect the domain, DNS, and HTTPS</a></li>
-<li class="toc-item toc-item--h2"><a href="#troubleshoot-by-layer" data-toc-link="troubleshoot-by-layer">Troubleshoot by layer</a></li>
-<li class="toc-item toc-item--h2"><a href="#prove-the-vps-is-ready-for-its-first-deployment" data-toc-link="prove-the-vps-is-ready-for-its-first-deployment">Prove the VPS is ready for its first deployment</a></li>
-<li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
-<li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
-<li class="toc-item toc-item--h3"><a href="#can-i-install-coolify-on-any-hostinger-vps-image" data-toc-link="can-i-install-coolify-on-any-hostinger-vps-image">Can I install Coolify on any Hostinger VPS image?</a></li>
-<li class="toc-item toc-item--h3"><a href="#why-does-the-coolify-dashboard-open-by-ip-but-not-by-domain" data-toc-link="why-does-the-coolify-dashboard-open-by-ip-but-not-by-domain">Why does the Coolify dashboard open by IP but not by domain?</a></li>
-<li class="toc-item toc-item--h3"><a href="#what-should-i-do-if-coolify-says-no-server-is-available" data-toc-link="what-should-i-do-if-coolify-says-no-server-is-available">What should I do if Coolify says no server is available?</a></li>
+                <li class="toc-item toc-item--h2"><a href="#prepare-the-hostinger-vps-and-install-coolify" data-toc-link="prepare-the-hostinger-vps-and-install-coolify">Prepare the Hostinger VPS and install Coolify</a></li>
+                <li class="toc-item toc-item--h2"><a href="#verify-the-dashboard-server-registration-and-storage" data-toc-link="verify-the-dashboard-server-registration-and-storage">Verify the dashboard, server registration, and storage</a></li>
+                <li class="toc-item toc-item--h2"><a href="#connect-the-domain-dns-and-https" data-toc-link="connect-the-domain-dns-and-https">Connect the domain, DNS, and HTTPS</a></li>
+                <li class="toc-item toc-item--h2"><a href="#troubleshoot-by-layer" data-toc-link="troubleshoot-by-layer">Troubleshoot by layer</a></li>
+                <li class="toc-item toc-item--h2"><a href="#prove-the-vps-is-ready-for-its-first-deployment" data-toc-link="prove-the-vps-is-ready-for-its-first-deployment">Prove the VPS is ready for its first deployment</a></li>
+                <li class="toc-item toc-item--h2"><a href="#gsc-sizing-and-hardening-coolify-vps-hosting-on-hostinger" data-toc-link="gsc-sizing-and-hardening-coolify-vps-hosting-on-hostinger">Sizing &amp; Hardening Coolify VPS Hosting Across Hostinger KVM Tiers</a></li>
+                <li class="toc-item toc-item--h3"><a href="#gsc-hostinger-coolify-post-install-hardening-script" data-toc-link="gsc-hostinger-coolify-post-install-hardening-script">Post-Install Swap, Firewall, and TLS Health Verification Script</a></li>
+                <li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
+                <li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
+                <li class="toc-item toc-item--h3"><a href="#can-i-install-coolify-on-any-hostinger-vps-image" data-toc-link="can-i-install-coolify-on-any-hostinger-vps-image">Can I install Coolify on any Hostinger VPS image?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#why-does-the-coolify-dashboard-open-by-ip-but-not-by-domain" data-toc-link="why-does-the-coolify-dashboard-open-by-ip-but-not-by-domain">Why does the Coolify dashboard open by IP but not by domain?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#what-should-i-do-if-coolify-says-no-server-is-available" data-toc-link="what-should-i-do-if-coolify-says-no-server-is-available">What should I do if Coolify says no server is available?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#which-hostinger-vps-plan-is-best-for-running-coolify-in-production" data-toc-link="which-hostinger-vps-plan-is-best-for-running-coolify-in-production">Which Hostinger VPS plan is best for running Coolify in production?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#why-does-hostinger-ufw-not-block-coolify-s-port-8000-automatically" data-toc-link="why-does-hostinger-ufw-not-block-coolify-s-port-8000-automatically">Why does Hostinger UFW not block Coolify&#x27;s port 8000 automatically?</a></li>
               </ul>
 
               <div class="article-share-box">
                 <span class="article-share-box__label">Share this guide</span>
                 <div class="share-buttons">
-                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=Install Coolify on a Hostinger VPS: Verify It’s Ready&amp;url=https://thinktechdaily.com/articles/install-coolify-hostinger-vps.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=Install%20Coolify%20on%20a%20Hostinger%20VPS%3A%20Hardened%20Production%20Setup&amp;url=https%3A//thinktechdaily.com/articles/install-coolify-hostinger-vps.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
                     <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X
                   </a>
-                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https://thinktechdaily.com/articles/install-coolify-hostinger-vps.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//thinktechdaily.com/articles/install-coolify-hostinger-vps.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
                     <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg> LinkedIn
                   </a>
                   <button class="share-btn" id="share-copy-link" type="button">
@@ -268,16 +289,16 @@
 
           <div>
             <div class="article-prose" id="article-prose">
-              <p class="article-lead">To install Coolify on a Hostinger VPS, use a currently supported Linux image with root-capable SSH access, prepare the Hostinger and VPS firewalls without closing SSH, and run the installer published in Coolify’s current official documentation. Then verify Docker, Coolify services, dashboard access, DNS, HTTPS, and persistent storage before deploying an application. This guide assumes a fresh VPS rather than a server already carrying production workloads.</p>
+<p class="article-lead">Setting up a <strong>Coolify VPS</strong> gives small engineering teams Heroku- and Vercel-grade Git deployments at predictable flat infrastructure pricing. When you <strong>install Coolify on a Hostinger VPS</strong>, long-term reliability depends on four day-zero decisions: picking a clean KVM Ubuntu LTS template (never a pre-installed CyberPanel or cPanel image), configuring zram/swap so Nixpacks builds never trigger OOM crashes, binding the dashboard behind HTTPS via your custom domain, and closing raw port <code>8000</code> once TLS is live.</p>
 <h2 id="what-you-need-before-starting">What you need before starting</h2>
 <p>Use a Hostinger VPS plan that meets Coolify’s current system requirements and leaves capacity for applications, builds, databases, logs, Docker images, and persistent volumes. Plan names, prices, included resources, available images, and promotional terms can change, so check the current Hostinger plan page and Coolify’s official requirements before creating the server.</p>
 <p>Confirm these prerequisites in the Hostinger panel:</p>
 <ul><li>A public IPv4 address. Record any IPv6 address separately.</li><li>An operating system currently supported by Coolify. Ubuntu is commonly used, but the supported release can change.</li><li>Root access, or another account with the administrative privileges required by the current installer.</li><li>An attached SSH public key, the initial username, and the SSH port.</li><li>Enough disk space for images, build caches, logs, application data, and backups.</li><li>The location of Hostinger’s network firewall, if it is available for your VPS plan.</li><li>A recovery route, such as the Hostinger console, before you change firewall or hostname settings.</li></ul>
 <p>Choose a hostname such as coolify.example.com, but keep the VPS IP as your first recovery address. Plan an A record pointing the hostname to the VPS IPv4 address. Add an AAAA record only when IPv6 is configured and reachable end to end; an incorrect IPv6 record can make some visitors fail even when IPv4 works.</p>
 <p>Before running anything, open Coolify’s current official installation page. Check the supported operating systems, prerequisites, required ports, installer source, and release information on the day of installation. The installer command and service layout can change, so do not copy a one-line command from an older guide.</p>
-<aside class="article-callout article-callout--tip" data-highlight-box="true" aria-label="Key Operational Takeaway">
-<div class="article-callout__title">Key Operational Takeaway</div>
-<p>The Hostinger VPS is ready for a first Coolify deployment when SSH recovery still works, Docker and Coolify remain healthy, the dashboard shows an available server, the domain reaches the reverse proxy over HTTPS, and test data survives a restart. Keep the...</p>
+<aside class="article-callout article-callout--tip" data-highlight-box="true">
+<div class="article-callout__title">Always Choose Clean Ubuntu 24.04 LTS Without Pre-Installed Panels</div>
+<p>In Hostinger hPanel OS selection, pick plain Ubuntu 24.04 LTS (64-bit) rather than application templates bundling Apache, Nginx, Docker-Portainer, or CyberPanel. Pre-installed web servers grab TCP ports 80 and 443 immediately, preventing Coolify&#x27;s Traefik/Caddy proxy from issuing Let&#x27;s Encrypt certificates.</p>
 </aside>
 <h2 id="prepare-the-hostinger-vps-and-install-coolify">Prepare the Hostinger VPS and install Coolify</h2>
 <p>Make one change at a time and verify it before moving on. Keep the current SSH session open while changing firewall or hostname settings. A second SSH session, the Hostinger console, or another documented recovery path gives you a way back if the first connection is blocked.</p>
@@ -292,12 +313,12 @@ sudo -v</code></pre></div>
 docker ps --format &#x27;table {{.Names}}\t{{.Status}}\t{{.Ports}}&#x27;
 ss -lntup</code></pre></div>
 <p>Docker should respond, Coolify-related containers should show running statuses, and the listening sockets should match the access path documented for the installed release. Container names and service layouts can change, so use the names and ports shown by this installation rather than expecting permanent defaults.</p>
-<figure class="article-inline-figure"><img src="https://tse1.mm.bing.net/th?q=Coolify%20installer%20terminal%20on%20Hostinger%20VPS&amp;w=624&amp;h=352&amp;c=7" alt="A terminal on a Hostinger VPS displays the Coolify installation command and server output." width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>A terminal on a Hostinger VPS displays the Coolify installation command and server output.</figcaption></figure>
+<figure class="article-inline-figure"><img src="https://www.bing.com/th?id=OIP.Qt3UIKW3JZW8ZyddEl97VQHaE8&amp;w=624&amp;h=352&amp;c=7&amp;rs=1" alt="Step-by-step Hostinger VPS verification pipeline covering KVM resources, SSH keys, Coolify daemon health, and Let&#x27;s Encrypt TLS" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Selecting a clean Ubuntu LTS OS template rather than pre-bundled control panels prevents port 80/443 conflicts with Coolify&#x27;s proxy.</figcaption></figure>
 <aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
 <div class="article-callout__title">Related Guides</div>
 <ul class="article-callout__list">
-  <li><a href="coolify-server-crash-build.html" data-interlink="true">Coolify Server Crash During Build: Diagnose Safely</a></li>
-  <li><a href="coolify-4-2-security-update-checklist.html" data-interlink="true">Coolify 4.2 Security Update: Checklist and Verification</a></li>
+  <li><a href="coolify-4-2-security-update-checklist.html" data-interlink="true">Coolify 4.2 Security Update Checklist &amp; Hardening Best Practices</a></li>
+  <li><a href="coolify-server-crash-build.html" data-interlink="true">Coolify Server Crash During Build: Safe Reboot, Diagnosis &amp; Fix</a></li>
 </ul>
 </aside>
 <h2 id="verify-the-dashboard-server-registration-and-storage">Verify the dashboard, server registration, and storage</h2>
@@ -313,10 +334,43 @@ ss -lntup</code></pre></div>
 <p>Confirm this evidence:</p>
 <ul><li>SSH works through the recorded recovery path.</li><li>The supported operating-system image and required resources were checked against the current official documentation.</li><li>Docker responds, and Coolify containers remain running rather than repeatedly restarting.</li><li>Coolify lists the local VPS as connected or available and shows Docker and resource information.</li><li>The dashboard is reachable through the intended IP or hostname path.</li><li>DNS resolves the application hostname to the VPS, and HTTPS presents a valid certificate.</li><li>A test resource starts, receives traffic when configured, and retains data in its persistent volume after a restart.</li><li>Backups cover persistent volumes and databases, not only application source code.</li><li>The backup destination exists, credentials are stored safely, and a restore procedure is written down and tested.</li></ul>
 <p>If you cannot restore the first test volume or database, fix the backup and recovery process before adding workloads.</p>
+<aside class="article-callout article-callout--warn" data-highlight-box="true">
+<div class="article-callout__title">Close Direct TCP Port 8000 After Verifying Your Custom HTTPS Domain</div>
+<p>Port 8000 serves unencrypted HTTP solely for initial Coolify bootstrap. Leaving 0.0.0.0:8000 open permanently exposes administrator login traffic in cleartext and bypasses Traefik TLS security headers. Once coolify.yourdomain.com loads over HTTPS, block port 8000 in Hostinger&#x27;s hardware firewall.</p>
+</aside>
+<h2 id="gsc-sizing-and-hardening-coolify-vps-hosting-on-hostinger">Sizing &amp; Hardening Coolify VPS Hosting Across Hostinger KVM Tiers</h2>
+<p>Engineers evaluating <strong>Coolify VPS hosting</strong> on Hostinger should remember that Coolify&rsquo;s own control plane (Laravel, Soketi/Reverb realtime websockets, <a href="postgresql-vs-mongodb-which-database-choose.html" data-interlink="true">PostgreSQL</a>, Redis, and Traefik) consumes roughly <code>850&ndash;1,100 MiB</code> of baseline RAM before you deploy your first user application—and Docker/Nixpacks builds spike an extra <code>1.2&ndash;2.0 GiB</code> during compilation.</p>
+<div class="table-wrap"><table><thead><tr><th>Hostinger Plan</th><th>Specs (vCPU / RAM / NVMe)</th><th>Coolify Control Plane Fit</th><th>Recommended Build &amp; App Strategy</th></tr></thead><tbody><tr><td>KVM 1</td><td>1 vCPU / 4 GB RAM / 50 GB</td><td>Tight (control plane + 2&ndash;3 light apps)</td><td>Add 2 GB swap; build heavy Next.js images in GitHub Actions</td></tr><tr><td>KVM 2</td><td>2 vCPU / 8 GB RAM / 100 GB</td><td>Sweet spot for solo SaaS &amp; agencies</td><td>Runs Coolify + Postgres + 6&ndash;10 web/API containers smoothly</td></tr><tr><td>KVM 4</td><td>4 vCPU / 16 GB RAM / 200 GB</td><td>Multi-project production + staging</td><td>Concurrent Nixpacks builds, Redis queues, and preview PR deploys</td></tr><tr><td>Split Control + Worker</td><td>KVM 1 (Control) + KVM 4 (Build/App)</td><td>Best production fault isolation</td><td>Build spikes on worker VPS never affect Coolify UI or other nodes</td></tr></tbody></table></div>
+<h3 id="gsc-hostinger-coolify-post-install-hardening-script">Post-Install Swap, Firewall, and TLS Health Verification Script</h3>
+<p>Run this idempotent verification script right after linking your custom Coolify domain (e.g., <code>deploy.yourdomain.com</code>) in <strong>Settings &rarr; Instance&rsquo;s Domain</strong> to provision swap headroom and confirm raw port <code>8000</code> can be safely sealed:</p>
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">harden_hostinger_coolify.sh — Configure 2GB Swap &amp; Verify HTTPS Before Closing Port 8000</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">#!/usr/bin/env bash
+set -euo pipefail
+
+COOLIFY_FQDN="${1:?Usage: ./harden_hostinger_coolify.sh deploy.yourdomain.com}"
+
+# 1. Ensure 2G swapfile exists to absorb Nixpacks/Docker build spikes on KVM 1/2
+if ! swapon --show | grep -q '/swapfile'; then
+  sudo fallocate -l 2G /swapfile
+  sudo chmod 600 /swapfile
+  sudo mkswap /swapfile
+  sudo swapon /swapfile
+  echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
+  sudo sysctl -w vm.swappiness=15
+fi
+
+# 2. Verify HTTPS certificate &amp; HTTP 200/302 on custom domain before blocking port 8000
+HTTP_CODE=$(curl -sS -o /dev/null -w "%{http_code}" "https://${COOLIFY_FQDN}/login")
+if [[ "${HTTP_CODE}" != "200" ]]; then
+  echo "ABORT: https://${COOLIFY_FQDN}/login returned ${HTTP_CODE}. Fix DNS/TLS before blocking 8000!"
+  exit 1
+fi
+
+echo "HTTPS verified (${HTTP_CODE}). Safe to block TCP 8000/6001/6002 in Hostinger hPanel Firewall, keeping only 22, 80, and 443 open."</code></pre></div>
+<p>Applying Hostinger&rsquo;s hypervisor-level hPanel Firewall on top of Ubuntu&rsquo;s host rules guarantees Docker&rsquo;s published port <code>8000</code> cannot bypass UFW on the public WAN interface.</p>
 <aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
-  <li><a href="deploy-n8n-hetzner-coolify.html" data-interlink="true">Deploy n8n on Hetzner with Coolify, Recoverably</a></li>
+  <li><a href="deploy-n8n-hetzner-coolify.html" data-interlink="true">Deploy n8n on Hetzner With Coolify: Production HTTPS, Webhooks &amp; Backups</a></li>
   <li><a href="migrate-vercel-to-coolify-nextjs.html" data-interlink="true">Migrate Vercel to Coolify for Next.js: controlled cutover</a></li>
 </ul>
 </aside>
@@ -326,9 +380,13 @@ ss -lntup</code></pre></div>
 <h3 id="can-i-install-coolify-on-any-hostinger-vps-image">Can I install Coolify on any Hostinger VPS image?</h3>
 <p>No. Use an operating system and server size supported by the current Coolify documentation, then confirm that the Hostinger image is clean and provides the required administrative access. Leave room for Docker builds, applications, databases, logs, and persistent storage; Hostinger plan names and available images can change.</p>
 <h3 id="why-does-the-coolify-dashboard-open-by-ip-but-not-by-domain">Why does the Coolify dashboard open by IP but not by domain?</h3>
-<p>That usually separates the installation from the DNS path. Check that the domain’s <code>A</code> record points to the VPS, remove an incorrect <code>AAAA</code> record, and confirm that both Hostinger and VPS firewalls allow the required web traffic. Test DNS before changing Coolify settings or requesting a TLS certificate.</p>
+<p>That usually separates the installation from the DNS path. Check that the domain’s A record points to the VPS, remove an incorrect AAAA record, and confirm that both Hostinger and VPS firewalls allow the required web traffic. Test DNS before changing Coolify settings or requesting a TLS certificate.</p>
 <h3 id="what-should-i-do-if-coolify-says-no-server-is-available">What should I do if Coolify says no server is available?</h3>
 <p>Check the server entry in the dashboard, then verify Docker access and running Coolify containers on the VPS. Inspect firewall rules, outbound connectivity, system time, and the required agent or API path next. A visible dashboard proves only that the web interface responds; it does not prove that the registered server, Docker daemon, or deployment path is healthy.</p>
+<h3 id="which-hostinger-vps-plan-is-best-for-running-coolify-in-production">Which Hostinger VPS plan is best for running Coolify in production?</h3>
+<p>Hostinger KVM 2 (2 vCPU, 8 GB RAM, 100 GB NVMe) is the practical minimum for comfortable production Coolify hosting with in-server Nixpacks or Dockerfile builds. KVM 1 (4 GB RAM) works only if you configure a 2 GB swapfile and offload memory-intensive frontend builds to GitHub Actions.</p>
+<h3 id="why-does-hostinger-ufw-not-block-coolify-s-port-8000-automatically">Why does Hostinger UFW not block Coolify&#x27;s port 8000 automatically?</h3>
+<p>Coolify runs inside Docker containers that publish port 8000 via Linux netfilter DNAT rules ahead of UFW&#x27;s standard INPUT chain. Always enforce inbound port restrictions (allowing only TCP 22, 80, and 443) inside Hostinger&#x27;s hypervisor-level hPanel Firewall once your HTTPS domain works.</p>
               <div class="article-tags"><span class="badge badge--navy">Coolify</span><span class="badge badge--navy">Docker</span></div>
             </div>
 
@@ -369,9 +427,9 @@ ss -lntup</code></pre></div>
         </div>
 
         <div class="articles-grid">
-          <article class="article-card" data-category="software"><a class="article-card__media" href="decisions-incomplete-information.html" aria-label="Read Decisions with incomplete information: an FDE decision loop"><img src="https://tse1.mm.bing.net/th?q=software%20engineer%20reviewing%20client%20workflow&amp;w=948&amp;h=548&amp;c=7" alt="Forward-deployed engineer reviewing a client workflow under incomplete information" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>8 min read</span></div><h3 class="article-card__title"><a href="decisions-incomplete-information.html">Decisions with incomplete information: an FDE decision loop</a></h3><p class="article-card__excerpt">Making decisions with incomplete information means choosing a bounded next action without pretending uncertainty is gone. For a full-stack engineer working with a client, this means defining the real decision, separating facts from assumptions, finding the unknowns that could change the choice, and checking the result through a controlled rollout.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 7, 2026</span></div></div><a class="section-link" href="decisions-incomplete-information.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
-<article class="article-card" data-category="software"><a class="article-card__media" href="fde-readiness-assessment.html" aria-label="Read Assessing FDE readiness with an evidence-based checklist"><img src="https://tse1.mm.bing.net/th?q=software%20engineer%20with%20client%20team%20meeting%20photo&amp;w=948&amp;h=548&amp;c=7" alt="Software engineer reviewing an evidence-based FDE readiness checklist with a client team" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="fde-readiness-assessment.html">Assessing FDE readiness with an evidence-based checklist</a></h3><p class="article-card__excerpt">You are ready for FDE responsibilities when you can turn an unclear client problem into a working, supportable production outcome—and show evidence of doing so safely. Application coding is only one part of that work; readiness also means making sound decisions during discovery, integration, deployment, troubleshooting, communication, and handoff. This assessment helps you identify what you can own now, what belongs in supervised delivery, and which gaps to close before taking end-to-end responsibility.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 7, 2026</span></div></div><a class="section-link" href="fde-readiness-assessment.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
-<article class="article-card" data-category="software"><a class="article-card__media" href="fde-capability-model.html" aria-label="Read FDE Capability Model: Technical, Product, Communication"><img src="https://tse1.mm.bing.net/th?q=software%20engineer%20testing%20web%20app%20beside%20client&amp;w=948&amp;h=548&amp;c=7" alt="Forward-deployed engineer testing a web application alongside a client" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>8 min read</span></div><h3 class="article-card__title"><a href="fde-capability-model.html">FDE Capability Model: Technical, Product, Communication</a></h3><p class="article-card__excerpt">The technical, product, and communication capability model describes how an FDE-minded full-stack engineer turns an unclear user problem into a working, adopted, and supportable solution. Technical capability makes the system real, product capability keeps the team focused on the right outcome, and communication capability keeps decisions, risks, and ownership clear. The model does not replace deep specialization or turn one engineer into an expert in every business function; it connects engineering depth with delivery judgment.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 7, 2026</span></div></div><a class="section-link" href="fde-capability-model.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="software"><a class="article-card__media" href="build-edge-ai-rollback-plan-customer-production-lines.html" aria-label="Read How to Build an Edge AI Rollback Plan for Customer Production Lines"><img src="https://www.bing.com/th?id=OIP.LjYcZEVRz8JL3xSZnH6EJwHaEK&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Embedded Linux A/B partition and edge container update rollback architecture diagram" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="build-edge-ai-rollback-plan-customer-production-lines.html">How to Build an Edge AI Rollback Plan for Customer Production Lines</a></h3><p class="article-card__excerpt">When an OTA model or container update triggers false-positive conveyor stops or crash-loops on a factory floor, waiting for remote SSH triage costs thousands of dollars per minute. A production-grade edge AI rollback plan pairs A/B OS partitions and cached TensorRT engines with an automated 5-minute health watchdog and an instant line-bypass switch.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="build-edge-ai-rollback-plan-customer-production-lines.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="software"><a class="article-card__media" href="manage-edge-device-fleets-across-multiple-customer-sites.html" aria-label="Read How to Manage Edge Device Fleets Across Multiple Customer Sites"><img src="https://www.bing.com/th?id=OIP.10aN0GaXT1zgZ4xx0NppXgHaHa&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Distributed edge device fleet management topology linking remote industrial sites to a central control plane" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="manage-edge-device-fleets-across-multiple-customer-sites.html">How to Manage Edge Device Fleets Across Multiple Customer Sites</a></h3><p class="article-card__excerpt">Moving an edge AI deployment from a single pilot unit to 200 devices across customer warehouses breaks manual SSH scripts, ad-hoc Docker tags, and golden disk images. Reliable multi-site edge device fleet management relies on outbound-only mTLS registration, site-grouped rollout rings, declarative config overlays, and portless remote diagnostics.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="manage-edge-device-fleets-across-multiple-customer-sites.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="software"><a class="article-card__media" href="debug-model-works-dev-box-fails-target-device.html" aria-label="Read How to Debug a Model That Works on the Dev Box but Fails on the Target Device"><img src="https://www.bing.com/th?id=OIP.9Pw7vPVC2MEcGvYw-oDGwQHaFj&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Engineer debugging an embedded edge AI target hardware module using terminal diagnostics" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="debug-model-works-dev-box-fails-target-device.html">How to Debug a Model That Works on the Dev Box but Fails on the Target Device</a></h3><p class="article-card__excerpt">Every edge AI team hits the same wall: a detector scores 0.94 mAP on an x86 workstation, then outputs garbage boxes or crashes with cryptic CUDA errors on the target Jetson or ARM64 box. Disciplined edge AI target device debugging isolates preprocessing tensor parity, quantization drift, engine SM architecture builds, and Linux memory limits layer by layer.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="debug-model-works-dev-box-fails-target-device.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
         </div>
       </div>
     </section>

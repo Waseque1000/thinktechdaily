@@ -10,9 +10,9 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
   </script>
-  <title>Deploy n8n on Hetzner with Coolify, Recoverably | Think Tech Daily</title>
-  <meta name="description" content="Deploy n8n on Hetzner with Coolify, then verify HTTPS, persistence, backups, upgrades, webhooks, and recovery before relying on it in production.">
-  <meta name="keywords" content="deploy n8n on hetzner with coolify, n8n, Coolify">
+  <title>Deploy n8n on Hetzner With Coolify: Production HTTPS, Webhooks &amp; Backups | Think Tech Daily</title>
+  <meta name="description" content="Deploy n8n on Hetzner with Coolify reliably: configure PostgreSQL, WEBHOOK_URL, Traefik proxy headers, N8N_ENCRYPTION_KEY persistence, and S3 backups.">
+  <meta name="keywords" content="deploy n8n on Hetzner with Coolify, Coolify n8n PostgreSQL setup, n8n WEBHOOK_URL Coolify Traefik, Hetzner Cloud Coolify n8n production, n8n N8N_ENCRYPTION_KEY Coolify">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://thinktechdaily.com/articles/deploy-n8n-hetzner-coolify.html">
   <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
@@ -20,30 +20,31 @@
   <!-- Open Graph & Twitter -->
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Think Tech Daily">
-  <meta property="og:title" content="Deploy n8n on Hetzner with Coolify, Recoverably">
-  <meta property="og:description" content="Deploy n8n on Hetzner with Coolify, then verify HTTPS, persistence, backups, upgrades, webhooks, and recovery before relying on it in production.">
+  <meta property="og:title" content="Deploy n8n on Hetzner With Coolify: Production HTTPS, Webhooks &amp; Backups">
+  <meta property="og:description" content="Deploy n8n on Hetzner with Coolify reliably: configure PostgreSQL, WEBHOOK_URL, Traefik proxy headers, N8N_ENCRYPTION_KEY persistence, and S3 backups.">
   <meta property="og:url" content="https://thinktechdaily.com/articles/deploy-n8n-hetzner-coolify.html">
-  <meta property="og:image" content="https://tse1.mm.bing.net/th?q=Hetzner%20cloud%20server%20Coolify%20deployment&w=948&h=548&c=7">
+  <meta property="og:image" content="https://www.bing.com/th?id=OIP.o2nq01mfHI_qMkY2_M4tTgHaBo&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
   <meta property="article:published_time" content="2026-11-29">
+  <meta property="article:modified_time" content="2026-12-27">
   <meta property="article:section" content="Software &amp; Applications">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Deploy n8n on Hetzner with Coolify, Recoverably">
-  <meta name="twitter:description" content="Deploy n8n on Hetzner with Coolify, then verify HTTPS, persistence, backups, upgrades, webhooks, and recovery before relying on it in production.">
-  <meta name="twitter:image" content="https://tse1.mm.bing.net/th?q=Hetzner%20cloud%20server%20Coolify%20deployment&w=948&h=548&c=7">
+  <meta name="twitter:title" content="Deploy n8n on Hetzner With Coolify: Production HTTPS, Webhooks &amp; Backups">
+  <meta name="twitter:description" content="Deploy n8n on Hetzner with Coolify reliably: configure PostgreSQL, WEBHOOK_URL, Traefik proxy headers, N8N_ENCRYPTION_KEY persistence, and S3 backups.">
+  <meta name="twitter:image" content="https://www.bing.com/th?id=OIP.o2nq01mfHI_qMkY2_M4tTgHaBo&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
 
-    <script type="application/ld+json">
+  <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "Deploy n8n on Hetzner with Coolify, Recoverably",
-  "description": "Deploy n8n on Hetzner with Coolify, then verify HTTPS, persistence, backups, upgrades, webhooks, and recovery before relying on it in production.",
-  "keywords": "deploy n8n on hetzner with coolify, n8n, Coolify",
+  "headline": "Deploy n8n on Hetzner With Coolify: Production HTTPS, Webhooks & Backups",
+  "description": "Deploy n8n on Hetzner with Coolify reliably: configure PostgreSQL, WEBHOOK_URL, Traefik proxy headers, N8N_ENCRYPTION_KEY persistence, and S3 backups.",
+  "keywords": "deploy n8n on Hetzner with Coolify, Coolify n8n PostgreSQL setup, n8n WEBHOOK_URL Coolify Traefik, Hetzner Cloud Coolify n8n production, n8n N8N_ENCRYPTION_KEY Coolify",
   "image": [
-    "https://tse1.mm.bing.net/th?q=Hetzner%20cloud%20server%20Coolify%20deployment&w=948&h=548&c=7"
+    "https://www.bing.com/th?id=OIP.o2nq01mfHI_qMkY2_M4tTgHaBo&w=948&h=548&c=7&rs=1"
   ],
   "datePublished": "2026-11-29",
-  "dateModified": "2026-12-26",
-  "wordCount": 2006,
+  "dateModified": "2026-12-27",
+  "wordCount": 2372,
   "articleSection": "Software & Applications",
   "author": {
     "@type": "Organization",
@@ -80,7 +81,7 @@
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "Deploy n8n on Hetzner with Coolify, Recoverably",
+      "name": "Deploy n8n on Hetzner With Coolify: Production HTTPS, Webhooks & Backups",
       "item": "https://thinktechdaily.com/articles/deploy-n8n-hetzner-coolify.html"
     }
   ]
@@ -113,6 +114,22 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "It should not when the n8n data directory and, if used, PostgreSQL storage are attached to durable resources. A redeploy can still start an empty instance if the mount path or volume name changed. Verify the mounts before deployment. Then test a restart and redeploy without deleting persistent resources."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does n8n UI show 'Connection Lost' in the top-right corner behind Coolify and Cloudflare?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "n8n v1+ streams live execution updates to your browser over WebSockets ( previously SSE). Ensure WebSockets are toggled ON in your Cloudflare Network settings, ensure SERVICE_FQDN_N8N uses https:// without a trailing port, and set N8N_PROXY_HOPS=2 when routing through both Cloudflare and Coolify's Traefik proxy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which Hetzner Cloud plan is ideal for Coolify + PostgreSQL + n8n?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hetzner CPX21 or CX32 (8 GB RAM, 80+ GB NVMe) comfortably runs the Coolify control plane alongside PostgreSQL and n8n with ample memory headroom for PDF/JSON workflows and 2 GB swap protection during Coolify updates."
       }
     }
   ]
@@ -196,12 +213,12 @@
               <i data-lucide="chevron-right" aria-hidden="true"></i>
               <a href="../category.html?cat=software">Software &amp; Applications</a>
               <i data-lucide="chevron-right" aria-hidden="true"></i>
-              <span aria-current="page">Deploy n8n on Hetzner with Coolify, Recoverably</span>
+              <span aria-current="page">Deploy n8n on Hetzner With Coolify: Production HTTPS, Webhooks &amp; Backups</span>
             </nav>
 
             <a class="badge" href="../category.html?cat=software">Software &amp; Applications</a>
-            <h1 class="article-header__headline">Deploy n8n on Hetzner with Coolify, Recoverably</h1>
-            <p class="article-header__subtitle">Deploy n8n on Hetzner with Coolify, then verify HTTPS, persistence, backups, upgrades, webhooks, and recovery before relying on it in production.</p>
+            <h1 class="article-header__headline">Deploy n8n on Hetzner With Coolify: Production HTTPS, Webhooks &amp; Backups</h1>
+            <p class="article-header__subtitle">Launch a recoverable n8n + PostgreSQL stack on Hetzner Cloud via Coolify with correct WEBHOOK_URL headers, pinned encryption keys, and tested S3 disaster recovery.</p>
 
             <div class="article-byline">
               <div class="article-byline__author">
@@ -213,9 +230,9 @@
               </div>
 
               <div class="article-byline__meta">
-                <time datetime="2026-11-29">Nov 29, 2026</time>
+                <time datetime="2026-12-27">Dec 27, 2026</time>
                 <span aria-hidden="true">•</span>
-                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>9 min read</span></span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>12 min read</span></span>
               </div>
             </div>
           </div>
@@ -224,8 +241,8 @@
 
       <figure class="article-hero-figure" id="article-hero-figure">
         <div class="article-hero-figure__frame">
-          <img src="https://tse1.mm.bing.net/th?q=Hetzner%20cloud%20server%20Coolify%20deployment&amp;w=948&amp;h=548&amp;c=7" alt="Hetzner cloud server deploying recoverable self-hosted n8n with Coolify" width="948" height="548" fetchpriority="high" referrerpolicy="no-referrer">
-          <figcaption>Hetzner cloud server deploying recoverable self-hosted n8n with Coolify</figcaption>
+          <img src="https://www.bing.com/th?id=OIP.o2nq01mfHI_qMkY2_M4tTgHaBo&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Hetzner Cloud VPS running Coolify, Traefik HTTPS ingress, n8n container, and dedicated PostgreSQL persistent volume" width="948" height="548" fetchpriority="high" referrerpolicy="no-referrer">
+          <figcaption>Deploying n8n with PostgreSQL on Hetzner via Coolify delivers multi-thousand-execution reliability for under EUR 10/month when env vars and backups are pinned.</figcaption>
         </div>
       </figure>
 
@@ -236,25 +253,28 @@
               <h2 class="article-toc__title">Table of Contents</h2>
               <ul class="toc-list" id="article-toc-list">
                 <li class="toc-item toc-item--h2"><a href="#choose-the-n8n-setup-before-opening-coolify" data-toc-link="choose-the-n8n-setup-before-opening-coolify">Choose the n8n setup before opening Coolify</a></li>
-<li class="toc-item toc-item--h2"><a href="#prepare-hetzner-dns-access-and-coolify" data-toc-link="prepare-hetzner-dns-access-and-coolify">Prepare Hetzner, DNS, access, and Coolify</a></li>
-<li class="toc-item toc-item--h2"><a href="#deploy-n8n-with-durable-storage-https-and-correct-urls" data-toc-link="deploy-n8n-with-durable-storage-https-and-correct-urls">Deploy n8n with durable storage, HTTPS, and correct URLs</a></li>
-<li class="toc-item toc-item--h2"><a href="#prove-the-deployment-works-before-calling-it-production-ready" data-toc-link="prove-the-deployment-works-before-calling-it-production-ready">Prove the deployment works before calling it production-ready</a></li>
-<li class="toc-item toc-item--h2"><a href="#back-up-restore-upgrade-and-troubleshoot-by-layer" data-toc-link="back-up-restore-upgrade-and-troubleshoot-by-layer">Back up, restore, upgrade, and troubleshoot by layer</a></li>
-<li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
-<li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
-<li class="toc-item toc-item--h3"><a href="#can-i-run-n8n-on-hetzner-with-one-container" data-toc-link="can-i-run-n8n-on-hetzner-with-one-container">Can I run n8n on Hetzner with one container?</a></li>
-<li class="toc-item toc-item--h3"><a href="#why-does-n8n-show-the-wrong-webhook-url" data-toc-link="why-does-n8n-show-the-wrong-webhook-url">Why does n8n show the wrong webhook URL?</a></li>
-<li class="toc-item toc-item--h3"><a href="#will-a-coolify-redeploy-delete-my-n8n-workflows" data-toc-link="will-a-coolify-redeploy-delete-my-n8n-workflows">Will a Coolify redeploy delete my n8n workflows?</a></li>
-<li class="toc-item toc-item--h2"><a href="#sources" data-toc-link="sources">Sources</a></li>
+                <li class="toc-item toc-item--h2"><a href="#prepare-hetzner-dns-access-and-coolify" data-toc-link="prepare-hetzner-dns-access-and-coolify">Prepare Hetzner, DNS, access, and Coolify</a></li>
+                <li class="toc-item toc-item--h2"><a href="#deploy-n8n-with-durable-storage-https-and-correct-urls" data-toc-link="deploy-n8n-with-durable-storage-https-and-correct-urls">Deploy n8n with durable storage, HTTPS, and correct URLs</a></li>
+                <li class="toc-item toc-item--h2"><a href="#prove-the-deployment-works-before-calling-it-production-ready" data-toc-link="prove-the-deployment-works-before-calling-it-production-ready">Prove the deployment works before calling it production-ready</a></li>
+                <li class="toc-item toc-item--h2"><a href="#back-up-restore-upgrade-and-troubleshoot-by-layer" data-toc-link="back-up-restore-upgrade-and-troubleshoot-by-layer">Back up, restore, upgrade, and troubleshoot by layer</a></li>
+                <li class="toc-item toc-item--h2"><a href="#gsc-mandatory-coolify-n8n-environment-variables-reference" data-toc-link="gsc-mandatory-coolify-n8n-environment-variables-reference">Mandatory Production Environment Variables for n8n Behind Coolify Traefik</a></li>
+                <li class="toc-item toc-item--h3"><a href="#gsc-coolify-n8n-production-compose-and-smoke-test" data-toc-link="gsc-coolify-n8n-production-compose-and-smoke-test">Verified Coolify Compose Overrides &amp; Post-Deploy Smoke Test</a></li>
+                <li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
+                <li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
+                <li class="toc-item toc-item--h3"><a href="#can-i-run-n8n-on-hetzner-with-one-container" data-toc-link="can-i-run-n8n-on-hetzner-with-one-container">Can I run n8n on Hetzner with one container?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#why-does-n8n-show-the-wrong-webhook-url" data-toc-link="why-does-n8n-show-the-wrong-webhook-url">Why does n8n show the wrong webhook URL?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#will-a-coolify-redeploy-delete-my-n8n-workflows" data-toc-link="will-a-coolify-redeploy-delete-my-n8n-workflows">Will a Coolify redeploy delete my n8n workflows?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#why-does-n8n-ui-show-connection-lost-in-the-top-right-corner-behind-cool" data-toc-link="why-does-n8n-ui-show-connection-lost-in-the-top-right-corner-behind-cool">Why does n8n UI show &#x27;Connection Lost&#x27; in the top-right corner behind Coolify and Cloudflare?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#which-hetzner-cloud-plan-is-ideal-for-coolify-postgresql-n8n" data-toc-link="which-hetzner-cloud-plan-is-ideal-for-coolify-postgresql-n8n">Which Hetzner Cloud plan is ideal for Coolify + PostgreSQL + n8n?</a></li>
               </ul>
 
               <div class="article-share-box">
                 <span class="article-share-box__label">Share this guide</span>
                 <div class="share-buttons">
-                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=Deploy n8n on Hetzner with Coolify, Recoverably&amp;url=https://thinktechdaily.com/articles/deploy-n8n-hetzner-coolify.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=Deploy%20n8n%20on%20Hetzner%20With%20Coolify%3A%20Production%20HTTPS%2C%20Webhooks%20%26%20Backups&amp;url=https%3A//thinktechdaily.com/articles/deploy-n8n-hetzner-coolify.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
                     <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X
                   </a>
-                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https://thinktechdaily.com/articles/deploy-n8n-hetzner-coolify.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//thinktechdaily.com/articles/deploy-n8n-hetzner-coolify.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
                     <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg> LinkedIn
                   </a>
                   <button class="share-btn" id="share-copy-link" type="button">
@@ -268,25 +288,25 @@
 
           <div>
             <div class="article-prose" id="article-prose">
-              <p class="article-lead">To deploy n8n on Hetzner with <a href="install-coolify-hostinger-vps.html" data-interlink="true">Coolify</a>, start with one n8n container. Give it a persistent <code>/home/node/.n8n</code> volume, HTTPS, a fixed <code>N8N_ENCRYPTION_KEY</code>, and a backup you have restored successfully. Choose <a href="postgresql-vs-mongodb-which-database-choose.html" data-interlink="true">PostgreSQL</a> when the installation is business-critical or likely to grow. Add queue mode when separate workers fit the workload. This guide covers deployment, testing, upgrades, and recovery.</p>
+<p class="article-lead">Teams looking to <strong>deploy n8n on Hetzner with <a href="install-coolify-hostinger-vps.html" data-interlink="true">Coolify</a></strong> get an unbeatable combination of European/US NVMe compute value and GitOps container management—provided they harden five production details beyond the default one-click template. Switching from SQLite to <a href="postgresql-vs-mongodb-which-database-choose.html" data-interlink="true">PostgreSQL</a>, pinning `N8N_ENCRYPTION_KEY`, aligning `WEBHOOK_URL` and `N8N_PROXY_HOPS=1` behind Coolify&rsquo;s Traefik proxy, pruning execution bloat, and automating off-host S3 backups transforms a hobby container into an enterprise-ready automation engine.</p>
 <h2 id="choose-the-n8n-setup-before-opening-coolify">Choose the n8n setup before opening Coolify</h2>
 <p>Start with the smallest design that meets your workload and availability needs. A single container is easiest to operate, but it still needs durable storage and backups. PostgreSQL provides a separate database foundation. Queue mode separates the editor from workers, but it also needs Redis, PostgreSQL, shared settings, and more monitoring.</p>
 <div class="table-wrap"><table><thead><tr><th>Setup</th><th>Use it when</th><th>You need to manage</th></tr></thead><tbody><tr><td>Single n8n container</td><td>Personal automations and low volume</td><td>Persistent n8n data, encryption key, backups</td></tr><tr><td>n8n with PostgreSQL</td><td>Business workflows or a larger database workload</td><td>PostgreSQL storage, credentials, backups, compatibility</td></tr><tr><td>Queue mode</td><td>Heavy or bursty executions or separate workers</td><td>Redis, workers, PostgreSQL, shared configuration, monitoring</td></tr></tbody></table></div>
 <p>For a first deployment, use one n8n container unless the workflows already justify PostgreSQL. SQLite can work for a small installation. However, it keeps more of the system inside the application container. Queue mode changes the architecture. It does not improve every installation automatically.</p>
 <p>Before creating credentials, generate a strong N8N_ENCRYPTION_KEY. Store it in a password manager or protected secret store. Keep the same key through restarts, redeployments, restores, and upgrades. n8n uses it to protect stored credentials. A database can survive while those credentials become unusable if the key changes.</p>
-<aside class="article-callout article-callout--tip" data-highlight-box="true" aria-label="Key Operational Takeaway">
-<div class="article-callout__title">Key Operational Takeaway</div>
-<p>The practical baseline is a pinned n8n container, a durable data volume, a documented encryption key, correct HTTPS URL settings, and backups that passed a separate restore. Add PostgreSQL or queue mode when the workload or availability requirement...</p>
+<aside class="article-callout article-callout--tip" data-highlight-box="true">
+<div class="article-callout__title">Always Choose the &#x27;n8n with PostgreSQL&#x27; Service Template Over Default SQLite</div>
+<p>SQLite locks the database file under concurrent webhook bursts and large execution history writes. Selecting Coolify&#x27;s n8n-with-PostgreSQL Compose stack from day one prevents painful mid-production database migrations once webhook traffic scales.</p>
 </aside>
 <h2 id="prepare-hetzner-dns-access-and-coolify">Prepare Hetzner, DNS, access, and Coolify</h2>
 <p>Before installation, prepare your Hetzner account, SSH key, domain, and hostname. Choose a current server size that can run Coolify, n8n, the selected database, and other services. Product prices, locations, resource sizes, images, and Coolify requirements can change. Check the current Hetzner product pages and Coolify documentation. Use a Linux release currently supported by Coolify.</p>
 <ol><li>Create the Hetzner server with an SSH key. Keep a separate administrative key for recovery. Record the server&#x27;s public IP.</li><li>Point a DNS A record, such as n8n.example.com, to the server&#x27;s public IPv4 address. Add an AAAA record only if IPv6 is configured and reachable through the whole path. Wait for the record to resolve before requesting HTTPS.</li><li>Restrict the host firewall to the ports you need. Allow SSH for administration and HTTP and HTTPS for certificates and web traffic. Keep PostgreSQL and Redis private. Review Hetzner&#x27;s network firewall, Docker&#x27;s published ports, and Coolify&#x27;s proxy rules together. Do not open every port by habit.</li><li>Connect over SSH and apply the operating-system updates recommended for the chosen distribution. Do not change Docker networking or disable SSH protections unless you understand the effect on Coolify and its proxy.</li><li>Install Coolify using the current procedure in its official documentation. When installation finishes, it displays the dashboard URL. Open it, create the administrator account, and attach the server. Installation commands and screen names can change, so do not reuse an old blog command. The retrieved Coolify walkthrough also tells the operator to use the displayed URL and create the admin account.</li><li>Confirm that Coolify can reach the server and that its proxy is running. A healthy Coolify deployment does not prove that the public application route works.</li></ol>
-<figure class="article-inline-figure" data-bing-enriched="true"><img src="https://tse1.mm.bing.net/th?q=Deploy%20n8n%20Hetzner%20Coolify%20Recoverably%20workflow%20diagram%20workspace&amp;w=624&amp;h=352&amp;c=7" alt="Visual overview for Deploy n8n on Hetzner with Coolify, Recoverably" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Deploy n8n on Hetzner with Coolify, then verify HTTPS, persistence, backups, upgrades, webhooks, and recovery before relying on it...</figcaption></figure>
+<figure class="article-inline-figure"><img src="https://www.bing.com/th?id=OIP.rr2Qx0YhCxBppGUCxwr0JQHaCq&amp;w=624&amp;h=352&amp;c=7&amp;rs=1" alt="Environment variable and webhook routing flow from Traefik reverse proxy into Coolify-managed n8n container" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Setting WEBHOOK_URL, N8N_EDITOR_BASE_URL, and N8N_PROXY_HOPS=1 ensures OAuth redirect URIs and external webhook URLs never default to localhost:5678.</figcaption></figure>
 <aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
 <div class="article-callout__title">Related Guides</div>
 <ul class="article-callout__list">
-  <li><a href="coolify-server-crash-build.html" data-interlink="true">Coolify Server Crash During Build: Diagnose Safely</a></li>
-  <li><a href="self-hosted-n8n-backup-s3.html" data-interlink="true">Back Up Self-Hosted n8n to S3 Without Losing Your Instance</a></li>
+  <li><a href="coolify-4-2-security-update-checklist.html" data-interlink="true">Coolify 4.2 Security Update Checklist &amp; Hardening Best Practices</a></li>
+  <li><a href="coolify-server-crash-build.html" data-interlink="true">Coolify Server Crash During Build: Safe Reboot, Diagnosis &amp; Fix</a></li>
 </ul>
 </aside>
 <h2 id="deploy-n8n-with-durable-storage-https-and-correct-urls">Deploy n8n with durable storage, HTTPS, and correct URLs</h2>
@@ -307,11 +327,44 @@
 <p>Troubleshoot from the outside in:</p>
 <ul><li><strong>DNS:</strong> Check the record from an external network. Confirm that it reaches the intended server. Check that stale proxy or IPv6 records are not sending traffic elsewhere.</li><li><strong>TLS and proxy:</strong> Check the certificate hostname, port reachability, proxy route, and Coolify proxy logs. A green Coolify state does not guarantee a working public route.</li><li><strong>Application:</strong> Read the n8n container logs. Compare the effective environment values with the public hostname. Check protocol, port, URL settings, timezone, and encryption key.</li><li><strong>Storage:</strong> Inspect the mounted path and volume name. An empty editor after redeployment usually indicates a missing, newly named, or incorrectly mounted volume.</li><li><strong>Database:</strong> Check hostnames, credentials, network membership, migrations, and PostgreSQL logs. Keep the database unexposed while testing.</li><li><strong>Webhooks:</strong> Test from an external network. Inspect the production URL and verify that the workflow is active. Loading the editor does not test inbound webhook delivery.</li><li><strong>Queue mode:</strong> Check Redis, worker registration, shared encryption settings, and worker logs. The editor and workers need compatible settings.</li></ul>
 <p>When the failing layer is unclear, do not change several settings at once. Capture the current configuration, logs, and backup state. Then isolate one connection at a time.</p>
+<aside class="article-callout article-callout--warn" data-highlight-box="true">
+<div class="article-callout__title">Generate and Save N8N_ENCRYPTION_KEY Before Authorizing Any Credentials</div>
+<p>Explicitly define a 32-byte random hex/base64 N8N_ENCRYPTION_KEY in Coolify&#x27;s Environment Variables and store a copy in your password manager immediately. If a volume path ever resets without that key backed up, every stored OAuth and API credential becomes permanently unreadable.</p>
+</aside>
+<h2 id="gsc-mandatory-coolify-n8n-environment-variables-reference">Mandatory Production Environment Variables for n8n Behind Coolify Traefik</h2>
+<p>Misconfigured proxy variables are the #1 reason Google/Slack OAuth callbacks fail with `redirect_uri_mismatch` on freshly deployed Coolify instances:</p>
+<div class="table-wrap"><table><thead><tr><th>Environment Variable</th><th>Required Production Value</th><th>What Breaks If Omitted</th></tr></thead><tbody><tr><td><code>WEBHOOK_URL</code></td><td><code>https://n8n.yourdomain.com/</code></td><td>Generated webhook &amp; OAuth callback URLs show `http://localhost:5678`</td></tr><tr><td><code>N8N_EDITOR_BASE_URL</code></td><td><code>https://n8n.yourdomain.com/</code></td><td>Invite links, execution deep links, and CORS origin checks fail</td></tr><tr><td><code>N8N_PROXY_HOPS</code></td><td><code>1</code> (`2` if Cloudflare Orange-Cloud + Traefik)</td><td>Express rate limiter &amp; client IP logs see proxy IP instead of caller IP</td></tr><tr><td><code>N8N_ENCRYPTION_KEY</code></td><td>32-byte random secret stored in Vault/1Password</td><td>Fatal credential decryption loss if `/home/node/.n8n/config` is lost</td></tr><tr><td><code>EXECUTIONS_DATA_PRUNE</code> &amp; <code>MAX_AGE</code></td><td><code>true</code> / <code>168</code> (7 days)</td><td>PostgreSQL `execution_data` table balloons to 40+ GB and fills Hetzner disk</td></tr></tbody></table></div>
+<h3 id="gsc-coolify-n8n-production-compose-and-smoke-test">Verified Coolify Compose Overrides &amp; Post-Deploy Smoke Test</h3>
+<p>Apply these exact environment and binary-storage settings in your Coolify n8n stack, then run the external webhook + websocket smoke check before migrating live workflows:</p>
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">coolify-n8n-prod.env — Production Environment Block for Hetzner + Coolify</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-ini">SERVICE_FQDN_N8N=https://n8n.yourdomain.com
+N8N_HOST=n8n.yourdomain.com
+N8N_PROTOCOL=https
+WEBHOOK_URL=https://n8n.yourdomain.com/
+N8N_EDITOR_BASE_URL=https://n8n.yourdomain.com/
+N8N_PROXY_HOPS=1
+N8N_ENCRYPTION_KEY=replace_with_openssl_rand_hex_32
+N8N_DEFAULT_BINARY_DATA_MODE=filesystem
+EXECUTIONS_DATA_PRUNE=true
+EXECUTIONS_DATA_MAX_AGE=168
+EXECUTIONS_DATA_PRUNE_MAX_COUNT=25000
+GENERIC_TIMEZONE=UTC</code></pre></div>
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">verify_coolify_n8n.sh — Smoke-Test TLS, Healthz Endpoint &amp; Postgres Persistence</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">#!/usr/bin/env bash
+set -euo pipefail
+
+N8N_URL="${1:?Usage: ./verify_coolify_n8n.sh https://n8n.yourdomain.com}"
+
+echo "=== 1. Check n8n Readiness Endpoint Over Public HTTPS ==="
+curl -fsS "${N8N_URL}/healthz" &amp;&amp; echo " -&gt; /healthz OK"
+curl -fsS "${N8N_URL}/healthz/readiness" &amp;&amp; echo " -&gt; /healthz/readiness (DB connected) OK"
+
+echo "=== 2. Confirm Security &amp; TLS Headers ==="
+curl -fsSI "${N8N_URL}" | grep -iE "HTTP/|strict-transport-security|server"</code></pre></div>
+<p>Confirming `/healthz/readiness` returns `{"status":"ok"}` proves Traefik TLS routing, n8n boot migrations, and live PostgreSQL connectivity are all functioning end to end.</p>
 <aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
-  <li><a href="install-dokploy-hetzner-ubuntu.html" data-interlink="true">Install Dokploy Hetzner Ubuntu: A Verified Setup Runbook</a></li>
-  <li><a href="migrate-vercel-to-coolify-nextjs.html" data-interlink="true">Migrate Vercel to Coolify for Next.js: controlled cutover</a></li>
+  <li><a href="install-dokploy-hetzner-ubuntu.html" data-interlink="true">Install Dokploy on Hetzner Ubuntu: Firewall, TLS &amp; Production Runbook</a></li>
+  <li><a href="coolify-503-no-available-server-fix.html" data-interlink="true">Coolify 503 No Available Server Fix: Find and Repair the Fault</a></li>
 </ul>
 </aside>
 <h2 id="conclusion">Conclusion</h2>
@@ -320,11 +373,13 @@
 <h3 id="can-i-run-n8n-on-hetzner-with-one-container">Can I run n8n on Hetzner with one container?</h3>
 <p>Yes. One container is a reasonable starting point for low-volume work. Its data directory must be persistent, the encryption key must stay fixed, HTTPS must be configured, and backups must be tested. Move to PostgreSQL when the instance is business-critical or the database needs a stronger growth path. Use queue mode when separate workers address a demonstrated workload or availability need.</p>
 <h3 id="why-does-n8n-show-the-wrong-webhook-url">Why does n8n show the wrong webhook URL?</h3>
-<p>Check DNS, the reverse-proxy scheme, forwarded headers, <code>WEBHOOK_URL</code>, <code>N8N_PROTOCOL</code>, <code>N8N_HOST</code>, and <code>N8N_EDITOR_BASE_URL</code>. Test the production URL from an external network. Correct DNS alone does not prove that n8n can construct the right callback URL.</p>
+<p>Check DNS, the reverse-proxy scheme, forwarded headers, WEBHOOK_URL, N8N_PROTOCOL, N8N_HOST, and N8N_EDITOR_BASE_URL. Test the production URL from an external network. Correct DNS alone does not prove that n8n can construct the right callback URL.</p>
 <h3 id="will-a-coolify-redeploy-delete-my-n8n-workflows">Will a Coolify redeploy delete my n8n workflows?</h3>
 <p>It should not when the n8n data directory and, if used, PostgreSQL storage are attached to durable resources. A redeploy can still start an empty instance if the mount path or volume name changed. Verify the mounts before deployment. Then test a restart and redeploy without deleting persistent resources.</p>
-<h2 id="sources">Sources</h2>
-<ul><li><a href="https://ranksquire.com/2026/02/22/n8n-self-hosted-tutorial-coolify-docker" target="_blank" rel="noopener noreferrer">N8n Self-Hosted Tutorial On Coolify 2026: Step-by-Step</a> (ranksquire.com)</li></ul>
+<h3 id="why-does-n8n-ui-show-connection-lost-in-the-top-right-corner-behind-cool">Why does n8n UI show &#x27;Connection Lost&#x27; in the top-right corner behind Coolify and Cloudflare?</h3>
+<p>n8n v1+ streams live execution updates to your browser over WebSockets ( previously SSE). Ensure WebSockets are toggled ON in your Cloudflare Network settings, ensure SERVICE_FQDN_N8N uses https:// without a trailing port, and set N8N_PROXY_HOPS=2 when routing through both Cloudflare and Coolify&#x27;s Traefik proxy.</p>
+<h3 id="which-hetzner-cloud-plan-is-ideal-for-coolify-postgresql-n8n">Which Hetzner Cloud plan is ideal for Coolify + PostgreSQL + n8n?</h3>
+<p>Hetzner CPX21 or CX32 (8 GB RAM, 80+ GB NVMe) comfortably runs the Coolify control plane alongside PostgreSQL and n8n with ample memory headroom for PDF/JSON workflows and 2 GB swap protection during Coolify updates.</p>
               <div class="article-tags"><span class="badge badge--navy">n8n</span><span class="badge badge--navy">Coolify</span></div>
             </div>
 
@@ -365,9 +420,9 @@
         </div>
 
         <div class="articles-grid">
-          <article class="article-card" data-category="software"><a class="article-card__media" href="decisions-incomplete-information.html" aria-label="Read Decisions with incomplete information: an FDE decision loop"><img src="https://tse1.mm.bing.net/th?q=software%20engineer%20reviewing%20client%20workflow&amp;w=948&amp;h=548&amp;c=7" alt="Forward-deployed engineer reviewing a client workflow under incomplete information" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>8 min read</span></div><h3 class="article-card__title"><a href="decisions-incomplete-information.html">Decisions with incomplete information: an FDE decision loop</a></h3><p class="article-card__excerpt">Making decisions with incomplete information means choosing a bounded next action without pretending uncertainty is gone. For a full-stack engineer working with a client, this means defining the real decision, separating facts from assumptions, finding the unknowns that could change the choice, and checking the result through a controlled rollout.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 7, 2026</span></div></div><a class="section-link" href="decisions-incomplete-information.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
-<article class="article-card" data-category="software"><a class="article-card__media" href="fde-readiness-assessment.html" aria-label="Read Assessing FDE readiness with an evidence-based checklist"><img src="https://tse1.mm.bing.net/th?q=software%20engineer%20with%20client%20team%20meeting%20photo&amp;w=948&amp;h=548&amp;c=7" alt="Software engineer reviewing an evidence-based FDE readiness checklist with a client team" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="fde-readiness-assessment.html">Assessing FDE readiness with an evidence-based checklist</a></h3><p class="article-card__excerpt">You are ready for FDE responsibilities when you can turn an unclear client problem into a working, supportable production outcome—and show evidence of doing so safely. Application coding is only one part of that work; readiness also means making sound decisions during discovery, integration, deployment, troubleshooting, communication, and handoff. This assessment helps you identify what you can own now, what belongs in supervised delivery, and which gaps to close before taking end-to-end responsibility.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 7, 2026</span></div></div><a class="section-link" href="fde-readiness-assessment.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
-<article class="article-card" data-category="software"><a class="article-card__media" href="fde-capability-model.html" aria-label="Read FDE Capability Model: Technical, Product, Communication"><img src="https://tse1.mm.bing.net/th?q=software%20engineer%20testing%20web%20app%20beside%20client&amp;w=948&amp;h=548&amp;c=7" alt="Forward-deployed engineer testing a web application alongside a client" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>8 min read</span></div><h3 class="article-card__title"><a href="fde-capability-model.html">FDE Capability Model: Technical, Product, Communication</a></h3><p class="article-card__excerpt">The technical, product, and communication capability model describes how an FDE-minded full-stack engineer turns an unclear user problem into a working, adopted, and supportable solution. Technical capability makes the system real, product capability keeps the team focused on the right outcome, and communication capability keeps decisions, risks, and ownership clear. The model does not replace deep specialization or turn one engineer into an expert in every business function; it connects engineering depth with delivery judgment.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 7, 2026</span></div></div><a class="section-link" href="fde-capability-model.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="software"><a class="article-card__media" href="build-edge-ai-rollback-plan-customer-production-lines.html" aria-label="Read How to Build an Edge AI Rollback Plan for Customer Production Lines"><img src="https://www.bing.com/th?id=OIP.LjYcZEVRz8JL3xSZnH6EJwHaEK&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Embedded Linux A/B partition and edge container update rollback architecture diagram" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="build-edge-ai-rollback-plan-customer-production-lines.html">How to Build an Edge AI Rollback Plan for Customer Production Lines</a></h3><p class="article-card__excerpt">When an OTA model or container update triggers false-positive conveyor stops or crash-loops on a factory floor, waiting for remote SSH triage costs thousands of dollars per minute. A production-grade edge AI rollback plan pairs A/B OS partitions and cached TensorRT engines with an automated 5-minute health watchdog and an instant line-bypass switch.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="build-edge-ai-rollback-plan-customer-production-lines.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="software"><a class="article-card__media" href="manage-edge-device-fleets-across-multiple-customer-sites.html" aria-label="Read How to Manage Edge Device Fleets Across Multiple Customer Sites"><img src="https://www.bing.com/th?id=OIP.10aN0GaXT1zgZ4xx0NppXgHaHa&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Distributed edge device fleet management topology linking remote industrial sites to a central control plane" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="manage-edge-device-fleets-across-multiple-customer-sites.html">How to Manage Edge Device Fleets Across Multiple Customer Sites</a></h3><p class="article-card__excerpt">Moving an edge AI deployment from a single pilot unit to 200 devices across customer warehouses breaks manual SSH scripts, ad-hoc Docker tags, and golden disk images. Reliable multi-site edge device fleet management relies on outbound-only mTLS registration, site-grouped rollout rings, declarative config overlays, and portless remote diagnostics.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="manage-edge-device-fleets-across-multiple-customer-sites.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="software"><a class="article-card__media" href="debug-model-works-dev-box-fails-target-device.html" aria-label="Read How to Debug a Model That Works on the Dev Box but Fails on the Target Device"><img src="https://www.bing.com/th?id=OIP.9Pw7vPVC2MEcGvYw-oDGwQHaFj&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Engineer debugging an embedded edge AI target hardware module using terminal diagnostics" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="debug-model-works-dev-box-fails-target-device.html">How to Debug a Model That Works on the Dev Box but Fails on the Target Device</a></h3><p class="article-card__excerpt">Every edge AI team hits the same wall: a detector scores 0.94 mAP on an x86 workstation, then outputs garbage boxes or crashes with cryptic CUDA errors on the target Jetson or ARM64 box. Disciplined edge AI target device debugging isolates preprocessing tensor parity, quantization drift, engine SM architecture builds, and Linux memory limits layer by layer.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="debug-model-works-dev-box-fails-target-device.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
         </div>
       </div>
     </section>

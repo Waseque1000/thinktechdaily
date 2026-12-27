@@ -271,8 +271,8 @@
 <aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
 <div class="article-callout__title">Related Guides</div>
 <ul class="article-callout__list">
-  <li><a href="coolify-503-no-available-server-fix.html" data-interlink="true">Coolify 503 No Available Server Fix: Find the Fault</a></li>
-  <li><a href="docker-compose-beginners-safe-template.html" data-interlink="true">Docker Compose for Beginners: A Safe Starting Template</a></li>
+  <li><a href="coolify-503-no-available-server-fix.html" data-interlink="true">Coolify 503 No Available Server Fix: Find and Repair the Fault</a></li>
+  <li><a href="docker-troubleshooting-for-homelabs.html" data-interlink="true">Docker Troubleshooting for Homelabs: Exit Codes, DNS &amp; 502 Playbook</a></li>
 </ul>
 </aside>
 <h2 id="caddy-in-practice-minimal-config-maximum-durability">Caddy in Practice: Four Lines Per App</h2><p>Many beginners hesitate to try Caddy because they picture writing 80 lines of cryptic Nginx boilerplate. In reality, Caddy was built specifically to eliminate proxy boilerplate. Publishing three services—including automatic HTTP-to-HTTPS redirects, HTTP/2 and HTTP/3, WebSocket upgrades, and TLS certificate renewal—takes twelve lines.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">Caddyfile &mdash; Local-Only Wildcard HTTPS via Cloudflare DNS-01</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-text"># Wildcard cert covers all subdomains on your private LAN/Tailscale without opening port 80/443
@@ -342,8 +342,8 @@ networks:
 <aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
-  <li><a href="wordpress-security-for-small-businesses.html" data-interlink="true">WordPress Security for Small Businesses: Practical Hardening</a></li>
-  <li><a href="dokploy-0-31-build-secrets-leak-fix.html" data-interlink="true">Dokploy 0.31 build secrets leak: fix, verify clean rebuild</a></li>
+  <li><a href="cloudflare-tunnel-self-hosted-apps-setup-limits.html" data-interlink="true">Cloudflare Tunnel for Self-Hosted Apps: Setup and Limits</a></li>
+  <li><a href="wordpress-security-for-small-businesses.html" data-interlink="true">WordPress Security for Small Businesses: Enterprise-Grade Hardening</a></li>
 </ul>
 </aside>
 <h2 id="conclusion">Conclusion</h2><p>Both Nginx Proxy Manager and Caddy make HTTPS effortless once you pair them with an isolated Docker <code>proxy_net</code> and DNS-01 certificates. Choose <strong>Nginx Proxy Manager</strong> if you strongly prefer a browser dashboard on day one—and immediately lock port <code>81</code> to localhost or your VPN. Choose <strong>Caddy</strong> if you do not mind editing a clean four-line-per-app text file in exchange for automatic WebSockets, tiny resource usage, and painless single-file backups.</p><h2 id="frequently-asked-questions">Frequently Asked Questions</h2><h3 id="can-i-use-nginx-proxy-manager-or-caddy-for-local-only-https-without-exposing-ports-to-the-internet">Can I use Nginx Proxy Manager or Caddy for local-only HTTPS without exposing ports to the internet?</h3><p>Yes. Both support Let's Encrypt DNS-01 validation using API tokens from providers like Cloudflare or Porkbun, giving you trusted HTTPS certificates on private LAN or Tailscale IP addresses with zero open router ports.</p><h3 id="which-one-uses-fewer-resources-and-breaks-less-on-updates">Which one uses fewer resources and breaks less on updates?</h3><p>Caddy ships as a single static Go binary with very low memory usage and rock-solid automatic TLS renewal, whereas Nginx Proxy Manager bundles Nginx alongside a Node.js and SQLite management layer.</p><h3 id="should-i-pick-nginx-proxy-manager-if-i-hate-editing-config-files">Should I pick Nginx Proxy Manager if I hate editing config files?</h3><p>Yes. If managing text files adds friction to your workflow, Nginx Proxy Manager gives you a reliable web interface for proxy hosts, redirects, and SSL certificates—just keep its port 81 admin interface restricted to localhost or your VPN.</p>

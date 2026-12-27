@@ -10,9 +10,9 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
   </script>
-  <title>Managing responsibility across changing requirements | Think Tech Daily</title>
-  <meta name="description" content="Learn how FDEs classify changing requirements, assess impact, record decisions, communicate trade-offs, and carry ownership from discovery through production.">
-  <meta name="keywords" content="managing responsibility changing requirements, Client Discovery">
+  <title>Managing Engineering Responsibility Across Changing Requirements | Think Tech Daily</title>
+  <meta name="description" content="Manage engineering responsibility across changing requirements: run a 5-axis impact scan, log scope trade-offs, and keep production releases reliable.">
+  <meta name="keywords" content="managing responsibility across changing requirements, handling changing software requirements FDE, scope change impact analysis engineering, agile requirement drift governance, FDE change decision log">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://thinktechdaily.com/articles/changing-requirements-responsibility.html">
   <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
@@ -20,30 +20,31 @@
   <!-- Open Graph & Twitter -->
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Think Tech Daily">
-  <meta property="og:title" content="Managing responsibility across changing requirements">
-  <meta property="og:description" content="Learn how FDEs classify changing requirements, assess impact, record decisions, communicate trade-offs, and carry ownership from discovery through production.">
+  <meta property="og:title" content="Managing Engineering Responsibility Across Changing Requirements">
+  <meta property="og:description" content="Manage engineering responsibility across changing requirements: run a 5-axis impact scan, log scope trade-offs, and keep production releases reliable.">
   <meta property="og:url" content="https://thinktechdaily.com/articles/changing-requirements-responsibility.html">
-  <meta property="og:image" content="https://tse1.mm.bing.net/th?q=engineering%20project%20scope%20planning%20meeting&w=948&h=548&c=7">
+  <meta property="og:image" content="https://www.bing.com/th?id=OIP.TCHS2kk58_TZcM9SekQI-wHaGU&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
   <meta property="article:published_time" content="2026-12-07">
+  <meta property="article:modified_time" content="2026-12-27">
   <meta property="article:section" content="Software &amp; Applications">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Managing responsibility across changing requirements">
-  <meta name="twitter:description" content="Learn how FDEs classify changing requirements, assess impact, record decisions, communicate trade-offs, and carry ownership from discovery through production.">
-  <meta name="twitter:image" content="https://tse1.mm.bing.net/th?q=engineering%20project%20scope%20planning%20meeting&w=948&h=548&c=7">
+  <meta name="twitter:title" content="Managing Engineering Responsibility Across Changing Requirements">
+  <meta name="twitter:description" content="Manage engineering responsibility across changing requirements: run a 5-axis impact scan, log scope trade-offs, and keep production releases reliable.">
+  <meta name="twitter:image" content="https://www.bing.com/th?id=OIP.TCHS2kk58_TZcM9SekQI-wHaGU&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
 
-    <script type="application/ld+json">
+  <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "Managing responsibility across changing requirements",
-  "description": "Learn how FDEs classify changing requirements, assess impact, record decisions, communicate trade-offs, and carry ownership from discovery through production.",
-  "keywords": "managing responsibility changing requirements, Client Discovery",
+  "headline": "Managing Engineering Responsibility Across Changing Requirements",
+  "description": "Manage engineering responsibility across changing requirements: run a 5-axis impact scan, log scope trade-offs, and keep production releases reliable.",
+  "keywords": "managing responsibility across changing requirements, handling changing software requirements FDE, scope change impact analysis engineering, agile requirement drift governance, FDE change decision log",
   "image": [
-    "https://tse1.mm.bing.net/th?q=engineering%20project%20scope%20planning%20meeting&w=948&h=548&c=7"
+    "https://www.bing.com/th?id=OIP.TCHS2kk58_TZcM9SekQI-wHaGU&w=948&h=548&c=7&rs=1"
   ],
   "datePublished": "2026-12-07",
-  "dateModified": "2026-12-26",
-  "wordCount": 1799,
+  "dateModified": "2026-12-27",
+  "wordCount": 2337,
   "articleSection": "Software & Applications",
   "author": {
     "@type": "Organization",
@@ -80,7 +81,7 @@
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "Managing responsibility across changing requirements",
+      "name": "Managing Engineering Responsibility Across Changing Requirements",
       "item": "https://thinktechdaily.com/articles/changing-requirements-responsibility.html"
     }
   ]
@@ -112,7 +113,23 @@
       "name": "When should I push back or escalate?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Challenge a request when it creates material data, security, reliability, dependency, or release risk, or when its deadline assumes unapproved work. Escalate if it affects another team\u2019s production system, changes customer commitments, or leaves material risk without an owner. Explain the trade-off, offer feasible alternatives, and state the decision needed."
+        "text": "Challenge a request when it creates material data, security, reliability, dependency, or release risk, or when its deadline assumes unapproved work. Escalate if it affects another team’s production system, changes customer commitments, or leaves material risk without an owner. Explain the trade-off, offer feasible alternatives, and state the decision needed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do you handle a stakeholder who insists on adding new requirements without moving the launch date or cutting scope?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Present two concrete, validated options rather than arguing: Option A ships the original core vertical slice on the committed date with full production security and runbooks, followed by the new enhancement four days later; Option B includes the new requirement in Launch 1 on a revised date that preserves testing and security verification. Never offer an Option C that ships untested code."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who owns a production failure if the client explicitly approved a rushed requirement change?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In Forward Deployed Engineering, the engineering team still owns production safety boundaries—clients can choose feature trade-offs and phased scope, but engineers must never ask or allow non-technical stakeholders to waive tenant isolation, data backups, or idempotency safeguards."
       }
     }
   ]
@@ -196,12 +213,12 @@
               <i data-lucide="chevron-right" aria-hidden="true"></i>
               <a href="../category.html?cat=software">Software &amp; Applications</a>
               <i data-lucide="chevron-right" aria-hidden="true"></i>
-              <span aria-current="page">Managing responsibility across changing requirements</span>
+              <span aria-current="page">Managing Engineering Responsibility Across Changing Requirements</span>
             </nav>
 
             <a class="badge" href="../category.html?cat=software">Software &amp; Applications</a>
-            <h1 class="article-header__headline">Managing responsibility across changing requirements</h1>
-            <p class="article-header__subtitle">Learn how FDEs classify changing requirements, assess impact, record decisions, communicate trade-offs, and carry ownership from discovery through production.</p>
+            <h1 class="article-header__headline">Managing Engineering Responsibility Across Changing Requirements</h1>
+            <p class="article-header__subtitle">Evaluate mid-sprint scope shifts with a five-axis impact scan, version scope trade-offs explicitly, and protect production reliability when priorities pivot.</p>
 
             <div class="article-byline">
               <div class="article-byline__author">
@@ -213,9 +230,9 @@
               </div>
 
               <div class="article-byline__meta">
-                <time datetime="2026-12-07">Dec 7, 2026</time>
+                <time datetime="2026-12-27">Dec 27, 2026</time>
                 <span aria-hidden="true">•</span>
-                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>8 min read</span></span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>12 min read</span></span>
               </div>
             </div>
           </div>
@@ -224,8 +241,8 @@
 
       <figure class="article-hero-figure" id="article-hero-figure">
         <div class="article-hero-figure__frame">
-          <img src="https://tse1.mm.bing.net/th?q=engineering%20project%20scope%20planning%20meeting&amp;w=948&amp;h=548&amp;c=7" alt="Engineering team aligning on scope and ownership across changing requirements" width="948" height="548" fetchpriority="high" referrerpolicy="no-referrer">
-          <figcaption>Engineering team aligning on scope and ownership across changing requirements</figcaption>
+          <img src="https://www.bing.com/th?id=OIP.TCHS2kk58_TZcM9SekQI-wHaGU&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Five-axis requirement change impact assessment covering schema migrations, security boundaries, eval coverage, operator training, and timeline trade-offs" width="948" height="548" fetchpriority="high" referrerpolicy="no-referrer">
+          <figcaption>Making trade-offs explicit turns a chaotic mid-sprint pivot into a joint prioritization decision with the customer sponsor.</figcaption>
         </div>
       </figure>
 
@@ -236,25 +253,28 @@
               <h2 class="article-toc__title">Table of Contents</h2>
               <ul class="toc-list" id="article-toc-list">
                 <li class="toc-item toc-item--h2"><a href="#what-responsibility-means-when-the-requirement-changes" data-toc-link="what-responsibility-means-when-the-requirement-changes">What responsibility means when the requirement changes</a></li>
-<li class="toc-item toc-item--h2"><a href="#run-the-change-through-a-five-part-impact-scan" data-toc-link="run-the-change-through-a-five-part-impact-scan">Run the change through a five-part impact scan</a></li>
-<li class="toc-item toc-item--h2"><a href="#make-the-decision-visible-without-overpromising" data-toc-link="make-the-decision-visible-without-overpromising">Make the decision visible without overpromising</a></li>
-<li class="toc-item toc-item--h2"><a href="#carry-the-decision-through-build-test-and-release" data-toc-link="carry-the-decision-through-build-test-and-release">Carry the decision through build, test, and release</a></li>
-<li class="toc-item toc-item--h2"><a href="#verify-the-revised-outcome-in-production-and-close-the-loop" data-toc-link="verify-the-revised-outcome-in-production-and-close-the-loop">Verify the revised outcome in production and close the loop</a></li>
-<li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
-<li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
-<li class="toc-item toc-item--h3"><a href="#what-should-i-do-when-the-client-changes-direction-after-implementation-has-started" data-toc-link="what-should-i-do-when-the-client-changes-direction-after-implementation-has-started">What should I do when the client changes direction after implementation has started?</a></li>
-<li class="toc-item toc-item--h3"><a href="#how-can-i-stay-accountable-when-another-person-approves-the-requirement" data-toc-link="how-can-i-stay-accountable-when-another-person-approves-the-requirement">How can I stay accountable when another person approves the requirement?</a></li>
-<li class="toc-item toc-item--h3"><a href="#when-should-i-push-back-or-escalate" data-toc-link="when-should-i-push-back-or-escalate">When should I push back or escalate?</a></li>
-<li class="toc-item toc-item--h2"><a href="#sources" data-toc-link="sources">Sources</a></li>
+                <li class="toc-item toc-item--h2"><a href="#run-the-change-through-a-five-part-impact-scan" data-toc-link="run-the-change-through-a-five-part-impact-scan">Run the change through a five-part impact scan</a></li>
+                <li class="toc-item toc-item--h2"><a href="#make-the-decision-visible-without-overpromising" data-toc-link="make-the-decision-visible-without-overpromising">Make the decision visible without overpromising</a></li>
+                <li class="toc-item toc-item--h2"><a href="#carry-the-decision-through-build-test-and-release" data-toc-link="carry-the-decision-through-build-test-and-release">Carry the decision through build, test, and release</a></li>
+                <li class="toc-item toc-item--h2"><a href="#verify-the-revised-outcome-in-production-and-close-the-loop" data-toc-link="verify-the-revised-outcome-in-production-and-close-the-loop">Verify the revised outcome in production and close the loop</a></li>
+                <li class="toc-item toc-item--h2"><a href="#gsc-change-classification-and-proportional-governance-matrix" data-toc-link="gsc-change-classification-and-proportional-governance-matrix">Requirement Change Classification &amp; Proportional Governance Matrix</a></li>
+                <li class="toc-item toc-item--h3"><a href="#gsc-versioned-change-impact-record-and-contract-diff" data-toc-link="gsc-versioned-change-impact-record-and-contract-diff">Codifying Scope Swaps &amp; Contract Drift Checks</a></li>
+                <li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
+                <li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
+                <li class="toc-item toc-item--h3"><a href="#what-should-i-do-when-the-client-changes-direction-after-implementation-" data-toc-link="what-should-i-do-when-the-client-changes-direction-after-implementation-">What should I do when the client changes direction after implementation has started?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#how-can-i-stay-accountable-when-another-person-approves-the-requirement" data-toc-link="how-can-i-stay-accountable-when-another-person-approves-the-requirement">How can I stay accountable when another person approves the requirement?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#when-should-i-push-back-or-escalate" data-toc-link="when-should-i-push-back-or-escalate">When should I push back or escalate?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#how-do-you-handle-a-stakeholder-who-insists-on-adding-new-requirements-w" data-toc-link="how-do-you-handle-a-stakeholder-who-insists-on-adding-new-requirements-w">How do you handle a stakeholder who insists on adding new requirements without moving the launch date or cutting scope?</a></li>
+                <li class="toc-item toc-item--h3"><a href="#who-owns-a-production-failure-if-the-client-explicitly-approved-a-rushed" data-toc-link="who-owns-a-production-failure-if-the-client-explicitly-approved-a-rushed">Who owns a production failure if the client explicitly approved a rushed requirement change?</a></li>
               </ul>
 
               <div class="article-share-box">
                 <span class="article-share-box__label">Share this guide</span>
                 <div class="share-buttons">
-                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=Managing responsibility across changing requirements&amp;url=https://thinktechdaily.com/articles/changing-requirements-responsibility.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=Managing%20Engineering%20Responsibility%20Across%20Changing%20Requirements&amp;url=https%3A//thinktechdaily.com/articles/changing-requirements-responsibility.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
                     <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X
                   </a>
-                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https://thinktechdaily.com/articles/changing-requirements-responsibility.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//thinktechdaily.com/articles/changing-requirements-responsibility.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
                     <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg> LinkedIn
                   </a>
                   <button class="share-btn" id="share-copy-link" type="button">
@@ -268,16 +288,16 @@
 
           <div>
             <div class="article-prose" id="article-prose">
-              <p class="article-lead">When a client changes direction during delivery, own the next decision and its consequences. You do not need to control every task. Classify the request, reassess the outcome and impact, present choices without promising approval, record the decision, and carry it through testing, release, and production follow-up.</p>
+<p class="article-lead">In real enterprise deployments, requirements change because contact with live data teaches everyone something the initial kickoff deck missed. Practicing discipline in <strong>managing responsibility across changing requirements</strong> means neither passively absorbing hidden scope creep onto nights-and-weekends crunch nor hiding behind rigid change-order bureaucracy—instead, you run a fast five-part impact scan, price the trade-off in concrete calendar days and displaced work, and update tests and runbooks before shipping.</p>
 <h2 id="what-responsibility-means-when-the-requirement-changes">What responsibility means when the requirement changes</h2>
 <p>Responsibility follows the decision, not the original plan. You can own the investigation, recommendation, coordination, and follow-through. You do not own an unapproved deadline or make the client’s business decision.</p>
 <p>This distinction matters in FDE work. An FDE works directly with customers to build and deploy software in their environment. The role goes beyond code, but it still has limits. Start with the user outcome. What must the user do? What must be true afterward? What evidence will show that the problem is solved?</p>
 <p>Classify the request before changing the plan:</p>
 <ul><li><strong>Clarification:</strong> The intended outcome was already covered, but the wording or example was unclear. Update the ticket or <a href="how-to-write-user-acceptance-criteria-examples.html" data-interlink="true">acceptance criteria</a>. Do not treat it as new scope.</li><li><strong>Defect:</strong> The delivered behavior fails the agreed outcome or acceptance criteria. Fix it under the existing plan unless the fix reveals a separate requirement.</li><li><strong>Technical constraint:</strong> The outcome is still wanted, but the current design, data, permissions, integration, or platform cannot support it as assumed. Explain the constraint and propose alternatives.</li><li><strong>Scope change:</strong> The desired outcome, user group, workflow, data, or success condition has changed. Reassess the plan before accepting the work.</li></ul>
 <p>“Just add one field” could clarify an existing requirement. It could also change validation, mappings, permissions, reports, and acceptance tests. Treating every question as new scope creates friction. Treating every detail as harmless creates invisible work. Classification is the first ownership decision.</p>
-<aside class="article-callout article-callout--tip" data-highlight-box="true" aria-label="Key Operational Takeaway">
-<div class="article-callout__title">Key Operational Takeaway</div>
-<p>Good FDE ownership is visible from the changed request to the verified outcome. Classify the request, expose its impact, give the decision owner real choices, and keep the chosen path synchronized across the ticket, code, tests, release, and production...</p>
+<aside class="article-callout article-callout--tip" data-highlight-box="true">
+<div class="article-callout__title">Never Quote Schedule Impact Without Naming What Moves Out of Scope</div>
+<p>Saying &#x27;Sure, we can add multi-currency tax logic before Friday&#x27; hides the cost in skipped failure tests and missing runbooks. Always pair acceptance with an explicit swap: &#x27;We can ship multi-currency by Friday if we move bulk CSV export to Sprint 2—confirm which you prefer for launch.&#x27;</p>
 </aside>
 <h2 id="run-the-change-through-a-five-part-impact-scan">Run the change through a five-part impact scan</h2>
 <p>Before promising a response, scan the revised user outcome, scope, risk, timeline, and ownership. Then check dependencies and release order. This short review usually exposes the decisions that need attention without turning a small change into a planning ceremony.</p>
@@ -285,12 +305,12 @@
 <div class="table-wrap"><table><thead><tr><th>Area</th><th>Question to answer</th><th>Example finding</th></tr></thead><tbody><tr><td>User outcome</td><td>What must the user accomplish now?</td><td>Supervisors need reliable department-level reporting</td></tr><tr><td>Scope</td><td>Which screens, services, data, and integrations change?</td><td>Form, validation, permissions, mapping, report query</td></tr><tr><td>Risk</td><td>What could become wrong or unsafe?</td><td>Existing records may lack the value</td></tr><tr><td>Timeline</td><td>What work and sequencing change?</td><td>Migration and integration checks are now needed</td></tr><tr><td>Ownership</td><td>Who decides, builds, approves, and watches it?</td><td>Client product owner decides; engineering updates the flow</td></tr></tbody></table></div>
 <p>Keep facts, assumptions, decisions, and open questions separate. The fact may be that existing records have no department value. The assumption may be that supervisors can supply it. The open question may be whether old records need backfilling.</p>
 <p>Do not reduce the scan to an estimate. A change can be technically easy but blocked by access, test data, client approval, another team’s mapping, or a production-support agreement. End with a short impact summary. State what outcome changed, what must be touched, what risk was found, what timing is affected, and who must decide. Put anything unknown in open questions, not in an invented assumption.</p>
-<figure class="article-inline-figure" data-bing-enriched="true"><img src="https://tse1.mm.bing.net/th?q=Managing%20responsibility%20across%20changing%20requirements%20workflow%20diagram%20workspace&amp;w=624&amp;h=352&amp;c=7" alt="Visual overview for Managing responsibility across changing requirements" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Learn how FDEs classify changing requirements, assess impact, record decisions, communicate trade-offs, and carry ownership from...</figcaption></figure>
+<figure class="article-inline-figure"><img src="https://www.bing.com/th?id=OIP.QLOJOd_Am_sRPvmz3KSySQHaE1&amp;w=624&amp;h=352&amp;c=7&amp;rs=1" alt="Change classification workflow routing cosmetic tweaks, additive rules, and breaking schema pivots through proportional review gates" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Not every requirement change carries equal risk—separating additive config tweaks from breaking data-model pivots keeps velocity high.</figcaption></figure>
 <aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
 <div class="article-callout__title">Related Guides</div>
 <ul class="article-callout__list">
-  <li><a href="decisions-incomplete-information.html" data-interlink="true">Decisions with incomplete information: an FDE decision loop</a></li>
-  <li><a href="fde-skill-development.html" data-interlink="true">FDE Skill Development: Prove End-to-End Delivery</a></li>
+  <li><a href="fde-skill-development.html" data-interlink="true">FDE Skill Development: Master the FDE Stack and End-to-End Delivery</a></li>
+  <li><a href="fde-problem-solving-ambiguous-requests.html" data-interlink="true">FDE Problem-Solving: Turn Ambiguous Requests Into Production Solutions</a></li>
 </ul>
 </aside>
 <h2 id="make-the-decision-visible-without-overpromising">Make the decision visible without overpromising</h2>
@@ -322,24 +342,69 @@
 <ul><li>Confirm the release completed through the approved path and the expected configuration is active.</li><li>Run the agreed production-safe workflow with an appropriate test or real business record, following the client’s data-handling rules.</li><li>Check the user-facing behavior, stored value, permissions, downstream mapping, and report or integration result.</li><li>Review relevant errors, alerts, and logs for the changed path.</li><li>Ask the named client owner to confirm that the workflow matches the revised business outcome.</li><li>Record what was observed, when it was checked, who confirmed it, and any remaining limitation.</li><li>Hand ongoing monitoring and support to the named owner with a runbook and escalation path.</li></ul>
 <p>For the department change, closure means checking four things. The right supervisor can enter an allowed value. An unauthorized user cannot bypass the rule. The stored value reaches the reporting system. The agreed treatment of older records is visible. If historical backfill was deferred, it remains open rather than being presented as complete.</p>
 <p>Mark the decision status explicitly: delivered and verified, delivered with a known limitation, awaiting a client decision, or rolled back. If verification fails, use the agreed rollback or mitigation path. Notify the decision owner and reopen the impact scan with the new evidence.</p>
+<aside class="article-callout article-callout--warn" data-highlight-box="true">
+<div class="article-callout__title">Late &#x27;Minor&#x27; Permission Changes Almost Always Touch Data-Layer Queries</div>
+<p>When a stakeholder says &#x27;Actually, regional managers should also see sibling branch records,&#x27; never patch it by hiding or showing buttons in React. Re-verify PostgreSQL Row-Level Security policies and negative authorization tests so API endpoints match the revised access model.</p>
+</aside>
+<h2 id="gsc-change-classification-and-proportional-governance-matrix">Requirement Change Classification &amp; Proportional Governance Matrix</h2>
+<p>Classify incoming changes within thirty minutes so trivial copy tweaks ship same-day while structural pivots trigger proper schema and security verification:</p>
+<div class="table-wrap"><table><thead><tr><th>Change Class</th><th>Concrete Example</th><th>Blast Radius</th><th>Required Engineering Protocol</th></tr></thead><tbody><tr><td>Class 1: Presentation / Threshold</td><td>Change confidence review cutoff from `0.80` to `0.88`</td><td>Config-only; 5-min rollback</td><td>Update config PR + log parameter change in ADR</td></tr><tr><td>Class 2: Additive Business Rule</td><td>Add a 4th escalation queue for VIP enterprise accounts</td><td>Single service + eval suite</td><td>Add unit/eval cases + swap equivalent low-priority ticket</td></tr><tr><td>Class 3: Upstream Contract / Schema</td><td>Customer switches ERP feed from REST JSON to nightly SFTP CSV</td><td>Ingestion, dedup, &amp; retries</td><td>Pause downstream UI work; write new ingestion ADR &amp; re-baseline date</td></tr><tr><td>Class 4: Trust / Auth / Compliance</td><td>Expand access across subsidiaries or enable autonomous writes</td><td>Security &amp; legal boundary</td><td>Mandatory InfoSec sign-off, RLS migration, &amp; negative auth test gate</td></tr></tbody></table></div>
+<h3 id="gsc-versioned-change-impact-record-and-contract-diff">Codifying Scope Swaps &amp; Contract Drift Checks</h3>
+<p>Keep a lightweight YAML change ledger in your repo alongside an automated schema/eval check so late pivots never silently invalidate earlier acceptance tests:</p>
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">scope_change_record.yaml — Explicit Swap &amp; Risk Acknowledgment Entry</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-yaml">change_id: CR-2026-09
+requested_by: "VP Claims Operations"
+change_class: class_2_additive_rule
+summary: "Route claims >= USD 25,000 to dual-approver senior adjuster queue"
+impact_scan:
+  schema_migration_required: true
+  rls_policy_touched: true
+  estimated_engineering_days: 2.5
+agreed_scope_swap:
+  deferred_item: "Historical PDF watermark branding"
+  target_go_live_unchanged: 2027-01-15
+required_verification:
+  - "Add 6 dual-approval negative auth test cases in tests/test_rls_claims.py"
+  - "Update RUNBOOK.md Section 4 escalation matrix"</code></pre></div>
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">verify_change_completeness.py — CI Check Ensuring Code Changes Update Tests &amp; Runbooks</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-python">import sys
+
+def check_pr_changed_files(changed_paths: list[str]) -&gt; list[str]:
+    touched_migrations = any(p.startswith("migrations/") for p in changed_paths)
+    touched_auth = any("rls" in p or "auth" in p for p in changed_paths)
+    touched_tests = any(p.startswith("tests/") for p in changed_paths)
+    touched_runbook = "RUNBOOK.md" in changed_paths
+
+    errors = []
+    if (touched_migrations or touched_auth) and not touched_tests:
+        errors.append("Schema or auth boundary changed without updating tests/ coverage.")
+    if touched_migrations and not touched_runbook:
+        errors.append("Database migration added without updating rollback/recovery notes in RUNBOOK.md.")
+    return errors
+
+if __name__ == "__main__":
+    errs = check_pr_changed_files(sys.argv[1:])
+    if errs:
+        raise SystemExit("\n".join(errs))</code></pre></div>
+<p>Enforcing test and runbook parity in CI guarantees late-breaking scope adjustments graduate with the exact same operational quality as Day-1 features.</p>
 <aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
-  <li><a href="balancing-technical-quality-client-value.html" data-interlink="true">Balancing Technical Quality and Client Value</a></li>
-  <li><a href="t-shaped-fde-capability-plan.html" data-interlink="true">Building breadth without losing depth: T-shaped FDE plan</a></li>
+  <li><a href="decisions-incomplete-information.html" data-interlink="true">Decisions With Incomplete Information: The FDE Decision Loop</a></li>
+  <li><a href="separating-symptoms-requests-root-problems.html" data-interlink="true">Separating Symptoms, Feature Requests, and Root Problems in FDE</a></li>
 </ul>
 </aside>
 <h2 id="conclusion">Conclusion</h2>
 <p>Good FDE ownership is visible from the changed request to the verified outcome. Classify the request, expose its impact, give the decision owner real choices, and keep the chosen path synchronized across the ticket, code, tests, release, and production support. You do not need to control every task. You do need to ensure that no important decision or consequence is left ownerless.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
-<h3 id="what-should-i-do-when-the-client-changes-direction-after-implementation-has-started">What should I do when the client changes direction after implementation has started?</h3>
+<h3 id="what-should-i-do-when-the-client-changes-direction-after-implementation-">What should I do when the client changes direction after implementation has started?</h3>
 <p>Pause the original plan long enough to classify the request and scan its impact. Reconfirm the user outcome, affected scope, risks, dependencies, timing, and owners. Present options, record the approved decision, update acceptance criteria and tests, and verify the revised workflow in production.</p>
 <h3 id="how-can-i-stay-accountable-when-another-person-approves-the-requirement">How can I stay accountable when another person approves the requirement?</h3>
 <p>Handle the investigation, recommendation, record, implementation follow-through, and verification. The authorized product owner still makes the business decision. Write down who decided, what was chosen, what trade-off was accepted, and who handles each next action.</p>
 <h3 id="when-should-i-push-back-or-escalate">When should I push back or escalate?</h3>
 <p>Challenge a request when it creates material data, security, reliability, dependency, or release risk, or when its deadline assumes unapproved work. Escalate if it affects another team’s production system, changes customer commitments, or leaves material risk without an owner. Explain the trade-off, offer feasible alternatives, and state the decision needed.</p>
-<h2 id="sources">Sources</h2>
-<ul><li><a href="https://www.fullstack.com/blog/forward-deployed-engineer-role" target="_blank" rel="noopener noreferrer">What is a Forward-Deployed Engineer (FDE) in AI?</a> (fullstack.com)</li></ul>
+<h3 id="how-do-you-handle-a-stakeholder-who-insists-on-adding-new-requirements-w">How do you handle a stakeholder who insists on adding new requirements without moving the launch date or cutting scope?</h3>
+<p>Present two concrete, validated options rather than arguing: Option A ships the original core vertical slice on the committed date with full production security and runbooks, followed by the new enhancement four days later; Option B includes the new requirement in Launch 1 on a revised date that preserves testing and security verification. Never offer an Option C that ships untested code.</p>
+<h3 id="who-owns-a-production-failure-if-the-client-explicitly-approved-a-rushed">Who owns a production failure if the client explicitly approved a rushed requirement change?</h3>
+<p>In <a href="rise-of-forward-deployed-engineering-palantir-to-ai.html" data-interlink="true">Forward Deployed Engineering</a>, the engineering team still owns production safety boundaries—clients can choose feature trade-offs and phased scope, but engineers must never ask or allow non-technical stakeholders to waive tenant isolation, data backups, or idempotency safeguards.</p>
               <div class="article-tags"><span class="badge badge--navy">Client Discovery</span></div>
             </div>
 
@@ -380,9 +445,9 @@
         </div>
 
         <div class="articles-grid">
-          <article class="article-card" data-category="software"><a class="article-card__media" href="decisions-incomplete-information.html" aria-label="Read Decisions with incomplete information: an FDE decision loop"><img src="https://tse1.mm.bing.net/th?q=software%20engineer%20reviewing%20client%20workflow&amp;w=948&amp;h=548&amp;c=7" alt="Forward-deployed engineer reviewing a client workflow under incomplete information" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>8 min read</span></div><h3 class="article-card__title"><a href="decisions-incomplete-information.html">Decisions with incomplete information: an FDE decision loop</a></h3><p class="article-card__excerpt">Making decisions with incomplete information means choosing a bounded next action without pretending uncertainty is gone. For a full-stack engineer working with a client, this means defining the real decision, separating facts from assumptions, finding the unknowns that could change the choice, and checking the result through a controlled rollout.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 7, 2026</span></div></div><a class="section-link" href="decisions-incomplete-information.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
-<article class="article-card" data-category="software"><a class="article-card__media" href="fde-readiness-assessment.html" aria-label="Read Assessing FDE readiness with an evidence-based checklist"><img src="https://tse1.mm.bing.net/th?q=software%20engineer%20with%20client%20team%20meeting%20photo&amp;w=948&amp;h=548&amp;c=7" alt="Software engineer reviewing an evidence-based FDE readiness checklist with a client team" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="fde-readiness-assessment.html">Assessing FDE readiness with an evidence-based checklist</a></h3><p class="article-card__excerpt">You are ready for FDE responsibilities when you can turn an unclear client problem into a working, supportable production outcome—and show evidence of doing so safely. Application coding is only one part of that work; readiness also means making sound decisions during discovery, integration, deployment, troubleshooting, communication, and handoff. This assessment helps you identify what you can own now, what belongs in supervised delivery, and which gaps to close before taking end-to-end responsibility.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 7, 2026</span></div></div><a class="section-link" href="fde-readiness-assessment.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
-<article class="article-card" data-category="software"><a class="article-card__media" href="fde-capability-model.html" aria-label="Read FDE Capability Model: Technical, Product, Communication"><img src="https://tse1.mm.bing.net/th?q=software%20engineer%20testing%20web%20app%20beside%20client&amp;w=948&amp;h=548&amp;c=7" alt="Forward-deployed engineer testing a web application alongside a client" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>8 min read</span></div><h3 class="article-card__title"><a href="fde-capability-model.html">FDE Capability Model: Technical, Product, Communication</a></h3><p class="article-card__excerpt">The technical, product, and communication capability model describes how an FDE-minded full-stack engineer turns an unclear user problem into a working, adopted, and supportable solution. Technical capability makes the system real, product capability keeps the team focused on the right outcome, and communication capability keeps decisions, risks, and ownership clear. The model does not replace deep specialization or turn one engineer into an expert in every business function; it connects engineering depth with delivery judgment.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 7, 2026</span></div></div><a class="section-link" href="fde-capability-model.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="software"><a class="article-card__media" href="build-edge-ai-rollback-plan-customer-production-lines.html" aria-label="Read How to Build an Edge AI Rollback Plan for Customer Production Lines"><img src="https://www.bing.com/th?id=OIP.LjYcZEVRz8JL3xSZnH6EJwHaEK&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Embedded Linux A/B partition and edge container update rollback architecture diagram" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="build-edge-ai-rollback-plan-customer-production-lines.html">How to Build an Edge AI Rollback Plan for Customer Production Lines</a></h3><p class="article-card__excerpt">When an OTA model or container update triggers false-positive conveyor stops or crash-loops on a factory floor, waiting for remote SSH triage costs thousands of dollars per minute. A production-grade edge AI rollback plan pairs A/B OS partitions and cached TensorRT engines with an automated 5-minute health watchdog and an instant line-bypass switch.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="build-edge-ai-rollback-plan-customer-production-lines.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="software"><a class="article-card__media" href="manage-edge-device-fleets-across-multiple-customer-sites.html" aria-label="Read How to Manage Edge Device Fleets Across Multiple Customer Sites"><img src="https://www.bing.com/th?id=OIP.10aN0GaXT1zgZ4xx0NppXgHaHa&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Distributed edge device fleet management topology linking remote industrial sites to a central control plane" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="manage-edge-device-fleets-across-multiple-customer-sites.html">How to Manage Edge Device Fleets Across Multiple Customer Sites</a></h3><p class="article-card__excerpt">Moving an edge AI deployment from a single pilot unit to 200 devices across customer warehouses breaks manual SSH scripts, ad-hoc Docker tags, and golden disk images. Reliable multi-site edge device fleet management relies on outbound-only mTLS registration, site-grouped rollout rings, declarative config overlays, and portless remote diagnostics.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="manage-edge-device-fleets-across-multiple-customer-sites.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="software"><a class="article-card__media" href="debug-model-works-dev-box-fails-target-device.html" aria-label="Read How to Debug a Model That Works on the Dev Box but Fails on the Target Device"><img src="https://www.bing.com/th?id=OIP.9Pw7vPVC2MEcGvYw-oDGwQHaFj&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Engineer debugging an embedded edge AI target hardware module using terminal diagnostics" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="debug-model-works-dev-box-fails-target-device.html">How to Debug a Model That Works on the Dev Box but Fails on the Target Device</a></h3><p class="article-card__excerpt">Every edge AI team hits the same wall: a detector scores 0.94 mAP on an x86 workstation, then outputs garbage boxes or crashes with cryptic CUDA errors on the target Jetson or ARM64 box. Disciplined edge AI target device debugging isolates preprocessing tensor parity, quantization drift, engine SM architecture builds, and Linux memory limits layer by layer.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="debug-model-works-dev-box-fails-target-device.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
         </div>
       </div>
     </section>

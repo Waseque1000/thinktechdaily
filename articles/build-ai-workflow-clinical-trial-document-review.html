@@ -307,7 +307,8 @@ def filter_grounded_findings(
             item.icf_anchor, icf_pages
         ):
             verified.append(item)
-    return verified</code></pre></div><aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
+    return verified</code></pre></div>
+<aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
 <div class="article-callout__title">Related Guides</div>
 <ul class="article-callout__list">
   <li><a href="deploy-ai-agent-hospital-environment-strict-network-segmentation.html" data-interlink="true">How to Deploy an AI Agent in a Hospital Environment With Strict Network Segmentation</a></li>
@@ -377,7 +378,8 @@ def append_part11_record(
         raise AssertionError(
             f"OQ GATE FAILED: missed_critical={missed_critical}, ungrounded_leaks={ungrounded_leaks}"
         )
-    return {"oq_status": "PASS", "cases_verified": len(golden_cases)}</code></pre></div><aside class="article-callout article-callout--tip" data-highlight-box="true"><div class="article-callout__title">Measure Precision Against Human Dual-Review False-Negative Costs</div><p>In clinical regulatory review, missing a critical safety discrepancy (false negative) is orders of magnitude more expensive than surfacing two borderline warnings (false positives) that a CRA clears in ten seconds. Calibrate extraction thresholds for &ge;98% critical discrepancy recall while relying on bbox-highlighted side-by-side diffs to keep reviewer triage fast.</p></aside><aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
+    return {"oq_status": "PASS", "cases_verified": len(golden_cases)}</code></pre></div><aside class="article-callout article-callout--tip" data-highlight-box="true"><div class="article-callout__title">Measure Precision Against Human Dual-Review False-Negative Costs</div><p>In clinical regulatory review, missing a critical safety discrepancy (false negative) is orders of magnitude more expensive than surfacing two borderline warnings (false positives) that a CRA clears in ten seconds. Calibrate extraction thresholds for &ge;98% critical discrepancy recall while relying on bbox-highlighted side-by-side diffs to keep reviewer triage fast.</p></aside>
+<aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
   <li><a href="build-ai-workflow-insurance-underwriting-human-sign-off.html" data-interlink="true">How to Build an AI Workflow for Insurance Underwriting With Human Sign-Off</a></li>
