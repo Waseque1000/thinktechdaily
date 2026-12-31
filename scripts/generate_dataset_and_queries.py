@@ -1,0 +1,423 @@
+#!/usr/bin/env python3
+"""Generate the exact 1,000-article dataset and 1,000 unique Bing Image Search queries."""
+
+import csv
+import json
+import re
+from pathlib import Path
+
+CLUSTERS = [
+    # 1-100: AI Engineering & Agentic Systems
+    ("AI Engineering & Agentic Systems", "Agent Identity And Permissions", "agent identity and permissions", "High",
+     "software engineer configuring role-based access control and cryptographic identity tokens on dual monitors",
+     "modern tech office"),
+    ("AI Engineering & Agentic Systems", "Agentic Workflow Orchestration", "agentic workflow orchestration", "High",
+     "systems engineer analyzing multi-step automated workflow DAG pipelines on a wide workstation display",
+     "software engineering studio"),
+    ("AI Engineering & Agentic Systems", "Multi-Agent Collaboration", "multi-agent collaboration", "High",
+     "engineering team collaborating around a large screen showing distributed autonomous software agents",
+     "modern collaborative workspace"),
+    ("AI Engineering & Agentic Systems", "Ai Coding Agents", "AI coding agents", "High",
+     "software developer reviewing AI-assisted code generation and pull requests on an ultrawide monitor",
+     "natural-lit developer desk"),
+    ("AI Engineering & Agentic Systems", "Ai Context Platforms", "AI context platforms", "High",
+     "machine learning engineer inspecting knowledge context graphs and prompt pipelines on laptop and monitor",
+     "modern AI lab"),
+    ("AI Engineering & Agentic Systems", "Speech Reasoning Models", "speech reasoning models", "High",
+     "audio AI engineer testing voice waveform spectrograms and speech recognition models with studio microphone",
+     "acoustic engineering lab"),
+    ("AI Engineering & Agentic Systems", "World Models And Simulation", "world models and simulation", "High",
+     "research engineer running 3D physics simulation environments on high-performance GPU workstation",
+     "robotics and simulation lab"),
+    ("AI Engineering & Agentic Systems", "Retrieval-Augmented Generation", "retrieval-augmented generation", "High",
+     "data engineer examining document retrieval pipelines and semantic search embeddings on dual screens",
+     "tech office"),
+    ("AI Engineering & Agentic Systems", "Multimodal Ai Applications", "multimodal AI applications", "High",
+     "applied AI engineer working with computer vision, audio, and text model outputs on studio display",
+     "modern research studio"),
+    ("AI Engineering & Agentic Systems", "Small Language Models", "small language models", "High",
+     "embedded ML engineer benchmarking compact language models on edge workstation hardware and laptop",
+     "hardware engineering bench"),
+
+    # 101-200: Cybersecurity, Privacy & Digital Trust
+    ("Cybersecurity, Privacy & Digital Trust", "Post-Quantum Cryptography Migration", "post-quantum cryptography migration", "High",
+     "cryptography engineer reviewing lattice-based encryption keys and TLS certificates on workstation",
+     "security engineering office"),
+    ("Cybersecurity, Privacy & Digital Trust", "Ai Agent Security", "AI agent security", "High",
+     "cybersecurity analyst inspecting AI guardrail logs and prompt injection defenses on widescreen monitors",
+     "security operations center"),
+    ("Cybersecurity, Privacy & Digital Trust", "Software Supply-Chain Security", "software supply-chain security", "High",
+     "DevSecOps engineer auditing SBOM dependency trees and container signatures on Linux workstation",
+     "modern engineering office"),
+    ("Cybersecurity, Privacy & Digital Trust", "Zero-Trust Architecture", "zero-trust architecture", "High",
+     "network security architect configuring microsegmentation and zero-trust identity gateways on multiple screens",
+     "enterprise IT operations room"),
+    ("Cybersecurity, Privacy & Digital Trust", "Passkeys And Passwordless Identity", "passkeys and passwordless identity", "High",
+     "security engineer testing hardware security keys and biometric passkey authentication on smartphone and laptop",
+     "clean modern desk"),
+    ("Cybersecurity, Privacy & Digital Trust", "Confidential Computing", "confidential computing", "High",
+     "cloud security engineer inspecting hardware trusted execution enclave server blades in rack",
+     "enterprise data center"),
+    ("Cybersecurity, Privacy & Digital Trust", "Api And Machine Identity Security", "API and machine identity security", "High",
+     "backend security engineer monitoring API gateway traffic and mTLS certificates on dual displays",
+     "tech office"),
+    ("Cybersecurity, Privacy & Digital Trust", "Ai-Powered Threat Detection", "AI-powered threat detection", "High",
+     "SOC security analyst investigating real-time anomaly alerts on large curved monitors",
+     "security operations center"),
+    ("Cybersecurity, Privacy & Digital Trust", "Privacy-Preserving Analytics", "privacy-preserving analytics", "High",
+     "data privacy engineer reviewing differential privacy queries and encrypted datasets on laptop",
+     "modern office"),
+    ("Cybersecurity, Privacy & Digital Trust", "Digital Provenance And Content Authenticity", "digital provenance and content authenticity", "High",
+     "digital forensics specialist verifying cryptographic media signatures and C2PA metadata on studio monitor",
+     "editorial tech lab"),
+
+    # 201-300: Cloud, Platform Engineering & DevOps
+    ("Cloud, Platform Engineering & DevOps", "Sovereign Cloud Architecture", "sovereign cloud architecture", "High",
+     "cloud infrastructure architect inspecting regional server racks and compliance topology",
+     "enterprise data center"),
+    ("Cloud, Platform Engineering & DevOps", "Ai Infrastructure Operations", "AI infrastructure operations", "High",
+     "MLOps engineer monitoring GPU cluster utilization and training job telemetry on multi-monitor desk",
+     "cloud operations center"),
+    ("Cloud, Platform Engineering & DevOps", "Gpu Cloud Cost Optimization", "GPU cloud cost optimization", "High",
+     "FinOps cloud engineer analyzing GPU instance billing and compute utilization charts on desktop monitor",
+     "modern office"),
+    ("Cloud, Platform Engineering & DevOps", "Platform Engineering", "platform engineering", "High",
+     "platform engineer building internal developer portal and self-service infrastructure templates",
+     "modern software office"),
+    ("Cloud, Platform Engineering & DevOps", "Kubernetes Reliability", "Kubernetes reliability", "High",
+     "site reliability engineer inspecting Kubernetes pod cluster health and node metrics on dual monitors",
+     "DevOps workspace"),
+    ("Cloud, Platform Engineering & DevOps", "Edge Computing Infrastructure", "edge computing infrastructure", "High",
+     "infrastructure technician installing compact edge computing server nodes in telecom rack",
+     "network edge facility"),
+    ("Cloud, Platform Engineering & DevOps", "Cloud Carbon Measurement", "cloud carbon measurement", "High",
+     "sustainability engineer reviewing cloud data center energy and carbon telemetry dashboards",
+     "modern green office"),
+    ("Cloud, Platform Engineering & DevOps", "Gitops And Policy As Code", "GitOps and policy as code", "High",
+     "DevOps engineer reviewing declarative GitOps pull requests and infrastructure-as-code diffs",
+     "software workstation"),
+    ("Cloud, Platform Engineering & DevOps", "Distributed Observability", "distributed observability", "High",
+     "SRE engineer tracing distributed microservices latency and OpenTelemetry flamegraphs on large monitor",
+     "operations center"),
+    ("Cloud, Platform Engineering & DevOps", "Resilient Multi-Cloud Systems", "resilient multi-cloud systems", "High",
+     "cloud reliability architect inspecting multi-region failover topology across enterprise displays",
+     "tech command center"),
+
+    # 301-400: Software Engineering & FDE
+    ("Software Engineering & FDE", "Ai-Native Software Development", "AI-native software development", "Medium",
+     "software engineer pair-programming with AI coding assistant in modern IDE on dual monitors",
+     "bright engineering office"),
+    ("Software Engineering & FDE", "Full-Stack Product Engineering", "full-stack product engineering", "Medium",
+     "full-stack developer building web application frontend and API backend on laptop and external monitor",
+     "modern startup office"),
+    ("Software Engineering & FDE", "Backend Systems Architecture", "backend systems architecture", "Medium",
+     "senior backend engineer designing distributed service architecture and database schemas on whiteboard",
+     "engineering meeting room"),
+    ("Software Engineering & FDE", "Api-First Product Design", "API-first product design", "Medium",
+     "software architect inspecting OpenAPI specifications and REST endpoint documentation on monitor",
+     "clean developer workspace"),
+    ("Software Engineering & FDE", "Real-Time Application Engineering", "real-time application engineering", "Medium",
+     "engineer testing low-latency WebSocket event streams and real-time collaborative UI on desktop",
+     "modern tech studio"),
+    ("Software Engineering & FDE", "Ai-Assisted Testing", "AI-assisted testing", "Medium",
+     "QA automation engineer reviewing automated end-to-end test suites and coverage reports on monitor",
+     "software office"),
+    ("Software Engineering & FDE", "Developer Experience Platforms", "developer experience platforms", "Medium",
+     "developer productivity engineer working on CI/CD build pipelines and internal CLI tools",
+     "modern tech workspace"),
+    ("Software Engineering & FDE", "Modernizing Legacy Applications", "modernizing legacy applications", "Medium",
+     "software engineers refactoring legacy enterprise codebase into modular cloud services",
+     "corporate engineering office"),
+    ("Software Engineering & FDE", "Database Architecture For Ai Products", "database architecture for AI products", "Medium",
+     "database engineer tuning PostgreSQL queries and vector index storage on dual monitors",
+     "modern office"),
+    ("Software Engineering & FDE", "Human Review Of Generated Code", "human review of generated code", "Medium",
+     "principal software engineer conducting careful line-by-line code review on vertical and horizontal monitors",
+     "quiet engineering office"),
+
+    # 401-500: Data Engineering, Analytics & Privacy
+    ("Data Engineering, Analytics & Privacy", "Ai-Ready Data Architecture", "AI-ready data architecture", "Medium",
+     "data architect designing enterprise data pipelines and ingestion workflows on wide monitor",
+     "modern analytics office"),
+    ("Data Engineering, Analytics & Privacy", "Data Contracts And Product Thinking", "data contracts and product thinking", "Medium",
+     "data product manager and engineer reviewing schema contracts on laptop in meeting room",
+     "modern glass office"),
+    ("Data Engineering, Analytics & Privacy", "Real-Time Streaming Platforms", "real-time streaming platforms", "Medium",
+     "data engineer monitoring high-throughput Kafka event streaming pipelines on widescreen display",
+     "tech operations room"),
+    ("Data Engineering, Analytics & Privacy", "Vector Databases And Retrieval", "vector databases and retrieval", "Medium",
+     "ML data engineer analyzing high-dimensional vector embeddings and nearest-neighbor search metrics",
+     "AI engineering desk"),
+    ("Data Engineering, Analytics & Privacy", "Lakehouse Architecture", "lakehouse architecture", "Medium",
+     "analytics engineer querying distributed data lakehouse tables and Apache Iceberg partitions",
+     "modern office"),
+    ("Data Engineering, Analytics & Privacy", "Data Observability", "data observability", "Medium",
+     "data reliability engineer investigating pipeline freshness alerts and data lineage graphs",
+     "operations workspace"),
+    ("Data Engineering, Analytics & Privacy", "Synthetic Data Engineering", "synthetic data engineering", "Medium",
+     "data scientist generating and validating privacy-safe synthetic tabular datasets on workstation",
+     "research office"),
+    ("Data Engineering, Analytics & Privacy", "Privacy-Enhancing Technologies", "privacy-enhancing technologies", "Medium",
+     "privacy engineer implementing homomorphic encryption and federated analytics workflows",
+     "modern tech lab"),
+    ("Data Engineering, Analytics & Privacy", "Knowledge Graphs For Ai", "knowledge graphs for AI", "Medium",
+     "knowledge engineer exploring connected entity-relationship graph networks on large display",
+     "research studio"),
+    ("Data Engineering, Analytics & Privacy", "Governed Enterprise Analytics", "governed enterprise analytics", "Medium",
+     "business intelligence analyst reviewing governed enterprise KPI dashboards and access policies",
+     "modern corporate office"),
+
+    # 501-600: Robotics, IoT, Edge & Spatial Computing
+    ("Robotics, IoT, Edge & Spatial Computing", "Physical Ai And Robotics", "physical AI and robotics", "Medium",
+     "robotics engineer calibrating articulated robotic arm with sensors in hardware laboratory",
+     "robotics research lab"),
+    ("Robotics, IoT, Edge & Spatial Computing", "Autonomous Mobile Robot Fleets", "autonomous mobile robot fleets", "Medium",
+     "automated guided mobile robots navigating modern logistics warehouse floor",
+     "automated fulfillment center"),
+    ("Robotics, IoT, Edge & Spatial Computing", "Industrial Digital Twins", "industrial digital twins", "Medium",
+     "industrial engineer inspecting 3D digital twin factory simulation on workstation monitor",
+     "smart manufacturing facility"),
+    ("Robotics, IoT, Edge & Spatial Computing", "Edge Ai Deployment", "edge AI deployment", "Medium",
+     "embedded systems engineer testing neural network inference on Jetson edge AI hardware module",
+     "electronics workbench"),
+    ("Robotics, IoT, Edge & Spatial Computing", "Industrial Iot Security", "industrial IoT security", "Medium",
+     "OT cybersecurity engineer inspecting industrial PLC controllers and factory network switches",
+     "industrial control room"),
+    ("Robotics, IoT, Edge & Spatial Computing", "Spatial Computing In The Workplace", "spatial computing in the workplace", "Medium",
+     "industrial designer wearing mixed reality spatial computing headset inspecting 3D CAD model",
+     "modern design studio"),
+    ("Robotics, IoT, Edge & Spatial Computing", "Computer Vision At The Edge", "computer vision at the edge", "Medium",
+     "computer vision engineer calibrating industrial smart cameras and real-time object detection feed",
+     "vision testing lab"),
+    ("Robotics, IoT, Edge & Spatial Computing", "Connected And Autonomous Vehicles", "connected and autonomous vehicles", "Medium",
+     "autonomous vehicle engineer inspecting LiDAR sensors and onboard compute unit on test car",
+     "automotive test facility"),
+    ("Robotics, IoT, Edge & Spatial Computing", "Low-Power Sensor Networks", "low-power sensor networks", "Medium",
+     "IoT hardware engineer testing wireless LoRaWAN sensor nodes and oscilloscope signals",
+     "electronics engineering lab"),
+    ("Robotics, IoT, Edge & Spatial Computing", "Human-Robot Collaboration", "human-robot collaboration", "Medium",
+     "factory technician working safely alongside collaborative cobot arm on assembly line",
+     "modern manufacturing floor"),
+
+    # 601-700: Semiconductors, Quantum & Advanced Computing
+    ("Semiconductors, Quantum & Advanced Computing", "Ai Accelerator Architecture", "AI accelerator architecture", "Medium",
+     "semiconductor engineer inspecting custom silicon AI accelerator wafer and die layout",
+     "cleanroom semiconductor lab"),
+    ("Semiconductors, Quantum & Advanced Computing", "Gpu And Asic Infrastructure", "GPU and ASIC infrastructure", "Medium",
+     "data center hardware engineer installing liquid-cooled GPU server blades in rack",
+     "high-density data center"),
+    ("Semiconductors, Quantum & Advanced Computing", "Chiplet And Advanced Packaging", "chiplet and advanced packaging", "Medium",
+     "microelectronics engineer examining multi-die chiplet silicon package under laboratory microscope",
+     "semiconductor packaging lab"),
+    ("Semiconductors, Quantum & Advanced Computing", "Risc-V Ecosystems", "RISC-V ecosystems", "Medium",
+     "computer architecture engineer testing RISC-V processor development board with logic analyzer",
+     "hardware engineering lab"),
+    ("Semiconductors, Quantum & Advanced Computing", "High-Bandwidth Memory", "high-bandwidth memory", "Medium",
+     "hardware engineer analyzing HBM memory bandwidth benchmarks and silicon wafer interconnects",
+     "semiconductor test lab"),
+    ("Semiconductors, Quantum & Advanced Computing", "Quantum Computing Readiness", "quantum computing readiness", "Medium",
+     "quantum physicist inspecting gold-plated dilution refrigerator cryostat in laboratory",
+     "quantum research facility"),
+    ("Semiconductors, Quantum & Advanced Computing", "Post-Quantum Systems Engineering", "post-quantum systems engineering", "Medium",
+     "systems security engineer testing hardware security module and quantum-safe network gear",
+     "cryptography lab"),
+    ("Semiconductors, Quantum & Advanced Computing", "Neuromorphic Computing", "neuromorphic computing", "Medium",
+     "research scientist examining neuromorphic spiking neural network processor board",
+     "advanced computing lab"),
+    ("Semiconductors, Quantum & Advanced Computing", "Photonic Computing", "photonic computing", "Medium",
+     "optical engineer aligning laser silicon photonics waveguides on optical laboratory bench",
+     "photonics research lab"),
+    ("Semiconductors, Quantum & Advanced Computing", "Energy-Efficient Compute Architectures", "energy-efficient compute architectures", "Medium",
+     "hardware engineer measuring server power efficiency with thermal camera and power meters",
+     "hardware testing lab"),
+
+    # 701-800: Climate Tech, Energy & Sustainable Computing
+    ("Climate Tech, Energy & Sustainable Computing", "Ai Data Center Energy Demand", "AI data center energy demand", "Medium",
+     "electrical engineer inspecting high-voltage power distribution switchgear at hyperscale data center",
+     "data center power substation"),
+    ("Climate Tech, Energy & Sustainable Computing", "Green Software Engineering", "green software engineering", "Medium",
+     "software developer profiling application CPU energy consumption on workstation monitor",
+     "sustainable tech office"),
+    ("Climate Tech, Energy & Sustainable Computing", "Carbon-Aware Cloud Workloads", "carbon-aware cloud workloads", "Medium",
+     "cloud engineer viewing regional renewable grid carbon intensity map on large screen",
+     "modern office"),
+    ("Climate Tech, Energy & Sustainable Computing", "Smart Grid Software", "smart grid software", "Medium",
+     "grid operations engineer monitoring electrical transmission network telemetry on control wall",
+     "utility control center"),
+    ("Climate Tech, Energy & Sustainable Computing", "Long-Duration Energy Storage", "long-duration energy storage", "Medium",
+     "utility-scale grid battery energy storage containers next to solar panels",
+     "renewable energy facility"),
+    ("Climate Tech, Energy & Sustainable Computing", "Ev Charging Networks", "EV charging networks", "Future",
+     "electric vehicle fast charging station row with modern EVs plugged in",
+     "urban charging hub"),
+    ("Climate Tech, Energy & Sustainable Computing", "Renewable Energy Forecasting", "renewable energy forecasting", "Future",
+     "wind turbines and solar array with meteorologist analyzing weather forecast models on laptop",
+     "clean energy operations"),
+    ("Climate Tech, Energy & Sustainable Computing", "Climate Risk Data Platforms", "climate risk data platforms", "Future",
+     "geospatial data scientist analyzing satellite climate risk maps on wide monitor",
+     "environmental research lab"),
+    ("Climate Tech, Energy & Sustainable Computing", "Circular Electronics", "circular electronics", "Future",
+     "technician refurbishing and testing enterprise server circuit boards for hardware reuse",
+     "electronics recycling facility"),
+    ("Climate Tech, Energy & Sustainable Computing", "Water-Efficient Data Centers", "water-efficient data centers", "Future",
+     "facility engineer inspecting closed-loop liquid cooling pipes and heat exchangers in data center",
+     "modern server facility"),
+
+    # 801-900: Digital Health, Bioinformatics & Scientific AI
+    ("Digital Health, Bioinformatics & Scientific AI", "Ai-Assisted Drug Discovery", "AI-assisted drug discovery", "Future",
+     "computational chemist analyzing 3D protein molecular docking structures on workstation",
+     "biotech research lab"),
+    ("Digital Health, Bioinformatics & Scientific AI", "Clinical Ai Safety And Validation", "clinical AI safety and validation", "Future",
+     "physician and clinical data scientist reviewing medical AI diagnostic accuracy on hospital monitor",
+     "hospital clinical research room"),
+    ("Digital Health, Bioinformatics & Scientific AI", "Health Data Interoperability", "health data interoperability", "Future",
+     "healthcare IT architect reviewing HL7 FHIR electronic health record integration on monitors",
+     "medical informatics office"),
+    ("Digital Health, Bioinformatics & Scientific AI", "Federated Learning In Healthcare", "federated learning in healthcare", "Future",
+     "medical researcher inspecting multi-hospital privacy-preserving AI model training metrics",
+     "biomedical data center"),
+    ("Digital Health, Bioinformatics & Scientific AI", "Medical Imaging Ai", "medical imaging AI", "Future",
+     "radiologist examining high-resolution MRI scan with AI segmentation overlay on medical monitor",
+     "hospital radiology reading room"),
+    ("Digital Health, Bioinformatics & Scientific AI", "Bioinformatics Data Pipelines", "bioinformatics data pipelines", "Future",
+     "bioinformatician analyzing genomic sequencing alignment workflows on Linux workstation",
+     "genomics research office"),
+    ("Digital Health, Bioinformatics & Scientific AI", "Laboratory Automation", "laboratory automation", "Future",
+     "biotech scientist operating automated liquid-handling pipetting robot in wet lab",
+     "modern biotechnology laboratory"),
+    ("Digital Health, Bioinformatics & Scientific AI", "Remote Patient Monitoring", "remote patient monitoring", "Future",
+     "clinician reviewing wearable patient vitals telemetry dashboard on tablet and monitor",
+     "telehealth care center"),
+    ("Digital Health, Bioinformatics & Scientific AI", "Genomics Computing", "genomics computing", "Future",
+     "geneticist loading DNA sequencing flow cells into high-throughput sequencer instrument",
+     "genomics laboratory"),
+    ("Digital Health, Bioinformatics & Scientific AI", "Scientific Ai Reproducibility", "scientific AI reproducibility", "Future",
+     "research scientist documenting computational experiment pipelines and lab notebooks on workstation",
+     "university research lab"),
+
+    # 901-1000: Tech Business, Product & Future of Work
+    ("Tech Business, Product & Future of Work", "Ai Product Management", "AI product management", "Future",
+     "product manager leading product roadmap review with engineers around glass whiteboard",
+     "modern tech office"),
+    ("Tech Business, Product & Future of Work", "Ai Startup Economics", "AI startup economics", "Future",
+     "startup founders reviewing unit economics and cloud inference cost spreadsheets on laptop",
+     "bright startup office"),
+    ("Tech Business, Product & Future of Work", "Usage-Based Saas Pricing", "usage-based SaaS pricing", "Future",
+     "SaaS product strategist analyzing metered billing and revenue metrics on desktop display",
+     "modern business office"),
+    ("Tech Business, Product & Future of Work", "Developer-Focused Go-To-Market", "developer-focused go-to-market", "Future",
+     "developer relations engineer presenting technical product demo to software developers",
+     "tech meetup or studio"),
+    ("Tech Business, Product & Future of Work", "Technical Customer Success", "technical customer success", "Future",
+     "solutions architect on video call helping enterprise engineering client integrate software",
+     "modern office"),
+    ("Tech Business, Product & Future of Work", "Ai Workforce Transformation", "AI workforce transformation", "Future",
+     "diverse engineering and operations team collaborating with AI tools in modern office",
+     "contemporary workplace"),
+    ("Tech Business, Product & Future of Work", "Enterprise Technology Procurement", "enterprise technology procurement", "Future",
+     "enterprise IT executives reviewing vendor security compliance and architecture proposals",
+     "corporate boardroom"),
+    ("Tech Business, Product & Future of Work", "Api Platform Business Models", "API platform business models", "Future",
+     "platform product lead reviewing developer API adoption metrics and partner ecosystem",
+     "modern tech office"),
+    ("Tech Business, Product & Future of Work", "Digital Public Infrastructure", "digital public infrastructure", "Future",
+     "civic technology engineers collaborating on open digital public service systems",
+     "modern civic tech hub"),
+    ("Tech Business, Product & Future of Work", "Future Engineering Skills", "future engineering skills", "Future",
+     "senior engineer mentoring junior software developer at dual-monitor workstation",
+     "modern engineering studio"),
+]
+
+ANGLES = [
+    ("How to Build {topic} for Production Systems",
+     "building engineering",
+     "editorial photography"),
+    ("A Practical Architecture Guide to {topic}",
+     "system architecture diagramming",
+     "office photography"),
+    ("Security Risks in {topic} and How to Reduce Them",
+     "security audit inspection",
+     "editorial photography"),
+    ("How to Test {topic} Before a Production Launch",
+     "testing and benchmarking",
+     "lab photography"),
+    ("Measuring Reliability and Performance in {topic}",
+     "performance metrics dashboard",
+     "editorial photography"),
+    ("Choosing the Right Tools for {topic}: An Engineering Framework",
+     "team evaluating tools",
+     "workplace photography"),
+    ("Cost Optimization Strategies for {topic}",
+     "cloud cost analytics",
+     "business photography"),
+    ("How to Monitor and Troubleshoot {topic} at Scale",
+     "operations monitoring",
+     "editorial photography"),
+    ("Common Implementation Mistakes in {topic} and How to Avoid Them",
+     "code review debugging",
+     "office photography"),
+    ("The 2027–2030 Roadmap for {topic}: What Engineering Teams Should Prepare For",
+     "future technology research",
+     "editorial photography"),
+]
+
+
+def slugify(text: str) -> str:
+    s = text.lower().strip()
+    s = s.replace("–", "-").replace("—", "-")
+    s = re.sub(r"[^a-z0-9]+", "-", s)
+    return s.strip("-")[:90]
+
+
+def main():
+    assert len(CLUSTERS) == 100, f"Expected 100 clusters, got {len(CLUSTERS)}"
+    out_csv = Path("/Users/wasee/Desktop/Wasee/Think-tech-Main/scripts/articles_1000.csv")
+    out_queries = Path("/Users/wasee/Desktop/Wasee/Think-tech-Main/scripts/articles_queries.json")
+
+    rows = []
+    seen_queries = set()
+    article_id = 1
+
+    for pillar, cluster_name, topic_phrase, priority, subject, env in CLUSTERS:
+        for idx, (title_tmpl, angle_phrase, photo_style) in enumerate(ANGLES):
+            title = title_tmpl.format(topic=topic_phrase)
+            query = f"{subject} {angle_phrase} {env} {photo_style}"
+            if query in seen_queries:
+                query = f"{query} scene {idx + 1}"
+            seen_queries.add(query)
+
+            fallback_query = f"{subject} {env} realistic photography"
+            alt_query = f"{topic_phrase} {env} professional photography"
+
+            filename = f"{article_id:04d}-{slugify(title)}.webp"
+            alt_text = f"{subject.capitalize()} in {env}"
+
+            rows.append({
+                "id": article_id,
+                "pillar": pillar,
+                "cluster": cluster_name,
+                "title": title,
+                "priority": priority,
+                "query": query,
+                "fallback_query": fallback_query,
+                "alt_query": alt_query,
+                "filename": filename,
+                "alt_text": alt_text,
+            })
+            article_id += 1
+
+    with out_csv.open("w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["No.", "Content pillar", "Topic cluster", "Article title", "Priority"])
+        for r in rows:
+            w.writerow([r["id"], r["pillar"], r["cluster"], r["title"], r["priority"]])
+
+    out_queries.write_text(json.dumps(rows, indent=2), encoding="utf-8")
+    print(f"Generated {len(rows)} articles, {len(seen_queries)} unique queries.")
+    print("Sample #1:", rows[0]["title"], "->", rows[0]["query"])
+    print("Sample #501:", rows[500]["title"], "->", rows[500]["query"])
+    print("Sample #1000:", rows[999]["title"], "->", rows[999]["query"])
+
+
+if __name__ == "__main__":
+    main()
