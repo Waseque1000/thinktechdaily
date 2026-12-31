@@ -11,40 +11,41 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
   </script>
-  <title>Immich Setup Guide: Photos, Backup, and Remote Access | Think Tech Daily</title>
-  <meta name="description" content="Step-by-step Immich setup guide covering Docker Compose, SSD vs HDD storage layout, Storage Templates, mobile remote access, and automated PostgreSQL backups.">
-  <meta name="keywords" content="immich setup guide, Immich, Docker, Photo Backup">
+  <title>Immich v4 Setup Guide: Docker, Storage &amp; Remote Access | Think Tech Daily</title>
+  <meta name="description" content="Step-by-step Immich v4 setup guide covering Docker Compose, /data and /cache volumes, Storage Templates, mobile URL switching, and pg_dumpall backups.">
+  <meta name="keywords" content="immich setup guide, immich storage template, how to set up immich server, immich v4 docker compose, immich backup, how to connect immich app to server, immich backup photos to external drive">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <link rel="canonical" href="https://thinktechdaily.com/articles/immich-setup-guide-photos-backup-remote-access.html">
+  <link rel="canonical" href="https://www.thinktechdaily.com/articles/immich-setup-guide-photos-backup-remote-access.html">
   <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
 
   <!-- Open Graph & Twitter -->
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Think Tech Daily">
   <meta property="og:title" content="Immich Setup Guide: Photos, Backup, and Remote Access">
-  <meta property="og:description" content="Step-by-step Immich setup guide covering Docker Compose, SSD vs HDD storage layout, Storage Templates, mobile remote access, and automated PostgreSQL backups.">
-  <meta property="og:url" content="https://thinktechdaily.com/articles/immich-setup-guide-photos-backup-remote-access.html">
-  <meta property="og:image" content="https://www.bing.com/th?id=OIP.56IBFgRc-H-qwCVGVsLhsQHaEx&amp;w=1200&amp;h=675&amp;c=7&amp;rs=1">
+  <meta property="og:description" content="Step-by-step Immich v4 setup guide covering Docker Compose, /data and /cache volumes, Storage Templates, mobile URL switching, and pg_dumpall backups.">
+  <meta property="og:url" content="https://www.thinktechdaily.com/articles/immich-setup-guide-photos-backup-remote-access.html">
+  <meta property="og:image" content="https://elest.io/images/softwares/310/screenshot1.webp">
   <meta property="article:published_time" content="2026-12-06">
+  <meta property="article:modified_time" content="2026-12-31">
   <meta property="article:section" content="Software &amp; Applications">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Immich Setup Guide: Photos, Backup, and Remote Access">
-  <meta name="twitter:description" content="Step-by-step Immich setup guide covering Docker Compose, SSD vs HDD storage layout, Storage Templates, mobile remote access, and automated PostgreSQL backups.">
-  <meta name="twitter:image" content="https://www.bing.com/th?id=OIP.56IBFgRc-H-qwCVGVsLhsQHaEx&amp;w=1200&amp;h=675&amp;c=7&amp;rs=1">
+  <meta name="twitter:description" content="Step-by-step Immich v4 setup guide covering Docker Compose, /data and /cache volumes, Storage Templates, mobile URL switching, and pg_dumpall backups.">
+  <meta name="twitter:image" content="https://elest.io/images/softwares/310/screenshot1.webp">
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Immich Setup Guide: Photos, Backup, and Remote Access",
-  "description": "Step-by-step Immich setup guide covering Docker Compose, SSD vs HDD storage layout, Storage Templates, mobile remote access, and automated PostgreSQL backups.",
-  "keywords": "immich setup guide, Immich, Docker, Photo Backup",
+  "description": "Step-by-step Immich v4 setup guide covering Docker Compose, /data and /cache volumes, Storage Templates, mobile URL switching, and pg_dumpall backups.",
+  "keywords": "immich setup guide, immich storage template, how to set up immich server, immich v4 docker compose, immich backup, how to connect immich app to server, immich backup photos to external drive",
   "image": [
-    "https://www.bing.com/th?id=OIP.56IBFgRc-H-qwCVGVsLhsQHaEx&w=1200&h=675&c=7&rs=1"
+    "https://elest.io/images/softwares/310/screenshot1.webp"
   ],
   "datePublished": "2026-12-06",
-  "dateModified": "2026-12-26",
-  "wordCount": 1612,
+  "dateModified": "2026-12-31",
+  "wordCount": 2000,
   "articleSection": "Software & Applications",
   "author": {
     "@type": "Organization",
@@ -53,14 +54,14 @@
   "publisher": {
     "@type": "Organization",
     "name": "Think Tech Daily",
-    "url": "https://thinktechdaily.com/"
+    "url": "https://www.thinktechdaily.com/"
   },
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": "https://thinktechdaily.com/articles/immich-setup-guide-photos-backup-remote-access.html"
+    "@id": "https://www.thinktechdaily.com/articles/immich-setup-guide-photos-backup-remote-access.html"
   }
 }
-</script>
+  </script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -70,19 +71,19 @@
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://thinktechdaily.com/"
+      "item": "https://www.thinktechdaily.com/"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Software & Applications",
-      "item": "https://thinktechdaily.com/category.html?cat=software"
+      "item": "https://www.thinktechdaily.com/category.html?cat=software"
     },
     {
       "@type": "ListItem",
       "position": 3,
       "name": "Immich Setup Guide: Photos, Backup, and Remote Access",
-      "item": "https://thinktechdaily.com/articles/immich-setup-guide-photos-backup-remote-access.html"
+      "item": "https://www.thinktechdaily.com/articles/immich-setup-guide-photos-backup-remote-access.html"
     }
   ]
 }
@@ -97,7 +98,7 @@
       "name": "Does Immich modify my original photos?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Uploaded originals remain untouched in their original format (HEIC, JPEG, DNG, RAW, MOV) inside the upload and library directories, while thumbnails and web streams are generated separately. External Libraries mounted with :ro are strictly read-only, making it physically impossible for Immich to alter or delete those files."
+        "text": "No. Uploaded originals remain untouched in their native formats (HEIC, JPEG, DNG, RAW, MOV) inside your UPLOAD_LOCATION directories, while thumbnails and web streams are written separately to /cache. External Libraries mounted with :ro are strictly read-only, making it impossible for Immich to modify or delete legacy archives."
       }
     },
     {
@@ -105,20 +106,20 @@
       "name": "Can I run Immich without the machine-learning container?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. On low-RAM servers such as a 2 GB Raspberry Pi, you can omit immich-machine-learning or run it temporarily on a faster desktop GPU via Remote Machine Learning while initial indexing runs. Photo timeline viewing, mobile backups, and album sharing work normally without it, though smart search and facial recognition will pause."
+        "text": "Yes. On RAM-constrained servers, you can disable immich-machine-learning or offload initial indexing to a faster desktop GPU via Remote Machine Learning. Timeline browsing, mobile uploads, and album sharing keep working normally, though CLIP smart search and facial recognition pause while the container is offline."
       }
     },
     {
       "@type": "Question",
-      "name": "How do I update Immich safely without breaking the database?",
+      "name": "How do I update Immich v4 safely without breaking the database?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Pin IMMICH_VERSION to a specific version in .env, read the GitHub release notes for any breaking changes or manual migration steps, verify a fresh database dump exists in UPLOAD_LOCATION/backups, and then update the tag before running docker compose pull and docker compose up -d."
+        "text": "Always pin IMMICH_VERSION in .env, review the official release notes on GitHub for any database or volume changes, confirm a fresh pg_dumpall backup exists in UPLOAD_LOCATION/backups, and then bump the version tag before running docker compose pull && docker compose up -d. When jumping from v3/PostgreSQL 14 to v4/PostgreSQL 19, follow the forward-only -upgrade migration path carefully."
       }
     }
   ]
 }
-</script>
+  </script>
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -205,7 +206,7 @@
 
             <a class="badge" href="../category.html?cat=software">Software &amp; Applications</a>
             <h1 class="article-header__headline">Immich Setup Guide: Photos, Backup, and Remote Access</h1>
-            <p class="article-header__subtitle">Deploy Immich cleanly with Docker Compose, separate SSD database storage from bulk photo drives, enable Storage Templates, configure remote mobile sync, and automate PostgreSQL backups.</p>
+            <p class="article-header__subtitle">Deploy Immich v4.0.1 with Docker Compose, PostgreSQL 19 + VectorChord 1.5.0, Valkey 9, SSD/HDD storage splits, Storage Templates, mobile auto-upload, and automated backups.</p>
 
             <div class="article-byline">
               <div class="article-byline__author">
@@ -217,9 +218,11 @@
               </div>
 
               <div class="article-byline__meta">
-                <time datetime="2026-12-06">Dec 6, 2026</time>
+                <time datetime="2026-12-06">Published Dec 6, 2026</time>
                 <span aria-hidden="true">•</span>
-                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>8 min read</span></span>
+                <time datetime="2026-12-31" class="article-updated-date">Updated Dec 31, 2026</time>
+                <span aria-hidden="true">•</span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>9 min read</span></span>
               </div>
             </div>
           </div>
@@ -228,8 +231,8 @@
 
       <figure class="article-hero-figure" id="article-hero-figure">
         <div class="article-hero-figure__frame">
-          <img src="https://www.bing.com/th?id=OIP.56IBFgRc-H-qwCVGVsLhsQHaEx&amp;w=1200&amp;h=675&amp;c=7&amp;rs=1" alt="Immich dark mode web interface displaying organized self-hosted photo timeline" width="1200" height="675" fetchpriority="high">
-          <figcaption>Immich dark mode web interface displaying organized self-hosted photo timeline</figcaption>
+          <img src="https://elest.io/images/softwares/310/screenshot1.webp" alt="Immich dark mode web interface displaying organized self-hosted photo timeline" title="Immich v4 Setup Guide: Photos, Backup, and Remote Access" width="5108" height="2671" fetchpriority="high" referrerpolicy="no-referrer">
+          <figcaption>Immich v4 pairs a fast mobile-first timeline with PostgreSQL 19, VectorChord 1.5.0, and flexible local SSD/HDD storage layouts.</figcaption>
         </div>
       </figure>
 
@@ -239,26 +242,27 @@
             <div class="article-toc-card">
               <h2 class="article-toc__title">Table of Contents</h2>
               <ul class="toc-list" id="article-toc-list">
-                <li class="toc-item toc-item--h2"><a href="#hardware-and-storage-layout-before-you-deploy" data-toc-link="hardware-and-storage-layout-before-you-deploy">Hardware and Storage Layout Before You Deploy</a></li>
-<li class="toc-item toc-item--h2"><a href="#production-docker-compose-and-env-setup" data-toc-link="production-docker-compose-and-env-setup">Production Docker Compose and .env Setup</a></li>
+                <li class="toc-item toc-item--h2"><a href="#how-immich-works-and-storage-layout" data-toc-link="how-immich-works-and-storage-layout">How Immich Works and Storage Layout Before You Deploy</a></li>
+<li class="toc-item toc-item--h2"><a href="#production-docker-compose-and-env-setup" data-toc-link="production-docker-compose-and-env-setup">Production Docker Compose and .env Setup (Immich v4.0.1)</a></li>
 <li class="toc-item toc-item--h3"><a href="#hardware-transcoding-and-remote-machine-learning" data-toc-link="hardware-transcoding-and-remote-machine-learning">Hardware Transcoding and Remote Machine Learning</a></li>
-<li class="toc-item toc-item--h2"><a href="#storage-templates-and-initial-library-setup" data-toc-link="storage-templates-and-initial-library-setup">Storage Templates and Initial Library Setup</a></li>
-<li class="toc-item toc-item--h2"><a href="#remote-access-patterns-for-mobile-backup" data-toc-link="remote-access-patterns-for-mobile-backup">Remote Access Patterns for Reliable Mobile Backup</a></li>
+<li class="toc-item toc-item--h2"><a href="#storage-templates-and-initial-library-setup" data-toc-link="storage-templates-and-initial-library-setup">Storage Templates, External Drives, and Initial Library Setup</a></li>
+<li class="toc-item toc-item--h2"><a href="#connecting-the-immich-app-and-remote-access" data-toc-link="connecting-the-immich-app-and-remote-access">How to Connect the Immich Mobile App and Configure Remote Access</a></li>
 <li class="toc-item toc-item--h2"><a href="#automated-database-and-photo-backups" data-toc-link="automated-database-and-photo-backups">Automated Database and Photo Backups</a></li>
 <li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
 <li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
 <li class="toc-item toc-item--h3"><a href="#does-immich-modify-my-original-photos" data-toc-link="does-immich-modify-my-original-photos">Does Immich modify my original photos?</a></li>
 <li class="toc-item toc-item--h3"><a href="#can-i-run-immich-without-the-machine-learning-container" data-toc-link="can-i-run-immich-without-the-machine-learning-container">Can I run Immich without the machine-learning container?</a></li>
-<li class="toc-item toc-item--h3"><a href="#how-do-i-update-immich-safely-without-breaking-the-database" data-toc-link="how-do-i-update-immich-safely-without-breaking-the-database">How do I update Immich safely without breaking the database?</a></li>
+<li class="toc-item toc-item--h3"><a href="#how-do-i-update-immich-v4-safely-without-breaking-the-database" data-toc-link="how-do-i-update-immich-v4-safely-without-breaking-the-database">How do I update Immich v4 safely without breaking the database?</a></li>
+<li class="toc-item toc-item--h2"><a href="#references" data-toc-link="references">References &amp; Official Documentation</a></li>
               </ul>
 
               <div class="article-share-box">
                 <span class="article-share-box__label">Share this guide</span>
                 <div class="share-buttons">
-                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=Immich Setup Guide: Photos, Backup, and Remote Access&amp;url=https://thinktechdaily.com/articles/immich-setup-guide-photos-backup-remote-access.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=Immich%20Setup%20Guide%3A%20Photos%2C%20Backup%2C%20and%20Remote%20Access&amp;url=https%3A//www.thinktechdaily.com/articles/immich-setup-guide-photos-backup-remote-access.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
                     <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X
                   </a>
-                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https://thinktechdaily.com/articles/immich-setup-guide-photos-backup-remote-access.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//www.thinktechdaily.com/articles/immich-setup-guide-photos-backup-remote-access.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
                     <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg> LinkedIn
                   </a>
                   <button class="share-btn" id="share-copy-link" type="button">
@@ -272,15 +276,46 @@
 
           <div>
             <div class="article-prose" id="article-prose">
-              <p class="article-lead"><strong>Immich</strong> is the closest drop-in replacement for Google Photos and iCloud Photos you can run on your own hardware. Beneath its snappy timeline, mobile background sync, and AI-powered search, however, sits a stateful stack combining <a href="postgresql-vs-mongodb-which-database-choose.html" data-interlink="true">PostgreSQL</a> vector indexes, Redis queues, generated thumbnails, and machine-learning models that demand thoughtful storage layout and disciplined backups from day one.</p><h2 id="hardware-and-storage-layout-before-you-deploy">Hardware and Storage Layout Before You Deploy</h2><p>Most early Immich performance headaches come from dumping every volume onto a single slow spinning drive or, worse, putting the PostgreSQL data directory on an NFS/SMB network mount. Separate fast random-I/O metadata from sequential bulk media right from the start.</p><ul><li><strong>NVMe / Local SSD (<code>DB_DATA_LOCATION</code> + thumbnails):</strong> PostgreSQL performs thousands of tiny random reads and writes during initial import, face clustering, and smart-search vector queries. Keeping the database on a local SSD speeds up timeline scrolling dramatically and avoids network-mount database corruption.</li><li><strong>Bulk HDD / RAID / ZFS Pool (<code>UPLOAD_LOCATION</code>):</strong> Original photos and 4K videos (<code>library</code>, <code>upload</code>, <code>backups</code>) belong on high-capacity spinning disks or redundant NAS arrays.</li><li><strong>RAM &amp; Compute:</strong> Allocate at least 4 GB of RAM (8 GB+ recommended while running CLIP and facial recognition jobs). An Intel QuickSync iGPU or NVIDIA GPU accelerates 4K HEVC/MOV transcoding without pinning all CPU cores.</li></ul><div class="table-wrap"><table><thead><tr><th>Immich Directory</th><th>Contents</th><th>Recommended Storage</th><th>Include in Offsite Backup?</th></tr></thead><tbody><tr><td><code>UPLOAD_LOCATION/library</code></td><td>Organized original photos &amp; videos (Storage Templates)</td><td>Bulk HDD / ZFS / MergerFS</td><td>Yes (Critical)</td></tr><tr><td><code>UPLOAD_LOCATION/upload</code></td><td>Unprocessed mobile uploads awaiting template job</td><td>Bulk HDD / ZFS / MergerFS</td><td>Yes (Critical)</td></tr><tr><td><code>UPLOAD_LOCATION/profile</code></td><td>User profile avatars</td><td>Bulk HDD or SSD</td><td>Yes</td></tr><tr><td><code>UPLOAD_LOCATION/backups</code></td><td>Immich&rsquo;s built-in nightly DB SQL dumps</td><td>SSD or Bulk HDD</td><td>Yes (Critical)</td></tr><tr><td><code>UPLOAD_LOCATION/thumbs</code></td><td>WebP thumbnails &amp; preview images</td><td>Local SSD (optional bind mount)</td><td>No (Regenerable)</td></tr><tr><td><code>UPLOAD_LOCATION/encoded-video</code></td><td>Transcoded H.264/HEVC web streams</td><td>Local SSD or Bulk HDD</td><td>No (Regenerable)</td></tr><tr><td><code>DB_DATA_LOCATION</code></td><td>Live PostgreSQL + VectorChord/pgvecto.rs data files</td><td>Local NVMe/SSD ONLY</td><td>Dump via <code>pg_dumpall</code>, never raw copy</td></tr></tbody></table></div><aside class="article-callout article-callout--warn" data-highlight-box="true"><div class="article-callout__title">Never Store Live PostgreSQL Files on NFS or SMB</div><p>Pointing <code>DB_DATA_LOCATION</code> at an NFS or SMB share frequently causes PostgreSQL file-locking failures and silent index corruption. Always keep <code>DB_DATA_LOCATION</code> on local block storage (ext4, XFS, or local ZFS), even if your <code>UPLOAD_LOCATION</code> lives on a separate NAS mounted over NFS.</p></aside><figure class="article-inline-figure"><img src="https://tse1.mm.bing.net/th?q=immich%20self%20hosted%20photo%20server%20storage%20architecture%20docker&amp;w=624&amp;h=352&amp;c=7" alt="Immich Docker architecture diagram showing server, machine learning container, Redis, and split SSD and HDD storage" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Separating fast SSD storage for PostgreSQL and thumbnails from high-capacity HDD pools keeps timelines snappy and reliable.</figcaption></figure><h2 id="production-docker-compose-and-env-setup">Production Docker Compose and .env Setup</h2><p>Immich ships an official <code>docker-compose.yml</code> and <code>.env</code> template that keeps container versions synchronized. Always pin <code>IMMICH_VERSION</code> to a specific release tag instead of <code>release</code> in unattended environments, and read the release notes before upgrading so breaking database migrations never catch you off guard.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">.env — Immich Environment Variables</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-ini">UPLOAD_LOCATION=/mnt/storage/immich-library
+<p class="article-lead"><strong>Immich</strong> is the closest drop-in replacement for Google Photos and iCloud Photos you can run on your own hardware. As of late 2026, the <strong>Immich v4.x</strong> line (current stable <code>v4.0.1</code>) pairs a fast web and mobile timeline with <a href="postgresql-vs-mongodb-which-database-choose.html" data-interlink="true">PostgreSQL</a> 19, VectorChord 1.5.0, Valkey 9, and a streamlined <code>/data</code> plus <code>/cache</code> volume layout. Understanding how Immich handles storage, machine learning, remote mobile uploads, and database backups upfront turns a weekend container deploy into a rock-solid family archive.</p>
+
+<h2 id="how-immich-works-and-storage-layout">How Immich Works and Storage Layout Before You Deploy</h2>
+<p>If you are wondering how Immich works under the hood, it splits responsibilities across four cooperating containers: <code>immich-server</code> (API, web UI, background jobs, and FFmpeg transcoding), <code>immich-machine-learning</code> (local CLIP smart search and facial recognition), <code>redis</code> running <strong>Valkey 9</strong> (job queues and caching), and <code>database</code> running <strong>PostgreSQL 19 with VectorChord 1.5.0</strong> (metadata, albums, users, and vector embeddings).</p>
+<p>Most early performance problems happen when operators place every volume on a single slow hard drive—or worse, point PostgreSQL at an NFS or SMB network mount. Separate random-I/O metadata from sequential bulk photo storage right from day one:</p>
+<ul>
+  <li><strong>Local NVMe / SSD (<code>DB_DATA_LOCATION</code> + <code>./cache</code>):</strong> PostgreSQL performs heavy random reads and writes during initial import, face clustering, and smart-search vector queries. Keeping the database and server cache on local SSD storage keeps timeline scrolling instantaneous and prevents network-mount locking corruption.</li>
+  <li><strong>Bulk HDD / RAID / ZFS Pool (<code>UPLOAD_LOCATION</code>):</strong> Original photos and 4K videos belong on high-capacity spinning disks, mirrored ZFS pools, or an external USB/NAS drive mounted cleanly on the host.</li>
+  <li><strong>RAM &amp; Compute:</strong> Plan for at least 4 GB of RAM (8 GB+ recommended while running CLIP and facial recognition jobs). An Intel QuickSync iGPU (such as an N150 mini PC) or NVIDIA GPU accelerates 4K HEVC/MOV transcoding without saturating CPU cores.</li>
+</ul>
+
+<div class="table-wrap"><table><thead><tr><th>Immich Path (Host / Container)</th><th>Contents</th><th>Recommended Storage</th><th>Include in Offsite Backup?</th></tr></thead><tbody><tr><td><code>UPLOAD_LOCATION/library</code> (inside <code>/data</code>)</td><td>Organized original photos &amp; videos (Storage Templates)</td><td>Bulk HDD / ZFS / External Drive</td><td>Yes (Critical)</td></tr><tr><td><code>UPLOAD_LOCATION/upload</code> (inside <code>/data</code>)</td><td>Raw incoming mobile uploads before template move</td><td>Bulk HDD / ZFS / External Drive</td><td>Yes (Critical)</td></tr><tr><td><code>UPLOAD_LOCATION/profile</code> (inside <code>/data</code>)</td><td>User profile avatars</td><td>Bulk HDD or SSD</td><td>Yes</td></tr><tr><td><code>UPLOAD_LOCATION/backups</code> (inside <code>/data</code>)</td><td>Immich&rsquo;s built-in nightly DB SQL dumps</td><td>Bulk HDD or SSD</td><td>Yes (Critical)</td></tr><tr><td><code>./cache</code> (mounted at <code>/cache</code>)</td><td>WebP thumbnails, previews &amp; transcoded streams</td><td>Local NVMe / SSD</td><td>No (Regenerable)</td></tr><tr><td><code>DB_DATA_LOCATION</code></td><td>Live PostgreSQL 19 + VectorChord 1.5.0 data files</td><td>Local NVMe / SSD ONLY</td><td>Dump via <code>pg_dumpall</code>, never raw copy</td></tr></tbody></table></div>
+
+<aside class="article-callout article-callout--warn" data-highlight-box="true"><div class="article-callout__title">Never Store Live PostgreSQL Files on NFS or SMB</div><p>Pointing <code>DB_DATA_LOCATION</code> at an NFS or SMB share frequently causes PostgreSQL file-locking failures and silent index corruption. Keep <code>DB_DATA_LOCATION</code> on local block storage (ext4, XFS, or local ZFS), even when <code>UPLOAD_LOCATION</code> points to an external drive or NAS mounted over NFS.</p></aside>
+
+<figure class="article-inline-figure"><img src="https://itsfoss.com/content/images/2025/11/immich-self-hosted-photos.webp" alt="Immich Docker architecture diagram showing server, machine learning container, Redis, and split SSD and HDD storage" width="2000" height="1036" loading="lazy" referrerpolicy="no-referrer"><figcaption>Separating fast SSD storage for PostgreSQL and thumbnails from high-capacity HDD pools keeps timelines snappy and reliable.</figcaption></figure>
+
+<h2 id="production-docker-compose-and-env-setup">Production Docker Compose and .env Setup (Immich v4.0.1)</h2>
+<p>Follow the <a href="https://docs.immich.app/install/docker-compose/" target="_blank" rel="noopener noreferrer">official Immich Docker Compose guide</a> and pin <code>IMMICH_VERSION</code> to a specific release tag (such as <code>v4.0.1</code>) instead of <code>release</code> so unattended pulls never jump across a breaking major version. Read the <a href="https://github.com/immich-app/immich/releases" target="_blank" rel="noopener noreferrer">Immich GitHub releases</a> changelog before every upgrade.</p>
+
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">.env — Immich v4 Environment Variables</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-ini"># Bulk storage for originals, uploads, profile images, and nightly SQL dumps
+UPLOAD_LOCATION=/mnt/storage/immich-library
+
+# Local NVMe/SSD path ONLY for live PostgreSQL 19 data files
 DB_DATA_LOCATION=/opt/immich/postgres
+
+# Match your local timezone
 TZ=America/New_York
 
-IMMICH_VERSION=v1.129.0
+# Pin an explicit stable release tag
+IMMICH_VERSION=v4.0.1
 
+# Use strictly alphanumeric characters (no $, @, or /) for URI safety
 DB_PASSWORD=replace_with_32_char_random_alphanumeric_secret
 DB_USERNAME=postgres
-DB_DATABASE_NAME=immich</code></pre></div><p>Use only alphanumeric characters in <code>DB_PASSWORD</code> (no <code>$</code>, <code>@</code>, or <code>/</code>) so Postgres URI parsing never breaks. Below is the core <code>compose.yml</code> configured with health checks and an optional split bind mount for thumbnails on local SSD:</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">compose.yml — Production Immich Stack</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-yaml">name: immich
+DB_DATABASE_NAME=immich</code></pre></div>
+
+<p>Below is a production-ready <code>compose.yml</code> updated for Immich v4&rsquo;s <code>/data</code> and <code>/cache</code> mounts, <strong>Valkey 9</strong>, and <strong>PostgreSQL 19 with VectorChord 1.5.0</strong>:</p>
+
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">compose.yml — Production Immich v4.0.1 Stack</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-yaml">name: immich
 
 services:
   immich-server:
@@ -289,8 +324,8 @@ services:
     ports:
       - "2283:2283"
     volumes:
-      - ${UPLOAD_LOCATION}:/usr/src/app/upload
-      - /opt/immich/thumbs:/usr/src/app/upload/thumbs
+      - ${UPLOAD_LOCATION}:/data
+      - ./cache:/cache
       - /mnt/archive/family-photos:/mnt/external-photos:ro
       - /etc/localtime:/etc/localtime:ro
     env_file:
@@ -299,6 +334,8 @@ services:
       - redis
       - database
     restart: always
+    healthcheck:
+      disable: false
 
   immich-machine-learning:
     container_name: immich_machine_learning
@@ -308,28 +345,40 @@ services:
     env_file:
       - .env
     restart: always
+    healthcheck:
+      disable: false
 
   redis:
     container_name: immich_redis
-    image: docker.io/valkey/valkey:8-bookworm
+    image: docker.io/valkey/valkey:9
     healthcheck:
       test: redis-cli ping || exit 1
     restart: always
 
   database:
     container_name: immich_postgres
-    image: ghcr.io/immich-app/postgres:14-vectorchord0.3.0-pgvectors0.3.0
+    image: ghcr.io/immich-app/postgres:19-vectorchord1.5.0
     environment:
       POSTGRES_PASSWORD: ${DB_PASSWORD}
       POSTGRES_USER: ${DB_USERNAME}
       POSTGRES_DB: ${DB_DATABASE_NAME}
       POSTGRES_INITDB_ARGS: "--data-checksums"
+    shm_size: 128mb
     volumes:
       - ${DB_DATA_LOCATION}:/var/lib/postgresql/data
     restart: always
 
 volumes:
-  model-cache:</code></pre></div><p>Notice two practical touches above: <code>/opt/immich/thumbs</code> keeps thumbnail generation on SSD even when <code>UPLOAD_LOCATION</code> points to slower HDDs, and <code>/mnt/archive/family-photos:/mnt/external-photos:ro</code> mounts existing legacy folders read-only as an <strong>External Library</strong> so Immich indexes them without moving or risking historical files.</p><h3 id="hardware-transcoding-and-remote-machine-learning">Hardware Transcoding and Remote Machine Learning</h3><p>If your server uses an Intel CPU with QuickSync (7th Gen or newer, including popular N100 mini PCs), pass <code>/dev/dri:/dev/dri</code> into the <code>immich-server</code> container and select <strong>VAAPI</strong> or <strong>QuickSync</strong> under Administration &rarr; Settings &rarr; Video Transcoding. Hardware acceleration cuts 4K HEVC transcode CPU usage by over 80% and keeps the web timeline responsive when scrubbing long family videos.</p><p>Conversely, if your NAS runs on an older low-power CPU or <a href="raspberry-pi-vs-mini-pc-self-hosting.html" data-interlink="true">Raspberry Pi</a>, initial CLIP smart-search and facial indexing across 50,000+ photos can take days. Immich lets you run <code>immich-machine-learning</code> temporarily on a desktop gaming PC with an NVIDIA GPU over your LAN and point <strong>Administration &rarr; Settings &rarr; Machine Learning Settings</strong> to that desktop&rsquo;s URL (<code>http://192.168.42.50:3003</code>) until the initial backlog clears, then switch back to the local container.</p>
+  model-cache:</code></pre></div>
+
+<p>Launch the stack with <code>docker compose up -d</code>, watch startup logs via <code>docker compose logs -f immich-server</code>, and visit <code>http://YOUR_SERVER_IP:2283</code> to create your administrator account. Notice two smart habits baked into this file: <code>./cache:/cache</code> keeps regenerable thumbnails and transcoded video caches on fast SSD storage separate from your raw originals, and mounting legacy folders with <code>:ro</code> creates a read-only <strong>External Library</strong> so Immich can index older albums without ever modifying or deleting them.</p>
+
+<aside class="article-callout article-callout--info" data-highlight-box="true"><div class="article-callout__title">Upgrading From Immich v3 / PostgreSQL 14?</div><p>Major upgrades from Immich v3 or legacy PostgreSQL 14 (<code>pgvecto.rs</code>) images to v4 and PostgreSQL 19 + VectorChord 1.5.0 are <strong>forward-only</strong>. Take a verified logical backup (<code>pg_dumpall</code>) first, follow the release&rsquo;s <code>-upgrade</code> database image tag instructions on first boot to migrate vectors cleanly, verify the web timeline loads, and never blindly downgrade container tags over a migrated database directory.</p></aside>
+
+<h3 id="hardware-transcoding-and-remote-machine-learning">Hardware Transcoding and Remote Machine Learning</h3>
+<p>If your host runs an Intel processor with QuickSync (including popular low-power N150 mini PCs), pass <code>/dev/dri:/dev/dri</code> into <code>immich-server</code> (plus the host <code>render</code> group ID if running non-root) and enable <strong>QuickSync</strong> or <strong>VAAPI</strong> under <strong>Administration &rarr; Settings &rarr; Video Transcoding</strong>. Hardware acceleration drops 4K HEVC transcoding CPU load dramatically when scrubbing long phone videos in a browser.</p>
+<p>If your primary server is a low-power <a href="raspberry-pi-vs-mini-pc-self-hosting.html" data-interlink="true">Raspberry Pi</a> or older NAS, initial CLIP indexing across 50,000+ photos can take hours or days. Temporarily run <code>immich-machine-learning</code> on a desktop PC with an NVIDIA or Apple Silicon GPU and point <strong>Administration &rarr; Settings &rarr; Machine Learning Settings</strong> to its LAN endpoint (for example, <code>http://192.168.42.50:3003</code>) until indexing completes, then switch back to the local container.</p>
+
 <aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
 <div class="article-callout__title">Related Guides</div>
 <ul class="article-callout__list">
@@ -337,20 +386,44 @@ volumes:
   <li><a href="self-hosted-photo-media-libraries.html" data-interlink="true">Self-Hosted Photo and Media Libraries: Keep Memories Private</a></li>
 </ul>
 </aside>
-<h2 id="storage-templates-and-initial-library-setup">Storage Templates and Initial Library Setup</h2><p>By default, Immich stores mobile uploads under UUID directory names inside <code>upload/</code>. Before uploading thousands of family photos, open <strong>Administration &rarr; Settings &rarr; Storage Template</strong> and enable templates immediately. A clean template such as <code>{{y}}/{{MM}}/{{filename}}</code> organizes accepted uploads into human-readable year and month folders inside <code>library/</code>. If you ever migrate away from Immich years from now, your raw photos remain cleanly browsable on disk without touching a database.</p><p>Once enabled, trigger the <strong>Storage Template Migration</strong> job under Administration &rarr; Jobs so any initial test uploads reorganize automatically. Also create a non-admin personal account for daily mobile backups rather than uploading everything under the server administrator user.</p><h2 id="remote-access-patterns-for-mobile-backup">Remote Access Patterns for Reliable Mobile Backup</h2><p>The whole point of a Google Photos replacement is seamless remote upload from cellular and travel Wi-Fi, plus fast album sharing. Choose your remote-access pattern based on whether you need public share links or strict zero-exposure privacy.</p><div class="table-wrap"><table><thead><tr><th>Remote Access Method</th><th>Public Attack Surface</th><th>Large 4K Video Uploads</th><th>Public Album Sharing</th><th>Setup Effort</th></tr></thead><tbody><tr><td>Tailscale / WireGuard VPN</td><td>Zero (private mesh only)</td><td>Fast, zero proxy payload caps</td><td>No (invited tailnet users only)</td><td>Low (5 minutes)</td></tr><tr><td>Reverse Proxy (Caddy / Nginx) + Port 443</td><td>Public HTTPS endpoint</td><td>Unlimited (set large body size)</td><td>Yes (native public links)</td><td>Medium (DNS + TLS + fail2ban)</td></tr><tr><td>Cloudflare Tunnel (<code>cloudflared</code>)</td><td>Proxied via Cloudflare Edge</td><td>Free tier caps single requests at 100 MB</td><td>Yes (easy zero-port-forward)</td><td>Low&ndash;Medium</td></tr></tbody></table></div><aside class="article-callout article-callout--tip" data-highlight-box="true"><div class="article-callout__title">Configure Split-URL Switching in the Immich Mobile App</div><p>In the Immich mobile app under <strong>Settings &rarr; Networking</strong>, enable Automatic URL Switching. Set your Local Network URL (<code>http://192.168.42.10:2283</code>) paired with your home Wi-Fi SSID, and your External URL (<code>https://photos.example.com</code> or your Tailscale MagicDNS URL). At home, backups fly over LAN gigabit speeds instead of hairpinning through a VPN or external proxy.</p></aside><p>If you expose Immich via Caddy or Nginx for public album links, raise the max upload body size (<code>client_max_body_size 50000M;</code> in Nginx, whereas Caddy has no default cap) and increase proxy read/send timeouts to at least <code>600s</code> so multi-gigabyte 4K videos and ZIP album downloads do not abort midway with HTTP 413 or 504 errors. Also ensure WebSocket upgrade headers are forwarded cleanly so live job progress bars and background sync notifications update without manual page refreshes. On Cloudflare Tunnels, note that Cloudflare&rsquo;s free plan rejects HTTP POST bodies larger than 100 MB—meaning multi-minute 4K clips fail unless you upload over a local/VPN URL.</p><figure class="article-inline-figure"><img src="https://tse1.mm.bing.net/th?q=smartphone%20cloud%20photo%20backup%20sync%20nas%20server&amp;w=624&amp;h=352&amp;c=7" alt="Smartphone synchronizing photos over encrypted connection to a home NAS running Immich" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Configuring automatic local Wi-Fi URL switching gives mobile apps full LAN speed at home and encrypted access away.</figcaption></figure><h2 id="automated-database-and-photo-backups">Automated Database and Photo Backups</h2><p>Immich automatically creates nightly SQL dumps inside <code>UPLOAD_LOCATION/backups/</code>, which is an excellent safety net for database upgrades. Still, you should verify backups with an explicit off-site script that pulls a consistent PostgreSQL dump (covering vector extensions and user tables) and ships both the dump and original photos to a separate drive and offsite vault.</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">backup-immich.sh — Database Dump + Restic Offsite Sync</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">#!/usr/bin/env bash
+
+<h2 id="storage-templates-and-initial-library-setup">Storage Templates, External Drives, and Initial Library Setup</h2>
+<p>By default, Immich stores mobile uploads under UUID directory names inside <code>upload/</code>. Before uploading thousands of photos, open <strong>Administration &rarr; Settings &rarr; Storage Template</strong> and configure the <a href="https://docs.immich.app/administration/storage-template/" target="_blank" rel="noopener noreferrer">Immich Storage Template</a> engine immediately. A clean pattern like <code>{{y}}/{{MM}}/{{filename}}</code> organizes accepted files into human-readable year and month folders inside <code>library/</code> so your originals remain easy to browse on disk even outside Immich.</p>
+<p>Practical tips for first-day setup:</p>
+<ul>
+  <li><strong>Trigger Storage Template Migration:</strong> After saving your template, run the <strong>Storage Template Migration</strong> job under Administration &rarr; Jobs so early test uploads reorganize cleanly.</li>
+  <li><strong>Backing up to an external drive:</strong> If you point <code>UPLOAD_LOCATION</code> to a USB HDD/SSD enclosure, mount it by UUID in <code>/etc/fstab</code> (with <code>nofail</code>) so Linux never shifts device paths (<code>/dev/sdb1</code> vs <code>/dev/sdc1</code>) across reboots, and format it as ext4 or XFS rather than exFAT/NTFS to preserve POSIX permissions and symlink reliability.</li>
+  <li><strong>Create standard user accounts:</strong> Reserve the initial admin account strictly for server administration, and create personal non-admin accounts for daily phone uploads and family sharing.</li>
+</ul>
+
+<h2 id="connecting-the-immich-app-and-remote-access">How to Connect the Immich Mobile App and Configure Remote Access</h2>
+<p>To connect the iOS or Android app to your server, enter your server endpoint URL (such as <code>http://192.168.42.10:2283</code> on LAN or <code>https://photos.example.com</code> externally), sign in with your non-admin account, and select which phone albums to upload under <strong>Backup &rarr; Select Albums</strong>. Choose your remote-access architecture carefully before enabling cellular uploads:</p>
+
+<div class="table-wrap"><table><thead><tr><th>Remote Access Method</th><th>Public Attack Surface</th><th>Large 4K Video Uploads</th><th>Public Album Sharing</th><th>Setup Effort</th></tr></thead><tbody><tr><td><a href="tailscale-vs-wireguard-home-server-access.html" data-interlink="true">Tailscale / WireGuard VPN</a></td><td>Zero (private mesh only)</td><td>Fast, zero proxy payload caps</td><td>No (tailnet members only)</td><td>Low (5 minutes)</td></tr><tr><td>Reverse Proxy (Caddy / Nginx) + Port 443</td><td>Public HTTPS endpoint</td><td>Unlimited (raise body size &amp; timeouts)</td><td>Yes (native public links)</td><td>Medium (DNS + TLS)</td></tr><tr><td><a href="cloudflare-tunnel-self-hosted-apps-setup-limits.html" data-interlink="true">Cloudflare Tunnel (<code>cloudflared</code>)</a></td><td>Proxied via Cloudflare Edge</td><td>Free/Pro cap single POST bodies at 100 MB (HTTP 413)</td><td>Yes (zero port-forwarding)</td><td>Low&ndash;Medium</td></tr></tbody></table></div>
+
+<aside class="article-callout article-callout--tip" data-highlight-box="true"><div class="article-callout__title">Enable Automatic Split-URL Switching in the Mobile App</div><p>Inside the Immich mobile app, open <strong>Settings &rarr; Networking</strong> and enable Automatic URL Switching. Pair your home Wi-Fi SSID with your Local Network URL (<code>http://192.168.42.10:2283</code>) and set your External URL to your HTTPS reverse proxy or <a href="https://tailscale.com/docs" target="_blank" rel="noopener noreferrer">Tailscale</a> MagicDNS address. Uploads fly at full LAN speed at home and switch seamlessly to encrypted remote transport when you travel.</p></aside>
+
+<p>When fronting Immich with <a href="https://caddyserver.com/docs/" target="_blank" rel="noopener noreferrer">Caddy</a> or Nginx for public album links, disable or raise upload body limits (<code>client_max_body_size 50000M;</code> in Nginx; Caddy has no default cap) and extend proxy read/send timeouts to at least <code>600s</code> so multi-gigabyte 4K clips and ZIP album downloads do not abort midway. Forward WebSocket upgrade headers cleanly so background job statuses update live. Remember that Cloudflare&rsquo;s Free and Pro plans enforce a <strong>100 MB max HTTP request body</strong> and 100-second idle timeout on <a href="https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/" target="_blank" rel="noopener noreferrer">Cloudflare Tunnel</a> traffic—large 4K phone videos will fail with HTTP 413 unless uploaded over LAN or VPN.</p>
+
+<figure class="article-inline-figure"><img src="https://blackdevice.com/wp-content/uploads/2025/10/immich-album.jpg" alt="Smartphone synchronizing photos over encrypted connection to a home NAS running Immich" width="1920" height="1080" loading="lazy" referrerpolicy="no-referrer"><figcaption>Configuring automatic local Wi-Fi URL switching gives mobile apps full LAN speed at home and encrypted access away.</figcaption></figure>
+
+<h2 id="automated-database-and-photo-backups">Automated Database and Photo Backups</h2>
+<p>Following the <a href="https://docs.immich.app/administration/backup-and-restore/" target="_blank" rel="noopener noreferrer">official Immich backup and restore docs</a>, Immich automatically creates nightly compressed SQL dumps inside <code>UPLOAD_LOCATION/backups/</code>. Pair that built-in dump with an automated offsite backup using <a href="https://restic.readthedocs.io/en/stable/" target="_blank" rel="noopener noreferrer">Restic</a> so both your <a href="https://www.postgresql.org/docs/" target="_blank" rel="noopener noreferrer">PostgreSQL</a> metadata and raw originals survive disk failure, accidental deletion, or house fire:</p>
+
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">backup-immich.sh — Logical pg_dumpall + Encrypted Restic Offsite Sync</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">#!/usr/bin/env bash
 set -euo pipefail
 
 BACKUP_DIR="/mnt/storage/immich-db-dumps"
 mkdir -p "${BACKUP_DIR}"
 
-# 1. Crash-consistent logical dump from running Postgres container
+# 1. Crash-consistent logical dump from running Postgres 19 container
 docker exec -t immich_postgres pg_dumpall --clean --if-exists --username=postgres \
   | gzip &gt; "${BACKUP_DIR}/immich-db-$(date +%F).sql.gz"
 
-# Keep only last 14 daily compressed dumps locally
+# Retain last 14 daily compressed dumps locally
 find "${BACKUP_DIR}" -name "immich-db-*.sql.gz" -mtime +14 -delete
 
-# 2. Ship originals + DB dumps via restic (exclude regenerable caches)
+# 2. Ship originals + DB dumps via restic (cache volume is regenerable)
 restic -r b2:homelab-immich-bucket:/restic backup \
   /mnt/storage/immich-library/library \
   /mnt/storage/immich-library/upload \
@@ -358,7 +431,10 @@ restic -r b2:homelab-immich-bucket:/restic backup \
   /mnt/storage/immich-library/backups \
   "${BACKUP_DIR}" \
   --exclude "/mnt/storage/immich-library/thumbs" \
-  --exclude "/mnt/storage/immich-library/encoded-video"</code></pre></div><p>If your server ever suffers a catastrophic disk loss, restoring is straightforward: spin up a fresh Postgres container, restore the <code>.sql.gz</code> dump with <code>gunzip -c dump.sql.gz | docker exec -i immich_postgres psql -U postgres</code>, copy back <code>library/</code> and <code>upload/</code>, and launch <code>immich-server</code>—all thumbnails and transcoded videos rebuild cleanly in the background.</p>
+  --exclude "/mnt/storage/immich-library/encoded-video"</code></pre></div>
+
+<p>To test disaster recovery, spin up a clean Postgres 19 + VectorChord container, restore your latest dump via <code>gunzip -c immich-db.sql.gz | docker exec -i immich_postgres psql -U postgres</code>, restore <code>library/</code> and <code>upload/</code> into <code>UPLOAD_LOCATION</code>, and start <code>immich-server</code>. Thumbnails and transcoded videos rebuild automatically inside <code>./cache</code>.</p>
+
 <aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
@@ -366,8 +442,30 @@ restic -r b2:homelab-immich-bucket:/restic backup \
   <li><a href="3-2-1-backup-strategy-home-server.html" data-interlink="true">3-2-1 Backup Strategy for a Home Server</a></li>
 </ul>
 </aside>
-<h2 id="conclusion">Conclusion</h2><p>A rock-solid <strong>Immich setup</strong> relies on three architectural habits: keeping PostgreSQL and thumbnails on local SSD storage while originals live on high-capacity drives, turning on Storage Templates before importing your archive, and pairing LAN-aware mobile URL switching with automated <code>pg_dumpall</code> and offsite <code>restic</code> backups. Get those foundations right once, and Immich behaves as reliably as a commercial cloud photo service with zero recurring storage fees.</p><h2 id="frequently-asked-questions">Frequently Asked Questions</h2><h3 id="does-immich-modify-my-original-photos">Does Immich modify my original photos?</h3><p>No. Uploaded originals remain untouched in their original format (HEIC, JPEG, DNG, RAW, MOV) inside the upload and library directories, while thumbnails and web streams are generated separately. External Libraries mounted with :ro are strictly read-only, making it physically impossible for Immich to alter or delete those files.</p><h3 id="can-i-run-immich-without-the-machine-learning-container">Can I run Immich without the machine-learning container?</h3><p>Yes. On low-RAM servers such as a 2 GB Raspberry Pi, you can omit immich-machine-learning or run it temporarily on a faster desktop GPU via Remote Machine Learning while initial indexing runs. Photo timeline viewing, mobile backups, and album sharing work normally without it, though smart search and facial recognition will pause.</p><h3 id="how-do-i-update-immich-safely-without-breaking-the-database">How do I update Immich safely without breaking the database?</h3><p>Pin IMMICH_VERSION to a specific version in .env, read the GitHub release notes for any breaking changes or manual migration steps, verify a fresh database dump exists in UPLOAD_LOCATION/backups, and then update the tag before running <a href="docker-compose-beginners-safe-template.html" data-interlink="true">docker compose</a> pull and docker compose up -d.</p>
-              <div class="article-tags"><span class="badge badge--navy">Immich</span><span class="badge badge--navy">Docker</span><span class="badge badge--navy">Photo Backup</span></div>
+
+<h2 id="conclusion">Conclusion</h2>
+<p>A dependable <strong>Immich v4 setup</strong> comes down to three engineering habits: keeping PostgreSQL 19 and the <code>/cache</code> volume on local SSD storage while originals live on high-capacity drives, enabling Storage Templates before importing your archive, and combining LAN-aware mobile URL switching with automated <code>pg_dumpall</code> and encrypted offsite Restic backups. Nail those fundamentals once, and Immich rivals commercial cloud photo platforms with complete ownership and zero monthly storage rent.</p>
+
+<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+<h3 id="does-immich-modify-my-original-photos">Does Immich modify my original photos?</h3>
+<p>No. Uploaded originals remain untouched in their native formats (HEIC, JPEG, DNG, RAW, MOV) inside your <code>UPLOAD_LOCATION</code> directories, while thumbnails and web streams are written separately to <code>/cache</code>. External Libraries mounted with <code>:ro</code> are strictly read-only, making it impossible for Immich to modify or delete legacy archives.</p>
+<h3 id="can-i-run-immich-without-the-machine-learning-container">Can I run Immich without the machine-learning container?</h3>
+<p>Yes. On RAM-constrained servers, you can disable <code>immich-machine-learning</code> or offload initial indexing to a faster desktop GPU via Remote Machine Learning. Timeline browsing, mobile uploads, and album sharing keep working normally, though CLIP smart search and facial recognition pause while the container is offline.</p>
+<h3 id="how-do-i-update-immich-v4-safely-without-breaking-the-database">How do I update Immich v4 safely without breaking the database?</h3>
+<p>Always pin <code>IMMICH_VERSION</code> in <code>.env</code>, review the official release notes on GitHub for any database or volume changes, confirm a fresh <code>pg_dumpall</code> backup exists in <code>UPLOAD_LOCATION/backups</code>, and then bump the version tag before running <code>docker compose pull &amp;&amp; docker compose up -d</code>. When jumping from v3/PostgreSQL 14 to v4/PostgreSQL 19, follow the forward-only <code>-upgrade</code> migration path carefully.</p>
+
+<h2 id="references">References &amp; Official Documentation</h2>
+<ul>
+  <li><a href="https://docs.immich.app/install/docker-compose/" target="_blank" rel="noopener noreferrer">Immich Official Docs — Docker Compose Installation</a></li>
+  <li><a href="https://github.com/immich-app/immich/releases" target="_blank" rel="noopener noreferrer">Immich GitHub Releases &amp; Upgrade Notes (v4.x)</a></li>
+  <li><a href="https://docs.immich.app/administration/storage-template/" target="_blank" rel="noopener noreferrer">Immich Administration — Storage Templates</a></li>
+  <li><a href="https://docs.immich.app/administration/backup-and-restore/" target="_blank" rel="noopener noreferrer">Immich Administration — Backup and Restore</a></li>
+  <li><a href="https://www.postgresql.org/docs/" target="_blank" rel="noopener noreferrer">PostgreSQL Official Documentation</a></li>
+  <li><a href="https://restic.readthedocs.io/en/stable/" target="_blank" rel="noopener noreferrer">Restic Stable Documentation</a></li>
+  <li><a href="https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/" target="_blank" rel="noopener noreferrer">Cloudflare Tunnel Documentation</a></li>
+  <li><a href="https://tailscale.com/docs" target="_blank" rel="noopener noreferrer">Tailscale Documentation</a></li>
+</ul>
+              <div class="article-tags"><span class="badge badge--navy">Immich</span><span class="badge badge--navy">Docker</span><span class="badge badge--navy">Photo Backup</span><span class="badge badge--navy">Self-Hosting</span></div>
             </div>
 
             <section class="author-box" aria-label="About the author">
@@ -380,13 +478,13 @@ restic -r b2:homelab-immich-bucket:/restic backup \
             </section>
 
             <nav class="prev-next-grid" aria-label="Article navigation">
-              <a class="prev-next-card" href="best-self-hosted-photo-backup-options.html">
+              <a class="prev-next-card" href="how-to-set-up-jellyfin-home-server.html">
                 <span class="prev-next-card__label"><i data-lucide="arrow-left" aria-hidden="true"></i> Previous Article</span>
-                <span class="prev-next-card__title">Best Self-Hosted Photo Backup Options</span>
+                <span class="prev-next-card__title">How to Set Up Jellyfin on a Home Server</span>
               </a>
-              <a class="prev-next-card prev-next-card--next" href="jellyfin-vs-plex-media-server.html">
+              <a class="prev-next-card prev-next-card--next" href="is-self-hosting-safe-risks-benefits.html">
                 <span class="prev-next-card__label">Next Article <i data-lucide="arrow-right" aria-hidden="true"></i></span>
-                <span class="prev-next-card__title">Jellyfin vs Plex: Which Media Server Should You Choose?</span>
+                <span class="prev-next-card__title">Is Self-Hosting Safe? Risks, Benefits, and When Not To</span>
               </a>
             </nav>
           </div>
@@ -407,9 +505,9 @@ restic -r b2:homelab-immich-bucket:/restic backup \
         </div>
 
         <div class="articles-grid">
-          <article class="article-card" data-category="software"><a class="article-card__media" href="what-is-self-hosting-beginners-guide.html" aria-label="Read What Is Self-Hosting? A Beginner’s Guide"><img src="https://www.bing.com/th?id=OIP.pW6mFm30mK9ryAC6GYLbgQHaEO&amp;w=1200&amp;h=675&amp;c=7&amp;rs=1" alt="Home lab server enclosure with mini PCs and network switch for self-hosting" width="1200" height="675" loading="lazy"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>4 min read</span></div><h3 class="article-card__title"><a href="what-is-self-hosting-beginners-guide.html">What Is Self-Hosting? A Beginner’s Guide</a></h3><p class="article-card__excerpt">Self-hosting means running software on hardware you control—such as a mini PC at home, a NAS, or a rented virtual server—instead of relying solely on third-party cloud subscriptions. Learn the core building blocks, real trade-offs, and the safest path from zero to your first private app.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 6, 2026</span></div></div><a class="section-link" href="what-is-self-hosting-beginners-guide.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
-<article class="article-card" data-category="software"><a class="article-card__media" href="docker-compose-beginners-safe-template.html" aria-label="Read Docker Compose for Beginners: A Safe Starting Template"><img src="https://www.bing.com/th?id=OIP.On2FPm4u1R-8Q-uENAvuHwHaE8&amp;w=1200&amp;h=675&amp;c=7&amp;rs=1" alt="Diagram explaining Docker Compose YAML services, volumes, and isolated container networks" width="1200" height="675" loading="lazy"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>3 min read</span></div><h3 class="article-card__title"><a href="docker-compose-beginners-safe-template.html">Docker Compose for Beginners: A Safe Starting Template</a></h3><p class="article-card__excerpt">Docker Compose replaces fragile terminal commands with a single readable YAML file you can back up, version, and recreate reliably. Here is a safe starting template built specifically for home servers—and an explanation of every line.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 6, 2026</span></div></div><a class="section-link" href="docker-compose-beginners-safe-template.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
-<article class="article-card" data-category="software"><a class="article-card__media" href="self-hosted-apps-worth-running-2026.html" aria-label="Read Self-Hosted Apps Worth Running in 2026"><img src="https://www.bing.com/th?id=OIP.WqT2BhYyggU1UtuuVPC-uAHaDm&amp;w=1200&amp;h=675&amp;c=7&amp;rs=1" alt="Self-hosted homelab dashboard showing organized open-source web applications" width="1200" height="675" loading="lazy"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>3 min read</span></div><h3 class="article-card__title"><a href="self-hosted-apps-worth-running-2026.html">Self-Hosted Apps Worth Running in 2026</a></h3><p class="article-card__excerpt">Thousands of self-hosted projects exist on GitHub, but only a handful deliver genuine everyday value with minimal maintenance. Here are the best self-hosted apps worth running in 2026 across photos, media, passwords, documents, and home networking.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 6, 2026</span></div></div><a class="section-link" href="self-hosted-apps-worth-running-2026.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="software"><a class="article-card__media" href="saas-pricing-strategies-choose-pricing-model.html" aria-label="Read SaaS Pricing Strategies: How to Choose Your Right Pricing Model"><img src="https://mir-s3-cdn-cf.behance.net/project_modules/max_3840_webp/9a70fc244290677.69946570be394.jpg" alt="Decision matrix mapping SaaS pricing strategy models against buyer predictability and variable compute cost" width="3782" height="2836" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>11 min read</span></div><h3 class="article-card__title"><a href="saas-pricing-strategies-choose-pricing-model.html">SaaS Pricing Strategies: How to Choose Your Right Pricing Model</a></h3><p class="article-card__excerpt">Founders designing a modern SaaS pricing strategy can no longer copy flat per-seat tables from legacy CRUD apps without modeling variable compute exposure. Effective pricing strategies for SaaS align ...</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Updated Dec 31, 2026</span></div></div><a class="section-link" href="saas-pricing-strategies-choose-pricing-model.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+<article class="article-card" data-category="software"><a class="article-card__media" href="scalable-gtm-strategy-ai-saas-startup.html" aria-label="Read How to Build a Scalable AI Startup Go-to-Market Strategy &amp; GTM Plan"><img src="https://public-site.marketing.pandadoc-static.com/app/uploads/Go-to-market-Strategy-Presentation-PandaDoc.png" alt="Startup founders reviewing AI GTM maturity stages, inference gross margin charts, and CAC payback cohorts" width="2026" height="1251" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>11 min read</span></div><h3 class="article-card__title"><a href="scalable-gtm-strategy-ai-saas-startup.html">How to Build a Scalable AI Startup Go-to-Market Strategy &amp; GTM Plan</a></h3><p class="article-card__excerpt">Designing a winning AI startup go-to-market strategy requires rethinking two assumptions that defined classic B2B software: zero marginal delivery cost and traditional search-only discovery. To make A...</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Updated Dec 31, 2026</span></div></div><a class="section-link" href="scalable-gtm-strategy-ai-saas-startup.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+<article class="article-card" data-category="software"><a class="article-card__media" href="scalable-sales-distribution-system-saas.html" aria-label="Read How to Build a Scalable Sales and Distribution System for a SaaS Business"><img src="https://res.cloudinary.com/hy4kyit2a/f_auto,fl_lossy,q_70/learn/modules/wave_exploration_dashboard_navigation/wave_work_the_dashboard/images/655bc0b920980c5167f39148ac18d921_kix.5ip87bsxejmg.png" alt="Funnel architecture mapping SaaS distribution channels across PLG self-serve, AE outbound, and partner ecosystems" width="1600" height="1112" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>11 min read</span></div><h3 class="article-card__title"><a href="scalable-sales-distribution-system-saas.html">How to Build a Scalable Sales and Distribution System for a SaaS Business</a></h3><p class="article-card__excerpt">Founders evaluating SaaS distribution channels often fall into the trap of copying enterprise field-sales playbooks onto low-ACV products or expecting viral product-led growth inside conservative comp...</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Updated Dec 31, 2026</span></div></div><a class="section-link" href="scalable-sales-distribution-system-saas.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
         </div>
       </div>
     </section>
@@ -452,60 +550,27 @@ restic -r b2:homelab-immich-bucket:/restic backup \
               <span class="brand-wordmark__tag">Daily</span>
             </span>
           </a>
-          <p class="footer-brand__desc">
-            Independent technology journalism crafted for engineers, product builders, and curious minds navigating the future of software and silicon.
-          </p>
-          <div class="footer-socials" aria-label="Social Media">
-            <a class="social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on X">
-              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-            </a>
-            <a class="social-btn" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on LinkedIn">
-              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-            </a>
-            <a class="social-btn" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on GitHub">
-              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
-            </a>
-            <a class="social-btn" href="../category.html" aria-label="Browse Feed">
-              <i data-lucide="rss" aria-hidden="true"></i>
-            </a>
-          </div>
+          <p class="footer-brand__desc">Independent guides on self-hosting, DevOps, AI engineering, automation, and modern SaaS architecture.</p>
         </div>
-
         <div>
-          <h3 class="footer-col__title">Navigation</h3>
-          <ul class="footer-links">
-            <li><a href="../index.html">Home</a></li>
-            <li><a href="../category.html">All Articles</a></li>
-            <li><a href="../about.html">About Us</a></li>
-            <li><a href="../contact.html">Contact</a></li>
-            <li><a href="#newsletter">Newsletter</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h3 class="footer-col__title">Categories</h3>
+          <h2 class="footer-col__title">Topics</h2>
           <ul class="footer-links">
             <li><a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a></li>
             <li><a href="../category.html?cat=software">Software &amp; Applications</a></li>
-            <li><a href="../category.html?cat=gadgets">Gadgets &amp; Technology</a></li>
             <li><a href="../category.html?cat=cybersecurity">Cybersecurity</a></li>
             <li><a href="../category.html?cat=web-development">Web Development</a></li>
-            <li><a href="../category.html?cat=future-technology">Future Technology</a></li>
           </ul>
         </div>
-
         <div>
-          <h3 class="footer-col__title">Publication</h3>
+          <h2 class="footer-col__title">Publication</h2>
           <ul class="footer-links">
-            <li><a href="../about.html#editorial-standards">Editorial Standards</a></li>
-            <li><a href="../about.html#team">Editorial Team</a></li>
+            <li><a href="../about.html">About Us</a></li>
+            <li><a href="../contact.html">Contact</a></li>
             <li><a href="../about.html#privacy-policy">Privacy Policy</a></li>
             <li><a href="../about.html#terms-conditions">Terms &amp; Conditions</a></li>
-            <li><a href="../contact.html">Press &amp; Tips</a></li>
           </ul>
         </div>
       </div>
-
       <div class="footer-bottom">
         <p>&copy; 2026 Think Tech Daily. All rights reserved.</p>
         <div class="footer-legal">

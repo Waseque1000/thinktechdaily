@@ -92,10 +92,16 @@
 
 .article-byline__meta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 14px;
+  gap: 8px 14px;
   font-size: 0.875rem;
   color: var(--color-text-secondary);
+}
+
+.article-updated-date {
+  color: var(--color-primary);
+  font-weight: 600;
 }
 
 /* Featured Hero Image */
@@ -134,6 +140,16 @@
   justify-content: center;
   gap: 52px;
   padding: 48px 0 64px;
+}
+
+.article-layout > * {
+  min-width: 0;
+}
+
+.article-prose pre,
+.article-prose .table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
 }
 
 .article-sidebar {
@@ -643,7 +659,7 @@
 /* Responsive Article Rules */
 @media (max-width: 1020px) {
   .article-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 28px;
     padding: 36px 0 48px;
   }

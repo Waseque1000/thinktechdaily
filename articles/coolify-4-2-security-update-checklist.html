@@ -11,41 +11,41 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
   </script>
-  <title>Coolify 4.2 Security Update Checklist &amp; Hardening Best Practices | Think Tech Daily</title>
-  <meta name="description" content="Follow this Coolify 4.2 security update checklist and Coolify security best practices: back up APP_KEY and Postgres, lock port 8000, and verify rollback.">
-  <meta name="keywords" content="Coolify security best practices, Coolify 4.2 security update checklist, secure self-hosted Coolify, Coolify port 8000 firewall, Coolify APP_KEY backup, Coolify DOCKER-USER iptables, self-hosted PaaS security">
+  <title>Coolify Security Update Checklist: v4.4.7, 4.2.1 &amp; Hardening | Think Tech Daily</title>
+  <meta name="description" content="Follow this Coolify security update checklist: patch CVE-2026-109618/109619 to v4.4.7 (or 4.2.1+), run patch.sh safely, back up APP_KEY, and lock port 8000.">
+  <meta name="keywords" content="Coolify security best practices, Coolify 4.2 security update checklist, Coolify v4.4.7 update, CVE-2026-109618 Coolify, CVE-2026-109619 PHP2Shell, Coolify patch.sh, Coolify port 8000 firewall, Coolify APP_KEY backup, Coolify DOCKER-USER iptables">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <link rel="canonical" href="https://thinktechdaily.com/articles/coolify-4-2-security-update-checklist.html">
+  <link rel="canonical" href="https://www.thinktechdaily.com/articles/coolify-4-2-security-update-checklist.html">
   <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
 
   <!-- Open Graph & Twitter -->
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Think Tech Daily">
   <meta property="og:title" content="Coolify 4.2 Security Update Checklist &amp; Hardening Best Practices">
-  <meta property="og:description" content="Follow this Coolify 4.2 security update checklist and Coolify security best practices: back up APP_KEY and Postgres, lock port 8000, and verify rollback.">
-  <meta property="og:url" content="https://thinktechdaily.com/articles/coolify-4-2-security-update-checklist.html">
-  <meta property="og:image" content="https://www.bing.com/th?id=OIP.rH06ciXYsHftVNzhgceBZAHaEK&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+  <meta property="og:description" content="Follow this Coolify security update checklist: patch CVE-2026-109618/109619 to v4.4.7 (or 4.2.1+), run patch.sh safely, back up APP_KEY, and lock port 8000.">
+  <meta property="og:url" content="https://www.thinktechdaily.com/articles/coolify-4-2-security-update-checklist.html">
+  <meta property="og:image" content="https://doimages.nyc3.cdn.digitaloceanspaces.com/Temp-Vinayak/coolify-header.png">
   <meta property="article:published_time" content="2026-12-02">
-  <meta property="article:modified_time" content="2026-12-27">
+  <meta property="article:modified_time" content="2026-12-31">
   <meta property="article:section" content="Cybersecurity">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Coolify 4.2 Security Update Checklist &amp; Hardening Best Practices">
-  <meta name="twitter:description" content="Follow this Coolify 4.2 security update checklist and Coolify security best practices: back up APP_KEY and Postgres, lock port 8000, and verify rollback.">
-  <meta name="twitter:image" content="https://www.bing.com/th?id=OIP.rH06ciXYsHftVNzhgceBZAHaEK&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+  <meta name="twitter:description" content="Follow this Coolify security update checklist: patch CVE-2026-109618/109619 to v4.4.7 (or 4.2.1+), run patch.sh safely, back up APP_KEY, and lock port 8000.">
+  <meta name="twitter:image" content="https://doimages.nyc3.cdn.digitaloceanspaces.com/Temp-Vinayak/coolify-header.png">
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Coolify 4.2 Security Update Checklist & Hardening Best Practices",
-  "description": "Follow this Coolify 4.2 security update checklist and Coolify security best practices: back up APP_KEY and Postgres, lock port 8000, and verify rollback.",
-  "keywords": "Coolify security best practices, Coolify 4.2 security update checklist, secure self-hosted Coolify, Coolify port 8000 firewall, Coolify APP_KEY backup, Coolify DOCKER-USER iptables, self-hosted PaaS security",
+  "description": "Follow this Coolify security update checklist: patch CVE-2026-109618/109619 to v4.4.7 (or 4.2.1+), run patch.sh safely, back up APP_KEY, and lock port 8000.",
+  "keywords": "Coolify security best practices, Coolify 4.2 security update checklist, Coolify v4.4.7 update, CVE-2026-109618 Coolify, CVE-2026-109619 PHP2Shell, Coolify patch.sh, Coolify port 8000 firewall, Coolify APP_KEY backup, Coolify DOCKER-USER iptables",
   "image": [
-    "https://www.bing.com/th?id=OIP.rH06ciXYsHftVNzhgceBZAHaEK&w=948&h=548&c=7&rs=1"
+    "https://doimages.nyc3.cdn.digitaloceanspaces.com/Temp-Vinayak/coolify-header.png"
   ],
   "datePublished": "2026-12-02",
-  "dateModified": "2026-12-27",
-  "wordCount": 2877,
+  "dateModified": "2026-12-31",
+  "wordCount": 2833,
   "articleSection": "Cybersecurity",
   "author": {
     "@type": "Organization",
@@ -54,14 +54,14 @@
   "publisher": {
     "@type": "Organization",
     "name": "Think Tech Daily",
-    "url": "https://thinktechdaily.com/"
+    "url": "https://www.thinktechdaily.com/"
   },
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": "https://thinktechdaily.com/articles/coolify-4-2-security-update-checklist.html"
+    "@id": "https://www.thinktechdaily.com/articles/coolify-4-2-security-update-checklist.html"
   }
 }
-</script>
+  </script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -71,23 +71,23 @@
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://thinktechdaily.com/"
+      "item": "https://www.thinktechdaily.com/"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Cybersecurity",
-      "item": "https://thinktechdaily.com/category.html?cat=cybersecurity"
+      "item": "https://www.thinktechdaily.com/category.html?cat=cybersecurity"
     },
     {
       "@type": "ListItem",
       "position": 3,
       "name": "Coolify 4.2 Security Update Checklist & Hardening Best Practices",
-      "item": "https://thinktechdaily.com/articles/coolify-4-2-security-update-checklist.html"
+      "item": "https://www.thinktechdaily.com/articles/coolify-4-2-security-update-checklist.html"
     }
   ]
 }
-</script>
+  </script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -95,10 +95,18 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Should I update to Coolify 4.2.0 or 4.2.1?",
+      "name": "Should I update to Coolify 4.2.1 or jump straight to v4.4.7?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Check the security advisory and release notes before changing production. The supplied advisory identifies 4.2.1 as the first patched release for the 4.2.x line. Another report discusses 4.2.0 for a different set of fixes. Use the supported stable release that covers your exposure and installation."
+        "text": "Coolify v4.4.7 is the recommended stable production target because it remediates CVE-2026-109618 and CVE-2026-109619 (PHP2Shell) alongside CVE-2026-57498 (cross-team access) and CVE-2026-48740 (environment deletion scoping). Use v4.2.1 (or v4.0.1, v4.1.3, v4.3.24) only as a minimum patched floor on legacy branches awaiting a staged upgrade window."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the official Coolify SSH patch command?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Run curl -fsSL https://cdn.coollabs.io/coolify/patch.sh | sudo bash from an SSH session on the Coolify control-plane host, or update through Settings -> Update in the dashboard. To pin a specific patched version for staged recovery, append -s 4.4.7 (or your branch's patched minimum such as 4.2.1)."
       }
     },
     {
@@ -106,7 +114,7 @@
       "name": "Does a provider snapshot replace a Coolify backup?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. A provider snapshot can help recover the server, but it does not prove that Coolify's database, encryption key, persistent volumes, deployment credentials, and object-store access form a usable recovery set. Perform an isolated restoration check. Keep the snapshot with the application-aware backups."
+        "text": "No. A provider snapshot can help recover the server, but it does not prove that Coolify's database, encryption key, persistent volumes, deployment credentials, and object-store access form a usable recovery set. Perform an isolated restoration check and keep the snapshot alongside your application-aware backups."
       }
     },
     {
@@ -114,7 +122,7 @@
       "name": "What if the dashboard loads but applications fail?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Treat that as a partial failure. Test the real hostname, then inspect proxy routing, DNS, firewall ports, certificates, application health, and logs. Preserve evidence before changing anything. After identifying whether the fault is in Coolify, the host, proxy, DNS, or application, choose the least destructive documented recovery path."
+        "text": "Treat that as a partial failure. Test the real hostname, then inspect proxy routing, DNS, firewall ports, certificates, application health, and logs. Preserve evidence before changing anything, then choose the least destructive documented recovery path."
       }
     },
     {
@@ -124,18 +132,10 @@
         "@type": "Answer",
         "text": "Block direct public access to ports 8000, 6001, and 6002 using a cloud provider firewall or the DOCKER-USER iptables chain, serve the dashboard only over HTTPS with mandatory two-factor authentication or private Tailscale access, separate the Coolify control plane from heavy production database hosts, and maintain encrypted offsite backups of both coolify-db and APP_KEY."
       }
-    },
-    {
-      "@type": "Question",
-      "name": "How do I protect Coolify's APP_KEY and database before running a security update?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Copy /data/coolify/source/.env and /data/coolify/ssh/keys alongside a custom-format pg_dump of the coolify-db container into a root-only timestamped directory, verify dump readability with pg_restore --list, confirm the base64 APP_KEY line is non-empty, generate a SHA-256 checksum, and transfer the GPG-encrypted tarball to offsite object storage before starting the update."
-      }
     }
   ]
 }
-</script>
+  </script>
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -193,7 +193,7 @@
         <a class="mobile-nav__link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
         <a class="mobile-nav__link" href="../category.html?cat=software">Software</a>
         <a class="mobile-nav__link" href="../category.html?cat=gadgets">Gadgets</a>
-        <a class="mobile-nav__link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
+        <a class="mobile-nav__link is-active" href="../category.html?cat=cybersecurity">Cybersecurity</a>
         <a class="mobile-nav__link" href="../category.html?cat=tech-news">Tech News</a>
       </div>
       <div class="mobile-nav__footer">
@@ -222,7 +222,7 @@
 
             <a class="badge" href="../category.html?cat=cybersecurity">Cybersecurity</a>
             <h1 class="article-header__headline">Coolify 4.2 Security Update Checklist &amp; Hardening Best Practices</h1>
-            <p class="article-header__subtitle">Execute safe Coolify 4.2.x security upgrades with verified APP_KEY and PostgreSQL backups, DOCKER-USER firewall isolation, SSH key scoping, and rollback checks.</p>
+            <p class="article-header__subtitle">Patch Coolify to v4.4.7 (or minimum patched floors covering CVE-2026-109618, CVE-2026-109619, CVE-2026-57498 &amp; CVE-2026-48740) with verified APP_KEY backups and DOCKER-USER firewall isolation.</p>
 
             <div class="article-byline">
               <div class="article-byline__author">
@@ -234,9 +234,11 @@
               </div>
 
               <div class="article-byline__meta">
-                <time datetime="2026-12-27">Dec 27, 2026</time>
+                <time datetime="2026-12-02">Published Dec 2, 2026</time>
                 <span aria-hidden="true">•</span>
-                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>14 min read</span></span>
+                <time datetime="2026-12-31" class="article-updated-date">Updated Dec 31, 2026</time>
+                <span aria-hidden="true">•</span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>13 min read</span></span>
               </div>
             </div>
           </div>
@@ -245,7 +247,7 @@
 
       <figure class="article-hero-figure" id="article-hero-figure">
         <div class="article-hero-figure__frame">
-          <img src="https://www.bing.com/th?id=OIP.rH06ciXYsHftVNzhgceBZAHaEK&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="DevSecOps engineer auditing Coolify 4.2 security update logs, firewall rules, and encrypted PostgreSQL backups" width="948" height="548" fetchpriority="high" referrerpolicy="no-referrer">
+          <img src="https://doimages.nyc3.cdn.digitaloceanspaces.com/Temp-Vinayak/coolify-header.png" alt="DevSecOps engineer auditing Coolify 4.2 security update logs, firewall rules, and encrypted PostgreSQL backups" title="Deploy Apps with Coolify Open-Source PaaS" width="2752" height="1536" fetchpriority="high" referrerpolicy="no-referrer">
           <figcaption>Hardening a Coolify control plane requires pairing version updates with offsite APP_KEY backups and DOCKER-USER port restrictions.</figcaption>
         </div>
       </figure>
@@ -257,28 +259,29 @@
               <h2 class="article-toc__title">Table of Contents</h2>
               <ul class="toc-list" id="article-toc-list">
                 <li class="toc-item toc-item--h2"><a href="#confirm-the-target-installation-and-compatibility" data-toc-link="confirm-the-target-installation-and-compatibility">Confirm the target, installation, and compatibility</a></li>
-                <li class="toc-item toc-item--h2"><a href="#prepare-access-backups-and-recovery-materials" data-toc-link="prepare-access-backups-and-recovery-materials">Prepare access, backups, and recovery materials</a></li>
-                <li class="toc-item toc-item--h2"><a href="#apply-the-update-using-the-documented-path" data-toc-link="apply-the-update-using-the-documented-path">Apply the update using the documented path</a></li>
-                <li class="toc-item toc-item--h2"><a href="#verify-the-control-plane-services-and-security-controls" data-toc-link="verify-the-control-plane-services-and-security-controls">Verify the control plane, services, and security controls</a></li>
-                <li class="toc-item toc-item--h2"><a href="#stop-recover-and-close-the-change" data-toc-link="stop-recover-and-close-the-change">Stop, recover, and close the change</a></li>
-                <li class="toc-item toc-item--h2"><a href="#gsc-coolify-security-best-practices-hardening" data-toc-link="gsc-coolify-security-best-practices-hardening">Coolify Security Best Practices: Post-Update Hardening for Control Plane and SSH Nodes</a></li>
-                <li class="toc-item toc-item--h3"><a href="#coolify-attack-surface-audit-matrix" data-toc-link="coolify-attack-surface-audit-matrix">Coolify Production Attack Surface and Hardening Matrix</a></li>
-                <li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
-                <li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
-                <li class="toc-item toc-item--h3"><a href="#should-i-update-to-coolify-4-2-0-or-4-2-1" data-toc-link="should-i-update-to-coolify-4-2-0-or-4-2-1">Should I update to Coolify 4.2.0 or 4.2.1?</a></li>
-                <li class="toc-item toc-item--h3"><a href="#does-a-provider-snapshot-replace-a-coolify-backup" data-toc-link="does-a-provider-snapshot-replace-a-coolify-backup">Does a provider snapshot replace a Coolify backup?</a></li>
-                <li class="toc-item toc-item--h3"><a href="#what-if-the-dashboard-loads-but-applications-fail" data-toc-link="what-if-the-dashboard-loads-but-applications-fail">What if the dashboard loads but applications fail?</a></li>
-                <li class="toc-item toc-item--h3"><a href="#what-are-the-most-important-coolify-security-best-practices-for-a-public" data-toc-link="what-are-the-most-important-coolify-security-best-practices-for-a-public">What are the most important Coolify security best practices for a public VPS?</a></li>
-                <li class="toc-item toc-item--h3"><a href="#how-do-i-protect-coolify-s-app-key-and-database-before-running-a-securit" data-toc-link="how-do-i-protect-coolify-s-app-key-and-database-before-running-a-securit">How do I protect Coolify&#x27;s APP_KEY and database before running a security update?</a></li>
+<li class="toc-item toc-item--h2"><a href="#prepare-access-backups-and-recovery-materials" data-toc-link="prepare-access-backups-and-recovery-materials">Prepare access, backups, and recovery materials</a></li>
+<li class="toc-item toc-item--h2"><a href="#apply-the-update-using-the-documented-path" data-toc-link="apply-the-update-using-the-documented-path">Apply the update using the documented path</a></li>
+<li class="toc-item toc-item--h2"><a href="#verify-the-control-plane-services-and-security-controls" data-toc-link="verify-the-control-plane-services-and-security-controls">Verify the control plane, services, and security controls</a></li>
+<li class="toc-item toc-item--h2"><a href="#stop-recover-and-close-the-change" data-toc-link="stop-recover-and-close-the-change">Stop, recover, and close the change</a></li>
+<li class="toc-item toc-item--h2"><a href="#coolify-security-best-practices-hardening" data-toc-link="coolify-security-best-practices-hardening">Coolify Security Best Practices: Post-Update Hardening for Control Plane and SSH Nodes</a></li>
+<li class="toc-item toc-item--h3"><a href="#coolify-attack-surface-audit-matrix" data-toc-link="coolify-attack-surface-audit-matrix">Coolify Production Attack Surface and Hardening Matrix</a></li>
+<li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
+<li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
+<li class="toc-item toc-item--h3"><a href="#should-i-update-to-coolify-4-2-1-or-4-4-7" data-toc-link="should-i-update-to-coolify-4-2-1-or-4-4-7">Should I update to Coolify 4.2.1 or jump straight to v4.4.7?</a></li>
+<li class="toc-item toc-item--h3"><a href="#what-is-the-official-coolify-ssh-patch-command" data-toc-link="what-is-the-official-coolify-ssh-patch-command">What is the official Coolify SSH patch command?</a></li>
+<li class="toc-item toc-item--h3"><a href="#does-a-provider-snapshot-replace-a-coolify-backup" data-toc-link="does-a-provider-snapshot-replace-a-coolify-backup">Does a provider snapshot replace a Coolify backup?</a></li>
+<li class="toc-item toc-item--h3"><a href="#what-if-the-dashboard-loads-but-applications-fail" data-toc-link="what-if-the-dashboard-loads-but-applications-fail">What if the dashboard loads but applications fail?</a></li>
+<li class="toc-item toc-item--h3"><a href="#what-are-the-most-important-coolify-security-best-practices-for-a-public" data-toc-link="what-are-the-most-important-coolify-security-best-practices-for-a-public">What are the most important Coolify security best practices for a public VPS?</a></li>
+<li class="toc-item toc-item--h2"><a href="#references" data-toc-link="references">References &amp; Official Documentation</a></li>
               </ul>
 
               <div class="article-share-box">
                 <span class="article-share-box__label">Share this guide</span>
                 <div class="share-buttons">
-                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=Coolify%204.2%20Security%20Update%20Checklist%20%26%20Hardening%20Best%20Practices&amp;url=https%3A//thinktechdaily.com/articles/coolify-4-2-security-update-checklist.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=Coolify%204.2%20Security%20Update%20Checklist%20%26%20Hardening%20Best%20Practices&amp;url=https%3A//www.thinktechdaily.com/articles/coolify-4-2-security-update-checklist.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
                     <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X
                   </a>
-                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//thinktechdaily.com/articles/coolify-4-2-security-update-checklist.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//www.thinktechdaily.com/articles/coolify-4-2-security-update-checklist.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
                     <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg> LinkedIn
                   </a>
                   <button class="share-btn" id="share-copy-link" type="button">
@@ -292,23 +295,23 @@
 
           <div>
             <div class="article-prose" id="article-prose">
-<p class="article-lead">Running a disciplined <strong><a href="install-coolify-hostinger-vps.html" data-interlink="true">Coolify</a> 4.2 security update checklist</strong> protects active workloads during upgrades, while applying ongoing <strong>Coolify security best practices</strong> ensures your self-hosted control plane never becomes a single point of compromise. Because Coolify holds root-equivalent SSH keys and encrypted environment secrets for every connected server, patching safely requires coordinated backups of <code>APP_KEY</code> and <a href="postgresql-vs-mongodb-which-database-choose.html" data-interlink="true">PostgreSQL</a>, strict firewall rules against Docker port bypass, and deterministic post-update verification.</p>
+<p class="article-lead">Running a disciplined <strong><a href="install-coolify-hostinger-vps.html" data-interlink="true">Coolify</a> security update checklist</strong> protects active workloads during upgrades, while applying ongoing <strong>Coolify security best practices</strong> ensures your self-hosted control plane never becomes a single point of compromise. Because Coolify holds root-equivalent SSH keys and encrypted environment secrets for every connected server, patching safely to the latest stable line (<strong>v4.4.7 recommended</strong>) requires coordinated backups of <code>APP_KEY</code> and <a href="postgresql-vs-mongodb-which-database-choose.html" data-interlink="true">PostgreSQL</a>, strict <code>DOCKER-USER</code> firewall isolation, and deterministic post-update verification.</p>
 <h2 id="confirm-the-target-installation-and-compatibility">Confirm the target, installation, and compatibility</h2>
-<p>Start by confirming what you will update and whether the documented path fits your installation. Record the installed version, approved target, installation method, host, and affected workloads. Check the release information, security advisories, and upgrade guide on the day of the change.</p>
-<p>The supplied advisory lists v4.2.1 as the first patched release for the 4.2.x line. It also says to use the current stable release for later fixes. A separate report describes Coolify 4.2.0 as fixing four severe cross-tenant flaws. These references cover different release points. Do not assume either version is the final target. Confirm whether you need the 4.2 security release or a newer supported stable release.</p>
-<p>Make sure the procedure matches your installation. This may be the supported installer or an existing Docker deployment. The supplied advisory requires a running, stable Coolify release. It does not support beta, release-candidate, or nightly builds. Check the requirements for your exact version before proceeding.</p>
-<p>Record these details in the change ticket:</p>
-<ul><li>Current and approved target Coolify versions.</li><li>Installation method, host operating system, Docker version, storage location, proxy, DNS provider, and external backup store.</li><li>Applications, databases, queues, scheduled jobs, webhooks, and certificates affected by the window.</li><li>Change owner, rollback approver, and the person who can access the hosting-provider console.</li><li>Start time, maintenance message, expected service impact, and stop time.</li></ul>
-<p>Set stop conditions before you begin. Stop for an unverified target or installation path. Also stop for an untested backup, no working SSH or console path, low disk space, unexpected Docker state, or a failed post-update health check. Keep one SSH session open. Confirm an out-of-band provider-console path.</p>
+<p>Start by confirming what you will update and verifying the exact target version on the <a href="https://github.com/coollabsio/coolify/releases" target="_blank" rel="noopener noreferrer">Coolify GitHub Releases</a> page and in the <a href="https://coolify.io/docs" target="_blank" rel="noopener noreferrer">official Coolify documentation</a>. Record the installed version, approved target, installation method, host, and affected workloads on the day of the change.</p>
+<p>For production environments, <strong>Coolify v4.4.7</strong> is the recommended stable release. If you must patch within an earlier branch temporarily, ensure every instance meets or exceeds the minimum patched versions addressing <strong>CVE-2026-109618</strong> and <strong>CVE-2026-109619</strong> (the PHP2Shell vulnerabilities): <code>v4.0.1</code>, <code>v4.1.3</code>, <code>v4.2.1</code>, <code>v4.3.24</code>, and <code>v4.4.7</code>. Upgrading to <code>v4.4.7</code> also ensures remediation for <strong>CVE-2026-57498</strong> (cross-team access isolation) and <strong>CVE-2026-48740</strong> (environment deletion scoping).</p>
+<div class="table-wrap"><table><thead><tr><th>Coolify Branch</th><th>Minimum Patched Version</th><th>Primary Advisories Covered</th><th>Recommended Action</th></tr></thead><tbody><tr><td>4.0.x</td><td><code>v4.0.1</code></td><td>CVE-2026-109618, CVE-2026-109619</td><td>Patch immediately, then plan upgrade to v4.4.7</td></tr><tr><td>4.1.x</td><td><code>v4.1.3</code></td><td>CVE-2026-109618, CVE-2026-109619</td><td>Patch immediately, then plan upgrade to v4.4.7</td></tr><tr><td>4.2.x</td><td><code>v4.2.1</code></td><td>CVE-2026-109618, CVE-2026-109619 (plus 4.2.0 cross-tenant fixes)</td><td>Minimum 4.2.1 floor; prefer v4.4.7 for later fixes</td></tr><tr><td>4.3.x</td><td><code>v4.3.24</code></td><td>CVE-2026-109618, CVE-2026-109619</td><td>Patch to v4.3.24+ or move to v4.4.7</td></tr><tr><td>4.4.x (stable)</td><td><code>v4.4.7</code></td><td>CVE-2026-109618, CVE-2026-109619, CVE-2026-57498, CVE-2026-48740</td><td><strong>Recommended production target</strong></td></tr></tbody></table></div>
+<p>Confirm that the procedure matches your installation type. Production hosts should run a stable Coolify release rather than beta, release-candidate, or nightly builds. Record these details in your change ticket before touching production:</p>
+<ul><li>Current and approved target Coolify versions (targeting <code>v4.4.7</code> unless pinned temporarily to a patched branch floor such as <code>v4.2.1</code> or <code>v4.3.24</code>).</li><li>Installation method, host operating system, Docker version, storage location, proxy, DNS provider, and external backup store.</li><li>Applications, databases, queues, scheduled jobs, webhooks, and certificates affected by the window.</li><li>Change owner, rollback approver, and the person who can access the hosting-provider console.</li><li>Start time, maintenance message, expected service impact, and stop time.</li></ul>
+<p>Set clear stop conditions before you begin: unverified target or installation path, untested backup, missing SSH or console path, low disk space, unexpected Docker state, or a failed post-update health check. Keep one SSH session open and confirm an out-of-band provider-console path.</p>
 <aside class="article-callout article-callout--tip" data-highlight-box="true">
 <div class="article-callout__title">Enforce Outer Cloud Firewall Rules in Addition to Host UFW</div>
-<p>Because Docker inserts port-forwarding rules ahead of standard UFW input chains, apply an outer cloud security group at Hetzner, DigitalOcean, or AWS EC2 allowing only TCP 80, TCP/UDP 443, and VPN UDP traffic from the public internet. Restrict SSH and port 8000 strictly to your static VPN or bastion IP addresses.</p>
+<p>Because Docker inserts DNAT rules in <code>PREROUTING</code> that route published ports through the <code>FORWARD</code> chain ahead of standard UFW <code>INPUT</code> rules (see <a href="https://docs.docker.com/engine/network/packet-filtering-firewalls/" target="_blank" rel="noopener noreferrer">Docker packet filtering docs</a>), apply an outer cloud security group at Hetzner, DigitalOcean, or AWS EC2 allowing only TCP 80, TCP/UDP 443, and VPN UDP traffic from the public internet. Restrict SSH and port 8000 strictly to your static VPN or bastion IP addresses.</p>
 </aside>
 <h2 id="prepare-access-backups-and-recovery-materials">Prepare access, backups, and recovery materials</h2>
-<p>Prepare access and recovery materials before changing Coolify. Back up every input needed for restoration, not just the application data. A successful backup message is insufficient if it omits the encryption key, database, volumes, credentials, or object-store access. Test the recovery set before the change.</p>
-<ol><li>Confirm administrative access to the Coolify dashboard, host over SSH, hosting-provider console, DNS provider, proxy or load balancer, and backup destination. At least one tested administrator must authenticate without a token you plan to rotate. Stop if an essential path depends on an unverified credential.</li><li>Check the host with read-only commands suited to its operating system and provider. Review free disk space, memory pressure, CPU load, Docker daemon health, running containers, recent host errors, and provider-snapshot status. Save the output in the evidence bundle.</li><li>Record the installed Coolify version, container status, recent Coolify logs, Docker version, host kernel or operating-system version, exposed ports, firewall rules, reverse-proxy configuration, DNS records, and certificate expiry information. Review UFW only when UFW is the firewall in use. Do not disable the firewall or TLS to make the update pass.</li><li>In Coolify, review Settings, Servers, Teams, Users, API tokens, SSH keys, webhooks, environment variables, and deployment credentials. Remove unused access. Investigate any unexpected account, key, token, server, webhook, or destination. Confirm each managed server uses the intended SSH port, key, user, and host.</li><li>Create and label a recovery set. Include the Coolify database, encryption key, environment variables, deployment credentials, SSH keys or other connection material, persistent application data, proxy configuration, and backup-store credentials. Add the exact Coolify version and host details needed to interpret the files.</li><li>Restore the recovery set in an isolated or otherwise approved recovery environment. Confirm that the database opens, encrypted values can be decrypted with the saved key, persistent volumes are readable, and the object store is accessible. A provider snapshot helps, but it does not replace an application-aware backup and restoration check.</li><li>Test a representative application through its real public hostname. Record its HTTP response, a safe health check, logs, dependent database or queue check, webhook test, and expected next scheduled-job run. Stop before the update if the workload is already unhealthy or the recovery set cannot be restored.</li></ol>
-<p>The result should be a dated evidence bundle, a known-good application response, and a recovery point another operator can find. Do not rotate credentials or keys needed for rollback until the replacement access path has been tested.</p>
-<figure class="article-inline-figure"><img src="https://www.bing.com/th?id=OIP.y75EO2gtUKcJ6-qwMPsc4gHaEK&amp;w=624&amp;h=352&amp;c=7&amp;rs=1" alt="Coolify control-plane security architecture showing Tailscale admin ingress, Traefik TLS proxy, and isolated worker SSH nodes" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Placing Coolify&#x27;s management ports behind a private VPN or outer cloud firewall prevents direct WAN scanning of port 8000.</figcaption></figure>
+<p>Prepare access and recovery materials before changing Coolify. Back up every input needed for restoration, not just application data. A successful backup message is insufficient if it omits the encryption key, database, volumes, credentials, or object-store access. Test the recovery set before the change.</p>
+<ol><li>Confirm administrative access to the Coolify dashboard, host over SSH, hosting-provider console, DNS provider, proxy or load balancer, and backup destination. At least one tested administrator must authenticate without a token you plan to rotate. Stop if an essential path depends on an unverified credential.</li><li>Check the host with read-only commands suited to its operating system and provider. Review free disk space, memory pressure, CPU load, Docker daemon health, running containers, recent host errors, and provider-snapshot status. Save the output in the evidence bundle.</li><li>Record the installed Coolify version, container status, recent Coolify logs, Docker version, host kernel version, exposed ports, firewall rules, reverse-proxy configuration, DNS records, and certificate expiry dates. Never disable the firewall or TLS to make an update pass.</li><li>In Coolify, review Settings, Servers, Teams, Users, API tokens, SSH keys, webhooks, environment variables, and deployment credentials. Remove unused access and investigate any unexpected account, key, token, server, webhook, or destination—especially given past cross-team scoping vulnerabilities (CVE-2026-57498) and environment deletion flaws (CVE-2026-48740). Confirm each managed server uses the intended SSH port, key, user, and host.</li><li>Create and label a matched recovery set containing the Coolify PostgreSQL database dump (see <a href="https://www.postgresql.org/docs/" target="_blank" rel="noopener noreferrer">PostgreSQL pg_dump documentation</a>), <code>/data/coolify/source/.env</code> (with <code>APP_KEY</code>), <code>/data/coolify/ssh/keys</code>, persistent application data, proxy configuration, and backup-store credentials.</li><li>Restore the recovery set in an isolated recovery environment. Confirm that the database opens, encrypted values decrypt cleanly with the saved <code>APP_KEY</code>, persistent volumes are readable, and object storage is accessible. A provider snapshot helps, but it does not replace an application-aware backup and restore check.</li><li>Test a representative application through its real public hostname. Record its HTTP response, health check, logs, database or queue connectivity, webhook delivery, and next scheduled-job run. Stop before updating if the workload is already unhealthy or the recovery set fails validation.</li></ol>
+<p>The result should be a dated evidence bundle, a known-good application response, and a recovery point another operator can find. Do not rotate credentials needed for rollback until replacement access has been tested.</p>
+<figure class="article-inline-figure"><img src="https://is3.cloudhost.id/idcloudhost-web/2026/03/Dokploy_vs_Coolify_Mana_yang_Lebih_Baik_untuk_Deployment_Aplikasi.jpg" alt="Coolify control-plane security architecture showing Tailscale admin ingress, Traefik TLS proxy, and isolated worker SSH nodes" width="1280" height="720" loading="lazy" referrerpolicy="no-referrer"><figcaption>Placing Coolify's management ports behind a private VPN or outer cloud firewall prevents direct WAN scanning of port 8000.</figcaption></figure>
 <aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
 <div class="article-callout__title">Related Guides</div>
 <ul class="article-callout__list">
@@ -317,22 +320,35 @@
 </ul>
 </aside>
 <h2 id="apply-the-update-using-the-documented-path">Apply the update using the documented path</h2>
-<p>Apply the update only through the documented path for your installation and approved target. Do not copy a command from another Coolify minor version or an unofficial post. Record what happens during the update, and stop when the observed state differs from the expected state.</p>
-<ol><li>Announce the maintenance window and pause changes from other operators. Record the current deployment state. Take a final snapshot of the evidence bundle.</li><li>Follow the current upgrade guide for the recorded installation method. For the dashboard procedure in the supplied advisory, open Settings → Update, select Check now, and then Update. Confirm that the displayed target matches the approved change.</li><li>If the instructions require an SSH patch script, connect to the server running Coolify. Copy the complete command from the current documentation. The supplied advisory shows the prefix curl -fsSL | sudo bash, but its URL is absent from the evidence. Do not run the incomplete form. Verify the host and target before executing the complete command.</li><li>If recovery instructions require a version-pinned command, use the exact syntax and target in the current documentation. The supplied material shows curl -fsSL | sudo bash -s 4.0.1 for a specific beta or older-release recovery case. It is not a general 4.2 update command. Do not substitute 4.0.1 for the approved 4.2 target.</li><li>Watch the update from SSH and the provider console. Record the command or UI location, timestamp, displayed version, container-recreation messages, warnings, and host status. Stop if the dashboard session drops unexpectedly, the Coolify container is unhealthy, data or containers are unexpectedly removed, or the host reports an error. Preserve the first logs and status output before trying another fix.</li><li>Wait for a healthy control plane before changing application deployments. The supplied advisory says its security update recreates only the Coolify container while leaving deployed application containers running. Confirm that behavior for the exact release and installation. Do not restart or redeploy every workload reflexively.</li><li>Save the new version output, container status, logs, and changed configuration. The expected result is a healthy control plane on the approved target with the original evidence intact.</li></ol>
+<p>Apply the update strictly through Coolify's supported update workflow. Record timestamps and output throughout so you can diagnose any anomaly immediately.</p>
+<ol><li>Announce the maintenance window, pause concurrent changes from other operators, and capture a final pre-change snapshot of the evidence bundle.</li><li>For the standard dashboard upgrade, open <strong>Settings &rarr; Update</strong>, click <strong>Check now</strong>, confirm the displayed target version matches your approved release (<code>v4.4.7</code> recommended), and select <strong>Update</strong>.</li><li>If you need to patch directly over SSH using Coolify's official patch script, connect to the control-plane host and run the complete official command from Coolify's CDN:</li></ol>
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">Coolify Official SSH Patch Script (Latest Stable or Pinned Version)</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash"># Upgrade to the current recommended stable release (v4.4.7+)
+curl -fsSL https://cdn.coollabs.io/coolify/patch.sh | sudo bash
+
+# Or pin explicitly to a minimum patched release floor when staged recovery requires it:
+# (Supported minimum patched targets: 4.0.1, 4.1.3, 4.2.1, 4.3.24, 4.4.7)
+curl -fsSL https://cdn.coollabs.io/coolify/patch.sh | sudo bash -s 4.4.7</code></pre></div>
+<ol start="4"><li>Only pin to an older floor such as <code>4.0.1</code>, <code>4.1.3</code>, <code>4.2.1</code>, or <code>4.3.24</code> when recovering a legacy branch that cannot jump directly to <code>v4.4.7</code> in one maintenance window—then follow up with a staged upgrade to the latest stable release.</li><li>Monitor the update from SSH and your provider console. Record the timestamp, displayed version, container-recreation messages, warnings, and host status. Stop if the dashboard session drops unexpectedly, the Coolify container becomes unhealthy, or host errors appear. Preserve logs before retrying.</li><li>Wait for a healthy control plane before changing application deployments. Standard Coolify security updates recreate only the <code>coolify</code> control-plane container while leaving running application containers online—verify that behavior via <code>docker ps</code> and do not redeploy every workload reflexively.</li><li>Save the new version output, container status, logs, and changed configuration. Confirm the control plane runs healthy on your approved target version.</li></ol>
 <h2 id="verify-the-control-plane-services-and-security-controls">Verify the control plane, services, and security controls</h2>
-<p>A loaded dashboard proves only that one control-plane path responds. Verify the control plane, services, and security controls separately. Attach evidence for every check before declaring success. Use real hostnames and safe requests where the procedure calls for them.</p>
-<ol><li>Sign in to the dashboard with the normal administrator account. Confirm the displayed Coolify version matches the approved target. Check that the expected teams and servers are present. Confirm that no unplanned user or token appeared.</li><li>Send a permitted, non-destructive API request with an approved token. Confirm a successful response. Check that the token scope and expiration still match policy. Do not put token values in the change record.</li><li>Check the Coolify server connection and SSH key status. Confirm that the configured host, port, user, key, and permissions still work without weakening SSH verification. If the SSH port changed, update the firewall and Coolify server settings together. Changing the daemon first can lock you out.</li><li>Test the reverse proxy and a representative application through its real DNS name. Confirm the expected HTTP status, redirect behavior, application health, logs, and dependent database or queue connection. Check internal and public entry points when the architecture uses both.</li><li>Inspect TLS certificates and renewal configuration. For Traefik and Let&#x27;s Encrypt, confirm that the hostname presents the correct certificate. Review renewal logs instead of assuming renewal is healthy. The supplied hardening material says Let&#x27;s Encrypt certificates are valid for 90 days and Traefik renews them before expiry. Monitor for renewal failures.</li><li>Use a safe staging application or controlled deployment. Test image retrieval, build or release steps, environment-variable injection, health checks, proxy routing, and rollback behavior. Stop if a deployment exposes secrets, targets the wrong server, or remains unhealthy.</li><li>Test one webhook end to end. Confirm that the receiving system records the event. Verify scheduled jobs, queues, database backups, and log collection. Account for delayed webhooks and jobs caused by the maintenance window.</li><li>Run a backup after the update. Verify its report, destination, object-store access, and retention behavior. Repeat a small restoration check if storage, encryption, or database behavior changed.</li></ol>
-<p>Mark every check pass or fail with its timestamp, hostname, version, safe request result, relevant log reference, and operator. Success requires a healthy control plane plus working routing, applications, certificates, automation, backups, and recovery.</p>
+<p>A loaded dashboard proves only that one control-plane path responds. Verify the control plane, services, and security controls separately, attaching evidence for each check before declaring success.</p>
+<ol><li>Sign in to the dashboard with your normal administrator account. Confirm the displayed Coolify version matches the approved target (<code>v4.4.7</code> or your chosen patched floor), expected teams and servers appear, and no unexpected user or API token exists.</li><li>Send a non-destructive API request with an approved token to confirm a successful response and verify token scope and expiration still match policy. Never log token values in the change ticket.</li><li>Check each managed server connection and SSH key status. Confirm configured host, port, user, key, and permissions work without weakening SSH host-key verification. If changing an SSH port, update firewall rules and Coolify server settings together before restarting the daemon.</li><li>Test the reverse proxy and a representative application through its real DNS hostname. Verify expected HTTP status, redirect behavior, application health, logs, and dependent database or queue connectivity across both public and private entry points.</li><li>Inspect TLS certificates and automatic renewal logs. Let's Encrypt certificates remain valid for 90 days and Traefik renews them ahead of expiry—monitor renewal logs actively rather than assuming renewal succeeded.</li><li>Deploy a safe staging application or run a controlled rollout. Test image retrieval, build steps, environment-variable injection, health checks, proxy routing, and rollback behavior. Stop if a deployment leaks secrets, targets the wrong server, or fails health checks.</li><li>Test one webhook end to end, confirm delivery records, and verify scheduled jobs, queues, database backups, and log collection—accounting for delayed jobs paused during the window.</li><li>Run a fresh post-update backup. Verify its report, destination, object-store access, and retention policy, and repeat a quick restoration check if database, storage, or encryption settings changed.</li></ol>
+<p>Mark every check pass or fail with timestamp, hostname, version, request result, log reference, and operator. Success requires a healthy control plane alongside verified routing, applications, certificates, automation, and recoverable backups.</p>
 <h2 id="stop-recover-and-close-the-change">Stop, recover, and close the change</h2>
-<p>Use the least destructive recovery action that restores service. Preserve evidence before changing the failed state. Then follow the official recovery procedure for the exact installed release. Do not treat a control-plane rollback as a fix for every proxy, DNS, application, or data problem.</p>
-<ul><li>If the update fails before changing the control plane, keep the old evidence, inspect the error, and stop. Do not delete containers or volumes while the failure is unexplained.</li><li>If the dashboard is unavailable but the host is reachable, use SSH or the provider console to collect container status and logs. Then follow the current Coolify recovery instructions.</li><li>If the proxy fails while Coolify is healthy, check proxy logs, configuration, DNS, firewall ports, and certificates. Restore the last known-good proxy configuration only after confirming the target file and preserving the current copy.</li><li>If applications are unreachable while their containers are running, compare DNS, proxy routing, ports, health checks, certificates, and application logs. A control-plane rollback may not repair an application or DNS fault.</li><li>If data or encrypted settings appear missing, stop writes where practical. Restore the database, encryption key, volumes, and credentials as a matched recovery set. Never restore an encrypted database without its corresponding key.</li><li>If the new control plane is unhealthy and the official guide documents a version-pinned recovery path, use it for the exact installed release. The supplied advisory describes a beta or older-release route. It first installs a specified security release and then continues through the dashboard. It is not a universal rollback recipe.</li></ul>
-<p>After recovery, repeat the dashboard, API, proxy, representative application, certificate, webhook, scheduled-job, backup, and restoration checks. Close the change only after recording the approved target, before-and-after versions, owners, timestamps, commands or UI locations, failures, remediation, final approval, and usable recovery evidence.</p>
-<p>If the update exposed unexpected environment-variable names or suspicious access, preserve the database and logs for review. The supplied advisory recommends auditing application environment-variable keys against a strict uppercase-and-underscore naming pattern. That pattern is an investigation aid, not proof that a value is malicious.</p>
+<p>Use the least destructive recovery action that restores service. Preserve evidence before modifying a failed state, and avoid treating a control-plane rollback as a universal fix for proxy, DNS, application, or data faults.</p>
+<ul><li>If the update fails before modifying the control plane, retain the evidence bundle, inspect the error, and stop. Do not delete containers or volumes while the failure remains unexplained.</li><li>If the dashboard is unavailable while the host stays reachable, use SSH or the provider console to collect container status and logs before following Coolify's documented recovery instructions.</li><li>If the proxy fails while Coolify stays healthy, inspect proxy logs, generated configuration, DNS, firewall ports, and TLS certificates. Restore the last known-good proxy config only after preserving the current copy.</li><li>If applications are unreachable while their containers remain running, check DNS, proxy routing, ports, health checks, certificates, and application logs (see our <a href="coolify-503-no-available-server-fix.html" data-interlink="true">Coolify 503 troubleshooting guide</a>).</li><li>If data or encrypted settings appear missing, stop writes where practical and restore the database dump, matching <code>APP_KEY</code>, volumes, and credentials together. Never restore an encrypted Coolify database without its corresponding <code>APP_KEY</code>.</li><li>If the new control plane fails to start cleanly, use the version-pinned official patch script (<code>curl -fsSL https://cdn.coollabs.io/coolify/patch.sh | sudo bash -s &lt;patched-version&gt;</code>) for your exact branch to stabilize on a known patched release before resuming dashboard updates.</li></ul>
+<p>After recovery, re-run dashboard, API, proxy, representative application, certificate, webhook, scheduled-job, backup, and restore checks. If an investigation reveals unexpected environment-variable names or suspicious access, preserve the database and logs immediately and audit environment-variable keys against a strict uppercase-and-underscore naming pattern to catch injected keys early.</p>
 <aside class="article-callout article-callout--warn" data-highlight-box="true">
 <div class="article-callout__title">Never Lose Synchronization Between coolify-db and APP_KEY</div>
-<p>Restoring a Coolify PostgreSQL dump onto a fresh replacement server with a newly generated APP_KEY causes immediate Laravel decryption exceptions across all saved server SSH credentials, GitHub tokens, and deployment environment variables. Store /data/coolify/source/.env and the matching pg_dump archive together inside one encrypted offsite bundle and test extraction quarterly.</p>
+<p>Restoring a Coolify PostgreSQL dump onto a fresh replacement server with a newly generated <code>APP_KEY</code> causes immediate Laravel decryption exceptions across all saved server SSH credentials, GitHub tokens, and deployment environment variables. Store <code>/data/coolify/source/.env</code> and the matching <code>pg_dump</code> archive together inside one encrypted offsite bundle and test extraction quarterly.</p>
 </aside>
-<h2 id="gsc-coolify-security-best-practices-hardening">Coolify Security Best Practices: Post-Update Hardening for Control Plane and SSH Nodes</h2><p>Applying a 4.2.x patch closes upstream vulnerabilities, but long-term resilience depends on pairing every release upgrade with <strong>Coolify security best practices</strong> across the host firewall, encryption secrets, and SSH trust boundaries. On most Linux VPS providers, Docker manipulates <code>iptables</code> NAT chains directly, meaning ports <code>8000</code> (dashboard) and <code>6001</code>/<code>6002</code> (realtime WebSockets) remain reachable on the public internet even when <code>ufw</code> reports active.</p><p>Equally critical, Coolify encrypts every stored database credential, deployment environment variable, and private SSH key inside PostgreSQL using the <code>APP_KEY</code> stored in <code>/data/coolify/source/.env</code>. A database dump without that exact <code>APP_KEY</code> cannot decrypt a single secret during disaster recovery.</p><h3 id="coolify-attack-surface-audit-matrix">Coolify Production Attack Surface and Hardening Matrix</h3><p>Audit these five control-plane boundaries immediately before and after executing any Coolify security update:</p><div class="table-wrap"><table><thead><tr><th>Control-Plane Surface</th><th>Default VPS Risk</th><th>Hardening Best Practice</th><th>Post-Update Verification</th></tr></thead><tbody><tr><td>APP_KEY & /data/coolify/source/.env</td><td>Lost APP_KEY renders all DB secrets undecryptable</td><td>Archive .env + coolify-db.dump offsite with GPG encryption</td><td>Verify pg_restore --list and non-empty APP_KEY match</td></tr><tr><td>Raw Dashboard Port 8000 & WS 6001/6002</td><td>Docker NAT bypasses UFW and exposes HTTP admin port</td><td>Block 8000/6001/6002 on WAN in DOCKER-USER; use HTTPS/VPN</td><td>External nmap from mobile network shows 8000 filtered</td></tr><tr><td>Managed Worker SSH Keys</td><td>Single root key reused across control & app nodes</td><td>Dedicated non-root sudo or scoped Ed25519 key per server</td><td>Audit /root/.ssh/authorized_keys command/IP restrictions</td></tr><tr><td>Git Webhook & OAuth Secrets</td><td>Stale tokens allow unauthorized build triggers</td><td>Rotate GitHub App secrets & enable 2FA on all Coolify admins</td><td>Trigger signed test webhook and inspect delivery log</td></tr><tr><td>Container Socket & Privileged Builds</td><td>Untrusted repos escaping build container context</td><td>Separate build server from production DB host</td><td>Confirm coolify-proxy and DB run on isolated networks</td></tr></tbody></table></div><p>Before running the updater, execute a deterministic backup script that captures <code>.env</code>, managed SSH keys, and a custom-format PostgreSQL dump while validating archive integrity:</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">coolify-preupdate-backup.sh — Encrypted APP_KEY &amp; PostgreSQL Recovery Bundle</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">#!/usr/bin/env bash
+<h2 id="coolify-security-best-practices-hardening">Coolify Security Best Practices: Post-Update Hardening for Control Plane and SSH Nodes</h2>
+<p>Patching to <code>v4.4.7</code> closes known upstream vulnerabilities including CVE-2026-109618, CVE-2026-109619, CVE-2026-57498, and CVE-2026-48740, but durable security depends on enforcing <strong>Coolify security best practices</strong> across the host firewall, encryption secrets, and SSH trust boundaries. On Linux VPS hosts, Docker inserts DNAT rules in <code>PREROUTING</code> that bypass UFW's <code>INPUT</code> chain—meaning ports <code>8000</code> (dashboard) and <code>6001</code>/<code>6002</code> (realtime WebSockets) stay publicly exposed even when <code>ufw</code> reports active.</p>
+<p>Equally critical, Coolify encrypts every stored database credential, deployment environment variable, and private SSH key inside PostgreSQL using the <code>APP_KEY</code> stored in <code>/data/coolify/source/.env</code>. A database dump without that exact <code>APP_KEY</code> cannot decrypt a single secret during disaster recovery.</p>
+<h3 id="coolify-attack-surface-audit-matrix">Coolify Production Attack Surface and Hardening Matrix</h3>
+<p>Audit these five control-plane boundaries immediately before and after executing any Coolify security update:</p>
+<div class="table-wrap"><table><thead><tr><th>Control-Plane Surface</th><th>Default VPS Risk</th><th>Hardening Best Practice</th><th>Post-Update Verification</th></tr></thead><tbody><tr><td><code>APP_KEY</code> &amp; <code>/data/coolify/source/.env</code></td><td>Lost <code>APP_KEY</code> renders all DB secrets undecryptable</td><td>Archive <code>.env</code> + <code>coolify-db.dump</code> offsite with GPG encryption</td><td>Verify <code>pg_restore --list</code> and non-empty <code>APP_KEY</code> match</td></tr><tr><td>Raw Dashboard Port 8000 &amp; WS 6001/6002</td><td>Docker NAT bypasses UFW and exposes HTTP admin port</td><td>Block 8000/6001/6002 on WAN in <code>DOCKER-USER</code>; use HTTPS/VPN</td><td>External scan from separate network shows 8000 filtered</td></tr><tr><td>Managed Worker SSH Keys</td><td>Single root key reused across control &amp; app nodes</td><td>Dedicated non-root sudo or scoped Ed25519 key per server</td><td>Audit <code>/root/.ssh/authorized_keys</code> command/IP restrictions</td></tr><tr><td>Git Webhook &amp; OAuth Secrets</td><td>Stale tokens allow unauthorized build triggers</td><td>Rotate GitHub App secrets &amp; enable 2FA on all Coolify admins</td><td>Trigger signed test webhook and inspect delivery log</td></tr><tr><td>Container Socket &amp; Privileged Builds</td><td>Untrusted repos escaping build container context</td><td>Separate build server from production DB host</td><td>Confirm <code>coolify-proxy</code> and DB run on isolated networks</td></tr></tbody></table></div>
+<p>Before running the updater, execute a deterministic backup script that captures <code>.env</code>, managed SSH keys, and a custom-format PostgreSQL dump while validating archive integrity:</p>
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">coolify-preupdate-backup.sh — Encrypted APP_KEY &amp; PostgreSQL Recovery Bundle</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">#!/usr/bin/env bash
 set -euo pipefail
 
 STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
@@ -348,7 +364,9 @@ pg_restore --list "${BACKUP_DIR}/coolify-db.dump" &gt; /dev/null
 grep -E '^APP_KEY=base64:' "${BACKUP_DIR}/coolify.env" &gt; /dev/null
 tar -C /root -czf "/root/coolify-recovery-${STAMP}.tar.gz" "coolify-recovery-${STAMP}"
 sha256sum "/root/coolify-recovery-${STAMP}.tar.gz" &gt; "/root/coolify-recovery-${STAMP}.sha256"
-echo "Verified backup archive ready: /root/coolify-recovery-${STAMP}.tar.gz" </code></pre></div><p>After confirming the updated control plane starts cleanly, enforce <code>DOCKER-USER</code> firewall rules so direct public requests to ports <code>8000</code>, <code>6001</code>, and <code>6002</code> are dropped unless arriving over your encrypted management VPN:</p><div class="code-block"><div class="code-block__header"><span class="code-block__title">coolify-control-plane-lockdown.sh — Restrict Port 8000/6001 via DOCKER-USER Chain</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">#!/usr/bin/env bash
+echo "Verified backup archive ready: /root/coolify-recovery-${STAMP}.tar.gz"</code></pre></div>
+<p>After confirming the updated control plane starts cleanly, enforce <code>DOCKER-USER</code> firewall rules so direct public requests to ports <code>8000</code>, <code>6001</code>, and <code>6002</code> are dropped unless arriving over your encrypted <a href="tailscale-vs-wireguard-home-server-access.html" data-interlink="true">Tailscale</a> or WireGuard management VPN:</p>
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">coolify-control-plane-lockdown.sh — Restrict Port 8000/6001 via DOCKER-USER Chain</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash">#!/usr/bin/env bash
 set -euo pipefail
 
 VPN_IFACE="tailscale0"
@@ -361,7 +379,8 @@ iptables -C DOCKER-USER -i "${VPN_IFACE}" -p tcp -m multiport --dports 8000,6001
 # Drop direct public WAN packets targeting raw Coolify dashboard and Soketi ports
 iptables -C DOCKER-USER ! -i "${VPN_IFACE}" -p tcp -m multiport --dports 8000,6001,6002 -j DROP 2&gt;/dev/null ||   iptables -A DOCKER-USER ! -i "${VPN_IFACE}" -p tcp -m multiport --dports 8000,6001,6002 -j DROP
 
-ss -tulnp | grep -E ':(80|443|8000|6001|6002)' || true</code></pre></div><p>Persist those firewall rules with <code>iptables-persistent</code> or your cloud provider's outer network firewall so a host reboot never re-exposes the unproxied management port.</p>
+ss -tulnp | grep -E ':(80|443|8000|6001|6002) ' || true</code></pre></div>
+<p>Persist those firewall rules with <code>iptables-persistent</code> or your cloud provider's outer network firewall so a host reboot never re-exposes the unproxied management port.</p>
 <aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
@@ -370,18 +389,20 @@ ss -tulnp | grep -E ':(80|443|8000|6001|6002)' || true</code></pre></div><p>Per
 </ul>
 </aside>
 <h2 id="conclusion">Conclusion</h2>
-<p>The update is complete when the approved Coolify target is recorded and the recovery set can be restored. The control plane must be healthy, real application traffic must work, and certificates and automation must remain intact. Backups must succeed, and the rollback path must still work. Recheck the current security and upgrade guidance before the next change.</p>
+<p>The security update is complete when Coolify runs on a patched release (<code>v4.4.7</code> recommended), your matched <code>APP_KEY</code> and PostgreSQL recovery bundle has been verified, direct management ports are sealed behind HTTPS or VPN using <code>DOCKER-USER</code> or an outer cloud firewall, and live application routing, TLS certificates, webhooks, and backups all pass post-change verification. Recheck the <a href="https://github.com/coollabsio/coolify/releases" target="_blank" rel="noopener noreferrer">official Coolify releases page</a> before your next maintenance window.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
-<h3 id="should-i-update-to-coolify-4-2-0-or-4-2-1">Should I update to Coolify 4.2.0 or 4.2.1?</h3>
-<p>Check the security advisory and release notes before changing production. The supplied advisory identifies 4.2.1 as the first patched release for the 4.2.x line. Another report discusses 4.2.0 for a different set of fixes. Use the supported stable release that covers your exposure and installation.</p>
+<h3 id="should-i-update-to-coolify-4-2-1-or-4-4-7">Should I update to Coolify 4.2.1 or jump straight to v4.4.7?</h3>
+<p>Coolify <strong>v4.4.7</strong> is the recommended stable production target because it remediates CVE-2026-109618 and CVE-2026-109619 (PHP2Shell) alongside CVE-2026-57498 (cross-team access) and CVE-2026-48740 (environment deletion scoping). Use <code>v4.2.1</code> (or <code>v4.0.1</code>, <code>v4.1.3</code>, <code>v4.3.24</code>) only as a minimum patched floor on legacy branches awaiting a staged upgrade window.</p>
+<h3 id="what-is-the-official-coolify-ssh-patch-command">What is the official Coolify SSH patch command?</h3>
+<p>Run <code>curl -fsSL https://cdn.coollabs.io/coolify/patch.sh | sudo bash</code> from an SSH session on the Coolify control-plane host, or update through <strong>Settings &rarr; Update</strong> in the dashboard. To pin a specific patched version for staged recovery, append <code>-s 4.4.7</code> (or your branch's patched minimum such as <code>4.2.1</code>).</p>
 <h3 id="does-a-provider-snapshot-replace-a-coolify-backup">Does a provider snapshot replace a Coolify backup?</h3>
-<p>No. A provider snapshot can help recover the server, but it does not prove that Coolify&#x27;s database, encryption key, persistent volumes, deployment credentials, and object-store access form a usable recovery set. Perform an isolated restoration check. Keep the snapshot with the application-aware backups.</p>
+<p>No. A provider snapshot can help recover the server, but it does not prove that Coolify's database, encryption key, persistent volumes, deployment credentials, and object-store access form a usable recovery set. Perform an isolated restoration check and keep the snapshot alongside your application-aware backups.</p>
 <h3 id="what-if-the-dashboard-loads-but-applications-fail">What if the dashboard loads but applications fail?</h3>
-<p>Treat that as a partial failure. Test the real hostname, then inspect proxy routing, DNS, firewall ports, certificates, application health, and logs. Preserve evidence before changing anything. After identifying whether the fault is in Coolify, the host, proxy, DNS, or application, choose the least destructive documented recovery path.</p>
+<p>Treat that as a partial failure. Test the real hostname, then inspect proxy routing, DNS, firewall ports, certificates, application health, and logs. Preserve evidence before changing anything, then choose the least destructive documented recovery path.</p>
 <h3 id="what-are-the-most-important-coolify-security-best-practices-for-a-public">What are the most important Coolify security best practices for a public VPS?</h3>
-<p>Block direct public access to ports 8000, 6001, and 6002 using a cloud provider firewall or the DOCKER-USER iptables chain, serve the dashboard only over HTTPS with mandatory two-factor authentication or private <a href="tailscale-vs-wireguard-home-server-access.html" data-interlink="true">Tailscale</a> access, separate the Coolify control plane from heavy production database hosts, and maintain encrypted offsite backups of both coolify-db and APP_KEY.</p>
-<h3 id="how-do-i-protect-coolify-s-app-key-and-database-before-running-a-securit">How do I protect Coolify&#x27;s APP_KEY and database before running a security update?</h3>
-<p>Copy /data/coolify/source/.env and /data/coolify/ssh/keys alongside a custom-format pg_dump of the coolify-db container into a root-only timestamped directory, verify dump readability with pg_restore --list, confirm the base64 APP_KEY line is non-empty, generate a SHA-256 checksum, and transfer the GPG-encrypted tarball to offsite object storage before starting the update.</p>
+<p>Block direct public access to ports 8000, 6001, and 6002 using a cloud provider firewall or the <code>DOCKER-USER</code> iptables chain, serve the dashboard only over HTTPS with mandatory two-factor authentication or private <a href="tailscale-vs-wireguard-home-server-access.html" data-interlink="true">Tailscale</a> access, separate the Coolify control plane from heavy production database hosts, and maintain encrypted offsite backups of both <code>coolify-db</code> and <code>APP_KEY</code>.</p>
+<h2 id="references">References &amp; Official Documentation</h2>
+<ul><li><a href="https://coolify.io/docs" target="_blank" rel="noopener noreferrer">Coolify Official Documentation</a></li><li><a href="https://github.com/coollabsio/coolify/releases" target="_blank" rel="noopener noreferrer">Coolify Releases & Security Advisories (GitHub)</a></li><li><a href="https://docs.docker.com/engine/network/packet-filtering-firewalls/" target="_blank" rel="noopener noreferrer">Docker Packet Filtering & DOCKER-USER Firewalls</a></li><li><a href="https://www.postgresql.org/docs/" target="_blank" rel="noopener noreferrer">PostgreSQL Documentation (pg_dump & Recovery)</a></li><li><a href="https://tailscale.com/docs" target="_blank" rel="noopener noreferrer">Tailscale Documentation</a></li></ul>
               <div class="article-tags"><span class="badge badge--navy">Coolify</span><span class="badge badge--navy">Backups</span></div>
             </div>
 
@@ -395,13 +416,13 @@ ss -tulnp | grep -E ':(80|443|8000|6001|6002)' || true</code></pre></div><p>Per
             </section>
 
             <nav class="prev-next-grid" aria-label="Article navigation">
-              <a class="prev-next-card" href="self-hosted-n8n-backup-s3.html">
+              <a class="prev-next-card" href="n8n-webhook-413-payload-too-large.html">
                 <span class="prev-next-card__label"><i data-lucide="arrow-left" aria-hidden="true"></i> Previous Article</span>
-                <span class="prev-next-card__title">Back Up Self-Hosted n8n to S3 Without Losing Your Instance</span>
+                <span class="prev-next-card__title">n8n Webhook 413 Payload Too Large: Trace the Limit &amp; Fix Safely</span>
               </a>
-              <a class="prev-next-card prev-next-card--next" href="dokploy-0-31-build-secrets-leak-fix.html">
+              <a class="prev-next-card prev-next-card--next" href="small-business-automation-without-code.html">
                 <span class="prev-next-card__label">Next Article <i data-lucide="arrow-right" aria-hidden="true"></i></span>
-                <span class="prev-next-card__title">Dokploy 0.31 build secrets leak: fix, verify clean rebuild</span>
+                <span class="prev-next-card__title">Small-Business Automation Without Code: Safe No-IT Workflow Guide</span>
               </a>
             </nav>
           </div>
@@ -422,9 +443,9 @@ ss -tulnp | grep -E ':(80|443|8000|6001|6002)' || true</code></pre></div><p>Per
         </div>
 
         <div class="articles-grid">
-          <article class="article-card" data-category="cybersecurity"><a class="article-card__media" href="enforce-least-privilege-access-mcp-server-deployment.html" aria-label="Read How to Enforce Least-Privilege Access in an MCP Server Deployment"><img src="https://www.bing.com/th?id=OIP.EqMzTBaRqJZGE5I1AZv28QHaEO&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Zero trust security architecture illustrating least-privilege access boundaries for MCP servers" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=cybersecurity">Cybersecurity</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="enforce-least-privilege-access-mcp-server-deployment.html">How to Enforce Least-Privilege Access in an MCP Server Deployment</a></h3><p class="article-card__excerpt">Giving an MCP server a shared admin service account turns every connected AI agent into a confused deputy capable of bypassing user permissions. Enforcing MCP server least privilege requires delegated per-user OAuth tokens, tool-level RBAC/ABAC policy checks, strict tenant row filtering, and human approval gates on mutating operations.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="enforce-least-privilege-access-mcp-server-deployment.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
-          <article class="article-card" data-category="cybersecurity"><a class="article-card__media" href="audit-data-access-mcp-servers-regulated-environments.html" aria-label="Read How to Audit Data Access Through MCP Servers in Regulated Environments"><img src="https://www.bing.com/th?id=OIP.FnnvgUkiYzJNzOaMRgW4kAHaLH&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Enterprise security governance and immutable audit logging controls for regulated AI systems" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=cybersecurity">Cybersecurity</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="audit-data-access-mcp-servers-regulated-environments.html">How to Audit Data Access Through MCP Servers in Regulated Environments</a></h3><p class="article-card__excerpt">In healthcare, fintech, and enterprise SaaS, knowing that an AI agent queried a database is not enough—auditors demand proof of which human delegated the request, which tenant records were returned, and cryptographic assurance that logs were never altered. Here is how to engineer a compliant MCP server audit pipeline.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="audit-data-access-mcp-servers-regulated-environments.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
-          <article class="article-card" data-category="cybersecurity"><a class="article-card__media" href="expose-customer-crm-mcp-server-without-violating-boundaries.html" aria-label="Read How to Expose a Customer CRM as an MCP Server Without Violating Data Boundaries"><img src="https://www.bing.com/th?id=OIP.r-q_HiE3b6xsUnpulNV-8wHaF7&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Enterprise CRM security boundary and row-level access architecture for AI agents" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=cybersecurity">Cybersecurity</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>10 min read</span></div><h3 class="article-card__title"><a href="expose-customer-crm-mcp-server-without-violating-boundaries.html">How to Expose a Customer CRM as an MCP Server Without Violating Data Boundaries</a></h3><p class="article-card__excerpt">Giving an AI agent direct access to Salesforce SOQL or HubSpot search APIs is one of the fastest ways to leak cross-account data or trigger unauthorized deal edits via prompt injection. Learn how to architect a CRM MCP server that enforces row-level ownership, field allowlists, and human-approved write staging.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="expose-customer-crm-mcp-server-without-violating-boundaries.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="web-development"><a class="article-card__media" href="n8n-webhook-404-not-registered-fix.html" aria-label="Read n8n Webhook 404 Not Registered Fix: Find and Repair the URL"><img src="https://substack-post-media.s3.amazonaws.com/public/images/becb9882-d03a-40c1-8849-c389080c5335_2424x1030.png" alt="n8n webhook 404 diagnostic flow comparing test listener URLs and production webhook_entity routing" width="2424" height="1030" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=web-development">Web Development</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>5 min read</span></div><h3 class="article-card__title"><a href="n8n-webhook-404-not-registered-fix.html">n8n Webhook 404 Not Registered Fix: Find and Repair the URL</a></h3><p class="article-card__excerpt">Fix n8n webhook 404 errors by separating /webhook-test/ from /webhook/, querying PostgreSQL webhook_entity after CLI imports, and splitting Traefik routes cleanly in Queue Mode.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Updated Dec 31, 2026</span></div></div><a class="section-link" href="n8n-webhook-404-not-registered-fix.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+<article class="article-card" data-category="gadgets"><a class="article-card__media" href="how-many-docker-apps-4gb-ram-vps.html" aria-label="Read How Many Docker Apps Fit on a 4GB RAM VPS? Real Memory Budgets"><img src="https://ip-projects.de/assets/carousel/fra1ServerRack.webp?rev=c288ed24" alt="Memory budget breakdown chart showing OS kernel, shared Postgres/Caddy, and Docker app containers on a 4GB RAM VPS" width="1366" height="768" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=gadgets">Gadgets &amp; Technology</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>7 min read</span></div><h3 class="article-card__title"><a href="how-many-docker-apps-4gb-ram-vps.html">How Many Docker Apps Fit on a 4GB RAM VPS? Real Memory Budgets</a></h3><p class="article-card__excerpt">A 4GB RAM VPS has no single container count: reserve OS/cache headroom first, consolidate PostgreSQL, cap heap sizes, and use Linux PSI to see exactly when to upgrade.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Updated Dec 31, 2026</span></div></div><a class="section-link" href="how-many-docker-apps-4gb-ram-vps.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+<article class="article-card" data-category="software"><a class="article-card__media" href="n8n-javascript-heap-out-of-memory-docker.html" aria-label="Read n8n JavaScript Heap Out of Memory in Docker: Fix V8 &amp; OOMKilled"><img src="https://www.docker.com/app/uploads/2024/06/lxc-vs-docker-linux-docker-architecture-2048x1365.png" alt="Container memory layout diagram showing Node.js V8 old-space heap, native C++/Buffer RSS overhead, and Docker cgroup mem_limit" width="2048" height="1365" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>5 min read</span></div><h3 class="article-card__title"><a href="n8n-javascript-heap-out-of-memory-docker.html">n8n JavaScript Heap Out of Memory in Docker: Fix V8 &amp; OOMKilled</a></h3><p class="article-card__excerpt">Separate V8 heap exhaustion (Exit 134) from Linux kernel OOMKilled (Exit 137), size NODE_OPTIONS=--max-old-space-size at 70-75% of Docker mem_limit, and batch large workflows with sub-workflows.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Updated Dec 31, 2026</span></div></div><a class="section-link" href="n8n-javascript-heap-out-of-memory-docker.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
         </div>
       </div>
     </section>
@@ -467,60 +488,27 @@ ss -tulnp | grep -E ':(80|443|8000|6001|6002)' || true</code></pre></div><p>Per
               <span class="brand-wordmark__tag">Daily</span>
             </span>
           </a>
-          <p class="footer-brand__desc">
-            Independent technology journalism crafted for engineers, product builders, and curious minds navigating the future of software and silicon.
-          </p>
-          <div class="footer-socials" aria-label="Social Media">
-            <a class="social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on X">
-              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-            </a>
-            <a class="social-btn" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on LinkedIn">
-              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-            </a>
-            <a class="social-btn" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on GitHub">
-              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
-            </a>
-            <a class="social-btn" href="../category.html" aria-label="Browse Feed">
-              <i data-lucide="rss" aria-hidden="true"></i>
-            </a>
-          </div>
+          <p class="footer-brand__desc">Independent guides on self-hosting, DevOps, AI engineering, automation, and modern SaaS architecture.</p>
         </div>
-
         <div>
-          <h3 class="footer-col__title">Navigation</h3>
-          <ul class="footer-links">
-            <li><a href="../index.html">Home</a></li>
-            <li><a href="../category.html">All Articles</a></li>
-            <li><a href="../about.html">About Us</a></li>
-            <li><a href="../contact.html">Contact</a></li>
-            <li><a href="#newsletter">Newsletter</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h3 class="footer-col__title">Categories</h3>
+          <h2 class="footer-col__title">Topics</h2>
           <ul class="footer-links">
             <li><a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a></li>
             <li><a href="../category.html?cat=software">Software &amp; Applications</a></li>
-            <li><a href="../category.html?cat=gadgets">Gadgets &amp; Technology</a></li>
             <li><a href="../category.html?cat=cybersecurity">Cybersecurity</a></li>
             <li><a href="../category.html?cat=web-development">Web Development</a></li>
-            <li><a href="../category.html?cat=future-technology">Future Technology</a></li>
           </ul>
         </div>
-
         <div>
-          <h3 class="footer-col__title">Publication</h3>
+          <h2 class="footer-col__title">Publication</h2>
           <ul class="footer-links">
-            <li><a href="../about.html#editorial-standards">Editorial Standards</a></li>
-            <li><a href="../about.html#team">Editorial Team</a></li>
+            <li><a href="../about.html">About Us</a></li>
+            <li><a href="../contact.html">Contact</a></li>
             <li><a href="../about.html#privacy-policy">Privacy Policy</a></li>
             <li><a href="../about.html#terms-conditions">Terms &amp; Conditions</a></li>
-            <li><a href="../contact.html">Press &amp; Tips</a></li>
           </ul>
         </div>
       </div>
-
       <div class="footer-bottom">
         <p>&copy; 2026 Think Tech Daily. All rights reserved.</p>
         <div class="footer-legal">

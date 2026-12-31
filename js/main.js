@@ -158,7 +158,7 @@
               return (
                 '<article class="hero-subcard">' +
                   '<a class="hero-subcard__media" href="' + helpers.articleUrl(item.slug) + '">' +
-                    '<img src="' + helpers.escapeHtml(item.image) + '" alt="' + helpers.escapeHtml(item.imageAlt || item.title) + '">' +
+                    '<img src="' + helpers.escapeHtml(item.image) + '" alt="' + helpers.escapeHtml(item.imageAlt || item.title) + '" referrerpolicy="no-referrer">' +
                   '</a>' +
                   '<div class="hero-subcard__body">' +
                     '<div class="hero-subcard__top">' +
@@ -184,7 +184,7 @@
       heroContainer.innerHTML =
         '<article class="hero-featured">' +
           '<a class="hero-featured__media" href="' + helpers.articleUrl(mainArticle.slug) + '">' +
-            '<img src="' + helpers.escapeHtml(mainArticle.image) + '" alt="' + helpers.escapeHtml(mainArticle.imageAlt || mainArticle.title) + '">' +
+            '<img src="' + helpers.escapeHtml(mainArticle.image) + '" alt="' + helpers.escapeHtml(mainArticle.imageAlt || mainArticle.title) + '" referrerpolicy="no-referrer">' +
           '</a>' +
           '<div class="hero-featured__body">' +
             '<div class="hero-featured__meta-top">' +
@@ -228,7 +228,7 @@
           return (
             '<article class="trending-card">' +
               '<a class="trending-card__media" href="' + helpers.articleUrl(item.slug) + '">' +
-                '<img src="' + helpers.escapeHtml(item.image) + '" alt="' + helpers.escapeHtml(item.imageAlt || item.title) + '" loading="lazy">' +
+                '<img src="' + helpers.escapeHtml(item.image) + '" alt="' + helpers.escapeHtml(item.imageAlt || item.title) + '" loading="lazy" referrerpolicy="no-referrer">' +
                 '<span class="trending-card__rank"><i data-lucide="trending-up" aria-hidden="true"></i> #' + (idx + 1) + '</span>' +
               '</a>' +
               '<div class="trending-card__body">' +
@@ -401,7 +401,7 @@
                         '<h3 class="popular-item__title"><a href="' + helpers.articleUrl(item.slug) + '">' + helpers.escapeHtml(item.title) + '</a></h3>' +
                       '</div>' +
                       '<a class="popular-item__thumb" href="' + helpers.articleUrl(item.slug) + '" tabindex="-1">' +
-                        '<img src="' + helpers.escapeHtml(item.image) + '" alt="' + helpers.escapeHtml(item.imageAlt || item.title) + '" loading="lazy">' +
+                        '<img src="' + helpers.escapeHtml(item.image) + '" alt="' + helpers.escapeHtml(item.imageAlt || item.title) + '" loading="lazy" referrerpolicy="no-referrer">' +
                       '</a>' +
                     '</article>'
                   );
@@ -558,17 +558,34 @@
     var authorName = document.getElementById('article-author-name');
     var authorRole = document.getElementById('article-author-role');
     var pubDateEl = document.getElementById('article-publish-date');
+    var updSepEl = document.getElementById('article-updated-sep');
+    var updDateEl = document.getElementById('article-updated-date');
     var readTimeEl = document.getElementById('article-reading-time');
     if (authorAvatar) authorAvatar.textContent = helpers.getInitials(authorNameVal);
     if (authorName) authorName.textContent = authorNameVal;
     if (authorRole) authorRole.textContent = authorRoleVal;
-    if (pubDateEl) pubDateEl.textContent = article.displayDate;
+    if (pubDateEl) {
+      pubDateEl.textContent = article.displayUpdatedDate
+        ? 'Published ' + article.displayDate
+        : article.displayDate;
+    }
+    if (updDateEl && updSepEl) {
+      if (article.displayUpdatedDate) {
+        updDateEl.textContent = 'Updated ' + article.displayUpdatedDate;
+        updDateEl.style.display = '';
+        updSepEl.style.display = '';
+      } else {
+        updDateEl.style.display = 'none';
+        updSepEl.style.display = 'none';
+      }
+    }
     if (readTimeEl) readTimeEl.textContent = article.readingTime;
 
     var heroFigure = document.getElementById('article-hero-figure');
     var heroImg = document.getElementById('article-featured-image');
     var heroCaption = document.getElementById('article-featured-caption');
     if (article.image && heroImg) {
+      heroImg.setAttribute('referrerpolicy', 'no-referrer');
       heroImg.src = article.image;
       heroImg.alt = article.imageAlt || article.title;
       if (heroCaption) heroCaption.textContent = article.imageAlt || '';
@@ -821,8 +838,42 @@
     });
   }
 
+  function initImageFallbacks() {
+    var fallbackSvg = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">' +
+      '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0%" stop-color="#0F172A"/><stop offset="100%" stop-color="#1E3A5F"/></linearGradient></defs>' +
+      '<rect width="1200" height="675" fill="url(#g)"/>' +
+      '<text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" fill="#FFFFFF" font-family="system-ui,sans-serif" font-size="44" font-weight="700">Think Tech Daily</text>' +
+      '<text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="#94A3B8" font-family="system-ui,sans-serif" font-size="22">Image preview unavailable</text>' +
+      '</svg>'
+    );
+
+    function applyFallback(img) {
+      if (!img || img.dataset.fallbackApplied === '1') return;
+      img.dataset.fallbackApplied = '1';
+      img.src = fallbackSvg;
+    }
+
+    document.addEventListener('error', function (e) {
+      var target = e.target;
+      if (target && target.tagName === 'IMG') {
+        if (target.closest('.article-hero-figure, .article-inline-figure, .article-card__media, .hero-featured__media, .hero-subcard__media, .trending-card__media')) {
+          applyFallback(target);
+        }
+      }
+    }, true);
+
+    document.querySelectorAll('.article-hero-figure img, .article-inline-figure img, .article-card__media img').forEach(function (img) {
+      if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) {
+        applyFallback(img);
+      }
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initHeaderAndScroll();
+    initImageFallbacks();
     initNewsletterForms();
     renderHomePage();
     renderArticlePage();

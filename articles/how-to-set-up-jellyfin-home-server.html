@@ -11,40 +11,41 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
   </script>
-  <title>How to Set Up Jellyfin on a Home Server | Think Tech Daily</title>
-  <meta name="description" content="Step-by-step guide to installing Jellyfin on a home server with Docker Compose, read-only media mounts, Intel Quick Sync transcoding, and safe remote access.">
-  <meta name="keywords" content="how to set up jellyfin on a home server, Jellyfin, Docker, Home Server">
+  <title>How to Set Up Jellyfin 12.4 on a Home Server (Docker) | Think Tech Daily</title>
+  <meta name="description" content="Step-by-step Jellyfin 12.4 setup guide covering Docker Compose, read-only mounts, free Intel QuickSync transcoding, Quick Connect, and local jellyfin.home DNS.">
+  <meta name="keywords" content="jellyfin setup, how to set up jellyfin server, jellyfin.home, jellyfin.internal, jellyfin quick connect, jellyfin configuration, jellyfin docker compose">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <link rel="canonical" href="https://thinktechdaily.com/articles/how-to-set-up-jellyfin-home-server.html">
+  <link rel="canonical" href="https://www.thinktechdaily.com/articles/how-to-set-up-jellyfin-home-server.html">
   <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
 
   <!-- Open Graph & Twitter -->
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Think Tech Daily">
   <meta property="og:title" content="How to Set Up Jellyfin on a Home Server">
-  <meta property="og:description" content="Step-by-step guide to installing Jellyfin on a home server with Docker Compose, read-only media mounts, Intel Quick Sync transcoding, and safe remote access.">
-  <meta property="og:url" content="https://thinktechdaily.com/articles/how-to-set-up-jellyfin-home-server.html">
-  <meta property="og:image" content="https://www.bing.com/th?id=OIP.VgyMVxT3NCzrpbOjiWScZwHaFQ&amp;w=1200&amp;h=675&amp;c=7&amp;rs=1">
+  <meta property="og:description" content="Step-by-step Jellyfin 12.4 setup guide covering Docker Compose, read-only mounts, free Intel QuickSync transcoding, Quick Connect, and local jellyfin.home DNS.">
+  <meta property="og:url" content="https://www.thinktechdaily.com/articles/how-to-set-up-jellyfin-home-server.html">
+  <meta property="og:image" content="https://static1.howtogeekimages.com/wordpress/wp-content/uploads/2023/04/52749188581_50215f33f3_o.jpg">
   <meta property="article:published_time" content="2026-12-06">
+  <meta property="article:modified_time" content="2026-12-31">
   <meta property="article:section" content="Software &amp; Applications">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="How to Set Up Jellyfin on a Home Server">
-  <meta name="twitter:description" content="Step-by-step guide to installing Jellyfin on a home server with Docker Compose, read-only media mounts, Intel Quick Sync transcoding, and safe remote access.">
-  <meta name="twitter:image" content="https://www.bing.com/th?id=OIP.VgyMVxT3NCzrpbOjiWScZwHaFQ&amp;w=1200&amp;h=675&amp;c=7&amp;rs=1">
+  <meta name="twitter:description" content="Step-by-step Jellyfin 12.4 setup guide covering Docker Compose, read-only mounts, free Intel QuickSync transcoding, Quick Connect, and local jellyfin.home DNS.">
+  <meta name="twitter:image" content="https://static1.howtogeekimages.com/wordpress/wp-content/uploads/2023/04/52749188581_50215f33f3_o.jpg">
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "How to Set Up Jellyfin on a Home Server",
-  "description": "Step-by-step guide to installing Jellyfin on a home server with Docker Compose, read-only media mounts, Intel Quick Sync transcoding, and safe remote access.",
-  "keywords": "how to set up jellyfin on a home server, Jellyfin, Docker, Home Server",
+  "description": "Step-by-step Jellyfin 12.4 setup guide covering Docker Compose, read-only mounts, free Intel QuickSync transcoding, Quick Connect, and local jellyfin.home DNS.",
+  "keywords": "jellyfin setup, how to set up jellyfin server, jellyfin.home, jellyfin.internal, jellyfin quick connect, jellyfin configuration, jellyfin docker compose",
   "image": [
-    "https://www.bing.com/th?id=OIP.VgyMVxT3NCzrpbOjiWScZwHaFQ&w=1200&h=675&c=7&rs=1"
+    "https://static1.howtogeekimages.com/wordpress/wp-content/uploads/2023/04/52749188581_50215f33f3_o.jpg"
   ],
   "datePublished": "2026-12-06",
-  "dateModified": "2026-12-26",
-  "wordCount": 1690,
+  "dateModified": "2026-12-31",
+  "wordCount": 1616,
   "articleSection": "Software & Applications",
   "author": {
     "@type": "Organization",
@@ -53,14 +54,14 @@
   "publisher": {
     "@type": "Organization",
     "name": "Think Tech Daily",
-    "url": "https://thinktechdaily.com/"
+    "url": "https://www.thinktechdaily.com/"
   },
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": "https://thinktechdaily.com/articles/how-to-set-up-jellyfin-home-server.html"
+    "@id": "https://www.thinktechdaily.com/articles/how-to-set-up-jellyfin-home-server.html"
   }
 }
-</script>
+  </script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -70,19 +71,19 @@
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://thinktechdaily.com/"
+      "item": "https://www.thinktechdaily.com/"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Software & Applications",
-      "item": "https://thinktechdaily.com/category.html?cat=software"
+      "item": "https://www.thinktechdaily.com/category.html?cat=software"
     },
     {
       "@type": "ListItem",
       "position": 3,
       "name": "How to Set Up Jellyfin on a Home Server",
-      "item": "https://thinktechdaily.com/articles/how-to-set-up-jellyfin-home-server.html"
+      "item": "https://www.thinktechdaily.com/articles/how-to-set-up-jellyfin-home-server.html"
     }
   ]
 }
@@ -97,7 +98,7 @@
       "name": "How should I name movie and TV show folders for Jellyfin?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Put movies inside dedicated folders named Title (Year), such as /movies/Arrival (2016)/Arrival (2016).mkv, and organize TV shows under Show Name (Year)/Season 01/Show Name S01E01.mkv. Keeping movies and series in separate top-level directories prevents Jellyfin's metadata scrapers from mismatching miniseries or specials."
+        "text": "Store movies in dedicated Title (Year)/Title (Year).mkv folders and TV series under Show Name (Year)/Season 01/Show Name S01E01.mkv. Keeping movies and series in separate top-level directories avoids metadata mismatches."
       }
     },
     {
@@ -105,20 +106,28 @@
       "name": "Why should I mount media directories as :ro (read-only) in Docker?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Adding :ro to your media volume binds prevents Jellyfin, buggy plugins, or accidental clicks inside the web dashboard from deleting or modifying your original video files. Because Jellyfin stores posters, NFO files, and transcode segments inside /config and /cache, your media library never needs write permissions unless you explicitly want web-based deletion."
+        "text": "Read-only binds prevent Jellyfin, buggy plugins, or stray clicks in the web UI from modifying or deleting original videos. Posters, databases, and transcode segments all live inside /config and /cache."
       }
     },
     {
       "@type": "Question",
-      "name": "How do I enable Intel Quick Sync hardware transcoding in Jellyfin?",
+      "name": "How do I set up jellyfin.home or jellyfin.internal on my LAN?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Find your host render group ID with getent group render, pass /dev/dri:/dev/dri and that GID into your Jellyfin container via group_add, and select Intel QuickSync (QSV) under Dashboard -> Playback -> Transcoding. Enable hardware decoding for the codecs your CPU supports plus VPP or OpenCL tone mapping if you stream 4K HDR files to older 1080p screens."
+        "text": "Add a local DNS record in your router, Pi-hole, or AdGuard Home pointing jellyfin.internal (the IANA-reserved local domain) to your server's LAN IP, and optionally proxy port 80/443 to 8096 with Caddy or Nginx Proxy Manager so you never have to remember port numbers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I enable Intel QuickSync hardware transcoding in Jellyfin?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Check your host render GID via getent group render, pass /dev/dri:/dev/dri plus that GID into Docker via group_add, and choose Intel QuickSync (QSV) under Dashboard -> Playback -> Transcoding with VPP or OpenCL tone mapping enabled."
       }
     }
   ]
 }
-</script>
+  </script>
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -205,7 +214,7 @@
 
             <a class="badge" href="../category.html?cat=software">Software &amp; Applications</a>
             <h1 class="article-header__headline">How to Set Up Jellyfin on a Home Server</h1>
-            <p class="article-header__subtitle">Deploy Jellyfin in Docker with read-only media mounts, Intel Quick Sync hardware transcoding, and safe remote access.</p>
+            <p class="article-header__subtitle">Deploy Jellyfin 12.4 in Docker Compose with read-only media mounts, free Intel QuickSync transcoding, Quick Connect TV login, local DNS (jellyfin.home), and safe remote access.</p>
 
             <div class="article-byline">
               <div class="article-byline__author">
@@ -217,9 +226,11 @@
               </div>
 
               <div class="article-byline__meta">
-                <time datetime="2026-12-06">Dec 6, 2026</time>
+                <time datetime="2026-12-06">Published Dec 6, 2026</time>
                 <span aria-hidden="true">•</span>
-                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>8 min read</span></span>
+                <time datetime="2026-12-31" class="article-updated-date">Updated Dec 31, 2026</time>
+                <span aria-hidden="true">•</span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>7 min read</span></span>
               </div>
             </div>
           </div>
@@ -228,8 +239,8 @@
 
       <figure class="article-hero-figure" id="article-hero-figure">
         <div class="article-hero-figure__frame">
-          <img src="https://www.bing.com/th?id=OIP.VgyMVxT3NCzrpbOjiWScZwHaFQ&amp;w=1200&amp;h=675&amp;c=7&amp;rs=1" alt="Jellyfin media server dashboard showing movies and TV series libraries" width="1200" height="675" fetchpriority="high">
-          <figcaption>Jellyfin media server dashboard showing movies and TV series libraries</figcaption>
+          <img src="https://static1.howtogeekimages.com/wordpress/wp-content/uploads/2023/04/52749188581_50215f33f3_o.jpg" alt="Jellyfin media server dashboard showing movies and TV series libraries" title="How to Set Up Jellyfin 12.4 on a Home Server" width="1920" height="1080" fetchpriority="high" referrerpolicy="no-referrer">
+          <figcaption>Jellyfin 12.4 delivers 100% free hardware-accelerated streaming across TVs, browsers, and mobile apps.</figcaption>
         </div>
       </figure>
 
@@ -239,27 +250,30 @@
             <div class="article-toc-card">
               <h2 class="article-toc__title">Table of Contents</h2>
               <ul class="toc-list" id="article-toc-list">
-                <li class="toc-item toc-item--h2"><a href="#choosing-hardware-and-transcoding-headroom" data-toc-link="choosing-hardware-and-transcoding-headroom">Choosing Hardware and Transcoding Headroom</a></li>
+                <li class="toc-item toc-item--h2"><a href="#choosing-hardware-and-transcoding-headroom" data-toc-link="choosing-hardware-and-transcoding-headroom">Choosing Hardware and Free Transcoding Headroom</a></li>
 <li class="toc-item toc-item--h2"><a href="#clean-media-folder-layout-and-permissions" data-toc-link="clean-media-folder-layout-and-permissions">Clean Media Folder Layout and Permissions</a></li>
-<li class="toc-item toc-item--h2"><a href="#production-docker-compose-with-quick-sync" data-toc-link="production-docker-compose-with-quick-sync">Production Docker Compose With Intel Quick Sync</a></li>
+<li class="toc-item toc-item--h2"><a href="#production-docker-compose-with-quick-sync" data-toc-link="production-docker-compose-with-quick-sync">Production Docker Compose With Intel QuickSync (Jellyfin 12.4)</a></li>
 <li class="toc-item toc-item--h2"><a href="#configuring-hardware-transcoding-and-tone-mapping" data-toc-link="configuring-hardware-transcoding-and-tone-mapping">Configuring Hardware Transcoding and Tone Mapping</a></li>
+<li class="toc-item toc-item--h2"><a href="#local-dns-quick-connect-and-protocol-basics" data-toc-link="local-dns-quick-connect-and-protocol-basics">Setting Up jellyfin.home , jellyfin.internal , and Quick Connect</a></li>
 <li class="toc-item toc-item--h2"><a href="#troubleshooting-common-playback-bottlenecks" data-toc-link="troubleshooting-common-playback-bottlenecks">Troubleshooting Common Playback Bottlenecks</a></li>
-<li class="toc-item toc-item--h2"><a href="#safe-local-discovery-and-remote-access" data-toc-link="safe-local-discovery-and-remote-access">Safe Local Discovery and Remote Access</a></li>
+<li class="toc-item toc-item--h2"><a href="#safe-remote-access-and-streaming-protocols" data-toc-link="safe-remote-access-and-streaming-protocols">Safe Remote Access and Streaming Protocol Basics</a></li>
 <li class="toc-item toc-item--h2"><a href="#maintenance-trickplay-and-backups" data-toc-link="maintenance-trickplay-and-backups">Maintenance, Trickplay Previews, and Backups</a></li>
 <li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
 <li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
 <li class="toc-item toc-item--h3"><a href="#how-should-i-name-movie-and-tv-show-folders-for-jellyfin" data-toc-link="how-should-i-name-movie-and-tv-show-folders-for-jellyfin">How should I name movie and TV show folders for Jellyfin?</a></li>
-<li class="toc-item toc-item--h3"><a href="#why-should-i-mount-media-directories-as-ro-read-only-in-docker" data-toc-link="why-should-i-mount-media-directories-as-ro-read-only-in-docker">Why should I mount media directories as :ro (read-only) in Docker?</a></li>
-<li class="toc-item toc-item--h3"><a href="#how-do-i-enable-intel-quick-sync-hardware-transcoding-in-jellyfin" data-toc-link="how-do-i-enable-intel-quick-sync-hardware-transcoding-in-jellyfin">How do I enable Intel Quick Sync hardware transcoding in Jellyfin?</a></li>
+<li class="toc-item toc-item--h3"><a href="#why-should-i-mount-media-directories-as-ro-in-docker" data-toc-link="why-should-i-mount-media-directories-as-ro-in-docker">Why should I mount media directories as :ro (read-only) in Docker?</a></li>
+<li class="toc-item toc-item--h3"><a href="#how-do-i-set-up-jellyfin-home-or-jellyfin-internal-on-my-lan" data-toc-link="how-do-i-set-up-jellyfin-home-or-jellyfin-internal-on-my-lan">How do I set up jellyfin.home or jellyfin.internal on my LAN?</a></li>
+<li class="toc-item toc-item--h3"><a href="#how-do-i-enable-intel-quick-sync-hardware-transcoding-in-jellyfin" data-toc-link="how-do-i-enable-intel-quick-sync-hardware-transcoding-in-jellyfin">How do I enable Intel QuickSync hardware transcoding in Jellyfin?</a></li>
+<li class="toc-item toc-item--h2"><a href="#references" data-toc-link="references">References &amp; Official Documentation</a></li>
               </ul>
 
               <div class="article-share-box">
                 <span class="article-share-box__label">Share this guide</span>
                 <div class="share-buttons">
-                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=How to Set Up Jellyfin on a Home Server&amp;url=https://thinktechdaily.com/articles/how-to-set-up-jellyfin-home-server.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=How%20to%20Set%20Up%20Jellyfin%20on%20a%20Home%20Server&amp;url=https%3A//www.thinktechdaily.com/articles/how-to-set-up-jellyfin-home-server.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
                     <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X
                   </a>
-                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https://thinktechdaily.com/articles/how-to-set-up-jellyfin-home-server.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//www.thinktechdaily.com/articles/how-to-set-up-jellyfin-home-server.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
                     <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg> LinkedIn
                   </a>
                   <button class="share-btn" id="share-copy-link" type="button">
@@ -273,31 +287,26 @@
 
           <div>
             <div class="article-prose" id="article-prose">
-              <p class="article-lead">Setting up Jellyfin on a home server takes about twenty minutes, yet the difference between a sluggish media box that pegs your CPU at 100% and a whisper-quiet streaming hub comes down to three engineering details: clean folder permissions with read-only media mounts, passing your <a href="best-mini-pc-home-server-2026.html" data-interlink="true">mini PC</a>'s integrated GPU into Docker for hardware transcoding, and keeping remote streaming off fragile free tunnels.</p>
+<p class="article-lead">Setting up <strong>Jellyfin</strong> (current stable <code>12.4</code>) on a home server takes roughly twenty minutes—yet the gap between a sluggish media box pegged at 100% CPU and a whisper-quiet 4K hub comes down to three engineering basics: clean media folders mounted read-only, free hardware-accelerated transcoding via <code>/dev/dri</code>, and smart local discovery using friendly addresses like <code>jellyfin.home</code> or <code>jellyfin.internal</code> paired with Quick Connect login.</p>
 
-<h2 id="choosing-hardware-and-transcoding-headroom">Choosing Hardware and Transcoding Headroom</h2>
-<p>Before writing a single line of YAML, match your server hardware to how your household actually watches video. Direct Play—where the client device decodes the file natively—uses almost zero CPU and works even on an older <a href="raspberry-pi-vs-mini-pc-self-hosting.html" data-interlink="true">Raspberry Pi</a>. The moment a browser, hotel TV, or cellular phone needs Jellyfin to shrink a 60 Mbps 4K HEVC remux down to a 10 Mbps 1080p stream, software transcoding on a low-power CPU collapses into endless buffering.</p>
-<p>An Intel 12th-gen or N100/N150 mini PC solves that bottleneck cleanly through Intel Quick Sync Video (QSV), decoding HEVC 10-bit, VP9, and even AV1 in dedicated silicon while drawing under 15 watts at the wall. If you are still comparing platforms, see our breakdown of Jellyfin vs. Plex to verify client app availability across your TVs first.</p>
+<h2 id="choosing-hardware-and-transcoding-headroom">Choosing Hardware and Free Transcoding Headroom</h2>
+<p>Unlike Plex, which locks GPU transcoding behind paid passes, Jellyfin is 100% free and open-source with full hardware acceleration included via <code>jellyfin-ffmpeg</code> (supporting <strong>Intel QuickSync</strong>, <strong>NVIDIA NVENC</strong>, <strong>AMD VA-API/AMF</strong>, <strong>Apple VideoToolbox</strong>, and <strong>Rockchip RK3588</strong>). Match your server build to your household&rsquo;s playback habits:</p>
+<ul>
+  <li><strong>Direct Play</strong> streams files untouched over LAN using almost zero CPU—even a <a href="raspberry-pi-vs-mini-pc-self-hosting.html" data-interlink="true">Raspberry Pi 5</a> handles multiple local Direct Play streams effortlessly.</li>
+  <li><strong>Transcoding</strong> shrinks high-bitrate 4K HEVC remuxes down for hotel Wi-Fi, cellular phones, or browsers. An <a href="best-mini-pc-home-server-2026.html" data-interlink="true">Intel N150 mini PC</a> (4C/4T, 6W TDP, QuickSync AV1/4K) transcodes multiple streams silently at under 15W wall power.</li>
+</ul>
 
-<div class="table-wrap"><table>
-<thead><tr><th>Server Hardware Tier</th><th>Direct Play Capacity</th><th>1080p / 4K Hardware Transcodes</th><th>AV1 Decode Support</th><th>Typical Idle Power</th></tr></thead>
-<tbody>
-<tr><td>Raspberry Pi 4 / Pi 5</td><td>3–5 LAN streams</td><td>Not recommended (weak/limited HW enc)</td><td>No</td><td>4–7 W</td></tr>
-<tr><td>Intel N100 / N150 Mini PC</td><td>8+ LAN streams</td><td>4–6 simultaneous 1080p or 2–3 4K HDR</td><td>Yes (hardware decode)</td><td>7–12 W</td></tr>
-<tr><td>Intel Core i3/i5 (12th–14th Gen)</td><td>12+ LAN streams</td><td>8+ simultaneous 1080p or 4+ 4K HDR</td><td>Yes (Iris Xe / UHD 770)</td><td>15–25 W</td></tr>
-<tr><td>Desktop + NVIDIA GTX 1650+ / RTX</td><td>15+ LAN streams</td><td>6+ 4K streams (NVENC/NVDEC)</td><td>RTX 40-series only</td><td>35–65 W</td></tr>
-</tbody>
-</table></div>
+<div class="table-wrap"><table><thead><tr><th>Server Hardware Tier</th><th>Direct Play Capacity</th><th>1080p / 4K HW Transcodes</th><th>AV1 Decode Support</th><th>Typical Idle Power</th></tr></thead><tbody><tr><td>Raspberry Pi 5 (BCM2712)</td><td>3&ndash;5 LAN streams</td><td>Limited (not ideal for heavy 4K transcode)</td><td>No</td><td>4&ndash;7 W</td></tr><tr><td>Intel N150 Mini PC (Twin Lake)</td><td>8+ LAN streams</td><td>4&ndash;6 simultaneous 1080p or 2&ndash;3 4K HDR</td><td>Yes (HW decode)</td><td>6&ndash;12 W</td></tr><tr><td>Intel Core i3/i5 (12th&ndash;14th Gen)</td><td>12+ LAN streams</td><td>8+ simultaneous 1080p or 4+ 4K HDR</td><td>Yes (Iris Xe / UHD 770)</td><td>15&ndash;25 W</td></tr><tr><td>Desktop + NVIDIA GTX 1650+ / RTX</td><td>15+ LAN streams</td><td>6+ 4K streams (NVENC/NVDEC)</td><td>RTX 40-series+</td><td>35&ndash;65 W</td></tr></tbody></table></div>
 
 <h2 id="clean-media-folder-layout-and-permissions">Clean Media Folder Layout and Permissions</h2>
-<p>Jellyfin's metadata scrapers (TMDb, TVDb, and MusicBrainz) rely on predictable folder hierarchies. Separate movies, TV series, and music at the root and include release years in parentheses so remakes match automatically. On Linux, check the ownership of your media drive and the numeric GID of your host's <code>render</code> group before creating the container so <code>/dev/dri/renderD128</code> works without running Jellyfin as <code>root</code>.</p>
+<p>Jellyfin&rsquo;s metadata scrapers expect clean naming: separate <code>movies</code>, <code>shows</code>, and <code>music</code> into distinct top-level directories with release years in parentheses. Before launching Docker, check your host user ID and numeric <code>render</code> group GID so <code>/dev/dri/renderD128</code> runs cleanly without granting the container root privileges.</p>
 
-<div class="code-block"><div class="code-block__header"><span class="code-block__title">Host Prep: Check GPU Groups &amp; Recommended Media Tree</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash"># 1. Find your user UID/GID and the host 'render' group ID
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">Host Prep: Inspect GPU Groups &amp; Recommended Media Tree</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-bash"># 1. Inspect UID/GID and host render group ID
 id $USER
 getent group render
 ls -la /dev/dri
 
-# 2. Recommended directory tree on /mnt/storage/media
+# 2. Clean media directory tree under /mnt/storage/media
 /mnt/storage/media/
 ├── movies/
 │   ├── Arrival (2016)/
@@ -316,7 +325,8 @@ ls -la /dev/dri
         └── Album Name (2023)/
             └── 01 - Track Title.flac</code></pre></div>
 
-<figure class="article-inline-figure"><img src="https://tse1.mm.bing.net/th?q=compact%20mini%20pc%20home%20server%20connected%20to%20external%20nas%20storage%20drives&amp;w=624&amp;h=352&amp;c=7" alt="Compact mini PC home server connected to external storage drives for media streaming" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Pair an SSD-backed mini PC for Jellyfin's config and cache with high-capacity HDD or NAS storage for large media libraries.</figcaption></figure>
+<figure class="article-inline-figure"><img src="https://docs.rockylinux.org/10/guides/images/jellyfin4.png" alt="Compact mini PC home server connected to external storage drives for media streaming" width="1604" height="1240" loading="lazy" referrerpolicy="no-referrer"><figcaption>Pair an SSD-backed mini PC for Jellyfin&rsquo;s config and cache with high-capacity HDD or NAS storage for large media libraries.</figcaption></figure>
+
 <aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
 <div class="article-callout__title">Related Guides</div>
 <ul class="article-callout__list">
@@ -324,21 +334,21 @@ ls -la /dev/dri
   <li><a href="self-hosted-photo-media-libraries.html" data-interlink="true">Self-Hosted Photo and Media Libraries: Keep Memories Private</a></li>
 </ul>
 </aside>
-<h2 id="production-docker-compose-with-quick-sync">Production Docker Compose With Intel Quick Sync</h2>
-<p>Follow the structure from our safe <a href="docker-compose-beginners-safe-template.html" data-interlink="true">Docker Compose</a> starting template and store Jellyfin's stack inside <code>/srv/docker/jellyfin/compose.yaml</code>. Keep <code>./config</code> and <code>./cache</code> on a fast NVMe SSD so poster grids and Trickplay thumbnails load instantaneously, while mounting your bulk media directories with <code>:ro</code> (read-only).</p>
-<p>If your server has 16 GB or more of RAM, mounting <code>/config/transcodes</code> on a <code>tmpfs</code> RAM disk prevents constant gigabytes of temporary MPEG-TS/HLS segments from wearing down your boot SSD during long movie marathons.</p>
+
+<h2 id="production-docker-compose-with-quick-sync">Production Docker Compose With Intel QuickSync (Jellyfin 12.4)</h2>
+<p>Using the layout from our <a href="docker-compose-beginners-safe-template.html" data-interlink="true">Docker Compose</a> guide and the official <a href="https://jellyfin.org/docs/" target="_blank" rel="noopener noreferrer">Jellyfin documentation</a>, keep <code>./config</code> and <code>./cache</code> on a fast NVMe SSD while binding media folders read-only (<code>:ro</code>). Pinning <code>jellyfin/jellyfin:12.4</code> keeps updates predictable across homelab restarts.</p>
 
 <div class="code-block"><div class="code-block__header"><span class="code-block__title">/srv/docker/jellyfin/compose.yaml</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-yaml">services:
   jellyfin:
-    image: jellyfin/jellyfin:10.10.6
+    image: jellyfin/jellyfin:12.4
     container_name: jellyfin
     restart: unless-stopped
-    user: "1000:1000" # match your host UID:GID owning /srv/docker/jellyfin
+    user: "1000:1000" # match host UID:GID owning /srv/docker/jellyfin
     group_add:
       - "109" # replace with exact GID from `getent group render`
     ports:
       - "8096:8096"
-      # Optional: uncomment 7359/udp on LAN for local client auto-discovery
+      # Optional: uncomment on trusted LAN for local client auto-discovery
       # - "7359:7359/udp"
     devices:
       - /dev/dri:/dev/dri
@@ -366,69 +376,79 @@ ls -la /dev/dri
         max-size: "10m"
         max-file: "3"</code></pre></div>
 
-<aside class="article-callout article-callout--tip" data-highlight-box="true"><div class="article-callout__title">Pro Tip: Size Your Transcode Scratch Carefully</div><p>Using <code>tmpfs</code> for <code>/config/transcodes</code> eliminates SSD write wear, but a 4K remux paused mid-stream can easily buffer 2–4 GB of segments. On an 8 GB server, skip <code>tmpfs</code> and keep transcodes on your NVMe SSD with Jellyfin's <strong>Throttle Transcodes</strong> toggle enabled so the disk never fills up.</p></aside>
-
-<p>Deploy with <code>docker compose up -d</code> and inspect <code>docker compose logs -f jellyfin</code>; Kestrel should listen on port 8096 within seconds. If you see <code>Permission denied</code> on <code>/dev/dri/renderD128</code>, verify that <code>group_add</code> matches <code>getent group render</code> on your host (Ubuntu, Debian, and Fedora often use <code>104</code>, <code>109</code>, or <code>992</code>).</p>
+<aside class="article-callout article-callout--tip" data-highlight-box="true"><div class="article-callout__title">Size Your Transcode Scratch Carefully</div><p>Using <code>tmpfs</code> for <code>/config/transcodes</code> prevents heavy SSD write wear, but paused 4K streams can buffer 2&ndash;4 GB of segments. On an 8 GB server, drop the <code>tmpfs</code> block and keep transcodes on your NVMe SSD with <strong>Throttle Transcodes</strong> enabled.</p></aside>
 
 <h2 id="configuring-hardware-transcoding-and-tone-mapping">Configuring Hardware Transcoding and Tone Mapping</h2>
-<p>Open <code>http://YOUR_SERVER_IP:8096</code>, finish the onboarding wizard, and leave external access disabled until transcoding is verified. Then open <strong>Dashboard &rarr; Playback &rarr; Transcoding</strong>:</p>
+<p>Launch the stack with <code>docker compose up -d</code>, complete the onboarding wizard at <code>http://YOUR_SERVER_IP:8096</code>, and navigate to <strong>Dashboard &rarr; Playback &rarr; Transcoding</strong>. Follow the <a href="https://jellyfin.org/docs/general/post-install/transcoding/hardware-acceleration/" target="_blank" rel="noopener noreferrer">Jellyfin hardware acceleration guide</a>:</p>
 <ol>
-<li><strong>Hardware acceleration:</strong> Choose <strong>Intel QuickSync (QSV)</strong> on Intel 8th-gen through N150/Core Ultra chips, or <strong>VA-API</strong> (<code>/dev/dri/renderD128</code>) for AMD Ryzen APUs.</li>
-<li><strong>Hardware decoding codecs:</strong> Enable H.264, HEVC, VP9, and HEVC 10-bit. Only check AV1 if your GPU supports hardware AV1 decode (Intel 11th-gen / N100+ or AMD RDNA 2+).</li>
-<li><strong>Low-power encoders:</strong> Turn on hardware H.264/HEVC encoding. Note that Intel low-power mode on Linux requires GuC/HuC firmware (<code>i915.enable_guc=3</code>); uncheck low-power mode if streams fail immediately.</li>
-<li><strong>Tone-mapping &amp; throttling:</strong> Enable VPP or OpenCL tone-mapping for 4K HDR10-to-SDR color accuracy, plus <strong>Throttle Transcodes</strong> to cap ahead-of-time disk writes.</li>
+  <li><strong>Hardware acceleration:</strong> Select <strong>Intel QuickSync (QSV)</strong> on Intel 8th-gen through N150/Core Ultra CPUs, <strong>VA-API</strong> on AMD Ryzen APUs, or <strong>NVENC</strong> on NVIDIA GPUs.</li>
+  <li><strong>Decoding codecs:</strong> Enable H.264, HEVC, VP9, and HEVC 10-bit. Check AV1 only if your GPU decodes AV1 in silicon (Intel 11th-gen / N100+ / N150 or AMD RDNA 2+).</li>
+  <li><strong>Hardware encoding &amp; low-power mode:</strong> Enable H.264/HEVC encoding. If Intel low-power mode fails immediately on Linux, ensure GuC/HuC firmware is enabled (<code>i915.enable_guc=3</code>) or toggle low-power off to verify.</li>
+  <li><strong>Tone-mapping &amp; throttling:</strong> Enable VPP or OpenCL tone mapping for accurate 4K HDR10-to-SDR colors, plus <strong>Throttle Transcodes</strong>.</li>
+</ol>
+<p>Test a 4K stream downgraded to <strong>720p 4 Mbps</strong> in a browser while watching <code>sudo intel_gpu_top</code>; seeing activity on the <strong>Video</strong> bar confirms GPU transcoding is active.</p>
+
+<h2 id="local-dns-quick-connect-and-protocol-basics">Setting Up <code>jellyfin.home</code>, <code>jellyfin.internal</code>, and Quick Connect</h2>
+<p>Instead of typing raw IP addresses like <code>http://192.168.1.50:8096</code> on every household device, create a clean local DNS rewrite in your router, Pi-hole, or AdGuard Home pointing <code>jellyfin.home</code> or the IANA-reserved <code>jellyfin.internal</code> domain to your server&rsquo;s LAN IP (or reverse proxy IP on port 80/443). Using a reverse proxy like <a href="https://caddyserver.com/docs/" target="_blank" rel="noopener noreferrer">Caddy</a> or <a href="https://nginxproxymanager.com/guide/" target="_blank" rel="noopener noreferrer">Nginx Proxy Manager</a> removes the <code>:8096</code> port suffix altogether.</p>
+<p>For faster Smart TV sign-ins without typing long passwords on a remote control, enable <strong>Quick Connect</strong>:</p>
+<ol>
+  <li>Go to <strong>Dashboard &rarr; General</strong> and check <strong>Enable Quick Connect</strong>, then save.</li>
+  <li>Open the Jellyfin TV client, click <strong>Use Quick Connect</strong>, and note the 6-digit code displayed on screen.</li>
+  <li>From a phone or laptop already signed into Jellyfin, open <strong>User Menu &rarr; Quick Connect</strong>, enter the 6-digit code, and authorize the TV instantly.</li>
 </ol>
 
-<p>Play a 4K video in a browser at <strong>720p 4 Mbps</strong> and run <code>sudo intel_gpu_top</code> (from <code>intel-gpu-tools</code>); the <strong>Video</strong> bar should climb while CPU load stays low.</p>
-
-<figure class="article-inline-figure"><img src="https://tse1.mm.bing.net/th?q=jellyfin%20media%20server%20web%20interface%20movies%20library%20dashboard&amp;w=624&amp;h=352&amp;c=7" alt="Jellyfin media server library dashboard displaying movies and playback settings" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Organizing libraries cleanly and verifying hardware transcoding ensures smooth playback across web browsers, phones, and Smart TVs.</figcaption></figure>
+<figure class="article-inline-figure"><img src="https://www.androidauthority.com/wp-content/uploads/2023/09/Jellyfin-web-app-1536w-864h.jpg" alt="Jellyfin media server library dashboard displaying movies and playback settings" width="1536" height="864" loading="lazy" referrerpolicy="no-referrer"><figcaption>Clean naming, Quick Connect, and verified hardware transcoding make Jellyfin effortless across browsers, phones, and Smart TVs.</figcaption></figure>
 
 <h2 id="troubleshooting-common-playback-bottlenecks">Troubleshooting Common Playback Bottlenecks</h2>
-<p>Even with Quick Sync enabled, specific subtitle formats or client limitations can silently force CPU transcoding. Use this diagnostic table whenever playback stutters or spikes CPU load:</p>
+<div class="table-wrap"><table><thead><tr><th>Symptom</th><th>Likely Root Cause</th><th>Exact Fix</th></tr></thead><tbody><tr><td>CPU hits 95%+ despite QSV enabled</td><td>Image-based subtitles (PGS/VobSub) or styled ASS forcing burn-in</td><td>Use external <code>.srt</code> subtitles, enable subtitle extraction, or use clients with native rendering (Infuse, Swiftfin, Kodi)</td></tr><tr><td>Playback error immediately on QSV start</td><td>Wrong <code>render</code> GID or missing GuC/HuC firmware for low-power mode</td><td>Match <code>group_add</code> to <code>getent group render</code>, test VA-API, or set <code>options i915 enable_guc=3</code></td></tr><tr><td>4K HDR video looks grey and washed out</td><td>Tone mapping disabled during HDR-to-SDR transcode</td><td>Enable <strong>VPP</strong> or <strong>OpenCL Tone Mapping</strong> under Transcoding</td></tr><tr><td>TrueHD / DTS-HD audio stalls browser</td><td>Web browsers lack lossless Blu-ray audio decoders</td><td>Allow audio transcoding (AAC/Opus) or use an Apple TV / Shield / Jellyfin Media Player client</td></tr></tbody></table></div>
 
-<div class="table-wrap"><table>
-<thead><tr><th>Symptom</th><th>Likely Root Cause</th><th>Exact Fix</th></tr></thead>
-<tbody>
-<tr><td>CPU hits 95%+ despite QSV enabled</td><td>Image-based subtitles (PGS/VobSub) or ASS animations forcing CPU burn-in</td><td>Use external <code>.srt</code> subtitles, enable subtitle extraction, or use clients with native ASS/PGS support (Kodi, Swiftfin, Infuse)</td></tr>
-<tr><td>Playback error immediately on QSV start</td><td>Low-power encoder checked without GuC/HuC firmware, or wrong <code>render</code> GID</td><td>Verify <code>group_add</code> GID, test VA-API, or add <code>options i915 enable_guc=3</code> in <code>/etc/modprobe.d/i915.conf</code></td></tr>
-<tr><td>4K HDR video looks grey and washed out</td><td>Tone mapping disabled during HDR-to-SDR transcode</td><td>Enable <strong>VPP Tone Mapping</strong> or <strong>OpenCL Tone Mapping</strong> under Transcoding settings</td></tr>
-<tr><td>TrueHD / DTS-HD audio stalls browser</td><td>Web browsers cannot decode lossless Blu-ray audio tracks</td><td>Allow audio transcoding (AAC/Opus) or use an Apple TV / Shield / desktop Jellyfin Media Player client</td></tr>
-</tbody>
-</table></div>
-
-<h2 id="safe-local-discovery-and-remote-access">Safe Local Discovery and Remote Access</h2>
-<p>Inside your home Wi-Fi network, Smart TVs, Roku sticks, and Apple TVs connect directly to <code>http://192.168.1.50:8096</code> with zero extra layers. If you want remote access while traveling, avoid punching random ports through your router straight to HTTP port 8096 without encryption.</p>
-<p>You have two clean choices depending on who watches remotely:</p>
+<h2 id="safe-remote-access-and-streaming-protocols">Safe Remote Access and Streaming Protocol Basics</h2>
+<p>Jellyfin streams over standard HTTP/HTTPS (using HLS adaptive bitrate segments and Direct Play HTTP byte-range requests) with WebSocket connections for live playback control and SyncPlay. Never forward plain unencrypted HTTP port <code>8096</code> directly to the public internet:</p>
 <ul>
-<li><strong>Private household only (lowest attack surface):</strong> Install Tailscale or WireGuard on your server and your phone/laptop. Your Jellyfin port stays closed to the public internet, and you reach your library over an encrypted mesh IP anywhere in the world.</li>
-<li><strong>Family members on Smart TVs (HTTPS domain):</strong> Put Jellyfin behind a reverse proxy like Caddy or Nginx Proxy Manager with automatic Let's Encrypt TLS certificates, WebSocket forwarding enabled, and strong per-user passwords. Review our home server security guide to pair reverse proxies with Fail2ban or CrowdSec.</li>
+  <li><strong>Private household only:</strong> Run <a href="https://tailscale.com/docs" target="_blank" rel="noopener noreferrer">Tailscale</a> or <a href="https://www.wireguard.com/" target="_blank" rel="noopener noreferrer">WireGuard</a>. Your server exposes zero open router ports and stays unreachable to internet scanners.</li>
+  <li><strong>Family on Smart TVs (HTTPS domain):</strong> Place Jellyfin behind Caddy or Nginx Proxy Manager with Let&rsquo;s Encrypt TLS, WebSocket forwarding, and strong per-user passwords. Review our <a href="home-server-security-and-remote-access.html" data-interlink="true">home server security guide</a> for CrowdSec/Fail2ban layering.</li>
 </ul>
 
-<aside class="article-callout article-callout--warn" data-highlight-box="true"><div class="article-callout__title">Warning: Do Not Stream Jellyfin Over Free Cloudflare Tunnels</div><p>While Cloudflare Tunnels work wonderfully for lightweight dashboards and admin panels, routing heavy Jellyfin video traffic through Cloudflare's free proxy violates their Self-Serve Terms of Service for non-HTML video streaming and can trigger bandwidth throttling or account suspension. Use a direct HTTPS reverse proxy or WireGuard/Tailscale for media streams.</p></aside>
+<aside class="article-callout article-callout--warn" data-highlight-box="true"><div class="article-callout__title">Do Not Stream Jellyfin Through Free Cloudflare Tunnels</div><p>Routing heavy video libraries over Cloudflare&rsquo;s free proxy violates their Self-Serve Terms of Service for non-HTML video traffic and hits strict 100-second idle timeouts on <a href="cloudflare-tunnel-self-hosted-apps-setup-limits.html" data-interlink="true">Cloudflare Tunnels</a>. Use a direct HTTPS reverse proxy or WireGuard/Tailscale for media playback.</p></aside>
 
 <h2 id="maintenance-trickplay-and-backups">Maintenance, Trickplay Previews, and Backups</h2>
-<p>Once your libraries finish scanning, enable two quality-of-life features that make Jellyfin feel polished without bogging down your server:</p>
 <ul>
-<li><strong>Schedule Trickplay generation off-hours:</strong> Under <strong>Dashboard &rarr; Playback &rarr; Trickplay</strong>, enable hardware-accelerated keyframe extraction for scrubbing previews, but set the Scheduled Task to run at 3:00 AM so thumbnail generation never competes with evening movie nights.</li>
-<li><strong>Create separate non-admin profiles:</strong> Never sign your living room TV into the server admin account. Create standard user accounts with per-library permissions and parental rating caps for shared TVs or kids' tablets.</li>
-<li><strong>Back up <code>./config</code>, skip <code>./cache</code>:</strong> Your users, watch history, playlists, and custom posters live in <code>./config/data</code> and <code>./config/metadata</code>. Exclude <code>./cache</code> and <code>./config/transcodes</code> from your nightly server backup so you do not waste offsite cloud storage on regenerable thumbnails.</li>
+  <li><strong>Schedule Trickplay off-hours:</strong> Enable hardware-accelerated scrubbing previews under <strong>Dashboard &rarr; Playback &rarr; Trickplay</strong>, but schedule extraction at 3:00 AM so it never competes with evening movie nights.</li>
+  <li><strong>Use non-admin profiles:</strong> Create standard per-member accounts with library access controls and parental ratings for living-room TVs and kids&rsquo; tablets.</li>
+  <li><strong>Back up <code>./config</code>, skip <code>./cache</code>:</strong> Your users, watch history, playlists, and metadata live in <code>./config</code>. Exclude <code>./cache</code> and transcode folders from nightly backups to save offsite storage.</li>
 </ul>
+
 <aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
-  <li><a href="self-hosted-ai-on-consumer-hardware.html" data-interlink="true">Self-Hosted AI on Consumer Hardware: Practical Local Guide</a></li>
-  <li><a href="home-server-security-and-remote-access.html" data-interlink="true">Home-Server Security and Remote Access: Safe Architecture Guide</a></li>
+  <li><a href="how-to-choose-nas-for-self-hosting.html" data-interlink="true">How to Choose a NAS for Self-Hosting</a></li>
+  <li><a href="3-2-1-backup-strategy-home-server.html" data-interlink="true">3-2-1 Backup Strategy for a Home Server</a></li>
 </ul>
 </aside>
+
 <h2 id="conclusion">Conclusion</h2>
-<p>A well-built Jellyfin home server stays fast and low-maintenance because the fundamentals are handled upfront: clean media folder naming, read-only Docker mounts, non-root hardware transcoding via <code>/dev/dri</code>, and encrypted remote access that fits how you actually watch. Take ten minutes to verify hardware decoding with <code>intel_gpu_top</code> and lock down user profiles today, and your media library will stream smoothly across every screen without a single recurring subscription.</p>
+<p>A well-tuned <strong>Jellyfin 12.4 home server</strong> stays fast and maintenance-light once the core details are right: clean naming with <code>:ro</code> mounts, non-root hardware transcoding via <code>/dev/dri</code>, friendly <code>jellyfin.internal</code> DNS with Quick Connect enabled, and encrypted remote access via VPN or TLS reverse proxy. Spend two minutes verifying QuickSync load with <code>intel_gpu_top</code>, and you have a zero-subscription media server ready for every screen.</p>
+
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
 <h3 id="how-should-i-name-movie-and-tv-show-folders-for-jellyfin">How should I name movie and TV show folders for Jellyfin?</h3>
-<p>Put movies inside dedicated folders named Title (Year), such as /movies/Arrival (2016)/Arrival (2016).mkv, and organize TV shows under Show Name (Year)/Season 01/Show Name S01E01.mkv. Keeping movies and series in separate top-level directories prevents Jellyfin's metadata scrapers from mismatching miniseries or specials.</p>
-<h3 id="why-should-i-mount-media-directories-as-ro-read-only-in-docker">Why should I mount media directories as :ro (read-only) in Docker?</h3>
-<p>Adding :ro to your media volume binds prevents Jellyfin, buggy plugins, or accidental clicks inside the web dashboard from deleting or modifying your original video files. Because Jellyfin stores posters, NFO files, and transcode segments inside /config and /cache, your media library never needs write permissions unless you explicitly want web-based deletion.</p>
-<h3 id="how-do-i-enable-intel-quick-sync-hardware-transcoding-in-jellyfin">How do I enable Intel Quick Sync hardware transcoding in Jellyfin?</h3>
-<p>Find your host render group ID with getent group render, pass /dev/dri:/dev/dri and that GID into your Jellyfin container via group_add, and select Intel QuickSync (QSV) under Dashboard -> Playback -> Transcoding. Enable hardware decoding for the codecs your CPU supports plus VPP or OpenCL tone mapping if you stream 4K HDR files to older 1080p screens.</p>
+<p>Store movies in dedicated <code>Title (Year)/Title (Year).mkv</code> folders and TV series under <code>Show Name (Year)/Season 01/Show Name S01E01.mkv</code>. Keeping movies and series in separate top-level directories avoids metadata mismatches.</p>
+<h3 id="why-should-i-mount-media-directories-as-ro-in-docker">Why should I mount media directories as <code>:ro</code> (read-only) in Docker?</h3>
+<p>Read-only binds prevent Jellyfin, buggy plugins, or stray clicks in the web UI from modifying or deleting original videos. Posters, databases, and transcode segments all live inside <code>/config</code> and <code>/cache</code>.</p>
+<h3 id="how-do-i-set-up-jellyfin-home-or-jellyfin-internal-on-my-lan">How do I set up <code>jellyfin.home</code> or <code>jellyfin.internal</code> on my LAN?</h3>
+<p>Add a local DNS record in your router, Pi-hole, or AdGuard Home pointing <code>jellyfin.internal</code> (the IANA-reserved local domain) to your server&rsquo;s LAN IP, and optionally proxy port 80/443 to <code>8096</code> with Caddy or Nginx Proxy Manager so you never have to remember port numbers.</p>
+<h3 id="how-do-i-enable-intel-quick-sync-hardware-transcoding-in-jellyfin">How do I enable Intel QuickSync hardware transcoding in Jellyfin?</h3>
+<p>Check your host <code>render</code> GID via <code>getent group render</code>, pass <code>/dev/dri:/dev/dri</code> plus that GID into Docker via <code>group_add</code>, and choose <strong>Intel QuickSync (QSV)</strong> under <strong>Dashboard &rarr; Playback &rarr; Transcoding</strong> with VPP or OpenCL tone mapping enabled.</p>
+
+<h2 id="references">References &amp; Official Documentation</h2>
+<ul>
+  <li><a href="https://jellyfin.org/docs/" target="_blank" rel="noopener noreferrer">Jellyfin Official Documentation</a></li>
+  <li><a href="https://jellyfin.org/docs/general/post-install/transcoding/hardware-acceleration/" target="_blank" rel="noopener noreferrer">Jellyfin Hardware Acceleration Guide</a></li>
+  <li><a href="https://docs.docker.com/compose/" target="_blank" rel="noopener noreferrer">Docker Compose Documentation</a></li>
+  <li><a href="https://caddyserver.com/docs/" target="_blank" rel="noopener noreferrer">Caddy Server Documentation</a></li>
+  <li><a href="https://nginxproxymanager.com/guide/" target="_blank" rel="noopener noreferrer">Nginx Proxy Manager Guide</a></li>
+  <li><a href="https://tailscale.com/docs" target="_blank" rel="noopener noreferrer">Tailscale Documentation</a></li>
+  <li><a href="https://www.wireguard.com/" target="_blank" rel="noopener noreferrer">WireGuard Official Documentation</a></li>
+</ul>
               <div class="article-tags"><span class="badge badge--navy">Jellyfin</span><span class="badge badge--navy">Docker</span><span class="badge badge--navy">Home Server</span></div>
             </div>
 
@@ -442,13 +462,13 @@ ls -la /dev/dri
             </section>
 
             <nav class="prev-next-grid" aria-label="Article navigation">
-              <a class="prev-next-card" href="jellyfin-vs-plex-media-server.html">
+              <a class="prev-next-card" href="how-to-secure-docker-ports-home-server.html">
                 <span class="prev-next-card__label"><i data-lucide="arrow-left" aria-hidden="true"></i> Previous Article</span>
-                <span class="prev-next-card__title">Jellyfin vs Plex: Which Media Server Should You Choose?</span>
+                <span class="prev-next-card__title">How to Secure Docker Ports on a Home Server</span>
               </a>
-              <a class="prev-next-card prev-next-card--next" href="vaultwarden-vs-bitwarden-password-manager-guide.html">
+              <a class="prev-next-card prev-next-card--next" href="immich-setup-guide-photos-backup-remote-access.html">
                 <span class="prev-next-card__label">Next Article <i data-lucide="arrow-right" aria-hidden="true"></i></span>
-                <span class="prev-next-card__title">Vaultwarden vs Bitwarden: Self-Hosted Password Manager Guide</span>
+                <span class="prev-next-card__title">Immich Setup Guide: Photos, Backup, and Remote Access</span>
               </a>
             </nav>
           </div>
@@ -469,9 +489,9 @@ ls -la /dev/dri
         </div>
 
         <div class="articles-grid">
-          <article class="article-card" data-category="software"><a class="article-card__media" href="what-is-self-hosting-beginners-guide.html" aria-label="Read What Is Self-Hosting? A Beginner’s Guide"><img src="https://www.bing.com/th?id=OIP.pW6mFm30mK9ryAC6GYLbgQHaEO&amp;w=1200&amp;h=675&amp;c=7&amp;rs=1" alt="Home lab server enclosure with mini PCs and network switch for self-hosting" width="1200" height="675" loading="lazy"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>4 min read</span></div><h3 class="article-card__title"><a href="what-is-self-hosting-beginners-guide.html">What Is Self-Hosting? A Beginner’s Guide</a></h3><p class="article-card__excerpt">Self-hosting means running software on hardware you control—such as a mini PC at home, a NAS, or a rented virtual server—instead of relying solely on third-party cloud subscriptions. Learn the core building blocks, real trade-offs, and the safest path from zero to your first private app.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 6, 2026</span></div></div><a class="section-link" href="what-is-self-hosting-beginners-guide.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
-<article class="article-card" data-category="software"><a class="article-card__media" href="docker-compose-beginners-safe-template.html" aria-label="Read Docker Compose for Beginners: A Safe Starting Template"><img src="https://www.bing.com/th?id=OIP.On2FPm4u1R-8Q-uENAvuHwHaE8&amp;w=1200&amp;h=675&amp;c=7&amp;rs=1" alt="Diagram explaining Docker Compose YAML services, volumes, and isolated container networks" width="1200" height="675" loading="lazy"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>3 min read</span></div><h3 class="article-card__title"><a href="docker-compose-beginners-safe-template.html">Docker Compose for Beginners: A Safe Starting Template</a></h3><p class="article-card__excerpt">Docker Compose replaces fragile terminal commands with a single readable YAML file you can back up, version, and recreate reliably. Here is a safe starting template built specifically for home servers—and an explanation of every line.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 6, 2026</span></div></div><a class="section-link" href="docker-compose-beginners-safe-template.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
-<article class="article-card" data-category="software"><a class="article-card__media" href="self-hosted-apps-worth-running-2026.html" aria-label="Read Self-Hosted Apps Worth Running in 2026"><img src="https://www.bing.com/th?id=OIP.WqT2BhYyggU1UtuuVPC-uAHaDm&amp;w=1200&amp;h=675&amp;c=7&amp;rs=1" alt="Self-hosted homelab dashboard showing organized open-source web applications" width="1200" height="675" loading="lazy"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>3 min read</span></div><h3 class="article-card__title"><a href="self-hosted-apps-worth-running-2026.html">Self-Hosted Apps Worth Running in 2026</a></h3><p class="article-card__excerpt">Thousands of self-hosted projects exist on GitHub, but only a handful deliver genuine everyday value with minimal maintenance. Here are the best self-hosted apps worth running in 2026 across photos, media, passwords, documents, and home networking.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 6, 2026</span></div></div><a class="section-link" href="self-hosted-apps-worth-running-2026.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="software"><a class="article-card__media" href="product-market-fit-build-product-people-want.html" aria-label="Read Product-Market Fit: How to Build a Product People Actually Want"><img src="https://cdn.outrank.so/4ec2d11e-3db4-43f8-82f7-3fd4cc5cb1ca/790d9487-5766-4025-9a5a-1ee1f12951cb.jpg" alt="Product market fit framework chart comparing flattening retention cohorts against decaying leaky-bucket cohorts" width="1820" height="1024" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>11 min read</span></div><h3 class="article-card__title"><a href="product-market-fit-build-product-people-want.html">Product-Market Fit: How to Build a Product People Actually Want</a></h3><p class="article-card__excerpt">Founders asking how to achieve product market fit often mistake top-of-funnel launch spikes, paid acquisition signups, or enthusiastic demo calls for genuine market pull. Applying a disciplined produc...</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Updated Dec 31, 2026</span></div></div><a class="section-link" href="product-market-fit-build-product-people-want.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+<article class="article-card" data-category="software"><a class="article-card__media" href="saas-pricing-strategies-choose-pricing-model.html" aria-label="Read SaaS Pricing Strategies: How to Choose Your Right Pricing Model"><img src="https://mir-s3-cdn-cf.behance.net/project_modules/max_3840_webp/9a70fc244290677.69946570be394.jpg" alt="Decision matrix mapping SaaS pricing strategy models against buyer predictability and variable compute cost" width="3782" height="2836" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>11 min read</span></div><h3 class="article-card__title"><a href="saas-pricing-strategies-choose-pricing-model.html">SaaS Pricing Strategies: How to Choose Your Right Pricing Model</a></h3><p class="article-card__excerpt">Founders designing a modern SaaS pricing strategy can no longer copy flat per-seat tables from legacy CRUD apps without modeling variable compute exposure. Effective pricing strategies for SaaS align ...</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Updated Dec 31, 2026</span></div></div><a class="section-link" href="saas-pricing-strategies-choose-pricing-model.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+<article class="article-card" data-category="software"><a class="article-card__media" href="scalable-gtm-strategy-ai-saas-startup.html" aria-label="Read How to Build a Scalable AI Startup Go-to-Market Strategy &amp; GTM Plan"><img src="https://public-site.marketing.pandadoc-static.com/app/uploads/Go-to-market-Strategy-Presentation-PandaDoc.png" alt="Startup founders reviewing AI GTM maturity stages, inference gross margin charts, and CAC payback cohorts" width="2026" height="1251" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>11 min read</span></div><h3 class="article-card__title"><a href="scalable-gtm-strategy-ai-saas-startup.html">How to Build a Scalable AI Startup Go-to-Market Strategy &amp; GTM Plan</a></h3><p class="article-card__excerpt">Designing a winning AI startup go-to-market strategy requires rethinking two assumptions that defined classic B2B software: zero marginal delivery cost and traditional search-only discovery. To make A...</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Updated Dec 31, 2026</span></div></div><a class="section-link" href="scalable-gtm-strategy-ai-saas-startup.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
         </div>
       </div>
     </section>
@@ -514,60 +534,27 @@ ls -la /dev/dri
               <span class="brand-wordmark__tag">Daily</span>
             </span>
           </a>
-          <p class="footer-brand__desc">
-            Independent technology journalism crafted for engineers, product builders, and curious minds navigating the future of software and silicon.
-          </p>
-          <div class="footer-socials" aria-label="Social Media">
-            <a class="social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on X">
-              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-            </a>
-            <a class="social-btn" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on LinkedIn">
-              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-            </a>
-            <a class="social-btn" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on GitHub">
-              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
-            </a>
-            <a class="social-btn" href="../category.html" aria-label="Browse Feed">
-              <i data-lucide="rss" aria-hidden="true"></i>
-            </a>
-          </div>
+          <p class="footer-brand__desc">Independent guides on self-hosting, DevOps, AI engineering, automation, and modern SaaS architecture.</p>
         </div>
-
         <div>
-          <h3 class="footer-col__title">Navigation</h3>
-          <ul class="footer-links">
-            <li><a href="../index.html">Home</a></li>
-            <li><a href="../category.html">All Articles</a></li>
-            <li><a href="../about.html">About Us</a></li>
-            <li><a href="../contact.html">Contact</a></li>
-            <li><a href="#newsletter">Newsletter</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h3 class="footer-col__title">Categories</h3>
+          <h2 class="footer-col__title">Topics</h2>
           <ul class="footer-links">
             <li><a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a></li>
             <li><a href="../category.html?cat=software">Software &amp; Applications</a></li>
-            <li><a href="../category.html?cat=gadgets">Gadgets &amp; Technology</a></li>
             <li><a href="../category.html?cat=cybersecurity">Cybersecurity</a></li>
             <li><a href="../category.html?cat=web-development">Web Development</a></li>
-            <li><a href="../category.html?cat=future-technology">Future Technology</a></li>
           </ul>
         </div>
-
         <div>
-          <h3 class="footer-col__title">Publication</h3>
+          <h2 class="footer-col__title">Publication</h2>
           <ul class="footer-links">
-            <li><a href="../about.html#editorial-standards">Editorial Standards</a></li>
-            <li><a href="../about.html#team">Editorial Team</a></li>
+            <li><a href="../about.html">About Us</a></li>
+            <li><a href="../contact.html">Contact</a></li>
             <li><a href="../about.html#privacy-policy">Privacy Policy</a></li>
             <li><a href="../about.html#terms-conditions">Terms &amp; Conditions</a></li>
-            <li><a href="../contact.html">Press &amp; Tips</a></li>
           </ul>
         </div>
       </div>
-
       <div class="footer-bottom">
         <p>&copy; 2026 Think Tech Daily. All rights reserved.</p>
         <div class="footer-legal">

@@ -15,7 +15,7 @@
   <meta name="description" content="Master MCP tool versioning without breaking customer agents: additive schemas, versioned namespaces, adapter routers, and telemetry-driven sunsetting.">
   <meta name="keywords" content="MCP tool versioning, Model Context Protocol backwards compatibility, version MCP schemas, enterprise agent compatibility, MCP deprecation policy, tool router">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <link rel="canonical" href="https://thinktechdaily.com/articles/version-mcp-tools-without-breaking-customer-agents.html">
+  <link rel="canonical" href="https://www.thinktechdaily.com/articles/version-mcp-tools-without-breaking-customer-agents.html">
   <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
 
   <!-- Open Graph & Twitter -->
@@ -23,9 +23,10 @@
   <meta property="og:site_name" content="Think Tech Daily">
   <meta property="og:title" content="How to Version MCP Tools Without Breaking Customer Agents">
   <meta property="og:description" content="Master MCP tool versioning without breaking customer agents: additive schemas, versioned namespaces, adapter routers, and telemetry-driven sunsetting.">
-  <meta property="og:url" content="https://thinktechdaily.com/articles/version-mcp-tools-without-breaking-customer-agents.html">
+  <meta property="og:url" content="https://www.thinktechdaily.com/articles/version-mcp-tools-without-breaking-customer-agents.html">
   <meta property="og:image" content="https://www.bing.com/th?id=OIP.3EzRI7CkZ9X5nYUYl-vLCwHaDf&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
   <meta property="article:published_time" content="2026-12-26">
+  <meta property="article:modified_time" content="2026-12-31">
   <meta property="article:section" content="Web Development">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="How to Version MCP Tools Without Breaking Customer Agents">
@@ -43,7 +44,7 @@
     "https://www.bing.com/th?id=OIP.3EzRI7CkZ9X5nYUYl-vLCwHaDf&w=948&h=548&c=7&rs=1"
   ],
   "datePublished": "2026-12-26",
-  "dateModified": "2026-12-26",
+  "dateModified": "2026-12-31",
   "wordCount": 1702,
   "articleSection": "Web Development",
   "author": {
@@ -53,11 +54,11 @@
   "publisher": {
     "@type": "Organization",
     "name": "Think Tech Daily",
-    "url": "https://thinktechdaily.com/"
+    "url": "https://www.thinktechdaily.com/"
   },
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": "https://thinktechdaily.com/articles/version-mcp-tools-without-breaking-customer-agents.html"
+    "@id": "https://www.thinktechdaily.com/articles/version-mcp-tools-without-breaking-customer-agents.html"
   }
 }
 </script>
@@ -70,19 +71,19 @@
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://thinktechdaily.com/"
+      "item": "https://www.thinktechdaily.com/"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Web Development",
-      "item": "https://thinktechdaily.com/category.html?cat=web-development"
+      "item": "https://www.thinktechdaily.com/category.html?cat=web-development"
     },
     {
       "@type": "ListItem",
       "position": 3,
       "name": "How to Version MCP Tools Without Breaking Customer Agents",
-      "item": "https://thinktechdaily.com/articles/version-mcp-tools-without-breaking-customer-agents.html"
+      "item": "https://www.thinktechdaily.com/articles/version-mcp-tools-without-breaking-customer-agents.html"
     }
   ]
 }
@@ -217,7 +218,9 @@
               </div>
 
               <div class="article-byline__meta">
-                <time datetime="2026-12-26">Dec 26, 2026</time>
+                <time datetime="2026-12-26">Published Dec 26, 2026</time>
+                <span aria-hidden="true">•</span>
+                <time datetime="2026-12-31" class="article-updated-date">Updated Dec 31, 2026</time>
                 <span aria-hidden="true">•</span>
                 <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>9 min read</span></span>
               </div>
@@ -251,6 +254,7 @@
                 <li class="toc-item toc-item--h3"><a href="#should-i-expose-v1-and-v2-of-the-same-mcp-tool-at-the-same-time" data-toc-link="should-i-expose-v1-and-v2-of-the-same-mcp-tool-at-the-same-time">Should I expose v1 and v2 of the same MCP tool at the same time?</a></li>
                 <li class="toc-item toc-item--h3"><a href="#what-counts-as-a-breaking-change-in-an-mcp-tool-schema" data-toc-link="what-counts-as-a-breaking-change-in-an-mcp-tool-schema">What counts as a breaking change in an MCP tool schema?</a></li>
                 <li class="toc-item toc-item--h3"><a href="#how-long-should-an-mcp-tool-deprecation-window-last" data-toc-link="how-long-should-an-mcp-tool-deprecation-window-last">How long should an MCP tool deprecation window last?</a></li>
+              <li class="toc-item toc-item--h2"><a href="#references" data-toc-link="references">References &amp; Official Documentation</a></li>
               </ul>
 
               <div class="article-share-box">
@@ -398,7 +402,13 @@ describe("MCP Tool Contract Compatibility", () =&gt; {
 </ul>
 </aside>
 <h2 id="conclusion">Conclusion</h2><p>Durable <strong>MCP tool versioning</strong> protects customer trust by respecting the reality that <a href="ai-agents-vs-traditional-automation-businesses.html" data-interlink="true">AI agents</a> bind tightly to both schema shapes and semantic conventions. By defaulting to additive schema evolution, isolating breaking changes behind session-pinned version adapters over a single canonical domain layer, refreshing cached catalogs cleanly, and retiring old contracts only when telemetry confirms zero active callers, platform teams can evolve MCP servers continuously without breaking production agents.</p><h2 id="frequently-asked-questions">Frequently Asked Questions</h2><h3 id="should-i-expose-v1-and-v2-of-the-same-mcp-tool-at-the-same-time">Should I expose v1 and v2 of the same MCP tool at the same time?</h3><p>Usually no. Presenting both <code>get_invoice</code> and <code>get_invoice_v2</code> to the same LLM session causes tool-selection ambiguity and wastes context tokens. Prefer pinning one clean version per session or tenant endpoint via an HTTP version header or path, exposing only one version of each tool to the model.</p><h3 id="what-counts-as-a-breaking-change-in-an-mcp-tool-schema">What counts as a breaking change in an MCP tool schema?</h3><p>Renaming or removing an input or output field, adding a new required parameter, narrowing an enum, changing field units (such as dollars to cents) or types, and significantly altering tool behavior or error codes all constitute breaking changes that require a version bump or adapter.</p><h3 id="how-long-should-an-mcp-tool-deprecation-window-last">How long should an MCP tool deprecation window last?</h3><p>For enterprise B2B deployments, plan a minimum 90-to-180-day deprecation window backed by per-tenant usage telemetry. Only sunset the legacy adapter once automated monitoring confirms zero remaining production calls from active customer agents.</p>
-              <div class="article-tags"><span class="badge badge--navy">MCP Versioning</span><span class="badge badge--navy">API Evolution</span><span class="badge badge--navy">Platform Engineering</span></div>
+              
+<h2 id="references">References &amp; Official Documentation</h2>
+<ul>
+  <li><a href="https://modelcontextprotocol.io/specification/latest" target="_blank" rel="noopener noreferrer">Model Context Protocol Specification</a></li>
+  <li><a href="https://modelcontextprotocol.io/specification/latest/basic/authorization" target="_blank" rel="noopener noreferrer">MCP Authorization Specification</a></li>
+</ul>
+<div class="article-tags"><span class="badge badge--navy">MCP Versioning</span><span class="badge badge--navy">API Evolution</span><span class="badge badge--navy">Platform Engineering</span></div>
             </div>
 
             <section class="author-box" aria-label="About the author">

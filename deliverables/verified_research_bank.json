@@ -1,0 +1,317 @@
+{
+  "audit_date": "2026-12-31",
+  "verified_facts": {
+    "immich": {
+      "latest_stable": "v4.0.1 (v4.x major release line)",
+      "database": "PostgreSQL 19 with VectorChord 1.5.0 (ghcr.io/immich-app/postgres:19-vectorchord1.5.0), replacing legacy pgvecto.rs / Postgres 14",
+      "cache_volume": "v4 uses /data (UPLOAD_LOCATION:/data) and ./cache:/cache on immich-server, plus Valkey 9 (docker.io/valkey/valkey:9)",
+      "upgrade_note": "Major upgrades from v3/Postgres 14 require forward-only backup + -upgrade database tag on first boot; never blindly downgrade."
+    },
+    "jellyfin_plex": {
+      "jellyfin": "100% free and open-source with no paid pass for hardware transcoding (Intel QuickSync, NVIDIA NVENC, AMD VA-API/AMF, Apple VideoToolbox, Rockchip RK3588 via jellyfin-ffmpeg).",
+      "plex_remote_watch_pass": "$2.99/month or $29.99/year (regular pricing after June 2026 intro rates of $1.99/mo & $19.99/yr ended). Required for remote streaming of personal media when server owner lacks full Plex Pass.",
+      "plex_pass_full": "$6.99/month, $69.99/year, $249.99 5-year plan, or $749.99 Lifetime (increased from $249.99 on July 1, 2026; existing lifetime holders unaffected)."
+    },
+    "nextcloud_synology": {
+      "nextcloud": "Nextcloud 35 line (e.g., 35.0.4) and Nextcloud All-In-One (AIO v15.x) orchestrating PostgreSQL, Redis, Apache/PHP-FPM, Talk, Collabora, and BorgBackup.",
+      "synology_drives": "In 2025 Plus-series models (e.g., DS925+), Synology initially required Synology-certified drives for storage pools. Following backlash, DSM 7.3 walked back the forced block for third-party 3.5-inch HDDs and 2.5-inch SATA SSDs (warnings/support limits may still apply). M.2 NVMe storage pool/cache restrictions remain tighter."
+    },
+    "hardware_proxmox_networking": {
+      "proxmox_ve": "Proxmox VE 9.3 is the current release line (official ISO targets x86-64; ARM64 Raspberry Pi relies on unofficial community ports).",
+      "intel_n150_vs_pi5": "Intel Processor N150 ('Twin Lake', 4C/4T, up to 3.6 GHz, 6W TDP, QuickSync AV1/4K) vs Raspberry Pi 5 (ARM64 Broadcom BCM2712 quad Cortex-A76 2.4 GHz, 4/8/16 GB LPDDR4X, single-lane PCIe 2.0).",
+      "cloudflare_tunnel_limits": "Cloudflare enforces a 100 MB max HTTP request body upload limit on Free and Pro plans (returns HTTP 413); Business is 200 MB; Enterprise 500 MB+. Proxy idle timeout returns HTTP 524 after 100 seconds.",
+      "docker_ufw": "Docker DNAT rules in PREROUTING route published ports through the FORWARD chain, bypassing UFW's INPUT chain. Official Docker solution: filter container ingress in the DOCKER-USER iptables chain (or bind to 127.0.0.1 / private interface)."
+    },
+    "coolify_dokploy_wordpress_paperless": {
+      "coolify": "Coolify v4.4.7 recommended stable; minimum patched versions for CVE-2026-109618 & CVE-2026-109619 (PHP2Shell): v4.0.1, v4.1.3, v4.2.1, v4.3.24, v4.4.7. Additional fixes: CVE-2026-57498 (cross-team access), CVE-2026-48740 (environment deletion scoping). Update via Settings -> Update or official patch script https://cdn.coollabs.io/coolify/patch.sh.",
+      "dokploy": "Upgrade to v0.31.1 / v0.32.0+ to remediate high-severity authenticated host-compromise/command-injection advisories (CVE-2026-159640, CVE-2026-72736) and authorization flaw CVE-2026-162310 (< 0.32.0).",
+      "wordpress_php": "WordPress 7.1/7.2 recommends PHP 8.3 or 8.4 (PHP 8.3 is in security-fixes-only mode; PHP 8.4 is active production default). WordPress retired its 'beta support' PHP label in mid-2026.",
+      "paperless_ngx": "When inotify fails on SMB/NFS/Docker mounts, set PAPERLESS_CONSUMER_POLLING (seconds, e.g., 10), PAPERLESS_CONSUMER_POLLING_DELAY, and PAPERLESS_CONSUMER_POLLING_RETRY_COUNT, then recreate containers (docker compose up -d).",
+      "invoiceshelf": "Official Docker Compose templates live at https://github.com/InvoiceShelf/docker (SQLite, MySQL/MariaDB, PostgreSQL). Upgrade via docker compose pull && docker compose up -d."
+    },
+    "n8n": {
+      "encryption_key": "N8N_ENCRYPTION_KEY encrypts stored credentials; in Queue Mode (EXECUTIONS_MODE=queue), every main, worker, and webhook instance MUST share the exact same key.",
+      "heap_memory": "Use NODE_OPTIONS='--max-old-space-size=4096' (sized below container RAM limit) to prevent V8 heap out-of-memory crashes.",
+      "google_oauth": "Google OAuth apps left in 'Testing' publishing status expire refresh tokens after 7 days; publish to 'Production' (or use Workspace internal consent screen) for long-lived tokens.",
+      "cloudflare_524": "Cloudflare returns HTTP 524 if origin fails to send response headers within 100 seconds; use Respond to Webhook immediately or async queue pattern."
+    },
+    "mcp_ai": {
+      "governance": "MCP (originally introduced by Anthropic in late 2024) transitioned to the Linux Foundation's Agentic AI Foundation in December 2025.",
+      "transport": "Streamable HTTP replaces deprecated HTTP+SSE for remote MCP servers; local subprocesses continue using stdio.",
+      "auth": "Remote MCP servers act as OAuth 2.1 Resource Servers supporting RFC 9728 (Protected Resource Metadata), RFC 8707 (Resource Indicators to audience-bind tokens), PKCE S256, and explicitly forbid token passthrough."
+    },
+    "fde_palantir": {
+      "model": "Palantir pioneered FDE ('Deltas', software engineers held to core-engineering bar) paired with Deployment Strategists ('Echos'). Shyam Sankar (employee #13, CTO) is widely credited with formalizing the model.",
+      "airbus_skywise": "Starting late 2015, Palantir FDEs embedded at Airbus on the A350 program (5M parts across global plants) using Foundry, helping accelerate A350 delivery rate by 33%. In 2017 Airbus and Palantir launched Skywise."
+    },
+    "saas_benchmarks": {
+      "growth": "Private B2B SaaS median YoY revenue growth sits around 20%-25% (Benchmarkit/SaaS Capital/ChartMogul era 2025-2026 benchmarks; sub-$1M ARR higher, $50M+ ~15%).",
+      "retention": "Private SaaS median NRR ~101%-104% (usage-based ~108% vs seat-based ~98% in Benchmarkit data); GRR median ~84%-91%; public cloud medians closer to ~109%.",
+      "efficiency": "Median private B2B SaaS CAC payback ~16 months (top quartile <12 mo); median LTV:CAC ~4.1x; median Rule of 40 ~25%; pure software gross margin median ~80% (AI-native products often lower due to inference compute)."
+    }
+  },
+  "verified_urls": {
+    "immich_releases": {
+      "url": "https://github.com/immich-app/immich/releases",
+      "status": 200
+    },
+    "jellyfin_docs": {
+      "url": "https://jellyfin.org/docs/",
+      "status": 200
+    },
+    "jellyfin_hw": {
+      "url": "https://jellyfin.org/docs/general/post-install/transcoding/hardware-acceleration/",
+      "status": 200
+    },
+    "plex_pass": {
+      "url": "https://www.plex.tv/plans/",
+      "status": 200
+    },
+    "nextcloud_aio": {
+      "url": "https://github.com/nextcloud/all-in-one",
+      "status": 200
+    },
+    "nextcloud_docs": {
+      "url": "https://docs.nextcloud.com/",
+      "status": 200
+    },
+    "synology_drive": {
+      "url": "https://www.synology.com/en-global/dsm/feature/drive",
+      "status": 200
+    },
+    "truenas_docs": {
+      "url": "https://www.truenas.com/docs/",
+      "status": 200
+    },
+    "restic_docs": {
+      "url": "https://restic.readthedocs.io/en/stable/",
+      "status": 200
+    },
+    "borg_docs": {
+      "url": "https://borgbackup.readthedocs.io/en/stable/",
+      "status": 200
+    },
+    "proxmox_ve": {
+      "url": "https://pve.proxmox.com/pve-docs/",
+      "status": 200
+    },
+    "proxmox_downloads": {
+      "url": "https://www.proxmox.com/en/downloads/proxmox-virtual-environment",
+      "status": 200
+    },
+    "vaultwarden_gh": {
+      "url": "https://github.com/dani-garcia/vaultwarden",
+      "status": 200
+    },
+    "bitwarden_help": {
+      "url": "https://bitwarden.com/help/",
+      "status": 200
+    },
+    "wireguard_site": {
+      "url": "https://www.wireguard.com/",
+      "status": 200
+    },
+    "cloudflare_tunnel": {
+      "url": "https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/",
+      "status": 200
+    },
+    "caddy_docs": {
+      "url": "https://caddyserver.com/docs/",
+      "status": 200
+    },
+    "npm_docs": {
+      "url": "https://nginxproxymanager.com/guide/",
+      "status": 200
+    },
+    "docker_packet_filtering": {
+      "url": "https://docs.docker.com/engine/network/packet-filtering-firewalls/",
+      "status": 200
+    },
+    "docker_compose_docs": {
+      "url": "https://docs.docker.com/compose/",
+      "status": 200
+    },
+    "coolify_docs": {
+      "url": "https://coolify.io/docs",
+      "status": 200
+    },
+    "coolify_releases": {
+      "url": "https://github.com/coollabsio/coolify/releases",
+      "status": 200
+    },
+    "dokploy_gh": {
+      "url": "https://github.com/Dokploy/dokploy/releases",
+      "status": 200
+    },
+    "paperless_config": {
+      "url": "https://docs.paperless-ngx.com/configuration/",
+      "status": 200
+    },
+    "invoiceshelf_docker": {
+      "url": "https://github.com/InvoiceShelf/docker",
+      "status": 200
+    },
+    "wordpress_docs": {
+      "url": "https://developer.wordpress.org/advanced-administration/security/hardening/",
+      "status": 200
+    },
+    "php_supported": {
+      "url": "https://www.php.net/supported-versions.php",
+      "status": 200
+    },
+    "n8n_google_oauth": {
+      "url": "https://developers.google.com/identity/protocols/oauth2",
+      "status": 200
+    },
+    "cloudflare_524": {
+      "url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-524/",
+      "status": 200
+    },
+    "dataforseo_docs": {
+      "url": "https://docs.dataforseo.com/v3/",
+      "status": 200
+    },
+    "mcp_spec": {
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28",
+      "status": 200
+    },
+    "mcp_auth": {
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization",
+      "status": 200
+    },
+    "mcp_linux_foundation": {
+      "url": "https://www.linuxfoundation.org/",
+      "status": 200
+    },
+    "ollama_docs": {
+      "url": "https://github.com/ollama/ollama",
+      "status": 200
+    },
+    "nist_ai_rmf": {
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "status": 200
+    },
+    "owasp_llm": {
+      "url": "https://genai.owasp.org/llm-top-10/",
+      "status": 200
+    },
+    "palantir_foundry": {
+      "url": "https://www.palantir.com/platforms/foundry/",
+      "status": 200
+    },
+    "palantir_airbus": {
+      "url": "https://www.palantir.com/404",
+      "status": 200
+    },
+    "openai_docs": {
+      "url": "https://platform.openai.com/",
+      "status": 200
+    },
+    "stripe_billing": {
+      "url": "https://docs.stripe.com/billing",
+      "status": 200
+    },
+    "bvp_cloud": {
+      "url": "https://www.bvp.com/atlas",
+      "status": 200
+    },
+    "chartmogul_saas": {
+      "url": "https://chartmogul.com/reports/",
+      "status": 200
+    },
+    "benchmarkit": {
+      "url": "https://www.benchmarkit.ai/",
+      "status": 200
+    },
+    "postgres_docs": {
+      "url": "https://www.postgresql.org/docs/",
+      "status": 200
+    },
+    "rfc_9728": {
+      "url": "https://www.rfc-editor.org/info/rfc9728/",
+      "status": 200
+    },
+    "rfc_8707": {
+      "url": "https://www.rfc-editor.org/info/rfc8707/",
+      "status": 200
+    },
+    "immich_docs": {
+      "url": "https://docs.immich.app/install/docker-compose/",
+      "status": 200
+    },
+    "immich_storage_template": {
+      "url": "https://docs.immich.app/administration/storage-template/",
+      "status": 200
+    },
+    "immich_backup": {
+      "url": "https://docs.immich.app/administration/backup-and-restore/",
+      "status": 200
+    },
+    "tailscale_docs": {
+      "url": "https://tailscale.com/docs",
+      "status": 200
+    },
+    "dokploy_docs": {
+      "url": "https://docs.dokploy.com/docs/core",
+      "status": 200
+    },
+    "n8n_docs": {
+      "url": "https://docs.n8n.io/",
+      "status": 200
+    },
+    "n8n_env": {
+      "url": "https://docs.n8n.io/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables",
+      "status": 200
+    },
+    "n8n_queue": {
+      "url": "https://docs.n8n.io/deploy/host-n8n/configure-n8n/scaling/enable-queue-mode",
+      "status": 200
+    },
+    "n8n_webhook": {
+      "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook",
+      "status": 200
+    },
+    "n8n_ollama": {
+      "url": "https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.lmchatollama",
+      "status": 200
+    },
+    "nocodb_docs": {
+      "url": "https://nocodb.com:443/docs/product",
+      "status": 200
+    },
+    "owasp_api": {
+      "url": "https://api-security.owasp.org/",
+      "status": 200
+    },
+    "palantir_docs": {
+      "url": "https://www.palantir.com/docs",
+      "status": 200
+    },
+    "anthropic_docs": {
+      "url": "https://platform.claude.com/docs/en/home",
+      "status": 200
+    },
+    "hubspot_docs": {
+      "url": "https://developers.hubspot.com/docs/api-reference/latest/overview",
+      "status": 200
+    },
+    "cisa_cyber": {
+      "url": "https://www.cisa.gov/cybersecurity-awareness-month",
+      "status": 200
+    },
+    "cloudflare_tunnel_limits": {
+      "url": "https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/",
+      "status": 200
+    },
+    "cloudflare_waf_limits": {
+      "url": "https://developers.cloudflare.com/waf/reference/legacy/",
+      "status": 200
+    }
+  },
+  "failed_urls": {
+    "raspberrypi_docs": {
+      "url": "https://www.raspberrypi.com/documentation/",
+      "status": 403
+    }
+  }
+}

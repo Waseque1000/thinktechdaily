@@ -15,7 +15,7 @@
   <meta name="description" content="Learn how to implement MCP server SSO using OAuth 2.1, OIDC, PKCE, RFC 9728 metadata, JWKS verification, and claim-to-tool RBAC for Okta, Entra ID, and Auth0.">
   <meta name="keywords" content="MCP server SSO, OAuth 2.1 MCP authorization, RFC 9728 protected resource metadata, Okta MCP integration, Microsoft Entra ID MCP, JWKS token verification">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <link rel="canonical" href="https://thinktechdaily.com/articles/connect-mcp-server-customer-identity-provider-sso.html">
+  <link rel="canonical" href="https://www.thinktechdaily.com/articles/connect-mcp-server-customer-identity-provider-sso.html">
   <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
 
   <!-- Open Graph & Twitter -->
@@ -23,9 +23,10 @@
   <meta property="og:site_name" content="Think Tech Daily">
   <meta property="og:title" content="How to Connect an MCP Server to a Customer’s Identity Provider for SSO">
   <meta property="og:description" content="Learn how to implement MCP server SSO using OAuth 2.1, OIDC, PKCE, RFC 9728 metadata, JWKS verification, and claim-to-tool RBAC for Okta, Entra ID, and Auth0.">
-  <meta property="og:url" content="https://thinktechdaily.com/articles/connect-mcp-server-customer-identity-provider-sso.html">
+  <meta property="og:url" content="https://www.thinktechdaily.com/articles/connect-mcp-server-customer-identity-provider-sso.html">
   <meta property="og:image" content="https://www.bing.com/th?id=OIP.X1Y2sQWUnGpZyG8zKburKwHaFj&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
   <meta property="article:published_time" content="2026-12-26">
+  <meta property="article:modified_time" content="2026-12-31">
   <meta property="article:section" content="Cybersecurity">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="How to Connect an MCP Server to a Customer’s Identity Provider for SSO">
@@ -43,7 +44,7 @@
     "https://www.bing.com/th?id=OIP.X1Y2sQWUnGpZyG8zKburKwHaFj&w=948&h=548&c=7&rs=1"
   ],
   "datePublished": "2026-12-26",
-  "dateModified": "2026-12-26",
+  "dateModified": "2026-12-31",
   "wordCount": 1957,
   "articleSection": "Cybersecurity",
   "author": {
@@ -53,11 +54,11 @@
   "publisher": {
     "@type": "Organization",
     "name": "Think Tech Daily",
-    "url": "https://thinktechdaily.com/"
+    "url": "https://www.thinktechdaily.com/"
   },
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": "https://thinktechdaily.com/articles/connect-mcp-server-customer-identity-provider-sso.html"
+    "@id": "https://www.thinktechdaily.com/articles/connect-mcp-server-customer-identity-provider-sso.html"
   }
 }
 </script>
@@ -70,19 +71,19 @@
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://thinktechdaily.com/"
+      "item": "https://www.thinktechdaily.com/"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Cybersecurity",
-      "item": "https://thinktechdaily.com/category.html?cat=cybersecurity"
+      "item": "https://www.thinktechdaily.com/category.html?cat=cybersecurity"
     },
     {
       "@type": "ListItem",
       "position": 3,
       "name": "How to Connect an MCP Server to a Customer’s Identity Provider for SSO",
-      "item": "https://thinktechdaily.com/articles/connect-mcp-server-customer-identity-provider-sso.html"
+      "item": "https://www.thinktechdaily.com/articles/connect-mcp-server-customer-identity-provider-sso.html"
     }
   ]
 }
@@ -217,7 +218,9 @@
               </div>
 
               <div class="article-byline__meta">
-                <time datetime="2026-12-26">Dec 26, 2026</time>
+                <time datetime="2026-12-26">Published Dec 26, 2026</time>
+                <span aria-hidden="true">•</span>
+                <time datetime="2026-12-31" class="article-updated-date">Updated Dec 31, 2026</time>
                 <span aria-hidden="true">•</span>
                 <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>10 min read</span></span>
               </div>
@@ -237,7 +240,8 @@
         <div class="article-layout">
           <aside class="article-sidebar" aria-label="Article outline and sharing">
             <div class="article-toc-card">
-              <h2 class="article-toc__title">Table of Contents</h2>
+              <aside class="article-callout article-callout--info" id="mcp-oauth21-spec-note"><div class="article-callout__title">MCP OAuth 2.1 &amp; Streamable HTTP Compliance</div><p>Under the current Model Context Protocol (MCP) specification (now stewarded by the Linux Foundation&rsquo;s Agentic AI Foundation), remote Streamable HTTP servers act as <strong>OAuth 2.1 Resource Servers</strong>: advertise <strong>RFC 9728</strong> Protected Resource Metadata, require <strong>RFC 8707</strong> Resource Indicators + PKCE (S256), and strictly forbid token passthrough.</p></aside>
+<h2 class="article-toc__title">Table of Contents</h2>
               <ul class="toc-list" id="article-toc-list">
                 <li class="toc-item toc-item--h2"><a href="#why-static-api-keys-fail-enterprise-mcp-reviews" data-toc-link="why-static-api-keys-fail-enterprise-mcp-reviews">Why Static API Keys Fail Enterprise Security Reviews</a></li>
                 <li class="toc-item toc-item--h2"><a href="#mcp-oauth-2-1-discovery-and-pkce-architecture" data-toc-link="mcp-oauth-2-1-discovery-and-pkce-architecture">MCP OAuth 2.1 Discovery and PKCE Architecture</a></li>
@@ -250,6 +254,7 @@
                 <li class="toc-item toc-item--h3"><a href="#can-an-mcp-server-support-multiple-customer-idps-at-the-same-time" data-toc-link="can-an-mcp-server-support-multiple-customer-idps-at-the-same-time">Can an MCP server support multiple customer IdPs at the same time?</a></li>
                 <li class="toc-item toc-item--h3"><a href="#why-does-microsoft-entra-id-sometimes-return-opaque-or-unverifiable-tokens" data-toc-link="why-does-microsoft-entra-id-sometimes-return-opaque-or-unverifiable-tokens">Why does Microsoft Entra ID sometimes return opaque or unverifiable tokens?</a></li>
                 <li class="toc-item toc-item--h3"><a href="#is-filtering-tools-list-enough-to-secure-privileged-mcp-tools" data-toc-link="is-filtering-tools-list-enough-to-secure-privileged-mcp-tools">Is filtering tools/list enough to secure privileged MCP tools?</a></li>
+              <li class="toc-item toc-item--h2"><a href="#references" data-toc-link="references">References &amp; Official Documentation</a></li>
               </ul>
 
               <div class="article-share-box">
@@ -422,7 +427,14 @@ export function filterAuthorizedTools&lt;T extends { name: string }&gt;(
 </ul>
 </aside>
 <h2 id="conclusion">Conclusion</h2><p>Connecting an MCP server to a customer’s Identity Provider transforms an experimental AI connector into a governable enterprise service. By pairing RFC 9728 Protected Resource Metadata with OAuth 2.1 PKCE and RFC 8707 audience binding, verifying signatures against cached IdP JWKS endpoints, and enforcing claim-to-tool RBAC on both <code>tools/list</code> and <code>tools/call</code>, you eliminate shared secrets and align AI tool access with your customer’s existing zero-trust controls.</p><h2 id="frequently-asked-questions">Frequently Asked Questions</h2><h3 id="can-an-mcp-server-support-multiple-customer-idps-at-the-same-time">Can an MCP server support multiple customer IdPs at the same time?</h3><p>Yes. Route each enterprise customer through a dedicated subdomain or tenant path prefix so /.well-known/oauth-protected-resource returns that specific tenant’s authorization_servers list, issuer, and audience. Your token verifier then selects the matching JWKS URI and claim mapping based on the resolved tenant context.</p><h3 id="why-does-microsoft-entra-id-sometimes-return-opaque-or-unverifiable-tokens">Why does Microsoft Entra ID sometimes return opaque or unverifiable tokens?</h3><p>If your client requests only Microsoft Graph scopes (like User.Read) instead of a custom scope exposed by your MCP server’s App Registration, Entra ID issues a token intended for Microsoft Graph whose signature cannot be verified by your server. Define a custom api:// scope on your MCP App Registration and require it in scopes_supported.</p><h3 id="is-filtering-tools-list-enough-to-secure-privileged-mcp-tools">Is filtering tools/list enough to secure privileged MCP tools?</h3><p>No. Filtering tools/list only hides tool definitions from the LLM prompt context. A modified client, replay script, or prompt-injection attack can still submit a direct JSON-RPC tools/call request for a privileged tool name, so you must enforce scope and role checks inside every tool execution handler.</p>
-              <div class="article-tags"><span class="badge badge--navy">MCP Security</span><span class="badge badge--navy">Enterprise SSO</span><span class="badge badge--navy">OAuth 2.1</span></div>
+              
+<h2 id="references">References &amp; Official Documentation</h2>
+<ul>
+  <li><a href="https://modelcontextprotocol.io/specification/latest/basic/authorization" target="_blank" rel="noopener noreferrer">MCP Authorization Specification (OAuth 2.1)</a></li>
+  <li><a href="https://www.rfc-editor.org/rfc/rfc9728" target="_blank" rel="noopener noreferrer">RFC 9728 — OAuth 2.0 Protected Resource Metadata</a></li>
+  <li><a href="https://www.rfc-editor.org/rfc/rfc8707" target="_blank" rel="noopener noreferrer">RFC 8707 — Resource Indicators for OAuth 2.0</a></li>
+</ul>
+<div class="article-tags"><span class="badge badge--navy">MCP Security</span><span class="badge badge--navy">Enterprise SSO</span><span class="badge badge--navy">OAuth 2.1</span></div>
             </div>
 
             <section class="author-box" aria-label="About the author">

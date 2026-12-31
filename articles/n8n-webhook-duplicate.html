@@ -11,11 +11,11 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
   </script>
-  <title>n8n Webhook Triggering Twice: Why Webhooks Retry &amp; How to Stop Duplicates | Think Tech Daily</title>
+  <title>n8n Webhook Triggering Twice: Stop Retries &amp; Duplicates | Think Tech Daily</title>
   <meta name="description" content="Stop an n8n webhook triggering twice: diagnose why webhooks retry repeatedly, fix slow HTTP 200 acknowledgments, and enforce atomic idempotency keys.">
   <meta name="keywords" content="n8n webhook triggering twice, why are webhooks retrying repeatedly, n8n webhook duplicate execution fix, webhook idempotency key n8n, stop duplicate webhook retries n8n">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <link rel="canonical" href="https://thinktechdaily.com/articles/n8n-webhook-duplicate.html">
+  <link rel="canonical" href="https://www.thinktechdaily.com/articles/n8n-webhook-duplicate.html">
   <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
 
   <!-- Open Graph & Twitter -->
@@ -23,15 +23,15 @@
   <meta property="og:site_name" content="Think Tech Daily">
   <meta property="og:title" content="n8n Webhook Triggering Twice: Why Webhooks Retry &amp; How to Stop Duplicates">
   <meta property="og:description" content="Stop an n8n webhook triggering twice: diagnose why webhooks retry repeatedly, fix slow HTTP 200 acknowledgments, and enforce atomic idempotency keys.">
-  <meta property="og:url" content="https://thinktechdaily.com/articles/n8n-webhook-duplicate.html">
-  <meta property="og:image" content="https://www.bing.com/th?id=OIP.r1bXysKCXcF0naHtpoQAbwHaDZ&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+  <meta property="og:url" content="https://www.thinktechdaily.com/articles/n8n-webhook-duplicate.html">
+  <meta property="og:image" content="https://cdn.hashnode.com/res/hashnode/image/upload/v1683888339074/95a4774a-1b35-424d-83e0-3f6975b82f26.png">
   <meta property="article:published_time" content="2026-11-23">
-  <meta property="article:modified_time" content="2026-12-27">
+  <meta property="article:modified_time" content="2026-12-31">
   <meta property="article:section" content="Software &amp; Applications">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="n8n Webhook Triggering Twice: Why Webhooks Retry &amp; How to Stop Duplicates">
   <meta name="twitter:description" content="Stop an n8n webhook triggering twice: diagnose why webhooks retry repeatedly, fix slow HTTP 200 acknowledgments, and enforce atomic idempotency keys.">
-  <meta name="twitter:image" content="https://www.bing.com/th?id=OIP.r1bXysKCXcF0naHtpoQAbwHaDZ&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
+  <meta name="twitter:image" content="https://cdn.hashnode.com/res/hashnode/image/upload/v1683888339074/95a4774a-1b35-424d-83e0-3f6975b82f26.png">
 
   <script type="application/ld+json">
 {
@@ -41,11 +41,11 @@
   "description": "Stop an n8n webhook triggering twice: diagnose why webhooks retry repeatedly, fix slow HTTP 200 acknowledgments, and enforce atomic idempotency keys.",
   "keywords": "n8n webhook triggering twice, why are webhooks retrying repeatedly, n8n webhook duplicate execution fix, webhook idempotency key n8n, stop duplicate webhook retries n8n",
   "image": [
-    "https://www.bing.com/th?id=OIP.r1bXysKCXcF0naHtpoQAbwHaDZ&w=948&h=548&c=7&rs=1"
+    "https://cdn.hashnode.com/res/hashnode/image/upload/v1683888339074/95a4774a-1b35-424d-83e0-3f6975b82f26.png"
   ],
   "datePublished": "2026-11-23",
-  "dateModified": "2026-12-27",
-  "wordCount": 2506,
+  "dateModified": "2026-12-31",
+  "wordCount": 1275,
   "articleSection": "Software & Applications",
   "author": {
     "@type": "Organization",
@@ -54,14 +54,14 @@
   "publisher": {
     "@type": "Organization",
     "name": "Think Tech Daily",
-    "url": "https://thinktechdaily.com/"
+    "url": "https://www.thinktechdaily.com/"
   },
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": "https://thinktechdaily.com/articles/n8n-webhook-duplicate.html"
+    "@id": "https://www.thinktechdaily.com/articles/n8n-webhook-duplicate.html"
   }
 }
-</script>
+  </script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -71,23 +71,23 @@
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://thinktechdaily.com/"
+      "item": "https://www.thinktechdaily.com/"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Software & Applications",
-      "item": "https://thinktechdaily.com/category.html?cat=software"
+      "item": "https://www.thinktechdaily.com/category.html?cat=software"
     },
     {
       "@type": "ListItem",
       "position": 3,
       "name": "n8n Webhook Triggering Twice: Why Webhooks Retry & How to Stop Duplicates",
-      "item": "https://thinktechdaily.com/articles/n8n-webhook-duplicate.html"
+      "item": "https://www.thinktechdaily.com/articles/n8n-webhook-duplicate.html"
     }
   ]
 }
-</script>
+  </script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -98,7 +98,7 @@
       "name": "Can a slow n8n webhook response cause the sender to send the request twice?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. A sender may retry when acknowledgement is slow or unsuccessful, even while the first n8n execution continues. Check the provider’s current retry rules and response logs. Then acknowledge after durable receipt and use the event ID to prevent repeated processing."
+        "text": "Yes. Senders retry whenever acknowledgment exceeds their SLA even while the first execution keeps running. Acknowledge immediately after durable receipt and deduplicate by event ID."
       }
     },
     {
@@ -106,7 +106,7 @@
       "name": "Should I add a delay node to stop an n8n webhook duplicate?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. A delay changes timing but doesn’t deduplicate. Two requests can still pass through, and concurrent executions can race before either finishes. Store a stable idempotency key with an atomic uniqueness check before the irreversible action. Then investigate the sender, URL, proxy, or workflow path."
+        "text": "No. A Wait node shifts timing without deduplicating, leaving concurrent races wide open. Use a unique database constraint or Redis SET NX lock instead."
       }
     },
     {
@@ -114,15 +114,15 @@
       "name": "How do I know whether Test and Production webhook URLs caused the duplicate?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Check the caller configuration, browser network log, proxy access log, and n8n executions for both paths. If one event reached both URLs, two configured endpoints received traffic. Keep only the intended URL, then repeat a controlled test."
+        "text": "Inspect caller configs, proxy logs, and n8n execution paths for both /webhook-test/ and /webhook/. Remove the unused endpoint and re-test one controlled event."
       }
     },
     {
       "@type": "Question",
-      "name": "Why are webhooks retrying repeatedly even when my n8n execution log shows green Success?",
+      "name": "Why are webhooks retrying repeatedly even when n8n shows green Success?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A workflow taking 18 seconds to finish looks green in n8n, yet callers like Slack (3-second timeout) or Stripe/Shopify (5-to-10-second timeout) already closed the socket and queued an automatic retry at second 5. Switch the Webhook node to respond immediately via a Respond to Webhook node right after signature verification."
+        "text": "A workflow finishing in 18 seconds looks green in n8n while Slack (3s) or Stripe/Shopify (5-10s) already timed out and queued retries. Switch to immediate acknowledgment via Respond to Webhook."
       }
     },
     {
@@ -130,12 +130,12 @@
       "name": "Can Redis SET NX replace PostgreSQL for n8n webhook deduplication?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, provided Redis persistence (AOF) is enabled and your TTL exceeds the sender's maximum retry window (for example, 'SET webhook:stripe:evt_123 1 NX EX 259200' for Stripe's 72-hour retry window). PostgreSQL UNIQUE constraints offer stronger durability across host reboots if you already run Postgres for n8n."
+        "text": "Yes, if Redis AOF persistence is enabled and TTL exceeds the sender's retry window (e.g. SET webhook:stripe:evt_123 1 NX EX 259200 for 72h). PostgreSQL UNIQUE constraints offer stronger durability across restarts if Postgres is already deployed."
       }
     }
   ]
 }
-</script>
+  </script>
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -191,7 +191,7 @@
       <div class="mobile-nav__list">
         <a class="mobile-nav__link" href="../index.html">Home</a>
         <a class="mobile-nav__link" href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a>
-        <a class="mobile-nav__link" href="../category.html?cat=software">Software</a>
+        <a class="mobile-nav__link is-active" href="../category.html?cat=software">Software</a>
         <a class="mobile-nav__link" href="../category.html?cat=gadgets">Gadgets</a>
         <a class="mobile-nav__link" href="../category.html?cat=cybersecurity">Cybersecurity</a>
         <a class="mobile-nav__link" href="../category.html?cat=tech-news">Tech News</a>
@@ -234,9 +234,11 @@
               </div>
 
               <div class="article-byline__meta">
-                <time datetime="2026-12-27">Dec 27, 2026</time>
+                <time datetime="2026-11-23">Published Nov 23, 2026</time>
                 <span aria-hidden="true">•</span>
-                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>13 min read</span></span>
+                <time datetime="2026-12-31" class="article-updated-date">Updated Dec 31, 2026</time>
+                <span aria-hidden="true">•</span>
+                <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>6 min read</span></span>
               </div>
             </div>
           </div>
@@ -245,7 +247,7 @@
 
       <figure class="article-hero-figure" id="article-hero-figure">
         <div class="article-hero-figure__frame">
-          <img src="https://www.bing.com/th?id=OIP.r1bXysKCXcF0naHtpoQAbwHaDZ&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Webhook deduplication architecture in n8n showing immediate HTTP 200 ack and atomic PostgreSQL ON CONFLICT idempotency lock" width="948" height="548" fetchpriority="high" referrerpolicy="no-referrer">
+          <img src="https://cdn.hashnode.com/res/hashnode/image/upload/v1683888339074/95a4774a-1b35-424d-83e0-3f6975b82f26.png" alt="Webhook deduplication architecture in n8n showing immediate HTTP 200 ack and atomic PostgreSQL ON CONFLICT idempotency lock" title="API Architectures: REST, GraphQL, WebSockets, Webhooks" width="2293" height="934" fetchpriority="high" referrerpolicy="no-referrer">
           <figcaption>Fast acknowledgment stops timeout-induced sender retries, while an atomic database idempotency key guarantees at-most-once side effects even when duplicates arrive.</figcaption>
         </div>
       </figure>
@@ -257,30 +259,31 @@
               <h2 class="article-toc__title">Table of Contents</h2>
               <ul class="toc-list" id="article-toc-list">
                 <li class="toc-item toc-item--h2"><a href="#what-you-are-seeing" data-toc-link="what-you-are-seeing">What you are seeing</a></li>
-                <li class="toc-item toc-item--h2"><a href="#before-you-start" data-toc-link="before-you-start">Before you start</a></li>
-                <li class="toc-item toc-item--h2"><a href="#correlate-the-request-execution-and-side-effect" data-toc-link="correlate-the-request-execution-and-side-effect">Correlate the request, execution, and side effect</a></li>
-                <li class="toc-item toc-item--h2"><a href="#check-the-test-and-production-webhook-urls" data-toc-link="check-the-test-and-production-webhook-urls">Check the Test and Production webhook URLs</a></li>
-                <li class="toc-item toc-item--h2"><a href="#fix-the-source-then-protect-the-side-effect" data-toc-link="fix-the-source-then-protect-the-side-effect">Fix the source, then protect the side effect</a></li>
-                <li class="toc-item toc-item--h2"><a href="#acknowledge-quickly-without-losing-the-event" data-toc-link="acknowledge-quickly-without-losing-the-event">Acknowledge quickly without losing the event</a></li>
-                <li class="toc-item toc-item--h2"><a href="#test-the-fix-without-causing-another-duplicate" data-toc-link="test-the-fix-without-causing-another-duplicate">Test the fix without causing another duplicate</a></li>
-                <li class="toc-item toc-item--h2"><a href="#gsc-why-webhooks-retry-repeatedly-diagnosis-table" data-toc-link="gsc-why-webhooks-retry-repeatedly-diagnosis-table">Why Are Webhooks Retrying Repeatedly? Sender Behavior &amp; Root-Cause Matrix</a></li>
-                <li class="toc-item toc-item--h3"><a href="#gsc-atomic-redis-and-postgres-idempotency-locks" data-toc-link="gsc-atomic-redis-and-postgres-idempotency-locks">Enforcing Atomic Concurrency-Safe Idempotency Before Side Effects</a></li>
-                <li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
-                <li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
-                <li class="toc-item toc-item--h3"><a href="#can-a-slow-n8n-webhook-response-cause-the-sender-to-send-the-request-twi" data-toc-link="can-a-slow-n8n-webhook-response-cause-the-sender-to-send-the-request-twi">Can a slow n8n webhook response cause the sender to send the request twice?</a></li>
-                <li class="toc-item toc-item--h3"><a href="#should-i-add-a-delay-node-to-stop-an-n8n-webhook-duplicate" data-toc-link="should-i-add-a-delay-node-to-stop-an-n8n-webhook-duplicate">Should I add a delay node to stop an n8n webhook duplicate?</a></li>
-                <li class="toc-item toc-item--h3"><a href="#how-do-i-know-whether-test-and-production-webhook-urls-caused-the-duplic" data-toc-link="how-do-i-know-whether-test-and-production-webhook-urls-caused-the-duplic">How do I know whether Test and Production webhook URLs caused the duplicate?</a></li>
-                <li class="toc-item toc-item--h3"><a href="#why-are-webhooks-retrying-repeatedly-even-when-my-n8n-execution-log-show" data-toc-link="why-are-webhooks-retrying-repeatedly-even-when-my-n8n-execution-log-show">Why are webhooks retrying repeatedly even when my n8n execution log shows green Success?</a></li>
-                <li class="toc-item toc-item--h3"><a href="#can-redis-set-nx-replace-postgresql-for-n8n-webhook-deduplication" data-toc-link="can-redis-set-nx-replace-postgresql-for-n8n-webhook-deduplication">Can Redis SET NX replace PostgreSQL for n8n webhook deduplication?</a></li>
+<li class="toc-item toc-item--h2"><a href="#before-you-start" data-toc-link="before-you-start">Before you start</a></li>
+<li class="toc-item toc-item--h2"><a href="#correlate-request-execution-action" data-toc-link="correlate-request-execution-action">Correlate the request, execution, and side effect</a></li>
+<li class="toc-item toc-item--h2"><a href="#check-test-and-production-urls" data-toc-link="check-test-and-production-urls">Check Test and Production webhook URLs</a></li>
+<li class="toc-item toc-item--h2"><a href="#fix-source-and-protect-side-effects" data-toc-link="fix-source-and-protect-side-effects">Fix the source, then protect the side effect</a></li>
+<li class="toc-item toc-item--h2"><a href="#acknowledge-quickly-durably" data-toc-link="acknowledge-quickly-durably">Acknowledge quickly without losing the event</a></li>
+<li class="toc-item toc-item--h2"><a href="#test-without-causing-duplicates" data-toc-link="test-without-causing-duplicates">Test the fix without causing another duplicate</a></li>
+<li class="toc-item toc-item--h2"><a href="#why-webhooks-retry-repeatedly-matrix" data-toc-link="why-webhooks-retry-repeatedly-matrix">Why are webhooks retrying repeatedly? Sender behavior &amp; root-cause matrix</a></li>
+<li class="toc-item toc-item--h3"><a href="#atomic-postgres-idempotency-locks" data-toc-link="atomic-postgres-idempotency-locks">Enforcing atomic concurrency-safe idempotency in PostgreSQL</a></li>
+<li class="toc-item toc-item--h2"><a href="#conclusion" data-toc-link="conclusion">Conclusion</a></li>
+<li class="toc-item toc-item--h2"><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently Asked Questions</a></li>
+<li class="toc-item toc-item--h3"><a href="#slow-response-causes-double-webhook" data-toc-link="slow-response-causes-double-webhook">Can a slow n8n webhook response cause the sender to send the request twice?</a></li>
+<li class="toc-item toc-item--h3"><a href="#should-i-add-delay-node-to-stop-duplicates" data-toc-link="should-i-add-delay-node-to-stop-duplicates">Should I add a delay node to stop an n8n webhook duplicate?</a></li>
+<li class="toc-item toc-item--h3"><a href="#did-test-and-prod-urls-cause-duplicate" data-toc-link="did-test-and-prod-urls-cause-duplicate">How do I know whether Test and Production webhook URLs caused the duplicate?</a></li>
+<li class="toc-item toc-item--h3"><a href="#why-webhooks-retry-when-green-success" data-toc-link="why-webhooks-retry-when-green-success">Why are webhooks retrying repeatedly even when n8n shows green Success?</a></li>
+<li class="toc-item toc-item--h3"><a href="#redis-set-nx-vs-postgres-dedup" data-toc-link="redis-set-nx-vs-postgres-dedup">Can Redis SET NX replace PostgreSQL for n8n webhook deduplication?</a></li>
+<li class="toc-item toc-item--h2"><a href="#references" data-toc-link="references">References &amp; Official Documentation</a></li>
               </ul>
 
               <div class="article-share-box">
                 <span class="article-share-box__label">Share this guide</span>
                 <div class="share-buttons">
-                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=n8n%20Webhook%20Triggering%20Twice%3A%20Why%20Webhooks%20Retry%20%26%20How%20to%20Stop%20Duplicates&amp;url=https%3A//thinktechdaily.com/articles/n8n-webhook-duplicate.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                  <a class="share-btn" href="https://twitter.com/intent/tweet?text=n8n%20Webhook%20Triggering%20Twice%3A%20Why%20Webhooks%20Retry%20%26%20How%20to%20Stop%20Duplicates&amp;url=https%3A//www.thinktechdaily.com/articles/n8n-webhook-duplicate.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
                     <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X
                   </a>
-                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//thinktechdaily.com/articles/n8n-webhook-duplicate.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//www.thinktechdaily.com/articles/n8n-webhook-duplicate.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
                     <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg> LinkedIn
                   </a>
                   <button class="share-btn" id="share-copy-link" type="button">
@@ -294,20 +297,16 @@
 
           <div>
             <div class="article-prose" id="article-prose">
-<p class="article-lead">Debugging an <strong><a href="n8n-webhook-404-not-registered-fix.html" data-interlink="true">n8n webhook</a> triggering twice</strong>—or answering <em>why are webhooks retrying repeatedly</em> every few minutes—starts with accepting a core rule of distributed systems: Stripe, Shopify, GitHub, HubSpot, and Slack all guarantee <strong>at-least-once</strong> delivery, never exactly-once delivery. Stopping duplicate side effects permanently requires both fixing why your endpoint failed to acknowledge within the sender&rsquo;s timeout window and enforcing an atomic idempotency lock before executing downstream mutations.</p>
+<p class="article-lead">Debugging an <strong><a href="n8n-webhook-404-not-registered-fix.html" data-interlink="true">n8n webhook</a> triggering twice</strong>—or answering why webhooks retry repeatedly—starts with one rule of distributed systems: Stripe, Shopify, GitHub, HubSpot, and Slack all guarantee <strong>at-least-once</strong> delivery, never exactly-once. Stopping duplicate side effects permanently requires acknowledging within the sender&#x27;s timeout window and enforcing an atomic idempotency lock before any downstream mutation runs.</p>
 <h2 id="what-you-are-seeing">What you are seeing</h2>
-<p>First, determine whether the duplicate involves requests, executions, or actions. One business event can produce two visible executions, two emails or records, or two actions inside one execution. These cases differ, so each needs a different fix.</p>
-<p>A browser can submit twice after a refresh, double-click, repeated form submission, or client-side code that calls the submit handler twice. An OPTIONS request is usually a CORS preflight, not another business event. Compare its method and payload with the POST request before counting it as a duplicate. A sender may also retry when the first response is slow or unsuccessful, while the original n8n execution continues.</p>
-<p>Before changing the workflow, check one controlled event. Count n8n executions, then count downstream actions separately. Two executions with different execution IDs mean two deliveries reached n8n, or infrastructure exposed the request twice. One execution with multiple items may come from a split, loop, merge, or branch. One execution with one incoming item but duplicate emails or records usually means a later node ran twice, branch or merge logic is wrong, or a downstream retry occurred.</p>
+<p>First identify whether the duplicate happens at the request, execution, or action layer. Two separate execution IDs mean two deliveries arrived (or infrastructure routed twice). One execution causing two emails or CRM rows points to branching, loops, merges, or multiple incoming items inside your workflow. Note that an <code>OPTIONS</code> request before a <code>POST</code> is a normal CORS preflight, not a duplicate event.</p>
 <aside class="article-callout article-callout--tip" data-highlight-box="true">
-<div class="article-callout__title">Check Timestamp Gap Between Duplicate Executions First</div>
-<p>Open n8n Executions and compare start timestamps on the two duplicate runs. If they arrived within 50 milliseconds of each other, two subscriptions are registered upstream; if the second arrived exactly 3, 5, 15, or 100 seconds after the first, the sender timed out waiting for your HTTP 200 response and retried.</p>
+<div class="article-callout__title">Check the Timestamp Gap Between Duplicate Executions First</div>
+<p>Compare start timestamps inside n8n Executions. If two runs arrived within ~50 ms, two webhook subscriptions are registered upstream. If the second arrived exactly 3, 5, 15, or 100 seconds later, the sender timed out waiting for HTTP <code>200</code> (or hit <a href="https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-524/" target="_blank" rel="noopener noreferrer">Cloudflare&#x27;s 100s Error 524</a>) and retried automatically.</p>
 </aside>
 <h2 id="before-you-start">Before you start</h2>
-<p>First, stop tests that could create real effects. Pause production tests that might send another email, charge a customer, create a booking, or write another record. Use a test destination or diagnostic table until you understand the duplicate path.</p>
-<p>Save the current workflow and relevant endpoint or proxy settings. This lets you roll back a change. Redact secrets from screenshots and logs. If both test and production endpoints might be configured, identify them before sending another request.</p>
-<p>The Webhook node’s response options and interface depend on your n8n version and deployment. Check the current official n8n documentation for your installation before changing response mode, status codes, queue behavior, or proxy settings.</p>
-<figure class="article-inline-figure"><img src="https://www.bing.com/th?id=OIP.1f6-_T7l8RGJAj4OqyAXywHaDp&amp;w=624&amp;h=352&amp;c=7&amp;rs=1" alt="Diagnostic timeline comparing concurrent duplicate sender deliveries against sequential timeout-driven webhook retries" width="624" height="352" loading="lazy" referrerpolicy="no-referrer"><figcaption>Inspecting inter-arrival delta (0.05s parallel vs 5.0s/30.0s spaced) immediately reveals whether two webhooks are registered or the sender timed out waiting for HTTP 200.</figcaption></figure>
+<p>Pause live actions that charge cards, send customer emails, or create duplicate tickets while diagnosing. Export a backup of the workflow JSON and verify webhook settings against the <a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook" target="_blank" rel="noopener noreferrer">n8n Webhook node docs</a>.</p>
+<figure class="article-inline-figure"><img src="https://easyparser.com/assets/img/blog/bulk-api-automation-tutorial/webhook-flow.jpg" alt="Diagnostic timeline comparing concurrent duplicate sender deliveries against sequential timeout-driven webhook retries" width="1536" height="1024" loading="lazy" referrerpolicy="no-referrer"><figcaption>Inspecting inter-arrival delta (0.05s parallel vs 5.0s/30.0s spaced) immediately reveals whether two webhooks are registered or the sender timed out waiting for HTTP 200.</figcaption></figure>
 <aside class="article-callout" data-interlink-box="true" aria-label="Related Guides">
 <div class="article-callout__title">Related Guides</div>
 <ul class="article-callout__list">
@@ -315,70 +314,56 @@
   <li><a href="n8n-webhook-413-payload-too-large.html" data-interlink="true">n8n Webhook 413 Payload Too Large: Trace the Limit &amp; Fix Safely</a></li>
 </ul>
 </aside>
-<h2 id="correlate-the-request-execution-and-side-effect">Correlate the request, execution, and side effect</h2>
-<p>Start by linking one request to one execution and one downstream action. Open the workflow’s Executions view and compare suspicious runs. Record each execution ID, start time, status, item count, and data visible at the Webhook node. Don’t rely on the editor alone; headers, raw payloads, and timestamps help more.</p>
-<p>Use this order:</p>
-<ol><li>Choose one business event and count its n8n executions.</li><li>Compare the execution IDs, start times, and incoming item counts.</li><li>Compare the raw payload, event ID, idempotency key, HTTP method, and relevant request headers.</li><li>Check the sender’s delivery or request log for the same time window.</li><li>Check the reverse-proxy or gateway access log, if one is in the request path.</li><li>Count downstream actions separately and inspect the provider’s request log.</li></ol>
-<p>For each request, retain the timestamp with timezone, HTTP method, path, response status, response time, request ID, event ID, relevant headers, and a redacted payload. A gateway may add its own request ID. That does not show how many requests the original sender made, so compare every available log.</p>
-<div class="table-wrap"><table><thead><tr><th>Evidence</th><th>Likely direction</th><th>Next check</th></tr></thead><tbody><tr><td>Two requests with different event or request IDs</td><td>Sender, browser, or client behavior</td><td>Inspect delivery logs and submit behavior</td></tr><tr><td>Same event ID at close times, with a slow first response</td><td>Upstream retry</td><td>Check the sender’s response window and response log</td></tr><tr><td>OPTIONS followed by one POST</td><td>Preflight plus one business request</td><td>Compare methods and process only the business request</td></tr><tr><td>Test and Production URLs both receive traffic</td><td>Two configured endpoint paths</td><td>Check the caller and Webhook node URLs</td></tr><tr><td>One request in sender and proxy logs, two n8n executions</td><td>Infrastructure, registration, platform, or deployment issue</td><td>Preserve logs and check current n8n support guidance</td></tr><tr><td>One execution and two actions</td><td>Workflow logic or downstream retry</td><td>Inspect branches, loops, merges, and provider logs</td></tr></tbody></table></div>
-<p>Two n8n executions alone don’t prove an n8n bug. If the sender and proxy each show one request but n8n shows two executions milliseconds apart, stop editing the workflow repeatedly. Preserve the evidence. Similar cases have been reported as possible load-balancer or webhook-registration problems. Check current n8n service information and deployment-specific support channels before applying that explanation to your instance.</p>
-<h2 id="check-the-test-and-production-webhook-urls">Check the Test and Production webhook URLs</h2>
-<p>First, confirm which endpoint received the event. Check the caller configuration, browser network log, proxy access log, and n8n executions for both paths. The Test URL is for listening while you test. The Production URL is for an active workflow. Labels and exact behavior can vary by n8n version and deployment, so verify the current official documentation for your installation.</p>
-<p>If the same event reached both paths, n8n didn’t duplicate one request. Two configured endpoints received traffic. Keep only the intended URL in the caller. Stop the test listener when testing ends. Send one controlled event to Production only after the workflow is ready.</p>
-<p>If every log shows one URL but n8n creates two executions, return to the request, proxy, deployment, and platform evidence. Don’t add a delay.</p>
-<h2 id="fix-the-source-then-protect-the-side-effect">Fix the source, then protect the side effect</h2>
-<p>Fix the cause shown by the evidence, then protect the action. Make the smallest reversible change. A delay changes timing but doesn’t deduplicate requests. Concurrent executions can still create the same record or send the same message.</p>
-<ol><li>If the sender retried, make the receiver acknowledge within the sender’s documented response window. Check the sender’s current retry rules instead of assuming providers behave alike. Keep processing behind an idempotency check.</li><li>If a browser or form submitted twice, prevent repeat submission while the request is pending and make the server-side event key unique. Disabling a button alone isn’t enough because the server must still reject the same event.</li><li>If both webhook URLs were configured, remove the unintended URL from the caller and test one endpoint at a time.</li><li>If a proxy or gateway is involved, compare its route, retry, and timeout settings with the sender’s request log. Change one setting at a time and keep the previous configuration for rollback.</li><li>If one execution performs the action twice, inspect loops, branches, merges, retries, and child-workflow calls. Add temporary diagnostic data before the action node. Remove or reduce that logging after you know the cause.</li></ol>
-<p>Put the idempotency gate before the irreversible action. Use a stable event identifier, such as the provider’s event ID. Store it in a database table with a uniqueness constraint, or another durable store suited to the deployment. Claim the key atomically when the event arrives. If it already exists, return success and stop before creating the record, charging the customer, booking the slot, or sending the notification. This makes repeated delivery harmless.</p>
-<p>A payload hash can help when the provider supplies no event ID. It is weaker when two legitimate events can have identical payloads. Prefer a documented event identifier. Include the event type or account scope when the same ID could occur in more than one context. A Google Sheet may suit a small, low-risk build. A transactional database is better for concurrent production requests because the claim must be atomic.</p>
-<h2 id="acknowledge-quickly-without-losing-the-event">Acknowledge quickly without losing the event</h2>
-<p>Acknowledge quickly, but don’t rely on acknowledgement alone. For an important event, validate enough to identify it, record or enqueue it durably, acknowledge the request, and process it behind the idempotency gate. This reduces avoidable retries while keeping the event recoverable.</p>
-<p>The exact n8n response setup depends on the Webhook node, the Respond to Webhook node, your n8n version, and whether a queue or external worker is in front of the workflow. Check the current documentation for your deployment before changing it. The practical requirement is a quick intended response and a recoverable event before you claim successful receipt.</p>
-<p>Don’t return success before durable storage if losing the event would be unacceptable. Also avoid keeping the HTTP request open while a payment API, email provider, or other slow service works. The sender may retry while the original execution continues.</p>
-<p>Design acknowledgement and idempotency state together. If you acknowledge first and crash before storing the event, it can be lost. If you mark it processed before the action and crash during that action, a retry can be suppressed even though the action failed. For high-value actions, use durable states such as received, processing, and completed, with a recovery policy for interrupted work. Database and provider documentation for your stack should define the transaction and recovery details.</p>
-<h2 id="test-the-fix-without-causing-another-duplicate">Test the fix without causing another duplicate</h2>
-<p>Test with a harmless action before restoring real effects. The expected result is one incoming request, one n8n execution, one idempotency record, and one controlled output. Replaying the same event shouldn’t create another action. A new event ID should process once, so you can distinguish deduplication from rejecting every event.</p>
-<ol><li>Disable or replace real email, payment, booking, ticket, and record-creation nodes with a test destination or diagnostic table.</li><li>Save the current workflow and endpoint or proxy configuration so you can roll back.</li><li>Create one synthetic payload with a clearly marked event ID such as diagnostic-event-001. Don’t reuse a production event ID unless the provider specifically supports safe replay.</li><li>Send it once to the intended Test URL or Production URL, not both. Capture the sender log, proxy log, webhook response, and n8n execution ID.</li><li>Confirm that the response arrives within the sender’s documented window and that the event is durably recorded.</li><li>Replay the exact same payload and headers once. Confirm that a second delivery doesn’t create another action.</li><li>Send a new event ID and confirm that it is processed once. This distinguishes deduplication from rejecting every event.</li><li>Restore the real downstream nodes only after both checks pass. Monitor request counts, execution counts, idempotency conflicts, response times, and downstream results.</li></ol>
-<p>If one test request still creates two executions, stop production testing. Compare sender, proxy, and n8n counts again. If the counts are correct but the action is still doubled, trace the node path and the provider’s request log. Keep the test destination in place until both duplicate-delivery and duplicate-action cases are explained.</p>
+<h2 id="correlate-request-execution-action">Correlate the request, execution, and side effect</h2>
+<p>Trace one business event across sender delivery logs, reverse-proxy access logs, n8n execution IDs, and downstream provider logs:</p>
+<div class="table-wrap"><table><thead><tr><th>Evidence</th><th>Likely cause</th><th>Next check</th></tr></thead><tbody><tr><td>Two requests with different event/request IDs</td><td>Sender, browser double-submit, or dual hook</td><td>Audit sender subscriptions and form submit debounce</td></tr><tr><td>Same event ID after a slow first response</td><td>Timeout-driven upstream retry</td><td>Check sender SLA window and ack faster</td></tr><tr><td><code>OPTIONS</code> followed by one <code>POST</code></td><td>CORS preflight + single event</td><td>Process business method only</td></tr><tr><td>Both <code>/webhook-test/</code> and <code>/webhook/</code> hit</td><td>Two endpoints configured in caller</td><td>Keep only production URL; close test listener</td></tr><tr><td>One proxy hit, two n8n executions ms apart</td><td>Load-balancer or registration duplication</td><td>Inspect proxy/container topology and logs</td></tr><tr><td>One execution, two downstream actions</td><td>Loop, branch, merge, or multi-item input</td><td>Inspect node item counts and <strong>Execute Once</strong></td></tr></tbody></table></div>
+<h2 id="check-test-and-production-urls">Check Test and Production webhook URLs</h2>
+<p>Confirm the caller is configured strictly against the Production <code>/webhook/</code> URL, not both Test and Production endpoints. Stop test listeners as soon as manual debugging ends.</p>
+<h2 id="fix-source-and-protect-side-effects">Fix the source, then protect the side effect</h2>
+<ol><li><strong>Slow ack retries:</strong> Acknowledge within the sender&#x27;s documented timeout (often 3&ndash;10s) using <strong>Respond to Webhook</strong> immediately after signature verification and durable job storage.</li><li><strong>Browser double-clicks:</strong> Disable the submit button while pending <em>and</em> enforce a server-side unique event key.</li><li><strong>Dual registrations:</strong> Remove redundant webhook hooks via the sender&#x27;s API or dashboard.</li><li><strong>Duplicate node runs:</strong> Audit loops, merges, and child-workflow calls when one execution fires twice.</li></ol>
+<p>Place an atomic idempotency gate directly in front of irreversible side effects—never rely on a Wait node or in-memory workflow static data, which race under concurrent arrivals. Follow best practices from the <a href="https://api-security.owasp.org/" target="_blank" rel="noopener noreferrer">OWASP API Security Top 10</a> by verifying sender HMAC signatures before persisting event keys.</p>
+<h2 id="acknowledge-quickly-durably">Acknowledge quickly without losing the event</h2>
+<p>Validate signature, atomically insert or enqueue the event into <a href="https://www.postgresql.org/docs/" target="_blank" rel="noopener noreferrer">PostgreSQL</a> (or a durable Redis Queue Mode pipeline per the <a href="https://docs.n8n.io/deploy/host-n8n/configure-n8n/scaling/enable-queue-mode" target="_blank" rel="noopener noreferrer">n8n Queue Mode docs</a>), return <code>200/202</code>, and process downstream steps with explicit states (<code>received</code>, <code>processing</code>, <code>completed</code>).</p>
+<h2 id="test-without-causing-duplicates">Test the fix without causing another duplicate</h2>
+<p>Point downstream actions at a harmless test sink, send a synthetic payload with a unique ID (<code>diagnostic-event-001</code>), replay the exact same payload to confirm zero duplicate side effects, and then send a fresh event ID (<code>diagnostic-event-002</code>) to prove deduplication does not block legitimate traffic.</p>
 <aside class="article-callout article-callout--warn" data-highlight-box="true">
-<div class="article-callout__title">Never Use &#x27;Wait&#x27; Nodes or Workflow Static Data for Concurrent Deduplication</div>
-<p>Two webhook deliveries arriving 20 milliseconds apart read workflow staticData simultaneously before either writes back—passing both executions straight through to your CRM or payment API. Only an atomic database UNIQUE constraint or Redis SET NX lock is concurrency-safe.</p>
+<div class="article-callout__title">Never Use Wait Nodes or Workflow Static Data for Concurrent Deduplication</div>
+<p>Two webhook deliveries arriving 20 ms apart read workflow <code>staticData</code> simultaneously before either writes back—letting both pass through to your CRM or payment API. Only an atomic database <code>UNIQUE</code> constraint or Redis <code>SET NX</code> lock is concurrency-safe.</p>
 </aside>
-<h2 id="gsc-why-webhooks-retry-repeatedly-diagnosis-table">Why Are Webhooks Retrying Repeatedly? Sender Behavior &amp; Root-Cause Matrix</h2>
-<p>Upstream webhook providers continue retrying on an exponential schedule (sometimes for up to 72 hours!) until they receive a fast `2xx` status code:</p>
-<div class="table-wrap"><table><thead><tr><th>Duplicate / Retry Pattern</th><th>Arrival Spacing</th><th>Underlying Root Cause</th><th>Permanent Engineering Fix</th></tr></thead><tbody><tr><td>Exact twin runs simultaneously</td><td>&lt; 200 ms apart</td><td>Webhook URL registered twice in sender app (e.g., global + app-level hook)</td><td>Audit &amp; delete duplicate webhook subscription via sender API</td></tr><tr><td>3&ndash;10 retries over hours</td><td>3s, 30s, 5m, 30m backoff</td><td>n8n set to &ldquo;Respond When Last Node Finishes&rdquo; and exceeded sender&rsquo;s 3&ndash;10s SLA</td><td>Respond `200/202` immediately via **Respond to Webhook** node</td></tr><tr><td>Retries despite workflow succeeding</td><td>Every few minutes</td><td>Final node returned `4xx/5xx` or non-2xx status code back to webhook caller</td><td>Pin explicit `200 OK` response code right after auth validation</td></tr><tr><td>Duplicate side effect on single webhook</td><td>1 execution, 2 CRM rows</td><td>Upstream n8n node output contained 2 items, causing downstream node to loop twice</td><td>Set **Execute Once** or aggregate items before mutation node</td></tr></tbody></table></div>
-<h3 id="gsc-atomic-redis-and-postgres-idempotency-locks">Enforcing Atomic Concurrency-Safe Idempotency Before Side Effects</h3>
-<p>Extract the provider&rsquo;s native event ID (such as Stripe `evt_...`, GitHub `X-GitHub-Delivery`, Slack `X-Slack-Request-Timestamp` + event ID, or a SHA-256 payload hash) and claim an atomic lock before running any non-idempotent node:</p>
-<div class="code-block"><div class="code-block__header"><span class="code-block__title">claim_webhook_idempotency.sql — Atomic Single-Query Lock Returning True Only for First Arrival</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-sql">CREATE TABLE IF NOT EXISTS n8n_webhook_dedup (
+<h2 id="why-webhooks-retry-repeatedly-matrix">Why are webhooks retrying repeatedly? Sender behavior &amp; root-cause matrix</h2>
+<div class="table-wrap"><table><thead><tr><th>Duplicate / Retry Pattern</th><th>Arrival Spacing</th><th>Underlying Root Cause</th><th>Permanent Fix</th></tr></thead><tbody><tr><td>Exact twin runs simultaneously</td><td>&lt; 200 ms apart</td><td>Webhook URL registered twice in sender app</td><td>Delete duplicate subscription via sender API</td></tr><tr><td>3&ndash;10 retries over hours</td><td>3s, 30s, 5m, 30m backoff</td><td>n8n waited for last node and exceeded sender&#x27;s 3&ndash;10s SLA</td><td>Respond <code>200/202</code> immediately via <strong>Respond to Webhook</strong></td></tr><tr><td>Retries despite green execution</td><td>Every few minutes</td><td>Final node returned <code>4xx/5xx</code> or non-2xx status</td><td>Return explicit <code>200 OK</code> immediately after auth check</td></tr><tr><td>Duplicate side effect on 1 hook</td><td>1 run, 2 CRM rows</td><td>Upstream node emitted 2 items</td><td>Use <strong>Execute Once</strong> or aggregate items first</td></tr></tbody></table></div>
+<h3 id="atomic-postgres-idempotency-locks">Enforcing atomic concurrency-safe idempotency in PostgreSQL</h3>
+<p>Extract the provider&#x27;s native event ID (or hash the body as a fallback) and claim an atomic lock before running any non-idempotent node:</p>
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">claim_webhook_idempotency.sql — Atomic Single-Query Lock</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-sql">CREATE TABLE IF NOT EXISTS n8n_webhook_dedup (
   provider TEXT NOT NULL,
   event_id TEXT NOT NULL,
   first_seen_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   PRIMARY KEY (provider, event_id)
 );
 
--- Inside n8n Postgres node: returns 1 row on first delivery, 0 rows on every duplicate/retry
+-- Returns 1 row on first delivery, 0 rows on every duplicate or retry
 INSERT INTO n8n_webhook_dedup (provider, event_id)
 VALUES ($1, $2)
 ON CONFLICT (provider, event_id) DO NOTHING
 RETURNING event_id, first_seen_at;</code></pre></div>
-<div class="code-block"><div class="code-block__header"><span class="code-block__title">extract_canonical_event_id.js — n8n Code Node Fallback Event Fingerprint</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-javascript">const crypto = require("crypto");
+<div class="code-block"><div class="code-block__header"><span class="code-block__title">extract_canonical_event_id.js — n8n Code Node Fallback Event Fingerprint</span><button class="code-block__copy" type="button">Copy</button></div><pre><code class="language-javascript">const crypto = require(&quot;crypto&quot;);
 
 const headers = $json.headers || {};
 const body = $json.body || $json;
 
 const nativeId =
-  headers["x-github-delivery"] ||
-  headers["x-shopify-webhook-id"] ||
-  headers["svix-id"] ||
+  headers[&quot;x-github-delivery&quot;] ||
+  headers[&quot;x-shopify-webhook-id&quot;] ||
+  headers[&quot;svix-id&quot;] ||
   body.event_id ||
   body.id;
 
 const canonicalEventId = nativeId
   ? String(nativeId)
-  : crypto.createHash("sha256").update(JSON.stringify(body)).digest("hex");
+  : crypto.createHash(&quot;sha256&quot;).update(JSON.stringify(body)).digest(&quot;hex&quot;);
 
 return [{ json: { canonical_event_id: canonicalEventId, payload: body } }];</code></pre></div>
-<p>Place an **IF** node right after the Postgres `INSERT ... ON CONFLICT DO NOTHING` query: if `event_id` is empty (`0` rows returned), return `200 OK` (`{"duplicate": true}`) immediately and halt the branch cleanly.</p>
+<p>Place an <strong>IF</strong> node directly after the Postgres query: if <code>event_id</code> is empty (<code>0</code> rows returned), respond <code>200 OK</code> (<code>{"duplicate": true}</code>) and stop the branch cleanly.</p>
 <aside class="article-callout" data-interlink-box="true" aria-label="Continue Exploring">
 <div class="article-callout__title">Continue Exploring</div>
 <ul class="article-callout__list">
@@ -387,19 +372,27 @@ return [{ json: { canonical_event_id: canonicalEventId, payload: body } }];</cod
 </ul>
 </aside>
 <h2 id="conclusion">Conclusion</h2>
-<p>Start with the logs, not a delay. Identify whether the sender, URL, infrastructure, n8n execution, or workflow path produced the duplicate. Then make the smallest reversible fix and keep an atomic idempotency check before every irreversible action.</p>
+<p>Start with timestamps and logs rather than Wait nodes. Fix the underlying trigger or slow response, return fast <code>200/202</code> acknowledgments after durable receipt, and guard every irreversible action with an atomic PostgreSQL <code>ON CONFLICT DO NOTHING</code> or Redis <code>SET NX</code> idempotency key.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
-<h3 id="can-a-slow-n8n-webhook-response-cause-the-sender-to-send-the-request-twi">Can a slow n8n webhook response cause the sender to send the request twice?</h3>
-<p>Yes. A sender may retry when acknowledgement is slow or unsuccessful, even while the first n8n execution continues. Check the provider’s current retry rules and response logs. Then acknowledge after durable receipt and use the event ID to prevent repeated processing.</p>
-<h3 id="should-i-add-a-delay-node-to-stop-an-n8n-webhook-duplicate">Should I add a delay node to stop an n8n webhook duplicate?</h3>
-<p>No. A delay changes timing but doesn’t deduplicate. Two requests can still pass through, and concurrent executions can race before either finishes. Store a stable idempotency key with an atomic uniqueness check before the irreversible action. Then investigate the sender, URL, proxy, or workflow path.</p>
-<h3 id="how-do-i-know-whether-test-and-production-webhook-urls-caused-the-duplic">How do I know whether Test and Production webhook URLs caused the duplicate?</h3>
-<p>Check the caller configuration, browser network log, proxy access log, and n8n executions for both paths. If one event reached both URLs, two configured endpoints received traffic. Keep only the intended URL, then repeat a controlled test.</p>
-<h3 id="why-are-webhooks-retrying-repeatedly-even-when-my-n8n-execution-log-show">Why are webhooks retrying repeatedly even when my n8n execution log shows green Success?</h3>
-<p>A workflow taking 18 seconds to finish looks green in n8n, yet callers like Slack (3-second timeout) or Stripe/Shopify (5-to-10-second timeout) already closed the socket and queued an automatic retry at second 5. Switch the Webhook node to respond immediately via a Respond to Webhook node right after signature verification.</p>
-<h3 id="can-redis-set-nx-replace-postgresql-for-n8n-webhook-deduplication">Can Redis SET NX replace PostgreSQL for n8n webhook deduplication?</h3>
-<p>Yes, provided Redis persistence (AOF) is enabled and your TTL exceeds the sender&#x27;s maximum retry window (for example, &#x27;SET webhook:stripe:evt_123 1 NX EX 259200&#x27; for Stripe&#x27;s 72-hour retry window). <a href="postgresql-vs-mongodb-which-database-choose.html" data-interlink="true">PostgreSQL</a> UNIQUE constraints offer stronger durability across host reboots if you already run Postgres for n8n.</p>
-              <div class="article-tags"><span class="badge badge--navy">n8n</span><span class="badge badge--navy">Webhooks</span></div>
+<h3 id="slow-response-causes-double-webhook">Can a slow n8n webhook response cause the sender to send the request twice?</h3>
+<p>Yes. Senders retry whenever acknowledgment exceeds their SLA even while the first execution keeps running. Acknowledge immediately after durable receipt and deduplicate by event ID.</p>
+<h3 id="should-i-add-delay-node-to-stop-duplicates">Should I add a delay node to stop an n8n webhook duplicate?</h3>
+<p>No. A Wait node shifts timing without deduplicating, leaving concurrent races wide open. Use a unique database constraint or Redis <code>SET NX</code> lock instead.</p>
+<h3 id="did-test-and-prod-urls-cause-duplicate">How do I know whether Test and Production webhook URLs caused the duplicate?</h3>
+<p>Inspect caller configs, proxy logs, and n8n execution paths for both <code>/webhook-test/</code> and <code>/webhook/</code>. Remove the unused endpoint and re-test one controlled event.</p>
+<h3 id="why-webhooks-retry-when-green-success">Why are webhooks retrying repeatedly even when n8n shows green Success?</h3>
+<p>A workflow finishing in 18 seconds looks green in n8n while Slack (3s) or Stripe/Shopify (5&ndash;10s) already timed out and queued retries. Switch to immediate acknowledgment via <strong>Respond to Webhook</strong>.</p>
+<h3 id="redis-set-nx-vs-postgres-dedup">Can Redis SET NX replace PostgreSQL for n8n webhook deduplication?</h3>
+<p>Yes, if Redis AOF persistence is enabled and TTL exceeds the sender&#x27;s retry window (e.g. <code>SET webhook:stripe:evt_123 1 NX EX 259200</code> for 72h). <a href="postgresql-vs-mongodb-which-database-choose.html" data-interlink="true">PostgreSQL</a> <code>UNIQUE</code> constraints offer stronger durability across restarts if Postgres is already deployed.</p>
+<h2 id="references">References &amp; Official Documentation</h2>
+<ul>
+  <li><a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook" target="_blank" rel="noopener noreferrer">n8n Webhook Node Documentation</a></li>
+  <li><a href="https://docs.n8n.io/deploy/host-n8n/configure-n8n/scaling/enable-queue-mode" target="_blank" rel="noopener noreferrer">n8n Queue Mode Documentation</a></li>
+  <li><a href="https://www.postgresql.org/docs/" target="_blank" rel="noopener noreferrer">PostgreSQL Official Documentation</a></li>
+  <li><a href="https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-524/" target="_blank" rel="noopener noreferrer">Cloudflare Error 524 Timeout Reference</a></li>
+  <li><a href="https://api-security.owasp.org/" target="_blank" rel="noopener noreferrer">OWASP API Security Top 10</a></li>
+</ul>
+              <div class="article-tags"><span class="badge badge--navy">n8n</span><span class="badge badge--navy">Webhooks</span><span class="badge badge--navy">Idempotency</span><span class="badge badge--navy">PostgreSQL</span></div>
             </div>
 
             <section class="author-box" aria-label="About the author">
@@ -412,13 +405,13 @@ return [{ json: { canonical_event_id: canonicalEventId, payload: body } }];</cod
             </section>
 
             <nav class="prev-next-grid" aria-label="Article navigation">
-              <a class="prev-next-card" href="n8n-google-oauth-token-expired-7-days.html">
+              <a class="prev-next-card" href="invoiceshelf-docker-compose.html">
                 <span class="prev-next-card__label"><i data-lucide="arrow-left" aria-hidden="true"></i> Previous Article</span>
-                <span class="prev-next-card__title">n8n Google OAuth token expired after 7 days: fix it</span>
+                <span class="prev-next-card__title">InvoiceShelf Docker Compose Setup: HTTPS, Persistence &amp; Backups</span>
               </a>
-              <a class="prev-next-card prev-next-card--next" href="n8n-econnrefused-vs-timeout-fix.html">
+              <a class="prev-next-card prev-next-card--next" href="n8n-google-oauth-token-expired-7-days.html">
                 <span class="prev-next-card__label">Next Article <i data-lucide="arrow-right" aria-hidden="true"></i></span>
-                <span class="prev-next-card__title">n8n ECONNREFUSED vs timeout: fix connections safely</span>
+                <span class="prev-next-card__title">n8n Google OAuth Token Expired After 7 Days: Permanent Fix</span>
               </a>
             </nav>
           </div>
@@ -439,9 +432,9 @@ return [{ json: { canonical_event_id: canonicalEventId, payload: body } }];</cod
         </div>
 
         <div class="articles-grid">
-          <article class="article-card" data-category="software"><a class="article-card__media" href="build-edge-ai-rollback-plan-customer-production-lines.html" aria-label="Read How to Build an Edge AI Rollback Plan for Customer Production Lines"><img src="https://www.bing.com/th?id=OIP.LjYcZEVRz8JL3xSZnH6EJwHaEK&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Embedded Linux A/B partition and edge container update rollback architecture diagram" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="build-edge-ai-rollback-plan-customer-production-lines.html">How to Build an Edge AI Rollback Plan for Customer Production Lines</a></h3><p class="article-card__excerpt">When an OTA model or container update triggers false-positive conveyor stops or crash-loops on a factory floor, waiting for remote SSH triage costs thousands of dollars per minute. A production-grade edge AI rollback plan pairs A/B OS partitions and cached TensorRT engines with an automated 5-minute health watchdog and an instant line-bypass switch.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="build-edge-ai-rollback-plan-customer-production-lines.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
-          <article class="article-card" data-category="software"><a class="article-card__media" href="manage-edge-device-fleets-across-multiple-customer-sites.html" aria-label="Read How to Manage Edge Device Fleets Across Multiple Customer Sites"><img src="https://www.bing.com/th?id=OIP.10aN0GaXT1zgZ4xx0NppXgHaHa&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Distributed edge device fleet management topology linking remote industrial sites to a central control plane" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="manage-edge-device-fleets-across-multiple-customer-sites.html">How to Manage Edge Device Fleets Across Multiple Customer Sites</a></h3><p class="article-card__excerpt">Moving an edge AI deployment from a single pilot unit to 200 devices across customer warehouses breaks manual SSH scripts, ad-hoc Docker tags, and golden disk images. Reliable multi-site edge device fleet management relies on outbound-only mTLS registration, site-grouped rollout rings, declarative config overlays, and portless remote diagnostics.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="manage-edge-device-fleets-across-multiple-customer-sites.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
-          <article class="article-card" data-category="software"><a class="article-card__media" href="debug-model-works-dev-box-fails-target-device.html" aria-label="Read How to Debug a Model That Works on the Dev Box but Fails on the Target Device"><img src="https://www.bing.com/th?id=OIP.9Pw7vPVC2MEcGvYw-oDGwQHaFj&amp;w=948&amp;h=548&amp;c=7&amp;rs=1" alt="Engineer debugging an embedded edge AI target hardware module using terminal diagnostics" width="948" height="548" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>9 min read</span></div><h3 class="article-card__title"><a href="debug-model-works-dev-box-fails-target-device.html">How to Debug a Model That Works on the Dev Box but Fails on the Target Device</a></h3><p class="article-card__excerpt">Every edge AI team hits the same wall: a detector scores 0.94 mAP on an x86 workstation, then outputs garbage boxes or crashes with cryptic CUDA errors on the target Jetson or ARM64 box. Disciplined edge AI target device debugging isolates preprocessing tensor parity, quantization drift, engine SM architecture builds, and Linux memory limits layer by layer.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Dec 26, 2026</span></div></div><a class="section-link" href="debug-model-works-dev-box-fails-target-device.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="software"><a class="article-card__media" href="deploy-n8n-hetzner-coolify.html" aria-label="Read Deploy n8n on Hetzner With Coolify: Production HTTPS, Webhooks &amp; Backups"><img src="https://cdn.prod.website-files.com/644fc991ce69ff211edbeb95/68d240d7f0bb39d9225b6514_image2.png" alt="Hetzner Cloud VPS running Coolify, Traefik HTTPS ingress, n8n container, and dedicated PostgreSQL persistent volume" width="1999" height="1470" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>8 min read</span></div><h3 class="article-card__title"><a href="deploy-n8n-hetzner-coolify.html">Deploy n8n on Hetzner With Coolify: Production HTTPS, Webhooks &amp; Backups</a></h3><p class="article-card__excerpt">Deploy n8n on Hetzner with Coolify reliably: switch from SQLite to PostgreSQL, pin N8N_ENCRYPTION_KEY across restarts and queue workers, configure Traefik proxy headers, and verify off-host S3 restore...</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Updated Dec 31, 2026</span></div></div><a class="section-link" href="deploy-n8n-hetzner-coolify.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+<article class="article-card" data-category="software"><a class="article-card__media" href="n8n-webhook-413-payload-too-large.html" aria-label="Read n8n Webhook 413 Payload Too Large: Trace the Limit &amp; Fix Safely"><img src="https://www.hokstadconsulting.com/blog/images/8585b7f8c340db7b58999c8fcf79d38b.jpg" alt="Request inspection pipeline showing Cloudflare edge, Nginx/Traefik ingress, and n8n N8N_PAYLOAD_SIZE_MAX body-size gates" width="2048" height="1152" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>5 min read</span></div><h3 class="article-card__title"><a href="n8n-webhook-413-payload-too-large.html">n8n Webhook 413 Payload Too Large: Trace the Limit &amp; Fix Safely</a></h3><p class="article-card__excerpt">Trace HTTP 413 headers across Cloudflare (100 MB Free/Pro, 200 MB Biz), Nginx (1 MB default), Traefik, and n8n (16 MiB default), or offload large files via pre-signed S3/R2 URLs.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Updated Dec 31, 2026</span></div></div><a class="section-link" href="n8n-webhook-413-payload-too-large.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+<article class="article-card" data-category="software"><a class="article-card__media" href="small-business-automation-without-code.html" aria-label="Read Small-Business Automation Without Code: Safe No-IT Workflow Guide"><img src="https://storage.googleapis.com/ciphernutz/blogs/1757426174236_a-digital-illustration-depicting-a-sleek_FHFYdv9DSXylV8YDRFPzFQ_nSAa6vKzQB-zn3qPKyHr-.jpeg" alt="Operations manager reviewing visual no-code automation workflow linking PDF invoices, Slack, and QuickBooks" width="1312" height="736" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>11 min read</span></div><h3 class="article-card__title"><a href="small-business-automation-without-code.html">Small-Business Automation Without Code: Safe No-IT Workflow Guide</a></h3><p class="article-card__excerpt">Finding the best way to automate business processes without code does not mean ripping out the accounting spreadsheets, inboxes, and apps your team already trusts. By designing switcherless automation...</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Updated Dec 31, 2026</span></div></div><a class="section-link" href="small-business-automation-without-code.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
         </div>
       </div>
     </section>
@@ -484,60 +477,27 @@ return [{ json: { canonical_event_id: canonicalEventId, payload: body } }];</cod
               <span class="brand-wordmark__tag">Daily</span>
             </span>
           </a>
-          <p class="footer-brand__desc">
-            Independent technology journalism crafted for engineers, product builders, and curious minds navigating the future of software and silicon.
-          </p>
-          <div class="footer-socials" aria-label="Social Media">
-            <a class="social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on X">
-              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-            </a>
-            <a class="social-btn" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on LinkedIn">
-              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-            </a>
-            <a class="social-btn" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Think Tech Daily on GitHub">
-              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
-            </a>
-            <a class="social-btn" href="../category.html" aria-label="Browse Feed">
-              <i data-lucide="rss" aria-hidden="true"></i>
-            </a>
-          </div>
+          <p class="footer-brand__desc">Independent guides on self-hosting, DevOps, AI engineering, automation, and modern SaaS architecture.</p>
         </div>
-
         <div>
-          <h3 class="footer-col__title">Navigation</h3>
-          <ul class="footer-links">
-            <li><a href="../index.html">Home</a></li>
-            <li><a href="../category.html">All Articles</a></li>
-            <li><a href="../about.html">About Us</a></li>
-            <li><a href="../contact.html">Contact</a></li>
-            <li><a href="#newsletter">Newsletter</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h3 class="footer-col__title">Categories</h3>
+          <h2 class="footer-col__title">Topics</h2>
           <ul class="footer-links">
             <li><a href="../category.html?cat=artificial-intelligence">Artificial Intelligence</a></li>
             <li><a href="../category.html?cat=software">Software &amp; Applications</a></li>
-            <li><a href="../category.html?cat=gadgets">Gadgets &amp; Technology</a></li>
             <li><a href="../category.html?cat=cybersecurity">Cybersecurity</a></li>
             <li><a href="../category.html?cat=web-development">Web Development</a></li>
-            <li><a href="../category.html?cat=future-technology">Future Technology</a></li>
           </ul>
         </div>
-
         <div>
-          <h3 class="footer-col__title">Publication</h3>
+          <h2 class="footer-col__title">Publication</h2>
           <ul class="footer-links">
-            <li><a href="../about.html#editorial-standards">Editorial Standards</a></li>
-            <li><a href="../about.html#team">Editorial Team</a></li>
+            <li><a href="../about.html">About Us</a></li>
+            <li><a href="../contact.html">Contact</a></li>
             <li><a href="../about.html#privacy-policy">Privacy Policy</a></li>
             <li><a href="../about.html#terms-conditions">Terms &amp; Conditions</a></li>
-            <li><a href="../contact.html">Press &amp; Tips</a></li>
           </ul>
         </div>
       </div>
-
       <div class="footer-bottom">
         <p>&copy; 2026 Think Tech Daily. All rights reserved.</p>
         <div class="footer-legal">

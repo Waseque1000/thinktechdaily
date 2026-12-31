@@ -15,7 +15,7 @@
   <meta name="description" content="Master edge device fleet management across customer sites using outbound mTLS registration, rollout rings, config overlays, and portless remote diagnostics.">
   <meta name="keywords" content="edge device fleet management, multi-site edge AI deployment, outbound mTLS edge, OTA rollout rings, Jetson fleet orchestration, edge config overlays">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <link rel="canonical" href="https://thinktechdaily.com/articles/manage-edge-device-fleets-across-multiple-customer-sites.html">
+  <link rel="canonical" href="https://www.thinktechdaily.com/articles/manage-edge-device-fleets-across-multiple-customer-sites.html">
   <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
 
   <!-- Open Graph & Twitter -->
@@ -23,9 +23,10 @@
   <meta property="og:site_name" content="Think Tech Daily">
   <meta property="og:title" content="How to Manage Edge Device Fleets Across Multiple Customer Sites">
   <meta property="og:description" content="Master edge device fleet management across customer sites using outbound mTLS registration, rollout rings, config overlays, and portless remote diagnostics.">
-  <meta property="og:url" content="https://thinktechdaily.com/articles/manage-edge-device-fleets-across-multiple-customer-sites.html">
+  <meta property="og:url" content="https://www.thinktechdaily.com/articles/manage-edge-device-fleets-across-multiple-customer-sites.html">
   <meta property="og:image" content="https://www.bing.com/th?id=OIP.10aN0GaXT1zgZ4xx0NppXgHaHa&amp;w=948&amp;h=548&amp;c=7&amp;rs=1">
   <meta property="article:published_time" content="2026-12-26">
+  <meta property="article:modified_time" content="2026-12-31">
   <meta property="article:section" content="Software &amp; Applications">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="How to Manage Edge Device Fleets Across Multiple Customer Sites">
@@ -43,7 +44,7 @@
     "https://www.bing.com/th?id=OIP.10aN0GaXT1zgZ4xx0NppXgHaHa&w=948&h=548&c=7&rs=1"
   ],
   "datePublished": "2026-12-26",
-  "dateModified": "2026-12-26",
+  "dateModified": "2026-12-31",
   "wordCount": 1819,
   "articleSection": "Software & Applications",
   "author": {
@@ -53,11 +54,11 @@
   "publisher": {
     "@type": "Organization",
     "name": "Think Tech Daily",
-    "url": "https://thinktechdaily.com/"
+    "url": "https://www.thinktechdaily.com/"
   },
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": "https://thinktechdaily.com/articles/manage-edge-device-fleets-across-multiple-customer-sites.html"
+    "@id": "https://www.thinktechdaily.com/articles/manage-edge-device-fleets-across-multiple-customer-sites.html"
   }
 }
 </script>
@@ -70,19 +71,19 @@
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://thinktechdaily.com/"
+      "item": "https://www.thinktechdaily.com/"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Software & Applications",
-      "item": "https://thinktechdaily.com/category.html?cat=software"
+      "item": "https://www.thinktechdaily.com/category.html?cat=software"
     },
     {
       "@type": "ListItem",
       "position": 3,
       "name": "How to Manage Edge Device Fleets Across Multiple Customer Sites",
-      "item": "https://thinktechdaily.com/articles/manage-edge-device-fleets-across-multiple-customer-sites.html"
+      "item": "https://www.thinktechdaily.com/articles/manage-edge-device-fleets-across-multiple-customer-sites.html"
     }
   ]
 }
@@ -217,7 +218,9 @@
               </div>
 
               <div class="article-byline__meta">
-                <time datetime="2026-12-26">Dec 26, 2026</time>
+                <time datetime="2026-12-26">Published Dec 26, 2026</time>
+                <span aria-hidden="true">•</span>
+                <time datetime="2026-12-31" class="article-updated-date">Updated Dec 31, 2026</time>
                 <span aria-hidden="true">•</span>
                 <span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i><span>9 min read</span></span>
               </div>
@@ -237,7 +240,8 @@
         <div class="article-layout">
           <aside class="article-sidebar" aria-label="Article outline and sharing">
             <div class="article-toc-card">
-              <h2 class="article-toc__title">Table of Contents</h2>
+              <aside class="article-callout article-callout--info" id="device-fleet-firewall-settings"><div class="article-callout__title">Device Fleet Firewall Configuration &amp; Settings Checklist</div><p>For outbound-only <strong>device fleet firewall configuration</strong> across customer sites, keep all inbound WAN ports closed, allow outbound TCP <code>443</code> (mTLS control plane &amp; container registry pulls) and UDP <code>123</code> (NTP clock sync for certificate validation), and restrict local management interfaces to an isolated VLAN or WireGuard/Tailscale bastion.</p></aside>
+<h2 class="article-toc__title">Table of Contents</h2>
               <ul class="toc-list" id="article-toc-list">
                 <li class="toc-item toc-item--h2"><a href="#why-single-site-habits-collapse-at-fleet-scale" data-toc-link="why-single-site-habits-collapse-at-fleet-scale">Why Single-Site Habits Collapse at Fleet Scale</a></li>
                 <li class="toc-item toc-item--h2"><a href="#outbound-only-mtls-registration-and-identity" data-toc-link="outbound-only-mtls-registration-and-identity">Outbound-Only mTLS Registration and Identity</a></li>
@@ -251,6 +255,7 @@
                 <li class="toc-item toc-item--h3"><a href="#how-do-i-handle-rollouts-when-a-customer-site-loses-wan-connectivity" data-toc-link="how-do-i-handle-rollouts-when-a-customer-site-loses-wan-connectivity">How do I handle rollouts when a customer site loses WAN connectivity?</a></li>
                 <li class="toc-item toc-item--h3"><a href="#should-i-run-kubernetes-or-systemd-containers-on-single-device-sites" data-toc-link="should-i-run-kubernetes-or-systemd-containers-on-single-device-sites">Should I run Kubernetes or systemd-managed containers on single-device sites?</a></li>
                 <li class="toc-item toc-item--h3"><a href="#how-can-engineers-debug-a-broken-camera-stream-without-inbound-ssh" data-toc-link="how-can-engineers-debug-a-broken-camera-stream-without-inbound-ssh">How can engineers debug a broken camera stream without inbound SSH?</a></li>
+              <li class="toc-item toc-item--h2"><a href="#references" data-toc-link="references">References &amp; Official Documentation</a></li>
               </ul>
 
               <div class="article-share-box">
@@ -358,7 +363,14 @@ def send_heartbeat_and_check_commands(payload: dict) -&gt; None:
 </ul>
 </aside>
 <h2 id="conclusion">Conclusion</h2><p>Reliable multi-site <strong>edge device fleet management</strong> is an architecture discipline, not a collection of bash scripts. By anchoring device identity in outbound-only mTLS, separating immutable software releases from per-site configuration overlays, gating rollouts inside site-scoped rings with automatic health rollbacks, and resolving issues via command-triggered diagnostic bundles rather than inbound SSH ports, your engineering team can scale from a single proof-of-concept unit to hundreds of production customer sites without scaling field headcount alongside it.</p><h2 id="frequently-asked-questions">Frequently Asked Questions</h2><h3 id="how-do-i-handle-rollouts-when-a-customer-site-loses-wan-connectivity">How do I handle rollouts when a customer site loses WAN connectivity?</h3><p>Because the fleet agent pulls manifests and caches container layers locally before switching symlinks, an offline node simply keeps running its last verified local release uninterrupted. Once WAN connectivity resumes, the device fetches the pending release during its next permitted site maintenance window without manual intervention.</p><h3 id="should-i-run-kubernetes-or-systemd-containers-on-single-device-sites">Should I run Kubernetes or systemd-managed containers on single-device sites?</h3><p>For single-box-per-zone vision appliances (such as one Jetson per dock door), a lightweight declarative fleet agent managing signed OCI containers via systemd or Docker Compose uses far less RAM, eliminates etcd flash wear, and recovers much faster from sudden power cuts than a full Kubernetes control plane.</p><h3 id="how-can-engineers-debug-a-broken-camera-stream-without-inbound-ssh">How can engineers debug a broken camera stream without inbound SSH?</h3><p>Use the outbound heartbeat channel to trigger a bounded diagnostic bundle upload containing RTSP <code>ffprobe</code> output, kernel logs, and container stderr, and reserve ephemeral outbound reverse tunnels over port 443 with strict 30-minute TTLs and audit logging for rare interactive packet captures.</p>
-              <div class="article-tags"><span class="badge badge--navy">Fleet Management</span><span class="badge badge--navy">Edge AI</span><span class="badge badge--navy">DevOps</span></div>
+              
+<h2 id="references">References &amp; Official Documentation</h2>
+<ul>
+  <li><a href="https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/" target="_blank" rel="noopener noreferrer">Cloudflare Zero Trust &amp; Tunnel Architecture</a></li>
+  <li><a href="https://tailscale.com/kb" target="_blank" rel="noopener noreferrer">Tailscale Knowledge Base</a></li>
+  <li><a href="https://docs.docker.com/engine/network/packet-filtering-firewalls/" target="_blank" rel="noopener noreferrer">Docker Packet Filtering &amp; Firewalls</a></li>
+</ul>
+<div class="article-tags"><span class="badge badge--navy">Fleet Management</span><span class="badge badge--navy">Edge AI</span><span class="badge badge--navy">DevOps</span></div>
             </div>
 
             <section class="author-box" aria-label="About the author">
