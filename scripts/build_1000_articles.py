@@ -127,6 +127,9 @@ def build_article_html(item: dict, slug: str, cat_id: str, cat_label: str) -> st
   <link rel="stylesheet" href="../css/responsive.css">
   <link rel="stylesheet" href="../css/article.css">
   <script defer src="https://unpkg.com/lucide@latest"></script>
+  <meta name="google-adsense-account" content="ca-pub-5309951566661761">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5309951566661761"
+     crossorigin="anonymous"></script>
 </head>
 <body data-static-article="true">
   <a class="skip-link" href="#article-page-root">Skip to article</a>
