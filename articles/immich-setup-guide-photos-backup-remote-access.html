@@ -11,8 +11,8 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
   </script>
-  <title>Immich v4 Setup Guide: Docker, Storage &amp; Remote Access | Think Tech Daily</title>
-  <meta name="description" content="Step-by-step Immich v4 setup guide covering Docker Compose, /data and /cache volumes, Storage Templates, mobile URL switching, and pg_dumpall backups.">
+  <title>Immich Setup Guide: Docker Storage, Photo Backup &amp; Remote Access | Think Tech Daily</title>
+  <meta name="description" content="Set up Immich with Docker Compose step by step: storage templates, /data and /cache volumes, mobile photo backup, remote access, and pg_dumpall backups.">
   <meta name="keywords" content="immich setup guide, immich storage template, how to set up immich server, immich v4 docker compose, immich backup, how to connect immich app to server, immich backup photos to external drive">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://www.thinktechdaily.com/articles/immich-setup-guide-photos-backup-remote-access.html">
@@ -21,35 +21,43 @@
   <!-- Open Graph & Twitter -->
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Think Tech Daily">
-  <meta property="og:title" content="Immich Setup Guide: Photos, Backup, and Remote Access">
-  <meta property="og:description" content="Step-by-step Immich v4 setup guide covering Docker Compose, /data and /cache volumes, Storage Templates, mobile URL switching, and pg_dumpall backups.">
+  <meta property="og:title" content="Immich Setup Guide: Docker Storage, Photo Backup &amp; Remote Access">
+  <meta property="og:description" content="Set up Immich with Docker Compose step by step: storage templates, /data and /cache volumes, mobile photo backup, remote access, and pg_dumpall backups.">
   <meta property="og:url" content="https://www.thinktechdaily.com/articles/immich-setup-guide-photos-backup-remote-access.html">
   <meta property="og:image" content="https://elest.io/images/softwares/310/screenshot1.webp">
   <meta property="article:published_time" content="2026-12-06">
-  <meta property="article:modified_time" content="2026-12-31">
+  <meta property="article:modified_time" content="2027-01-01">
   <meta property="article:section" content="Software &amp; Applications">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Immich Setup Guide: Photos, Backup, and Remote Access">
-  <meta name="twitter:description" content="Step-by-step Immich v4 setup guide covering Docker Compose, /data and /cache volumes, Storage Templates, mobile URL switching, and pg_dumpall backups.">
+  <meta name="twitter:title" content="Immich Setup Guide: Docker Storage, Photo Backup &amp; Remote Access">
+  <meta name="twitter:description" content="Set up Immich with Docker Compose step by step: storage templates, /data and /cache volumes, mobile photo backup, remote access, and pg_dumpall backups.">
   <meta name="twitter:image" content="https://elest.io/images/softwares/310/screenshot1.webp">
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "Immich Setup Guide: Photos, Backup, and Remote Access",
-  "description": "Step-by-step Immich v4 setup guide covering Docker Compose, /data and /cache volumes, Storage Templates, mobile URL switching, and pg_dumpall backups.",
+  "headline": "Immich Setup Guide: Docker Storage, Photo Backup & Remote Access",
+  "description": "Set up Immich with Docker Compose step by step: storage templates, /data and /cache volumes, mobile photo backup, remote access, and pg_dumpall backups.",
   "keywords": "immich setup guide, immich storage template, how to set up immich server, immich v4 docker compose, immich backup, how to connect immich app to server, immich backup photos to external drive",
   "image": [
     "https://elest.io/images/softwares/310/screenshot1.webp"
   ],
   "datePublished": "2026-12-06",
-  "dateModified": "2026-12-31",
+  "dateModified": "2027-01-01",
   "wordCount": 2000,
   "articleSection": "Software & Applications",
   "author": {
-    "@type": "Organization",
-    "name": "Think Tech Editorial"
+    "@type": "Person",
+    "name": "Waseque Arafat",
+    "url": "https://www.thinktechdaily.com/about.html#team",
+    "sameAs": [
+      "https://x.com/WasequeA92906",
+      "https://github.com/Waseque1000",
+      "https://medium.com/@waseque.ndc",
+      "https://substack.com/@waseee2",
+      "https://www.pinterest.com/wasequearafat/"
+    ]
   },
   "publisher": {
     "@type": "Organization",
@@ -205,14 +213,14 @@
             </nav>
 
             <a class="badge" href="../category.html?cat=software">Software &amp; Applications</a>
-            <h1 class="article-header__headline">Immich Setup Guide: Photos, Backup, and Remote Access</h1>
+            <h1 class="article-header__headline">Immich Setup Guide: Docker Storage, Photo Backup &amp; Remote Access</h1>
             <p class="article-header__subtitle">Deploy Immich v4.0.1 with Docker Compose, PostgreSQL 19 + VectorChord 1.5.0, Valkey 9, SSD/HDD storage splits, Storage Templates, mobile auto-upload, and automated backups.</p>
 
             <div class="article-byline">
               <div class="article-byline__author">
                 <div class="article-byline__avatar" aria-hidden="true">TT</div>
                 <div>
-                  <div class="article-byline__name">Think Tech Editorial</div>
+                  <div class="article-byline__name">Waseque Arafat</div>
                   <div class="article-byline__role">Media &amp; Storage Desk</div>
                 </div>
               </div>
@@ -472,7 +480,7 @@ restic -r b2:homelab-immich-bucket:/restic backup \
               <div class="author-box__avatar" aria-hidden="true">TT</div>
               <div>
                 <div class="author-box__role">Media &amp; Storage Desk</div>
-                <h2 class="author-box__name">Think Tech Editorial</h2>
+                <h2 class="author-box__name">Waseque Arafat</h2>
                 <p class="author-box__bio">Hands-on guides for private photo archives, home media servers, and long-term storage workflows.</p>
               </div>
             </section>
@@ -492,6 +500,21 @@ restic -r b2:homelab-immich-bucket:/restic backup \
       </div>
     </article>
 
+    <section class="section" aria-labelledby="hero-guides-heading">
+      <div class="container">
+        <div class="editorial-panel">
+          <span class="section-eyebrow">Most-Read Self-Hosting Guides</span>
+          <h2 class="section-title" id="hero-guides-heading" style="margin-bottom: 14px;">Start With These Guides</h2>
+          <ul class="footer-links" style="display:grid;gap:8px;">
+            <li><a href="how-to-set-up-jellyfin-home-server.html">Jellyfin Setup Guide: Home Streaming Server</a></li>
+            <li><a href="paperless-ngx-consumer-not-picking-up-files.html">Paperless-ngx Consumer Fix: Polling &amp; Delays</a></li>
+            <li><a href="install-coolify-hostinger-vps.html">Install Coolify on a VPS: Self-Hosted Apps</a></li>
+            <li><a href="vaultwarden-vs-bitwarden-password-manager-guide.html">Vaultwarden Setup Guide: Bitwarden-Compatible Vault</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <section class="section section--surface" id="related-articles-section" aria-labelledby="related-heading">
       <div class="container">
         <div class="section-header">
@@ -505,9 +528,9 @@ restic -r b2:homelab-immich-bucket:/restic backup \
         </div>
 
         <div class="articles-grid">
-          <article class="article-card" data-category="software"><a class="article-card__media" href="saas-pricing-strategies-choose-pricing-model.html" aria-label="Read SaaS Pricing Strategies: How to Choose Your Right Pricing Model"><img src="https://mir-s3-cdn-cf.behance.net/project_modules/max_3840_webp/9a70fc244290677.69946570be394.jpg" alt="Decision matrix mapping SaaS pricing strategy models against buyer predictability and variable compute cost" width="3782" height="2836" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>11 min read</span></div><h3 class="article-card__title"><a href="saas-pricing-strategies-choose-pricing-model.html">SaaS Pricing Strategies: How to Choose Your Right Pricing Model</a></h3><p class="article-card__excerpt">Founders designing a modern SaaS pricing strategy can no longer copy flat per-seat tables from legacy CRUD apps without modeling variable compute exposure. Effective pricing strategies for SaaS align ...</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Updated Dec 31, 2026</span></div></div><a class="section-link" href="saas-pricing-strategies-choose-pricing-model.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
-<article class="article-card" data-category="software"><a class="article-card__media" href="scalable-gtm-strategy-ai-saas-startup.html" aria-label="Read How to Build a Scalable AI Startup Go-to-Market Strategy &amp; GTM Plan"><img src="https://public-site.marketing.pandadoc-static.com/app/uploads/Go-to-market-Strategy-Presentation-PandaDoc.png" alt="Startup founders reviewing AI GTM maturity stages, inference gross margin charts, and CAC payback cohorts" width="2026" height="1251" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>11 min read</span></div><h3 class="article-card__title"><a href="scalable-gtm-strategy-ai-saas-startup.html">How to Build a Scalable AI Startup Go-to-Market Strategy &amp; GTM Plan</a></h3><p class="article-card__excerpt">Designing a winning AI startup go-to-market strategy requires rethinking two assumptions that defined classic B2B software: zero marginal delivery cost and traditional search-only discovery. To make A...</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Updated Dec 31, 2026</span></div></div><a class="section-link" href="scalable-gtm-strategy-ai-saas-startup.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
-<article class="article-card" data-category="software"><a class="article-card__media" href="scalable-sales-distribution-system-saas.html" aria-label="Read How to Build a Scalable Sales and Distribution System for a SaaS Business"><img src="https://res.cloudinary.com/hy4kyit2a/f_auto,fl_lossy,q_70/learn/modules/wave_exploration_dashboard_navigation/wave_work_the_dashboard/images/655bc0b920980c5167f39148ac18d921_kix.5ip87bsxejmg.png" alt="Funnel architecture mapping SaaS distribution channels across PLG self-serve, AE outbound, and partner ecosystems" width="1600" height="1112" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>11 min read</span></div><h3 class="article-card__title"><a href="scalable-sales-distribution-system-saas.html">How to Build a Scalable Sales and Distribution System for a SaaS Business</a></h3><p class="article-card__excerpt">Founders evaluating SaaS distribution channels often fall into the trap of copying enterprise field-sales playbooks onto low-ACV products or expecting viral product-led growth inside conservative comp...</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Updated Dec 31, 2026</span></div></div><a class="section-link" href="scalable-sales-distribution-system-saas.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="software"><a class="article-card__media" href="saas-pricing-strategies-choose-pricing-model.html" aria-label="Read SaaS Pricing Strategies: How to Choose Your Right Pricing Model"><img src="https://mir-s3-cdn-cf.behance.net/project_modules/max_3840_webp/9a70fc244290677.69946570be394.jpg" alt="Decision matrix mapping SaaS pricing strategy models against buyer predictability and variable compute cost" width="3782" height="2836" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>11 min read</span></div><h3 class="article-card__title"><a href="saas-pricing-strategies-choose-pricing-model.html">SaaS Pricing Strategies: How to Choose Your Right Pricing Model</a></h3><p class="article-card__excerpt">Founders designing a modern SaaS pricing strategy can no longer copy flat per-seat tables from legacy CRUD apps without modeling variable compute exposure. Effective pricing strategies for SaaS align ...</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">WA</span><div class="author-meta"><span class="author-name">Waseque Arafat</span><span class="publish-date">Updated Dec 31, 2026</span></div></div><a class="section-link" href="saas-pricing-strategies-choose-pricing-model.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+<article class="article-card" data-category="software"><a class="article-card__media" href="scalable-gtm-strategy-ai-saas-startup.html" aria-label="Read How to Build a Scalable AI Startup Go-to-Market Strategy &amp; GTM Plan"><img src="https://public-site.marketing.pandadoc-static.com/app/uploads/Go-to-market-Strategy-Presentation-PandaDoc.png" alt="Startup founders reviewing AI GTM maturity stages, inference gross margin charts, and CAC payback cohorts" width="2026" height="1251" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>11 min read</span></div><h3 class="article-card__title"><a href="scalable-gtm-strategy-ai-saas-startup.html">How to Build a Scalable AI Startup Go-to-Market Strategy &amp; GTM Plan</a></h3><p class="article-card__excerpt">Designing a winning AI startup go-to-market strategy requires rethinking two assumptions that defined classic B2B software: zero marginal delivery cost and traditional search-only discovery. To make A...</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">WA</span><div class="author-meta"><span class="author-name">Waseque Arafat</span><span class="publish-date">Updated Dec 31, 2026</span></div></div><a class="section-link" href="scalable-gtm-strategy-ai-saas-startup.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+<article class="article-card" data-category="software"><a class="article-card__media" href="scalable-sales-distribution-system-saas.html" aria-label="Read How to Build a Scalable Sales and Distribution System for a SaaS Business"><img src="https://res.cloudinary.com/hy4kyit2a/f_auto,fl_lossy,q_70/learn/modules/wave_exploration_dashboard_navigation/wave_work_the_dashboard/images/655bc0b920980c5167f39148ac18d921_kix.5ip87bsxejmg.png" alt="Funnel architecture mapping SaaS distribution channels across PLG self-serve, AE outbound, and partner ecosystems" width="1600" height="1112" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>11 min read</span></div><h3 class="article-card__title"><a href="scalable-sales-distribution-system-saas.html">How to Build a Scalable Sales and Distribution System for a SaaS Business</a></h3><p class="article-card__excerpt">Founders evaluating SaaS distribution channels often fall into the trap of copying enterprise field-sales playbooks onto low-ACV products or expecting viral product-led growth inside conservative comp...</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">WA</span><div class="author-meta"><span class="author-name">Waseque Arafat</span><span class="publish-date">Updated Dec 31, 2026</span></div></div><a class="section-link" href="scalable-sales-distribution-system-saas.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
         </div>
       </div>
     </section>

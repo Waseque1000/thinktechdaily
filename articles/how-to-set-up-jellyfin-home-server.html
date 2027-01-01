@@ -11,8 +11,8 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
   </script>
-  <title>How to Set Up Jellyfin 12.4 on a Home Server (Docker) | Think Tech Daily</title>
-  <meta name="description" content="Step-by-step Jellyfin 12.4 setup guide covering Docker Compose, read-only mounts, free Intel QuickSync transcoding, Quick Connect, and local jellyfin.home DNS.">
+  <title>Jellyfin Setup Guide: Home Streaming Server with Docker | Think Tech Daily</title>
+  <meta name="description" content="Set up Jellyfin step by step with Docker Compose: jellyfin.home local DNS, Intel QuickSync transcoding, read-only media mounts, and Quick Connect.">
   <meta name="keywords" content="jellyfin setup, how to set up jellyfin server, jellyfin.home, jellyfin.internal, jellyfin quick connect, jellyfin configuration, jellyfin docker compose">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://www.thinktechdaily.com/articles/how-to-set-up-jellyfin-home-server.html">
@@ -21,35 +21,43 @@
   <!-- Open Graph & Twitter -->
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Think Tech Daily">
-  <meta property="og:title" content="How to Set Up Jellyfin on a Home Server">
-  <meta property="og:description" content="Step-by-step Jellyfin 12.4 setup guide covering Docker Compose, read-only mounts, free Intel QuickSync transcoding, Quick Connect, and local jellyfin.home DNS.">
+  <meta property="og:title" content="Jellyfin Setup Guide: Home Streaming Server with Docker">
+  <meta property="og:description" content="Set up Jellyfin step by step with Docker Compose: jellyfin.home local DNS, Intel QuickSync transcoding, read-only media mounts, and Quick Connect.">
   <meta property="og:url" content="https://www.thinktechdaily.com/articles/how-to-set-up-jellyfin-home-server.html">
   <meta property="og:image" content="https://static1.howtogeekimages.com/wordpress/wp-content/uploads/2023/04/52749188581_50215f33f3_o.jpg">
   <meta property="article:published_time" content="2026-12-06">
-  <meta property="article:modified_time" content="2026-12-31">
+  <meta property="article:modified_time" content="2027-01-01">
   <meta property="article:section" content="Software &amp; Applications">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="How to Set Up Jellyfin on a Home Server">
-  <meta name="twitter:description" content="Step-by-step Jellyfin 12.4 setup guide covering Docker Compose, read-only mounts, free Intel QuickSync transcoding, Quick Connect, and local jellyfin.home DNS.">
+  <meta name="twitter:title" content="Jellyfin Setup Guide: Home Streaming Server with Docker">
+  <meta name="twitter:description" content="Set up Jellyfin step by step with Docker Compose: jellyfin.home local DNS, Intel QuickSync transcoding, read-only media mounts, and Quick Connect.">
   <meta name="twitter:image" content="https://static1.howtogeekimages.com/wordpress/wp-content/uploads/2023/04/52749188581_50215f33f3_o.jpg">
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "How to Set Up Jellyfin on a Home Server",
-  "description": "Step-by-step Jellyfin 12.4 setup guide covering Docker Compose, read-only mounts, free Intel QuickSync transcoding, Quick Connect, and local jellyfin.home DNS.",
+  "headline": "Jellyfin Setup Guide: Home Streaming Server with Docker",
+  "description": "Set up Jellyfin step by step with Docker Compose: jellyfin.home local DNS, Intel QuickSync transcoding, read-only media mounts, and Quick Connect.",
   "keywords": "jellyfin setup, how to set up jellyfin server, jellyfin.home, jellyfin.internal, jellyfin quick connect, jellyfin configuration, jellyfin docker compose",
   "image": [
     "https://static1.howtogeekimages.com/wordpress/wp-content/uploads/2023/04/52749188581_50215f33f3_o.jpg"
   ],
   "datePublished": "2026-12-06",
-  "dateModified": "2026-12-31",
+  "dateModified": "2027-01-01",
   "wordCount": 1616,
   "articleSection": "Software & Applications",
   "author": {
-    "@type": "Organization",
-    "name": "Think Tech Editorial"
+    "@type": "Person",
+    "name": "Waseque Arafat",
+    "url": "https://www.thinktechdaily.com/about.html#team",
+    "sameAs": [
+      "https://x.com/WasequeA92906",
+      "https://github.com/Waseque1000",
+      "https://medium.com/@waseque.ndc",
+      "https://substack.com/@waseee2",
+      "https://www.pinterest.com/wasequearafat/"
+    ]
   },
   "publisher": {
     "@type": "Organization",
@@ -213,14 +221,14 @@
             </nav>
 
             <a class="badge" href="../category.html?cat=software">Software &amp; Applications</a>
-            <h1 class="article-header__headline">How to Set Up Jellyfin on a Home Server</h1>
+            <h1 class="article-header__headline">Jellyfin Setup Guide: Home Streaming Server with Docker</h1>
             <p class="article-header__subtitle">Deploy Jellyfin 12.4 in Docker Compose with read-only media mounts, free Intel QuickSync transcoding, Quick Connect TV login, local DNS (jellyfin.home), and safe remote access.</p>
 
             <div class="article-byline">
               <div class="article-byline__author">
                 <div class="article-byline__avatar" aria-hidden="true">TT</div>
                 <div>
-                  <div class="article-byline__name">Think Tech Editorial</div>
+                  <div class="article-byline__name">Waseque Arafat</div>
                   <div class="article-byline__role">Media &amp; Storage Desk</div>
                 </div>
               </div>
@@ -456,7 +464,7 @@ ls -la /dev/dri
               <div class="author-box__avatar" aria-hidden="true">TT</div>
               <div>
                 <div class="author-box__role">Media &amp; Storage Desk</div>
-                <h2 class="author-box__name">Think Tech Editorial</h2>
+                <h2 class="author-box__name">Waseque Arafat</h2>
                 <p class="author-box__bio">Hands-on guides for private photo archives, home media servers, and long-term storage workflows.</p>
               </div>
             </section>
@@ -476,6 +484,21 @@ ls -la /dev/dri
       </div>
     </article>
 
+    <section class="section" aria-labelledby="hero-guides-heading">
+      <div class="container">
+        <div class="editorial-panel">
+          <span class="section-eyebrow">Most-Read Self-Hosting Guides</span>
+          <h2 class="section-title" id="hero-guides-heading" style="margin-bottom: 14px;">Start With These Guides</h2>
+          <ul class="footer-links" style="display:grid;gap:8px;">
+            <li><a href="immich-setup-guide-photos-backup-remote-access.html">Immich Setup Guide: Docker Storage &amp; Photo Backup</a></li>
+            <li><a href="paperless-ngx-consumer-not-picking-up-files.html">Paperless-ngx Consumer Fix: Polling &amp; Delays</a></li>
+            <li><a href="install-coolify-hostinger-vps.html">Install Coolify on a VPS: Self-Hosted Apps</a></li>
+            <li><a href="vaultwarden-vs-bitwarden-password-manager-guide.html">Vaultwarden Setup Guide: Bitwarden-Compatible Vault</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <section class="section section--surface" id="related-articles-section" aria-labelledby="related-heading">
       <div class="container">
         <div class="section-header">
@@ -489,9 +512,9 @@ ls -la /dev/dri
         </div>
 
         <div class="articles-grid">
-          <article class="article-card" data-category="software"><a class="article-card__media" href="product-market-fit-build-product-people-want.html" aria-label="Read Product-Market Fit: How to Build a Product People Actually Want"><img src="https://cdn.outrank.so/4ec2d11e-3db4-43f8-82f7-3fd4cc5cb1ca/790d9487-5766-4025-9a5a-1ee1f12951cb.jpg" alt="Product market fit framework chart comparing flattening retention cohorts against decaying leaky-bucket cohorts" width="1820" height="1024" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>11 min read</span></div><h3 class="article-card__title"><a href="product-market-fit-build-product-people-want.html">Product-Market Fit: How to Build a Product People Actually Want</a></h3><p class="article-card__excerpt">Founders asking how to achieve product market fit often mistake top-of-funnel launch spikes, paid acquisition signups, or enthusiastic demo calls for genuine market pull. Applying a disciplined produc...</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Updated Dec 31, 2026</span></div></div><a class="section-link" href="product-market-fit-build-product-people-want.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
-<article class="article-card" data-category="software"><a class="article-card__media" href="saas-pricing-strategies-choose-pricing-model.html" aria-label="Read SaaS Pricing Strategies: How to Choose Your Right Pricing Model"><img src="https://mir-s3-cdn-cf.behance.net/project_modules/max_3840_webp/9a70fc244290677.69946570be394.jpg" alt="Decision matrix mapping SaaS pricing strategy models against buyer predictability and variable compute cost" width="3782" height="2836" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>11 min read</span></div><h3 class="article-card__title"><a href="saas-pricing-strategies-choose-pricing-model.html">SaaS Pricing Strategies: How to Choose Your Right Pricing Model</a></h3><p class="article-card__excerpt">Founders designing a modern SaaS pricing strategy can no longer copy flat per-seat tables from legacy CRUD apps without modeling variable compute exposure. Effective pricing strategies for SaaS align ...</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Updated Dec 31, 2026</span></div></div><a class="section-link" href="saas-pricing-strategies-choose-pricing-model.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
-<article class="article-card" data-category="software"><a class="article-card__media" href="scalable-gtm-strategy-ai-saas-startup.html" aria-label="Read How to Build a Scalable AI Startup Go-to-Market Strategy &amp; GTM Plan"><img src="https://public-site.marketing.pandadoc-static.com/app/uploads/Go-to-market-Strategy-Presentation-PandaDoc.png" alt="Startup founders reviewing AI GTM maturity stages, inference gross margin charts, and CAC payback cohorts" width="2026" height="1251" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>11 min read</span></div><h3 class="article-card__title"><a href="scalable-gtm-strategy-ai-saas-startup.html">How to Build a Scalable AI Startup Go-to-Market Strategy &amp; GTM Plan</a></h3><p class="article-card__excerpt">Designing a winning AI startup go-to-market strategy requires rethinking two assumptions that defined classic B2B software: zero marginal delivery cost and traditional search-only discovery. To make A...</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Updated Dec 31, 2026</span></div></div><a class="section-link" href="scalable-gtm-strategy-ai-saas-startup.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="software"><a class="article-card__media" href="product-market-fit-build-product-people-want.html" aria-label="Read Product-Market Fit: How to Build a Product People Actually Want"><img src="https://cdn.outrank.so/4ec2d11e-3db4-43f8-82f7-3fd4cc5cb1ca/790d9487-5766-4025-9a5a-1ee1f12951cb.jpg" alt="Product market fit framework chart comparing flattening retention cohorts against decaying leaky-bucket cohorts" width="1820" height="1024" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>11 min read</span></div><h3 class="article-card__title"><a href="product-market-fit-build-product-people-want.html">Product-Market Fit: How to Build a Product People Actually Want</a></h3><p class="article-card__excerpt">Founders asking how to achieve product market fit often mistake top-of-funnel launch spikes, paid acquisition signups, or enthusiastic demo calls for genuine market pull. Applying a disciplined produc...</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">WA</span><div class="author-meta"><span class="author-name">Waseque Arafat</span><span class="publish-date">Updated Dec 31, 2026</span></div></div><a class="section-link" href="product-market-fit-build-product-people-want.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+<article class="article-card" data-category="software"><a class="article-card__media" href="saas-pricing-strategies-choose-pricing-model.html" aria-label="Read SaaS Pricing Strategies: How to Choose Your Right Pricing Model"><img src="https://mir-s3-cdn-cf.behance.net/project_modules/max_3840_webp/9a70fc244290677.69946570be394.jpg" alt="Decision matrix mapping SaaS pricing strategy models against buyer predictability and variable compute cost" width="3782" height="2836" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>11 min read</span></div><h3 class="article-card__title"><a href="saas-pricing-strategies-choose-pricing-model.html">SaaS Pricing Strategies: How to Choose Your Right Pricing Model</a></h3><p class="article-card__excerpt">Founders designing a modern SaaS pricing strategy can no longer copy flat per-seat tables from legacy CRUD apps without modeling variable compute exposure. Effective pricing strategies for SaaS align ...</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">WA</span><div class="author-meta"><span class="author-name">Waseque Arafat</span><span class="publish-date">Updated Dec 31, 2026</span></div></div><a class="section-link" href="saas-pricing-strategies-choose-pricing-model.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+<article class="article-card" data-category="software"><a class="article-card__media" href="scalable-gtm-strategy-ai-saas-startup.html" aria-label="Read How to Build a Scalable AI Startup Go-to-Market Strategy &amp; GTM Plan"><img src="https://public-site.marketing.pandadoc-static.com/app/uploads/Go-to-market-Strategy-Presentation-PandaDoc.png" alt="Startup founders reviewing AI GTM maturity stages, inference gross margin charts, and CAC payback cohorts" width="2026" height="1251" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>11 min read</span></div><h3 class="article-card__title"><a href="scalable-gtm-strategy-ai-saas-startup.html">How to Build a Scalable AI Startup Go-to-Market Strategy &amp; GTM Plan</a></h3><p class="article-card__excerpt">Designing a winning AI startup go-to-market strategy requires rethinking two assumptions that defined classic B2B software: zero marginal delivery cost and traditional search-only discovery. To make A...</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">WA</span><div class="author-meta"><span class="author-name">Waseque Arafat</span><span class="publish-date">Updated Dec 31, 2026</span></div></div><a class="section-link" href="scalable-gtm-strategy-ai-saas-startup.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
         </div>
       </div>
     </section>

@@ -11,8 +11,8 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
   </script>
-  <title>Paperless-ngx Consumer Not Picking Up Files: Polling &amp; Delay Fix | Think Tech Daily</title>
-  <meta name="description" content="Paperless-ngx consumer not picking up files? Configure PAPERLESS_CONSUMER_POLLING, POLLING_DELAY, RETRY_COUNT, and PAPERLESS_CONSUMER_STABILITY_DELAY cleanly.">
+  <title>Paperless-ngx Consumer Not Picking Up Files? Fix Polling &amp; Delays | Think Tech Daily</title>
+  <meta name="description" content="Paperless-ngx consumer ignoring new files? Fix PAPERLESS_CONSUMER_POLLING, stability delay, permissions, and consume-folder mounts without creating duplicates.">
   <meta name="keywords" content="paperless ngx consumer not picking up files, paperless_consumer_stability_delay, paperless_consumer_polling, paperless_consumer_polling_delay, paperless_consumer_polling_retry_count, paperless_consumer_recursive, paperless ngx nfs smb inotify">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://www.thinktechdaily.com/articles/paperless-ngx-consumer-not-picking-up-files.html">
@@ -21,35 +21,43 @@
   <!-- Open Graph & Twitter -->
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Think Tech Daily">
-  <meta property="og:title" content="Paperless-ngx Consumer Not Picking Up Files: Trace and Fix">
-  <meta property="og:description" content="Paperless-ngx consumer not picking up files? Configure PAPERLESS_CONSUMER_POLLING, POLLING_DELAY, RETRY_COUNT, and PAPERLESS_CONSUMER_STABILITY_DELAY cleanly.">
+  <meta property="og:title" content="Paperless-ngx Consumer Not Picking Up Files? Fix Polling &amp; Delays">
+  <meta property="og:description" content="Paperless-ngx consumer ignoring new files? Fix PAPERLESS_CONSUMER_POLLING, stability delay, permissions, and consume-folder mounts without creating duplicates.">
   <meta property="og:url" content="https://www.thinktechdaily.com/articles/paperless-ngx-consumer-not-picking-up-files.html">
   <meta property="og:image" content="https://pdmpl.com/wp-content/uploads/2025/04/Document-scanning-1.png">
   <meta property="article:published_time" content="2026-11-20">
-  <meta property="article:modified_time" content="2026-12-31">
+  <meta property="article:modified_time" content="2027-01-01">
   <meta property="article:section" content="Software &amp; Applications">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Paperless-ngx Consumer Not Picking Up Files: Trace and Fix">
-  <meta name="twitter:description" content="Paperless-ngx consumer not picking up files? Configure PAPERLESS_CONSUMER_POLLING, POLLING_DELAY, RETRY_COUNT, and PAPERLESS_CONSUMER_STABILITY_DELAY cleanly.">
+  <meta name="twitter:title" content="Paperless-ngx Consumer Not Picking Up Files? Fix Polling &amp; Delays">
+  <meta name="twitter:description" content="Paperless-ngx consumer ignoring new files? Fix PAPERLESS_CONSUMER_POLLING, stability delay, permissions, and consume-folder mounts without creating duplicates.">
   <meta name="twitter:image" content="https://pdmpl.com/wp-content/uploads/2025/04/Document-scanning-1.png">
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "Paperless-ngx Consumer Not Picking Up Files: Trace and Fix",
-  "description": "Paperless-ngx consumer not picking up files? Configure PAPERLESS_CONSUMER_POLLING, POLLING_DELAY, RETRY_COUNT, and PAPERLESS_CONSUMER_STABILITY_DELAY cleanly.",
+  "headline": "Paperless-ngx Consumer Not Picking Up Files? Fix Polling & Delays",
+  "description": "Paperless-ngx consumer ignoring new files? Fix PAPERLESS_CONSUMER_POLLING, stability delay, permissions, and consume-folder mounts without creating duplicates.",
   "keywords": "paperless ngx consumer not picking up files, paperless_consumer_stability_delay, paperless_consumer_polling, paperless_consumer_polling_delay, paperless_consumer_polling_retry_count, paperless_consumer_recursive, paperless ngx nfs smb inotify",
   "image": [
     "https://pdmpl.com/wp-content/uploads/2025/04/Document-scanning-1.png"
   ],
   "datePublished": "2026-11-20",
-  "dateModified": "2026-12-31",
+  "dateModified": "2027-01-01",
   "wordCount": 2487,
   "articleSection": "Software & Applications",
   "author": {
-    "@type": "Organization",
-    "name": "Think Tech Editorial"
+    "@type": "Person",
+    "name": "Waseque Arafat",
+    "url": "https://www.thinktechdaily.com/about.html#team",
+    "sameAs": [
+      "https://x.com/WasequeA92906",
+      "https://github.com/Waseque1000",
+      "https://medium.com/@waseque.ndc",
+      "https://substack.com/@waseee2",
+      "https://www.pinterest.com/wasequearafat/"
+    ]
   },
   "publisher": {
     "@type": "Organization",
@@ -221,14 +229,14 @@
             </nav>
 
             <a class="badge" href="../category.html?cat=software">Software &amp; Applications</a>
-            <h1 class="article-header__headline">Paperless-ngx Consumer Not Picking Up Files: Trace and Fix</h1>
+            <h1 class="article-header__headline">Paperless-ngx Consumer Not Picking Up Files? Fix Polling &amp; Delays</h1>
             <p class="article-header__subtitle">Diagnose bind-mount mismatches, UID/GID permissions, NFS/SMB inotify failures, PAPERLESS_CONSUMER_POLLING, POLLING_DELAY, and PAPERLESS_CONSUMER_STABILITY_DELAY.</p>
 
             <div class="article-byline">
               <div class="article-byline__author">
                 <div class="article-byline__avatar" aria-hidden="true">TT</div>
                 <div>
-                  <div class="article-byline__name">Think Tech Editorial</div>
+                  <div class="article-byline__name">Waseque Arafat</div>
                   <div class="article-byline__role">Automation &amp; Infrastructure Desk</div>
                 </div>
               </div>
@@ -413,7 +421,7 @@ docker ps --format &#x27;table {{.Names}}\t{{.Image}}\t{{.Status}}&#x27;</code><
               <div class="author-box__avatar" aria-hidden="true">TT</div>
               <div>
                 <div class="author-box__role">Automation &amp; Infrastructure Desk</div>
-                <h2 class="author-box__name">Think Tech Editorial</h2>
+                <h2 class="author-box__name">Waseque Arafat</h2>
                 <p class="author-box__bio">Engineering guides focused on reliable self-hosted workflows, reverse proxies, and production diagnostics.</p>
               </div>
             </section>
@@ -433,6 +441,21 @@ docker ps --format &#x27;table {{.Names}}\t{{.Image}}\t{{.Status}}&#x27;</code><
       </div>
     </article>
 
+    <section class="section" aria-labelledby="hero-guides-heading">
+      <div class="container">
+        <div class="editorial-panel">
+          <span class="section-eyebrow">Most-Read Self-Hosting Guides</span>
+          <h2 class="section-title" id="hero-guides-heading" style="margin-bottom: 14px;">Start With These Guides</h2>
+          <ul class="footer-links" style="display:grid;gap:8px;">
+            <li><a href="immich-setup-guide-photos-backup-remote-access.html">Immich Setup Guide: Docker Storage &amp; Photo Backup</a></li>
+            <li><a href="how-to-set-up-jellyfin-home-server.html">Jellyfin Setup Guide: Home Streaming Server</a></li>
+            <li><a href="install-coolify-hostinger-vps.html">Install Coolify on a VPS: Self-Hosted Apps</a></li>
+            <li><a href="vaultwarden-vs-bitwarden-password-manager-guide.html">Vaultwarden Setup Guide: Bitwarden-Compatible Vault</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <section class="section section--surface" id="related-articles-section" aria-labelledby="related-heading">
       <div class="container">
         <div class="section-header">
@@ -446,9 +469,9 @@ docker ps --format &#x27;table {{.Names}}\t{{.Image}}\t{{.Status}}&#x27;</code><
         </div>
 
         <div class="articles-grid">
-          <article class="article-card" data-category="software"><a class="article-card__media" href="n8n-webhook-duplicate.html" aria-label="Read n8n Webhook Triggering Twice: Why Webhooks Retry &amp; How to Stop Duplicates"><img src="https://cdn.hashnode.com/res/hashnode/image/upload/v1683888339074/95a4774a-1b35-424d-83e0-3f6975b82f26.png" alt="Webhook deduplication architecture in n8n showing immediate HTTP 200 ack and atomic PostgreSQL ON CONFLICT idempotency lock" width="2293" height="934" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>6 min read</span></div><h3 class="article-card__title"><a href="n8n-webhook-duplicate.html">n8n Webhook Triggering Twice: Why Webhooks Retry &amp; How to Stop Duplicates</a></h3><p class="article-card__excerpt">Separate simultaneous dual webhook registrations from timeout-driven sender retries, acknowledge fast with Respond to Webhook, and enforce concurrency-safe PostgreSQL ON CONFLICT idempotency.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Updated Dec 31, 2026</span></div></div><a class="section-link" href="n8n-webhook-duplicate.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
-<article class="article-card" data-category="software"><a class="article-card__media" href="install-dokploy-hetzner-ubuntu.html" aria-label="Read Install Dokploy on Hetzner Ubuntu: Firewall, TLS &amp; Production Runbook"><img src="https://nextgrowth.ai/wp-content/uploads/2026/01/what-is-coolify-flowchart-deployment-automation.webp" alt="Hetzner Cloud Firewall and Ubuntu 24.04 VPS architecture running Dokploy, Traefik HTTPS ingress, and Docker Swarm services" width="1391" height="776" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>12 min read</span></div><h3 class="article-card__title"><a href="install-dokploy-hetzner-ubuntu.html">Install Dokploy on Hetzner Ubuntu: Firewall, TLS &amp; Production Runbook</a></h3><p class="article-card__excerpt">Set up a hardened Dokploy v0.32.0+ control plane on Hetzner Ubuntu 24.04 with hypervisor firewall isolation, Traefik Let&#x27;s Encrypt TLS, and verified PostgreSQL backups.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Updated Dec 31, 2026</span></div></div><a class="section-link" href="install-dokploy-hetzner-ubuntu.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
-<article class="article-card" data-category="software"><a class="article-card__media" href="install-coolify-hostinger-vps.html" aria-label="Read Install Coolify on a Hostinger VPS: Hardened Production Setup"><img src="https://www.mvps.net/img/screens/coolify.png" alt="Hostinger KVM Ubuntu VPS architecture running Coolify control plane, Traefik TLS proxy, and isolated Docker application containers" width="2641" height="1204" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>12 min read</span></div><h3 class="article-card__title"><a href="install-coolify-hostinger-vps.html">Install Coolify on a Hostinger VPS: Hardened Production Setup</a></h3><p class="article-card__excerpt">Deploy a hardened Coolify VPS on Hostinger KVM Ubuntu with 2 GB swap headroom, hypervisor firewall rules closing port 8000, Let&#x27;s Encrypt HTTPS, and persistence checks.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">TT</span><div class="author-meta"><span class="author-name">Think Tech Editorial</span><span class="publish-date">Updated Dec 31, 2026</span></div></div><a class="section-link" href="install-coolify-hostinger-vps.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+          <article class="article-card" data-category="software"><a class="article-card__media" href="n8n-webhook-duplicate.html" aria-label="Read n8n Webhook Triggering Twice: Why Webhooks Retry &amp; How to Stop Duplicates"><img src="https://cdn.hashnode.com/res/hashnode/image/upload/v1683888339074/95a4774a-1b35-424d-83e0-3f6975b82f26.png" alt="Webhook deduplication architecture in n8n showing immediate HTTP 200 ack and atomic PostgreSQL ON CONFLICT idempotency lock" width="2293" height="934" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>6 min read</span></div><h3 class="article-card__title"><a href="n8n-webhook-duplicate.html">n8n Webhook Triggering Twice: Why Webhooks Retry &amp; How to Stop Duplicates</a></h3><p class="article-card__excerpt">Separate simultaneous dual webhook registrations from timeout-driven sender retries, acknowledge fast with Respond to Webhook, and enforce concurrency-safe PostgreSQL ON CONFLICT idempotency.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">WA</span><div class="author-meta"><span class="author-name">Waseque Arafat</span><span class="publish-date">Updated Dec 31, 2026</span></div></div><a class="section-link" href="n8n-webhook-duplicate.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+<article class="article-card" data-category="software"><a class="article-card__media" href="install-dokploy-hetzner-ubuntu.html" aria-label="Read Install Dokploy on Hetzner Ubuntu: Firewall, TLS &amp; Production Runbook"><img src="https://nextgrowth.ai/wp-content/uploads/2026/01/what-is-coolify-flowchart-deployment-automation.webp" alt="Hetzner Cloud Firewall and Ubuntu 24.04 VPS architecture running Dokploy, Traefik HTTPS ingress, and Docker Swarm services" width="1391" height="776" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>12 min read</span></div><h3 class="article-card__title"><a href="install-dokploy-hetzner-ubuntu.html">Install Dokploy on Hetzner Ubuntu: Firewall, TLS &amp; Production Runbook</a></h3><p class="article-card__excerpt">Set up a hardened Dokploy v0.32.0+ control plane on Hetzner Ubuntu 24.04 with hypervisor firewall isolation, Traefik Let&#x27;s Encrypt TLS, and verified PostgreSQL backups.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">WA</span><div class="author-meta"><span class="author-name">Waseque Arafat</span><span class="publish-date">Updated Dec 31, 2026</span></div></div><a class="section-link" href="install-dokploy-hetzner-ubuntu.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
+<article class="article-card" data-category="software"><a class="article-card__media" href="install-coolify-hostinger-vps.html" aria-label="Read Install Coolify on a Hostinger VPS: Hardened Production Setup"><img src="https://www.mvps.net/img/screens/coolify.png" alt="Hostinger KVM Ubuntu VPS architecture running Coolify control plane, Traefik TLS proxy, and isolated Docker application containers" width="2641" height="1204" loading="lazy" referrerpolicy="no-referrer"></a><div class="article-card__body"><div class="article-card__top"><a class="badge" href="../category.html?cat=software">Software &amp; Applications</a><span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>12 min read</span></div><h3 class="article-card__title"><a href="install-coolify-hostinger-vps.html">Install Coolify on a Hostinger VPS: Hardened Production Setup</a></h3><p class="article-card__excerpt">Deploy a hardened Coolify VPS on Hostinger KVM Ubuntu with 2 GB swap headroom, hypervisor firewall rules closing port 8000, Let&#x27;s Encrypt HTTPS, and persistence checks.</p><div class="article-card__footer"><div class="author-inline"><span class="author-avatar author-avatar--sm" aria-hidden="true">WA</span><div class="author-meta"><span class="author-name">Waseque Arafat</span><span class="publish-date">Updated Dec 31, 2026</span></div></div><a class="section-link" href="install-coolify-hostinger-vps.html">Read <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></article>
         </div>
       </div>
     </section>

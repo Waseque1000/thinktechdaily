@@ -53856,6 +53856,83 @@
     );
   }
 
+  // --- SEO/trust overrides (2027-01-01): named author, hero CTR titles, hero ranks ---
+  var HERO_OVERRIDES = {
+    "immich-setup-guide-photos-backup-remote-access": {
+        "title": "Immich Setup Guide: Docker Storage, Photo Backup & Remote Access",
+        "description": "Set up Immich with Docker Compose step by step: storage templates, /data and /cache volumes, mobile photo backup, remote access, and pg_dumpall backups."
+    },
+    "fde-minded-vs-conventional-full-stack": {
+        "title": "FDE-Minded Full Stack Engineering vs Conventional Delivery",
+        "description": "What FDE-minded full stack engineering means in practice: client discovery, architecture, adapters, and ROI, compared with conventional full-stack delivery."
+    },
+    "manage-edge-device-fleets-across-multiple-customer-sites": {
+        "title": "Edge Device Fleet Management: Firewall-Friendly Config at Scale",
+        "description": "Manage edge device fleets across customer sites with outbound-only mTLS (no inbound firewall ports), rollout rings, config overlays, and remote diagnostics."
+    },
+    "how-to-set-up-jellyfin-home-server": {
+        "title": "Jellyfin Setup Guide: Home Streaming Server with Docker",
+        "description": "Set up Jellyfin step by step with Docker Compose: jellyfin.home local DNS, Intel QuickSync transcoding, read-only media mounts, and Quick Connect."
+    },
+    "paperless-ngx-consumer-not-picking-up-files": {
+        "title": "Paperless-ngx Consumer Not Picking Up Files? Fix Polling & Delays",
+        "description": "Paperless-ngx consumer ignoring new files? Fix PAPERLESS_CONSUMER_POLLING, stability delay, permissions, and consume-folder mounts without creating duplicates."
+    },
+    "fde-vs-full-stack-vs-product-engineer": {
+        "title": "What Is a Forward Deployed Engineer (FDE)? Role vs Full Stack",
+        "description": "What a Forward Deployed Engineer (FDE) actually does, and how the role differs from full stack and product engineers in ownership, skills, and metrics."
+    },
+    "install-coolify-hostinger-vps": {
+        "title": "Install Coolify on a VPS: Complete Self-Hosted Apps Setup",
+        "description": "Install Coolify step by step on a Hostinger VPS: lock down port 8000, set wildcard DNS with HTTPS, verify Docker builds, and deploy self-hosted apps."
+    },
+    "vaultwarden-vs-bitwarden-password-manager-guide": {
+        "title": "Vaultwarden Setup Guide: Self-Host a Bitwarden-Compatible Vault",
+        "description": "Set up Vaultwarden with Docker Compose and Caddy TLS: Argon2id admin hardening, SQLite backups, and how it compares with official Bitwarden."
+    },
+    "how-to-install-nextcloud-safely-docker": {
+        "title": "Nextcloud Setup Guide: Self-Hosted Cloud with Docker",
+        "description": "Install Nextcloud safely with Docker Compose step by step: PostgreSQL, Redis locking, cron sidecar, Caddy HTTPS, and occ hardening checks."
+    },
+    "audit-data-access-mcp-servers-regulated-environments": {
+        "title": "MCP Server Audit Logging: Immutable Logs & Monitoring Guide",
+        "description": "Build MCP server audit logging for regulated environments: immutable append-only logs, hashed arguments, trace correlation, and SOC 2 / HIPAA mapping."
+    }
+};
+  var TRENDING_HEROES = [
+    'immich-setup-guide-photos-backup-remote-access',
+    'how-to-set-up-jellyfin-home-server',
+    'fde-minded-vs-conventional-full-stack',
+    'paperless-ngx-consumer-not-picking-up-files'
+  ];
+  var POPULAR_HEROES = [
+    'immich-setup-guide-photos-backup-remote-access',
+    'how-to-set-up-jellyfin-home-server',
+    'paperless-ngx-consumer-not-picking-up-files',
+    'install-coolify-hostinger-vps',
+    'vaultwarden-vs-bitwarden-password-manager-guide'
+  ];
+  ARTICLES.forEach(function (article) {
+    if (article.author && article.author.name === 'Think Tech Editorial') {
+      article.author.name = 'Waseque Arafat';
+    }
+    delete article.trendingRank;
+    delete article.popularRank;
+    delete article.heroRole;
+    var override = HERO_OVERRIDES[article.slug];
+    if (override) {
+      article.title = override.title;
+      article.description = override.description;
+    }
+    var tIdx = TRENDING_HEROES.indexOf(article.slug);
+    if (tIdx !== -1) article.trendingRank = tIdx + 1;
+    var pIdx = POPULAR_HEROES.indexOf(article.slug);
+    if (pIdx !== -1) article.popularRank = pIdx + 1;
+    if (article.slug === 'immich-setup-guide-photos-backup-remote-access') {
+      article.heroRole = 'main';
+    }
+  });
+
   global.THINK_TECH_DATA = {
     categories: CATEGORIES,
     articles: ARTICLES,
