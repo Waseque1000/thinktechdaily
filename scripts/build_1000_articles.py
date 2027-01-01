@@ -49,7 +49,7 @@ def build_article_html(item: dict, slug: str, cat_id: str, cat_label: str) -> st
     e_alt = html.escape(alt_text)
     e_cap = html.escape(caption)
     e_cat_label = html.escape(cat_label)
-    canonical = f"https://thinktechdaily.com/articles/{slug}.html"
+    canonical = f"https://www.thinktechdaily.com/articles/{slug}.html"
     subtitle = (
         f"An engineering guide to {cluster.lower()} within {pillar}: "
         f"architecture patterns, implementation examples, operational limits, and a production-tested checklist."
@@ -403,7 +403,7 @@ def main():
             "imageAlt": item["alt_text"],
             "tags": [item["topic_cluster"], item["content_pillar"], "Production Guide"],
         })
-        new_sitemap_urls.append(f"https://thinktechdaily.com/articles/{slug}.html")
+        new_sitemap_urls.append(f"https://www.thinktechdaily.com/articles/{slug}.html")
 
     # Update js/articles.js idempotently
     js_text = JS_ARTICLES_FILE.read_text(encoding="utf-8")
@@ -436,7 +436,7 @@ def main():
         add_entries = []
         for u in new_sitemap_urls:
             if u not in existing_locs:
-                add_entries.append(f"  <url>\n    <loc>{u}</loc>\n    <lastmod>2026-12-31</lastmod>\n  </url>")
+                add_entries.append(f"  <url>\n    <loc>{u}</loc>\n    <lastmod>2026-12-31</lastmod>\n    <priority>0.6</priority>\n  </url>")
         if add_entries:
             sm_text = sm_text.replace("</urlset>", "\n".join(add_entries) + "\n</urlset>")
             SITEMAP_FILE.write_text(sm_text, encoding="utf-8")

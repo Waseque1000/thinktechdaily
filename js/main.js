@@ -191,9 +191,9 @@
               '<a class="badge" href="' + helpers.categoryUrl(mainArticle.category) + '">' + helpers.escapeHtml(mainArticle.categoryLabel) + '</a>' +
               '<span class="reading-time"><i data-lucide="clock" aria-hidden="true"></i>' + helpers.escapeHtml(mainArticle.readingTime) + '</span>' +
             '</div>' +
-            '<h1 class="hero-featured__title">' +
+            '<h2 class="hero-featured__title">' +
               '<a href="' + helpers.articleUrl(mainArticle.slug) + '">' + helpers.escapeHtml(mainArticle.title) + '</a>' +
-            '</h1>' +
+            '</h2>' +
             '<p class="hero-featured__desc">' + helpers.escapeHtml(mainArticle.subtitle || mainArticle.excerpt) + '</p>' +
             '<div class="hero-featured__footer">' +
               '<div class="author-inline">' +
@@ -674,8 +674,25 @@
 
     var relatedGrid = document.getElementById('related-articles-grid');
     if (relatedGrid) {
-      var related = articles.filter(function (a) {
-        return a.slug !== article.slug && a.category === article.category;
+      var heroSlugs = [
+        'immich-setup-guide-photos-backup-remote-access',
+        'how-to-set-up-jellyfin-home-server',
+        'paperless-ngx-consumer-not-picking-up-files',
+        'install-coolify-hostinger-vps',
+        'vaultwarden-vs-bitwarden-password-manager-guide',
+        'how-to-install-nextcloud-safely-docker'
+      ];
+      var related = [];
+      heroSlugs.forEach(function (slug) {
+        if (related.length >= 2 || slug === article.slug) return;
+        var hero = helpers.getArticleBySlug(slug);
+        if (hero && related.indexOf(hero) === -1) related.push(hero);
+      });
+      articles.forEach(function (a) {
+        if (related.length >= 3) return;
+        if (a.slug !== article.slug && a.category === article.category && related.indexOf(a) === -1) {
+          related.push(a);
+        }
       });
       if (related.length < 3) {
         articles.forEach(function (a) {
@@ -713,36 +730,74 @@
     var helpers = data.helpers;
     var articles = data.articles;
     var categories = data.categories;
+    var PAGE_SIZE = 24;
 
     var params = new URLSearchParams(global.location.search);
     var activeCat = params.get('cat') || 'all';
+    var currentPage = parseInt(params.get('page'), 10);
+    if (!currentPage || currentPage < 1) currentPage = 1;
     var inlineSearchInput = document.getElementById('category-inline-search');
     var pillsWrap = document.getElementById('category-filter-pills');
     var titleEl = document.getElementById('category-page-title');
     var descEl = document.getElementById('category-page-desc');
     var crumbEl = document.getElementById('category-breadcrumb-current');
     var countEl = document.getElementById('category-results-count');
+    var paginationEl = document.getElementById('category-pagination');
+
+    function isValidCat() {
+      return activeCat === 'all' || !!helpers.getCategoryById(activeCat);
+    }
+
+    function setMeta(name, content) {
+      var el = document.querySelector('meta[name="' + name + '"]');
+      if (el) el.setAttribute('content', content);
+    }
 
     function syncHeaderMeta() {
-      if (activeCat === 'all') {
+      if (!isValidCat()) {
+        if (titleEl) titleEl.textContent = 'Category Not Found';
+        if (descEl) descEl.textContent = 'That category does not exist. Browse all articles or pick a category below.';
+        if (crumbEl) crumbEl.textContent = 'Not Found';
+        document.title = 'Category Not Found — Think Tech Daily';
+        setMeta('robots', 'noindex, follow');
+        setMeta('description', 'That category does not exist on Think Tech Daily. Browse all articles and guides.');
+      } else if (activeCat === 'all') {
         if (titleEl) titleEl.textContent = 'All Technology Coverage';
         if (descEl) descEl.textContent = 'Browse articles, analysis, hardware reviews, and briefings published on Think Tech Daily.';
         if (crumbEl) crumbEl.textContent = 'All Categories';
         document.title = 'All Categories — Think Tech Daily';
+        setMeta('robots', 'index, follow');
+        setMeta('description', 'Browse Think Tech Daily guides by category: Software, Web Development, Cybersecurity, AI, Gadgets, and Future Tech.');
       } else {
         var catObj = helpers.getCategoryById(activeCat);
-        if (catObj) {
-          if (titleEl) titleEl.textContent = catObj.name;
-          if (descEl) descEl.textContent = catObj.description;
-          if (crumbEl) crumbEl.textContent = catObj.name;
-          document.title = catObj.name + ' — Think Tech Daily';
-        }
+        if (titleEl) titleEl.textContent = catObj.name;
+        if (descEl) descEl.textContent = catObj.description;
+        if (crumbEl) crumbEl.textContent = catObj.name;
+        document.title = catObj.name + ' — Think Tech Daily';
+        setMeta('robots', 'index, follow');
+        setMeta('description', catObj.description + ' Browse ' + catObj.name + ' guides on Think Tech Daily.');
       }
-
+      var canonical = document.querySelector('link[rel="canonical"]');
+      if (canonical) {
+        canonical.setAttribute('href', 'https://www.thinktechdaily.com/category.html' +
+          (activeCat === 'all' ? '' : '?cat=' + encodeURIComponent(activeCat)));
+      }
       document.querySelectorAll('.main-nav .nav-link').forEach(function (link) {
         var href = link.getAttribute('href') || '';
         link.classList.toggle('is-active', activeCat !== 'all' && href.indexOf('cat=' + activeCat) !== -1);
       });
+    }
+
+    function pageUrl(page) {
+      var base = activeCat === 'all' ? 'category.html' : helpers.categoryUrl(activeCat);
+      if (page <= 1) return base;
+      return base + (base.indexOf('?') === -1 ? '?' : '&') + 'page=' + page;
+    }
+
+    function updateUrl() {
+      if (global.history && global.history.replaceState) {
+        global.history.replaceState(null, '', pageUrl(currentPage));
+      }
     }
 
     function renderPills() {
@@ -759,7 +814,38 @@
       pillsWrap.innerHTML = html;
     }
 
+    function renderPagination(totalPages) {
+      if (!paginationEl) return;
+      if (totalPages <= 1) { paginationEl.innerHTML = ''; return; }
+      var html = '';
+      if (currentPage > 1) {
+        html += '<a class="btn btn--secondary" href="' + pageUrl(currentPage - 1) + '" data-page="' + (currentPage - 1) + '">Previous</a>';
+      }
+      var start = Math.max(1, Math.min(currentPage - 2, totalPages - 4));
+      var end = Math.min(totalPages, start + 4);
+      for (var p = start; p <= end; p++) {
+        html += '<a class="btn ' + (p === currentPage ? 'btn--primary' : 'btn--secondary') + '" href="' + pageUrl(p) + '" data-page="' + p + '"' +
+          (p === currentPage ? ' aria-current="page"' : '') + '>' + p + '</a>';
+      }
+      if (currentPage < totalPages) {
+        html += '<a class="btn btn--secondary" href="' + pageUrl(currentPage + 1) + '" data-page="' + (currentPage + 1) + '">Next</a>';
+      }
+      paginationEl.innerHTML = html;
+    }
+
     function renderGrid() {
+      if (!isValidCat()) {
+        if (countEl) countEl.textContent = 'Category not found';
+        grid.innerHTML = renderEmptyPanel(
+          'Category Not Found',
+          'That category does not exist. Browse all articles or choose a category above.',
+          '<a class="btn btn--primary" href="category.html">Browse All Articles</a> ' +
+          '<a class="btn btn--secondary" href="index.html">Back to Home</a>'
+        );
+        renderPagination(0);
+        refreshIcons();
+        return;
+      }
       var query = inlineSearchInput ? inlineSearchInput.value.trim().toLowerCase() : '';
       var filtered = articles.filter(function (a) {
         var catMatch = activeCat === 'all' || a.category === activeCat;
@@ -769,8 +855,15 @@
         return (a.title + ' ' + a.excerpt + ' ' + authorName + ' ' + (a.tags || []).join(' ')).toLowerCase().indexOf(query) !== -1;
       });
 
+      var totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+      if (currentPage > totalPages) currentPage = totalPages;
+      var pageItems = filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
+
       if (countEl) {
-        countEl.textContent = 'Showing ' + filtered.length + ' article' + (filtered.length === 1 ? '' : 's');
+        countEl.textContent = filtered.length
+          ? 'Showing ' + pageItems.length + ' of ' + filtered.length + ' article' + (filtered.length === 1 ? '' : 's') +
+            (totalPages > 1 ? ' — page ' + currentPage + ' of ' + totalPages : '')
+          : 'Showing 0 articles';
       }
 
       if (filtered.length === 0) {
@@ -781,8 +874,9 @@
             : 'No articles have been published in this category yet.'
         );
       } else {
-        grid.innerHTML = filtered.map(helpers.renderArticleCard).join('');
+        grid.innerHTML = pageItems.map(helpers.renderArticleCard).join('');
       }
+      renderPagination(totalPages);
       refreshIcons();
     }
 
@@ -791,18 +885,32 @@
         var btn = e.target.closest('[data-cat-id]');
         if (!btn) return;
         activeCat = btn.getAttribute('data-cat-id');
-        var nextUrl = activeCat === 'all' ? 'category.html' : helpers.categoryUrl(activeCat);
-        if (global.history && global.history.replaceState) {
-          global.history.replaceState(null, '', nextUrl);
-        }
+        currentPage = 1;
+        updateUrl();
         syncHeaderMeta();
         renderPills();
         renderGrid();
       });
     }
 
+    if (paginationEl) {
+      paginationEl.addEventListener('click', function (e) {
+        var link = e.target.closest('[data-page]');
+        if (!link) return;
+        e.preventDefault();
+        currentPage = parseInt(link.getAttribute('data-page'), 10) || 1;
+        updateUrl();
+        renderGrid();
+        var gridTop = grid.getBoundingClientRect().top + global.scrollY - 90;
+        global.scrollTo({ top: gridTop, behavior: 'smooth' });
+      });
+    }
+
     if (inlineSearchInput) {
-      inlineSearchInput.addEventListener('input', renderGrid);
+      inlineSearchInput.addEventListener('input', function () {
+        currentPage = 1;
+        renderGrid();
+      });
     }
 
     syncHeaderMeta();
