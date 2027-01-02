@@ -61,6 +61,33 @@
 
   const ARTICLES = [
     {
+      "id": "art-2027-001",
+      "slug": "philosophy-of-the-software-designer",
+      "title": "The Philosophy of the Software Designer: How Great Builders Think",
+      "subtitle": "Anyone can learn to make code run. The designer asks a harder question first: what should exist, what should it cost to change, and what should never be built at all?",
+      "excerpt": "Two engineers receive the same feature request. One starts typing; the other asks what problem it really solves, sketches two ways it could fit the system, and deletes an old option to make room. That difference — complexity refused, interfaces kept simple, taste over cleverness — is the philosophy of the software designer.",
+      "description": "What separates a software designer from a coder? Complexity, deep modules, conceptual integrity, taste, and empathy for the next reader — an essay.",
+      "keyword": "philosophy of software design",
+      "category": "software",
+      "categoryLabel": "Software & Applications",
+      "author": {
+        "name": "Waseque Arafat",
+        "role": "Software Engineering Desk",
+        "bio": "Developer and editor of Think Tech Daily, writing on software design, self-hosting, DevOps, and how great builders think."
+      },
+      "date": "2027-01-03",
+      "displayDate": "Jan 3, 2027",
+      "readingTime": "8 min read",
+      "wordCount": 1600,
+      "image": "assets/images/philosophy-of-the-software-designer.svg",
+      "imageAlt": "Essay cover for The Philosophy of the Software Designer, with concentric circles suggesting deep modules and simple interfaces",
+      "tags": [
+        "Software Design",
+        "Software Philosophy",
+        "Engineering Craft"
+      ]
+    },
+    {
       "id": "art-78",
       "slug": "what-is-go-to-market-strategy-beginners-guide",
       "title": "What Is Go-to-Market Strategy? A Beginner’s Guide to GTM",
